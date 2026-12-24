@@ -1,0 +1,19 @@
+{
+  "name": "contractor-skills",
+  "version": "0.1.0",
+  "description": "Free, prompt-and-response skills for contractors: turn a scope into a clean estimate, and turn job photos into a draft inspection report and scope. Every skill works on what the contractor brings, answers in the conversation, and never acts on its own.",
+  "author": {
+    "name": "DataRipple"
+  },
+  "homepage": "https://placeholder.invalid/contractor-skills/homepage",
+  "repository": "https://github.com/dataripple-org/contractor-skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "contractor",
+    "estimate",
+    "inspection",
+    "scope of work",
+    "home services",
+    "construction"
+  ]
+}

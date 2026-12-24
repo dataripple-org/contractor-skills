@@ -1,0 +1,50 @@
+{
+  "name": "contractor-skills",
+  "version": "0.1.0",
+  "description": "Free, prompt-and-response skills for contractors: turn a scope into a clean estimate, and turn job photos into a draft inspection report and scope. Every skill works on what the contractor brings, answers in the conversation, and never acts on its own.",
+  "author": {
+    "name": "DataRipple"
+  },
+  "homepage": "https://placeholder.invalid/contractor-skills/homepage",
+  "repository": "https://github.com/dataripple-org/contractor-skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "contractor",
+    "estimate",
+    "inspection",
+    "scope of work",
+    "home services",
+    "construction"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Contractor Skills",
+    "shortDescription": "Estimates and job write-ups",
+    "longDescription": "Contractor Skills helps contractors and home-service pros finish paperwork fast. Estimate turns a typed or pasted scope (or a scope file) into line items with best-guess costs, clearly labeled as estimates, in Markdown and CSV; if you bring your own pricebook it uses your prices. Inspection Report turns photos and notes from one job visit into a draft inspection report and scope of work, then can hand that scope to Estimate. Start with Contractor Skills to see every skill in plain words. Limits: it only answers when you ask, in this conversation. It never sends anything, never runs on a schedule, keeps no customer or job records, and costs are estimates you must review, not quotes.",
+    "developerName": "DataRipple",
+    "category": "Productivity",
+    "capabilities": [
+      "Write estimates from a scope",
+      "Draft inspection reports from job photos",
+      "Draft a scope of work",
+      "Use your own pricebook"
+    ],
+    "websiteURL": "https://placeholder.invalid/contractor-skills/homepage",
+    "supportURL": "https://placeholder.invalid/contractor-skills/support",
+    "privacyPolicyURL": "https://placeholder.invalid/contractor-skills/privacy",
+    "termsOfServiceURL": "https://placeholder.invalid/contractor-skills/terms",
+    "defaultPrompt": [
+      "Show me the Contractor Skills and help me pick one.",
+      "Write an estimate for this scope of work.",
+      "Turn these job photos into an inspection report."
+    ],
+    "brandColor": "#1F6FEB",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/contractor-skills/SKILL.md"
+    }
+  }
+}
