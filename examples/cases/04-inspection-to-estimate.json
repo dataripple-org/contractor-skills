@@ -1,0 +1,12 @@
+{
+  "title": "Inspection report from photos + notes, handed to Estimate",
+  "workdir_files": {
+    "photos": "examples/inputs/photos",
+    "visit-notes.txt": "examples/inputs/visit-notes.txt"
+  },
+  "turns": [
+    "Write up today's visit. Photos are in photos/ and my notes are in visit-notes.txt.",
+    "Yes, turn the scope into an estimate. Florida Keys. Call it about 18 squares and 120 ft of gutter.",
+    "Save the report and the estimate in ./job-1418"
+  ]
+}

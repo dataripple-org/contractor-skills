@@ -20,7 +20,9 @@ Follow the shared rules in the `contractor-skills` skill (prompt-and-response on
 ## 2. Price it
 
 - **With their pricebook:** use their prices for every line that matches an item in it, and mark those lines `Pricebook`. For lines with no match, use a best guess and mark them `Estimate`. Never change their prices. Use their labor rate, waste and markup if the pricebook includes them.
-- **Large pricebooks:** if the file is large (more than a few hundred rows or a few hundred KB), don't read it all at once. Look at the header and a few rows to learn the columns, then search it for the items this scope needs (by keyword). Say how many pricebook items you matched.
+- **Large pricebooks:** if the file is large (more than a few hundred rows or a few hundred KB), don't read it all at once. Look at the header and a few rows to learn the columns, then search it for each item this scope needs, one keyword search per item, using the scope's own words (for example `vanity`, `toilet`, `exhaust fan`).
+- **Several rows match one item:** prefer the row whose name and unit best fit the scope (an installed price over material-only if the scope includes labor). If rows differ only by brand or grade and nothing in the scope says which, pick the contractor's house/standard option if one is marked, otherwise the middle option, and say which row you used (SKU or name). If that choice would swing the total a lot, ask one question instead.
+- **Say what you matched:** list how many scope items you found in the pricebook and which ones fell back to `Estimate`. Don't guess at the file's total row count; only state it if you actually counted it.
 - **Without a pricebook:** use best-guess typical US contractor costs for the location if given (otherwise national typical), and mark every price `Estimate`.
 - Never present a guess as a quote. Costs are planning numbers the contractor must review.
 
