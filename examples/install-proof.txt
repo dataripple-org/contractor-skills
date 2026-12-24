@@ -1,0 +1,65 @@
+$ claude --version
+2.1.329 (Claude Code)
+
+$ claude plugin validate .
+Validating marketplace manifest: <fresh-clone>/.claude-plugin/marketplace.json
+
+Provides:
+
+  ❯ skills: contractor-skills:contractor-skills
+  ❯ skills: contractor-skills:estimate
+  ❯ skills: contractor-skills:inspection-report
+
+Hosts not read for: skills (3)
+
+Plugin directory checks for <fresh-clone>. The plugin directory is the catalog that plugins are submitted to; this is a subset of what it runs.
+
+About these checks:
+
+  ❯ This folder also holds a marketplace manifest. The plugin directory treats such a folder as a plugin, so these checks cover only the plugin in this folder. To check another plugin that the marketplace lists, run validate on that plugin's folder.
+
+✔ These checks found nothing to report
+
+The directory also runs a safety scan and a policy review that this command does not.
+
+✔ Validation passed
+
+$ claude plugin marketplace add <fresh clone>
+Adding marketplace…✔ Successfully added marketplace: contractor-skills (declared in user settings)
+
+$ claude plugin install contractor-skills@contractor-skills
+Installing plugin "contractor-skills@contractor-skills"...✔ Successfully installed plugin: contractor-skills@contractor-skills (scope: user)
+
+$ claude plugin list
+Installed plugins:
+
+  ❯ contractor-skills@contractor-skills
+    Version: 0.1.0
+    Read from: <fresh-clone>
+    Scope: user
+    Status: ✔ enabled
+
+
+$ claude plugin details contractor-skills@contractor-skills
+contractor-skills 0.1.0
+  Description: Estimate from a scope, and turn job photos into a draft inspection report and scope. Prompt-and-response only.
+  Source: contractor-skills@contractor-skills
+
+Component inventory
+  Skills (3)  contractor-skills, estimate, inspection-report
+  Agents (0)
+  Hooks (0)
+  MCP servers (0)
+  LSP servers (0)
+
+Projected token cost
+  Always-on:   ~294 tok   added to every session
+
+Per-component (rounded)
+  component          always-on  on-invoke
+  inspection-report       ~100       ~970
+  contractor-skills        ~90       ~760
+  estimate                ~110      ~1.3k
+
+  On-invoke cost is paid each time a skill or agent fires.
+  Token counts are estimates and may differ from actual usage.

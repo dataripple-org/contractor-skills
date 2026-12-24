@@ -1,0 +1,14 @@
+item,qty,unit,unit_cost,line_total,source,section
+Minor drywall patching (labor),8,hr,50.00,400.00,Estimate,Prep
+Patching materials (compound/tape/sandpaper),1,lot,60.00,60.00,Estimate,Prep
+"Masking, floor protection, caulk (labor)",8,hr,50.00,400.00,Estimate,Prep
+"Prep supplies (plastic, tape, drop cloths, caulk, roller covers)",1,lot,225.00,225.00,Estimate,Prep
+"Wall paint, 2 coats (~3,600 sq ft)",21,gal,45.00,945.00,Estimate,Paint materials
+"Ceiling paint, 2 coats (~1,400 sq ft)",8,gal,35.00,280.00,Estimate,Paint materials
+Spot primer for patches,2,gal,35.00,70.00,Estimate,Paint materials
+"Ceilings, 2 coats",14,hr,50.00,700.00,Estimate,Painting labor
+"Walls, 2 coats, including cut-in",38,hr,50.00,1900.00,Estimate,Painting labor
+Cleanup and touch-up,4,hr,50.00,200.00,Estimate,Painting labor
+Subtotal,,,,5180.00,,
+Contingency (10%),,,,518.00,,
+TOTAL,,,,5698.00,,

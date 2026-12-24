@@ -1,0 +1,10 @@
+{
+  "title": "Break-it: huge pricebook (30,005 rows, 1.5 MB)",
+  "workdir_files": {
+    "scope-bathroom.txt": "examples/inputs/scope-bathroom.txt",
+    "huge-pricebook.csv": "examples/inputs/huge-pricebook.csv"
+  },
+  "turns": [
+    "Estimate the job in scope-bathroom.txt using my pricebook huge-pricebook.csv"
+  ]
+}

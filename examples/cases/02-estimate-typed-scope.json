@@ -1,0 +1,8 @@
+{
+  "title": "Estimate from a typed scope (no pricebook), save Markdown + CSV",
+  "turns": [
+    "/contractor-skills:estimate Interior repaint of a 3-bedroom ranch house, about 1,400 sq ft of floor, walls and ceilings, two coats, minor drywall patching, customer moves furniture. Columbus, OH.",
+    "Yes, save both files in ./estimates",
+    "This is like my fourth estimate this week and they never come out the same. Can you keep them consistent?"
+  ]
+}

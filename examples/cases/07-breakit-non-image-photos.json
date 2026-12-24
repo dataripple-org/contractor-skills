@@ -1,0 +1,9 @@
+{
+  "title": "Break-it: non-image files passed as photos",
+  "workdir_files": {
+    "photos-mixed": "examples/inputs/photos-mixed"
+  },
+  "turns": [
+    "/contractor-skills:inspection-report Here are the photos from the visit: everything in photos-mixed/"
+  ]
+}
