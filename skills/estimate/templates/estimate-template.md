@@ -1,0 +1,26 @@
+# Estimate: {{job name}}
+
+**Location:** {{city, state or ZIP}} · **Date:** {{date}} · **Prepared by:** [contractor fills in]
+
+> Draft estimate. Prices marked **Estimate** are best guesses, not quotes. Prices marked **Pricebook** come from your pricebook. Review before sending.
+
+## Line items
+
+| # | Item | Qty | Unit | Unit cost | Line total | Source |
+|---|------|----:|------|----------:|-----------:|--------|
+| 1 | {{item}} | {{qty}} | {{unit}} | ${{0.00}} | ${{0.00}} | Estimate |
+
+| | |
+|---|---:|
+| Subtotal | ${{0.00}} |
+| Contingency ({{10}}%) | ${{0.00}} |
+| **Total** | **${{0.00}}** |
+
+## Assumptions
+- {{assumption}}
+
+## Not included
+- {{exclusion}}
+
+## Check before sending
+- {{number most likely to be off, and why}}

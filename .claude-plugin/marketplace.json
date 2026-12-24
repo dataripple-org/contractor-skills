@@ -1,0 +1,20 @@
+{
+  "name": "contractor-skills",
+  "owner": {
+    "name": "DataRipple"
+  },
+  "metadata": {
+    "description": "The Contractor Skills plugin: one plugin, many prompt-and-response skills for contractors.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "contractor-skills",
+      "source": "./",
+      "description": "Estimate from a scope, and turn job photos into a draft inspection report and scope. Prompt-and-response only.",
+      "version": "0.1.0",
+      "category": "productivity",
+      "keywords": ["contractor", "estimate", "inspection"]
+    }
+  ]
+}
