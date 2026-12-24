@@ -10,12 +10,31 @@ Writes <out-dir>/<slug>.md (readable transcript) and <slug>.jsonl (raw stream-js
 Requires the plugin installed: claude plugin marketplace add <repo>; claude plugin install contractor-skills@contractor-skills
 """
 import json
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
+
+
+class EventScrubber:
+    """Drops base64 payloads (photos read by the assistant) from raw events so transcripts stay small."""
+
+    BASE64 = re.compile(r"^[A-Za-z0-9+/=\s]{2000,}$")
+
+    def _is_blob(self, value) -> bool:
+        return isinstance(value, str) and len(value) > 2000 and bool(self.BASE64.match(value))
+
+    def scrub(self, obj):
+        if isinstance(obj, dict):
+            for key, value in list(obj.items()):
+                obj[key] = "<base64 omitted>" if self._is_blob(value) else self.scrub(value)
+        elif isinstance(obj, list):
+            for i, value in enumerate(obj):
+                obj[i] = "<base64 omitted>" if self._is_blob(value) else self.scrub(value)
+        return obj
 
 
 class ClaudeRun:
@@ -116,8 +135,9 @@ class ExampleCase:
             out_dir.mkdir(parents=True, exist_ok=True)
             (out_dir / f"{self.slug}.md").write_text(writer.text())
             with open(out_dir / f"{self.slug}.jsonl", "w") as fh:
+                scrubber = EventScrubber()
                 for ev in run.events:
-                    fh.write(writer._clean(json.dumps(ev)) + "\n")
+                    fh.write(writer._clean(json.dumps(scrubber.scrub(ev))) + "\n")
             saved_dir = out_dir / "saved-files" / self.slug
             for rel in saved:
                 (saved_dir / rel).parent.mkdir(parents=True, exist_ok=True)
