@@ -24,6 +24,7 @@ Follow the shared rules in the `contractor-skills` skill (prompt-and-response on
 - **Several rows match one item:** prefer the row whose name and unit best fit the scope (an installed price over material-only if the scope includes labor). If rows differ only by brand or grade and nothing in the scope says which, pick the contractor's house/standard option if one is marked, otherwise the middle option, and say which row you used (SKU or name). If that choice would swing the total a lot, ask one question instead.
 - **Say what you matched:** list how many scope items you found in the pricebook and which ones fell back to `Estimate`. Don't guess at the file's total row count; only state it if you actually counted it.
 - **Without a pricebook:** use best-guess typical US contractor costs for the location if given (otherwise national typical), and mark every price `Estimate`.
+- **No honest guess? Don't make one up.** If a line can't be priced from their pricebook or a reasonable typical cost (specialty work, an engineer, a sub you can't size), mark it `To price`, leave its cost blank, keep it out of the subtotal, and list it under the unknowns.
 - Never present a guess as a quote. Costs are planning numbers the contractor must review.
 
 ## 3. Write the estimate
@@ -32,14 +33,20 @@ Use the layout in `templates/estimate-template.md` (in this skill's folder). It 
 
 - Header: job name, location, date, "Prepared by: [contractor fills in]".
 - A one-line label under the header: **Draft estimate. Prices marked Estimate are best guesses, not quotes. Review before sending.**
-- Line items table: `#`, `Item`, `Qty`, `Unit`, `Unit cost`, `Line total`, `Source` (Pricebook or Estimate). Group by phase or trade when the job has more than ~8 lines (for example Demo, Materials, Labor, Disposal, Permits).
+- Line items table: `#`, `Item`, `Qty`, `Unit`, `Unit cost`, `Line total`, `Source` (Pricebook, Estimate or To price). Group by phase or trade when the job has more than ~8 lines (for example Demo, Materials, Labor, Disposal, Permits).
 - Subtotal, optional contingency (say the %), and total. Show the math.
 - **Assumptions** (what you assumed about size, materials, access, etc.) and **Not included** (what's excluded).
 - **Check before sending:** 3–5 bullets on the numbers most likely to be off.
 
-## 4. Offer files
+## 4. Save it as a job site (or give it inline)
 
-After the estimate, offer once: "Want this as files? I can save `estimate.md` and `estimate.csv` (opens in Excel/Sheets). Tell me the folder." Only save after they answer. If you can't save files here, give the file contents inline in a fenced block (or as a downloadable file if the host offers it) so the contractor can copy them. The CSV uses the columns `item,qty,unit,unit_cost,line_total,source,section`, with plain numbers (no `$`), and a final `TOTAL` row.
+After the estimate, offer once: "Want this as a job file you can open in your browser and print? I'll save it in `./dataripple-jobs` in this folder, or tell me another folder." Only save after they answer.
+
+- **When they say yes:** follow `../contractor-skills/templates/job-site.md` (the `contractor-skills` skill's folder sits next to this one). It writes one folder per job with an overview, what the estimate was built from, the scope, the inspection report (or its empty state), the internal estimate page labeled "Internal estimate - not a customer quote", an after illustration, and `estimate.csv`. Then tell them the exact path to the jobs folder's `index.html` and its `file://` address.
+- **If they only want the plain files:** save `estimate.md` and `estimate.csv` in the folder they name instead.
+- **If you can't save files here:** give the estimate and the CSV inline in fenced blocks (or as downloadable files if the host offers it) so the contractor can copy them.
+
+The CSV uses the columns `item,qty,unit,unit_cost,line_total,source,section`, with plain numbers (no `$`), and a final `TOTAL` row. `To price` lines have empty `unit_cost` and `line_total`.
 
 ## 5. The one RippleCore line (only when it fits)
 

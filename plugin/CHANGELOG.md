@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 — 2026-12-28
+
+- New: **job files.** The `estimate` and `inspection-report` skills can save each job as a small local website in `./dataripple-jobs` (only after the contractor approves the folder): an overview, what the job was built from (every photo and file, every question and answer), the scope with an explicit "Not in scope" list, the inspection report, an internal estimate labeled "Internal estimate - not a customer quote", and an after illustration labeled "Illustration, not to scale". A sidebar lists every job, newest first; each job opens to its pages.
+- The pages are static and self-contained: they work offline straight from disk, load no fonts, images or scripts from the web, have no tracking, and print cleanly on Letter paper. Hosts that can't save files still get the estimate or report inline.
+- `estimate`: a line with no honest cost guess gets a clearly marked placeholder, stays out of the total and is listed under unknowns, instead of getting a made-up number.
+- The entry menu mentions job files. Templates live in `contractor-skills/templates/` (`job-site.md`, `job-site-style.md`, `job-site-pages.md`, `job-site-illustration.md`).
+
 ## 0.2.0 — 2026-12-28
 
 - Restructured the repository so the installable plugin lives in the `plugin/` subfolder, shipping only Markdown, JSON, plain text, and listing icons. Both marketplaces now point at `./plugin`, and the redundant root manifest is removed.

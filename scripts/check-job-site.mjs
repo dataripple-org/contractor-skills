@@ -1,0 +1,241 @@
+#!/usr/bin/env node
+// Checks a generated Contractor Skills job site folder (the ./dataripple-jobs folder a skill wrote).
+// Developer tool only; no skill runs it. Zero dependencies, zero network calls.
+//
+// Usage (from the repo root): node scripts/check-job-site.mjs <jobs-folder> [--json] [--expect-order=<newest>,<older>,...]
+// It re-adds every estimate from the data- attributes, greps every page for external references
+// and <script src>, checks the labels and footer, and checks that every page lists the same jobs,
+// newest first. Exit code 1 on any failure.
+import { readFileSync, readdirSync, existsSync, lstatSync } from 'node:fs';
+import { join, relative, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+/** Collects pass/fail lines for one run. */
+export class CheckLog {
+  constructor() { this.lines = []; this.failures = 0; }
+  check(ok, msg) { this.lines.push(`${ok ? 'PASS' : 'FAIL'}  ${msg}`); if (!ok) this.failures += 1; return ok; }
+  info(msg) { this.lines.push(`INFO  ${msg}`); }
+  print() { for (const l of this.lines) console.log(l); console.log(`\n${this.failures === 0 ? 'OK' : 'FAILED'}: ${this.failures} failure(s).`); }
+}
+
+/** Reads the HTML pages of a jobs folder. */
+export class JobSiteFolder {
+  static PAGES = ['index.html', 'inputs.html', 'scope.html', 'inspection.html', 'estimate.html', 'after.html'];
+  static JOB_DIR = /^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/;
+
+  constructor(root) { this.root = resolve(root); }
+
+  jobDirs() {
+    return readdirSync(this.root)
+      .filter((d) => JobSiteFolder.JOB_DIR.test(d) && lstatSync(join(this.root, d)).isDirectory())
+      .sort();
+  }
+
+  htmlFiles() {
+    const out = [];
+    const walk = (abs) => {
+      for (const name of readdirSync(abs).sort()) {
+        const p = join(abs, name);
+        if (lstatSync(p).isDirectory()) walk(p);
+        else if (name.endsWith('.html')) out.push(relative(this.root, p).split(sep).join('/'));
+      }
+    };
+    walk(this.root);
+    return out;
+  }
+
+  read(rel) { return readFileSync(join(this.root, rel), 'utf8'); }
+  has(rel) { return existsSync(join(this.root, rel)); }
+}
+
+/** No request may leave the computer: only the one footer link may point at the web. */
+export class OfflineCheck {
+  static FOOTER_URL = 'https://dataripple.com/contractor-skills';
+  static URL = /(?:https?:)?\/\/[a-z0-9][a-z0-9.-]*\.[a-z]{2,}[^\s"'<>)]*/gi;
+  static ATTR_REMOTE = /\b(?:src|href|action|poster|srcset)\s*=\s*["']?\s*(?:https?:|\/\/|ftp:)/gi;
+  static SCRIPT_SRC = /<script\b[^>]*\bsrc\s*=/i;
+  static TRACKING = /\b(?:gtag|dataLayer|sendBeacon|XMLHttpRequest|WebSocket|EventSource|fetch\s*\(|fbq|_paq|hotjar|mixpanel)\b|<(?:iframe|form|object|embed|base)\b|@import|@font-face/i;
+
+  constructor(folder, log) { this.folder = folder; this.log = log; }
+
+  run() {
+    const files = [...this.folder.htmlFiles(), ...(this.folder.has('style.css') ? ['style.css'] : [])];
+    let urls = 0;
+    for (const rel of files) {
+      const t = this.folder.read(rel);
+      const found = (t.match(OfflineCheck.URL) || []);
+      const others = found.filter((u) => u !== OfflineCheck.FOOTER_URL);
+      urls += found.length;
+      this.log.check(others.length === 0, `${rel}: no external URL except the footer${others.length ? ` (found ${others.join(', ')})` : ''}`);
+      const remote = t.match(OfflineCheck.ATTR_REMOTE) || [];
+      const remoteNonFooter = remote.length - (rel.endsWith('.html') && t.includes(`href="${OfflineCheck.FOOTER_URL}"`) ? 1 : 0);
+      this.log.check(remoteNonFooter <= 0, `${rel}: no remote src/href besides the footer link`);
+      this.log.check(!OfflineCheck.SCRIPT_SRC.test(t), `${rel}: no <script src>`);
+      const track = t.match(OfflineCheck.TRACKING);
+      this.log.check(!track, `${rel}: no tracking, remote loading or forms${track ? ` (found ${track[0]})` : ''}`);
+      if (rel.endsWith('.html')) {
+        const footer = (t.match(/https:\/\/dataripple\.com\/contractor-skills/g) || []).length;
+        this.log.check(footer === 1 && t.includes('Made with Contractor Skills by DataRipple'), `${rel}: footer line present once`);
+        this.log.check(!t.includes('{{'), `${rel}: no unfilled {{placeholders}}`);
+        this.log.check(!/\bfree\b/i.test(t.replace(/<[^>]+>/g, ' ')), `${rel}: no "free" wording`);
+      }
+    }
+    this.log.info(`${files.length} files scanned, ${urls} URL occurrences in total (footer only)`);
+  }
+}
+
+/** Re-adds one estimate page from its data- attributes. */
+export class EstimateMath {
+  static money(n) { return Math.round(n * 100) / 100; }
+  static num(s) { return s === undefined || s === '' ? NaN : Number(String(s).replace(/[$,\s]/g, '')); }
+
+  constructor(rel, html) { this.rel = rel; this.html = html; }
+
+  attr(tag, name) {
+    const m = new RegExp(`\\b${name}="([^"]*)"`).exec(tag);
+    return m ? m[1] : undefined;
+  }
+
+  lines() {
+    return [...this.html.matchAll(/<tr\b[^>]*\bdata-line-total="[^"]*"[^>]*>/g)].map((m) => ({
+      qty: EstimateMath.num(this.attr(m[0], 'data-qty')),
+      unit: EstimateMath.num(this.attr(m[0], 'data-unit-cost')),
+      total: EstimateMath.num(this.attr(m[0], 'data-line-total')),
+    }));
+  }
+
+  value(name) {
+    const m = new RegExp(`<[^>]*\\b${name}="([^"]*)"[^>]*>`).exec(this.html);
+    return m ? { tag: m[0], value: EstimateMath.num(m[1]) } : null;
+  }
+
+  run(log) {
+    const lines = this.lines();
+    const toPrice = (this.html.match(/<tr\b[^>]*class="[^"]*\bto-price\b/g) || []).length;
+    log.check(this.html.includes('Internal estimate - not a customer quote'), `${this.rel}: "Internal estimate - not a customer quote" label present`);
+    if (lines.length === 0) {
+      log.info(`${this.rel}: no priced lines (empty state or nothing to price yet); ${toPrice} To price lines`);
+      return { rel: this.rel, lines: 0, toPrice, ok: true };
+    }
+    let ok = true;
+    let sum = 0;
+    lines.forEach((l, i) => {
+      const expect = EstimateMath.money(l.qty * l.unit);
+      const good = Number.isFinite(l.total) && Math.abs(expect - l.total) < 0.005;
+      ok = log.check(good, `${this.rel}: line ${i + 1} ${l.qty} x ${l.unit} = ${expect.toFixed(2)} (page says ${l.total})`) && ok;
+      sum += Number.isFinite(l.total) ? l.total : 0;
+    });
+    sum = EstimateMath.money(sum);
+    const sub = this.value('data-subtotal');
+    const cont = this.value('data-contingency');
+    const tot = this.value('data-total');
+    ok = log.check(Boolean(sub) && Math.abs(sub.value - sum) < 0.005, `${this.rel}: subtotal re-added = ${sum.toFixed(2)} (page says ${sub ? sub.value : 'missing'})`) && ok;
+    let contValue = 0;
+    if (cont) {
+      const pct = EstimateMath.num(this.attr(cont.tag, 'data-contingency-pct'));
+      const expect = EstimateMath.money(sum * pct / 100);
+      contValue = cont.value;
+      ok = log.check(Math.abs(expect - cont.value) < 0.005, `${this.rel}: contingency ${pct}% of ${sum.toFixed(2)} = ${expect.toFixed(2)} (page says ${cont.value})`) && ok;
+    }
+    const expectTotal = EstimateMath.money(sum + contValue);
+    ok = log.check(Boolean(tot) && Math.abs(tot.value - expectTotal) < 0.005, `${this.rel}: total re-added = ${expectTotal.toFixed(2)} (page says ${tot ? tot.value : 'missing'})`) && ok;
+    return { rel: this.rel, lines: lines.length, toPrice, subtotal: sum, contingency: contValue, total: expectTotal, ok };
+  }
+}
+
+/** Every page lists the same jobs in the same order, newest first, and links resolve. */
+export class SidebarCheck {
+  jobsIn(html) {
+    const block = (/<!-- jobs:start -->([\s\S]*?)<!-- jobs:end -->/.exec(html) || [])[1];
+    if (block === undefined) return null;
+    return [...block.matchAll(/<details\b[^>]*data-job="([^"]+)"/g)].map((m) => m[1]);
+  }
+
+  constructor(folder, log, expectOrder = null) { this.folder = folder; this.log = log; this.expectOrder = expectOrder; }
+
+  /** Dates in folder names never go up as you read down the list (newest first). */
+  static datesDescending(list) {
+    return list.every((job, i) => i === 0 || list[i - 1].slice(0, 10) >= job.slice(0, 10));
+  }
+
+  run() {
+    const jobs = this.folder.jobDirs();
+    const reference = this.folder.has('index.html') ? this.jobsIn(this.folder.read('index.html')) || [] : [];
+    const newestFirst = this.expectOrder || reference;
+    this.log.check(JSON.stringify([...newestFirst].sort()) === JSON.stringify(jobs), `sidebar lists every job folder exactly once [${newestFirst.join(', ')}]`);
+    this.log.check(SidebarCheck.datesDescending(newestFirst), 'sidebar order is newest date first');
+    this.log.check(this.folder.has('index.html'), 'jobs folder index.html exists');
+    this.log.check(this.folder.has('style.css'), 'shared style.css exists');
+    for (const job of jobs) {
+      for (const page of JobSiteFolder.PAGES) this.log.check(this.folder.has(`${job}/${page}`), `${job}/${page} exists`);
+    }
+    const pages = this.folder.htmlFiles().filter((p) => p === 'index.html' || jobs.some((j) => p.startsWith(`${j}/`)));
+    const expected = JSON.stringify(newestFirst);
+    for (const rel of pages) {
+      const html = this.folder.read(rel);
+      const listed = this.jobsIn(html);
+      this.log.check(listed !== null && JSON.stringify(listed) === expected, `${rel}: sidebar lists ${listed ? listed.length : 0} jobs, newest first ${listed ? `[${listed.join(', ')}]` : '(markers missing)'}`);
+      const base = rel.includes('/') ? rel.slice(0, rel.lastIndexOf('/') + 1) : '';
+      const broken = [...html.matchAll(/\bhref="([^"#:]+\.(?:html|css))"/g)]
+        .map((m) => m[1])
+        .filter((h) => !this.folder.has(join(base, h)));
+      this.log.check(broken.length === 0, `${rel}: local links resolve${broken.length ? ` (missing ${broken.join(', ')})` : ''}`);
+      const own = rel.includes('/') ? rel.split('/')[0] : null;
+      if (own) {
+        const open = (/<details\b[^>]*data-job="([^"]+)"[^>]*\bopen\b/.exec(html) || [])[1];
+        this.log.check(open === own, `${rel}: its own job is the open one in the sidebar`);
+      }
+    }
+    this.log.info(`jobs found: ${newestFirst.join(', ') || 'none'}`);
+  }
+}
+
+/** Page-level labels the spec requires. */
+export class LabelCheck {
+  constructor(folder, log) { this.folder = folder; this.log = log; }
+
+  run() {
+    for (const job of this.folder.jobDirs()) {
+      const after = this.folder.has(`${job}/after.html`) ? this.folder.read(`${job}/after.html`) : '';
+      if (after.includes('<svg')) this.log.check(after.includes('Illustration, not to scale'), `${job}/after.html: drawing labeled "Illustration, not to scale"`);
+      const scope = this.folder.has(`${job}/scope.html`) ? this.folder.read(`${job}/scope.html`) : '';
+      this.log.check(/Not in scope/.test(scope), `${job}/scope.html: has a "Not in scope" section`);
+      const insp = this.folder.has(`${job}/inspection.html`) ? this.folder.read(`${job}/inspection.html`) : '';
+      this.log.check(/Draft report from photos|No site inspection/.test(insp), `${job}/inspection.html: draft label or empty state`);
+    }
+  }
+}
+
+export class JobSiteChecker {
+  constructor(root, expectOrder = null) {
+    this.folder = new JobSiteFolder(root);
+    this.log = new CheckLog();
+    this.estimates = [];
+    this.expectOrder = expectOrder;
+  }
+
+  run() {
+    new SidebarCheck(this.folder, this.log, this.expectOrder).run();
+    new OfflineCheck(this.folder, this.log).run();
+    new LabelCheck(this.folder, this.log).run();
+    for (const job of this.folder.jobDirs()) {
+      const rel = `${job}/estimate.html`;
+      if (this.folder.has(rel)) this.estimates.push(new EstimateMath(rel, this.folder.read(rel)).run(this.log));
+    }
+    return this;
+  }
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const dir = process.argv[2];
+  if (!dir || !existsSync(dir)) {
+    console.error('Usage: node scripts/check-job-site.mjs <jobs-folder> [--json] [--expect-order=<newest>,<older>,...]');
+    process.exit(2);
+  }
+  const orderArg = process.argv.find((a) => a.startsWith('--expect-order='));
+  const expectOrder = orderArg ? orderArg.slice('--expect-order='.length).split(',').filter(Boolean) : null;
+  const checker = new JobSiteChecker(dir, expectOrder).run();
+  if (process.argv.includes('--json')) console.log(JSON.stringify({ failures: checker.log.failures, estimates: checker.estimates }, null, 2));
+  else checker.log.print();
+  process.exit(checker.log.failures === 0 ? 0 : 1);
+}

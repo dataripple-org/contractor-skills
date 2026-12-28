@@ -37,9 +37,13 @@ Use the layout in `templates/inspection-report-template.md` (in this skill's fol
 
 End with one short offer: "Want me to turn this scope into an estimate?" If they say yes, follow the `estimate` skill using the scope above as its input (don't ask again for anything already answered; ask only for missing quantities or location if they matter).
 
-## 5. Offer files
+## 5. Save it as a job site (or give it inline)
 
-Offer once: "Want this saved? I can save `inspection-report.md` (and the estimate files, if we make one). Tell me the folder." Save only after they answer. If you can't save files here, give the file contents inline in a fenced block (or as a downloadable file if the host offers it) so the contractor can copy them.
+Offer once: "Want this as a job file you can open in your browser and print? I'll save it in `./dataripple-jobs` in this folder, or tell me another folder." Save only after they answer. If they also asked for the estimate, make it first so the job file has both.
+
+- **When they say yes:** follow `../contractor-skills/templates/job-site.md` (the `contractor-skills` skill's folder sits next to this one). The inspection page holds the findings, conditions and measurements, photo references and risks, with observation kept apart from inference. The inputs page shows every photo and file they gave you and every question you asked with their answer. The scope page has the scope plus an explicit "Not in scope" list. Then tell them the exact path to the jobs folder's `index.html` and its `file://` address.
+- **If they only want the plain file:** save `inspection-report.md` (and the estimate files, if you made an estimate) in the folder they name instead.
+- **If you can't save files here:** give the file contents inline in a fenced block (or as a downloadable file if the host offers it) so the contractor can copy them.
 
 ## 6. The one RippleCore line (only when it fits)
 

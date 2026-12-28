@@ -1,0 +1,193 @@
+PASS  sidebar lists every job folder exactly once [2026-12-28-hall-bathroom-sacramento, 2026-12-28-1418-palm-key-rd-roof]
+PASS  sidebar order is newest date first
+PASS  jobs folder index.html exists
+PASS  shared style.css exists
+PASS  2026-12-28-1418-palm-key-rd-roof/index.html exists
+PASS  2026-12-28-1418-palm-key-rd-roof/inputs.html exists
+PASS  2026-12-28-1418-palm-key-rd-roof/scope.html exists
+PASS  2026-12-28-1418-palm-key-rd-roof/inspection.html exists
+PASS  2026-12-28-1418-palm-key-rd-roof/estimate.html exists
+PASS  2026-12-28-1418-palm-key-rd-roof/after.html exists
+PASS  2026-12-28-hall-bathroom-sacramento/index.html exists
+PASS  2026-12-28-hall-bathroom-sacramento/inputs.html exists
+PASS  2026-12-28-hall-bathroom-sacramento/scope.html exists
+PASS  2026-12-28-hall-bathroom-sacramento/inspection.html exists
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html exists
+PASS  2026-12-28-hall-bathroom-sacramento/after.html exists
+PASS  2026-12-28-1418-palm-key-rd-roof/after.html: sidebar lists 2 jobs, newest first [2026-12-28-hall-bathroom-sacramento, 2026-12-28-1418-palm-key-rd-roof]
+PASS  2026-12-28-1418-palm-key-rd-roof/after.html: local links resolve
+PASS  2026-12-28-1418-palm-key-rd-roof/after.html: its own job is the open one in the sidebar
+PASS  2026-12-28-1418-palm-key-rd-roof/estimate.html: sidebar lists 2 jobs, newest first [2026-12-28-hall-bathroom-sacramento, 2026-12-28-1418-palm-key-rd-roof]
+PASS  2026-12-28-1418-palm-key-rd-roof/estimate.html: local links resolve
+PASS  2026-12-28-1418-palm-key-rd-roof/estimate.html: its own job is the open one in the sidebar
+PASS  2026-12-28-1418-palm-key-rd-roof/index.html: sidebar lists 2 jobs, newest first [2026-12-28-hall-bathroom-sacramento, 2026-12-28-1418-palm-key-rd-roof]
+PASS  2026-12-28-1418-palm-key-rd-roof/index.html: local links resolve
+PASS  2026-12-28-1418-palm-key-rd-roof/index.html: its own job is the open one in the sidebar
+PASS  2026-12-28-1418-palm-key-rd-roof/inputs.html: sidebar lists 2 jobs, newest first [2026-12-28-hall-bathroom-sacramento, 2026-12-28-1418-palm-key-rd-roof]
+PASS  2026-12-28-1418-palm-key-rd-roof/inputs.html: local links resolve
+PASS  2026-12-28-1418-palm-key-rd-roof/inputs.html: its own job is the open one in the sidebar
+PASS  2026-12-28-1418-palm-key-rd-roof/inspection.html: sidebar lists 2 jobs, newest first [2026-12-28-hall-bathroom-sacramento, 2026-12-28-1418-palm-key-rd-roof]
+PASS  2026-12-28-1418-palm-key-rd-roof/inspection.html: local links resolve
+PASS  2026-12-28-1418-palm-key-rd-roof/inspection.html: its own job is the open one in the sidebar
+PASS  2026-12-28-1418-palm-key-rd-roof/scope.html: sidebar lists 2 jobs, newest first [2026-12-28-hall-bathroom-sacramento, 2026-12-28-1418-palm-key-rd-roof]
+PASS  2026-12-28-1418-palm-key-rd-roof/scope.html: local links resolve
+PASS  2026-12-28-1418-palm-key-rd-roof/scope.html: its own job is the open one in the sidebar
+PASS  2026-12-28-hall-bathroom-sacramento/after.html: sidebar lists 2 jobs, newest first [2026-12-28-hall-bathroom-sacramento, 2026-12-28-1418-palm-key-rd-roof]
+PASS  2026-12-28-hall-bathroom-sacramento/after.html: local links resolve
+PASS  2026-12-28-hall-bathroom-sacramento/after.html: its own job is the open one in the sidebar
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: sidebar lists 2 jobs, newest first [2026-12-28-hall-bathroom-sacramento, 2026-12-28-1418-palm-key-rd-roof]
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: local links resolve
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: its own job is the open one in the sidebar
+PASS  2026-12-28-hall-bathroom-sacramento/index.html: sidebar lists 2 jobs, newest first [2026-12-28-hall-bathroom-sacramento, 2026-12-28-1418-palm-key-rd-roof]
+PASS  2026-12-28-hall-bathroom-sacramento/index.html: local links resolve
+PASS  2026-12-28-hall-bathroom-sacramento/index.html: its own job is the open one in the sidebar
+PASS  2026-12-28-hall-bathroom-sacramento/inputs.html: sidebar lists 2 jobs, newest first [2026-12-28-hall-bathroom-sacramento, 2026-12-28-1418-palm-key-rd-roof]
+PASS  2026-12-28-hall-bathroom-sacramento/inputs.html: local links resolve
+PASS  2026-12-28-hall-bathroom-sacramento/inputs.html: its own job is the open one in the sidebar
+PASS  2026-12-28-hall-bathroom-sacramento/inspection.html: sidebar lists 2 jobs, newest first [2026-12-28-hall-bathroom-sacramento, 2026-12-28-1418-palm-key-rd-roof]
+PASS  2026-12-28-hall-bathroom-sacramento/inspection.html: local links resolve
+PASS  2026-12-28-hall-bathroom-sacramento/inspection.html: its own job is the open one in the sidebar
+PASS  2026-12-28-hall-bathroom-sacramento/scope.html: sidebar lists 2 jobs, newest first [2026-12-28-hall-bathroom-sacramento, 2026-12-28-1418-palm-key-rd-roof]
+PASS  2026-12-28-hall-bathroom-sacramento/scope.html: local links resolve
+PASS  2026-12-28-hall-bathroom-sacramento/scope.html: its own job is the open one in the sidebar
+PASS  index.html: sidebar lists 2 jobs, newest first [2026-12-28-hall-bathroom-sacramento, 2026-12-28-1418-palm-key-rd-roof]
+PASS  index.html: local links resolve
+INFO  jobs found: 2026-12-28-hall-bathroom-sacramento, 2026-12-28-1418-palm-key-rd-roof
+PASS  2026-12-28-1418-palm-key-rd-roof/after.html: no external URL except the footer
+PASS  2026-12-28-1418-palm-key-rd-roof/after.html: no remote src/href besides the footer link
+PASS  2026-12-28-1418-palm-key-rd-roof/after.html: no <script src>
+PASS  2026-12-28-1418-palm-key-rd-roof/after.html: no tracking, remote loading or forms
+PASS  2026-12-28-1418-palm-key-rd-roof/after.html: footer line present once
+PASS  2026-12-28-1418-palm-key-rd-roof/after.html: no unfilled {{placeholders}}
+PASS  2026-12-28-1418-palm-key-rd-roof/after.html: no "free" wording
+PASS  2026-12-28-1418-palm-key-rd-roof/estimate.html: no external URL except the footer
+PASS  2026-12-28-1418-palm-key-rd-roof/estimate.html: no remote src/href besides the footer link
+PASS  2026-12-28-1418-palm-key-rd-roof/estimate.html: no <script src>
+PASS  2026-12-28-1418-palm-key-rd-roof/estimate.html: no tracking, remote loading or forms
+PASS  2026-12-28-1418-palm-key-rd-roof/estimate.html: footer line present once
+PASS  2026-12-28-1418-palm-key-rd-roof/estimate.html: no unfilled {{placeholders}}
+PASS  2026-12-28-1418-palm-key-rd-roof/estimate.html: no "free" wording
+PASS  2026-12-28-1418-palm-key-rd-roof/index.html: no external URL except the footer
+PASS  2026-12-28-1418-palm-key-rd-roof/index.html: no remote src/href besides the footer link
+PASS  2026-12-28-1418-palm-key-rd-roof/index.html: no <script src>
+PASS  2026-12-28-1418-palm-key-rd-roof/index.html: no tracking, remote loading or forms
+PASS  2026-12-28-1418-palm-key-rd-roof/index.html: footer line present once
+PASS  2026-12-28-1418-palm-key-rd-roof/index.html: no unfilled {{placeholders}}
+PASS  2026-12-28-1418-palm-key-rd-roof/index.html: no "free" wording
+PASS  2026-12-28-1418-palm-key-rd-roof/inputs.html: no external URL except the footer
+PASS  2026-12-28-1418-palm-key-rd-roof/inputs.html: no remote src/href besides the footer link
+PASS  2026-12-28-1418-palm-key-rd-roof/inputs.html: no <script src>
+PASS  2026-12-28-1418-palm-key-rd-roof/inputs.html: no tracking, remote loading or forms
+PASS  2026-12-28-1418-palm-key-rd-roof/inputs.html: footer line present once
+PASS  2026-12-28-1418-palm-key-rd-roof/inputs.html: no unfilled {{placeholders}}
+PASS  2026-12-28-1418-palm-key-rd-roof/inputs.html: no "free" wording
+PASS  2026-12-28-1418-palm-key-rd-roof/inspection.html: no external URL except the footer
+PASS  2026-12-28-1418-palm-key-rd-roof/inspection.html: no remote src/href besides the footer link
+PASS  2026-12-28-1418-palm-key-rd-roof/inspection.html: no <script src>
+PASS  2026-12-28-1418-palm-key-rd-roof/inspection.html: no tracking, remote loading or forms
+PASS  2026-12-28-1418-palm-key-rd-roof/inspection.html: footer line present once
+PASS  2026-12-28-1418-palm-key-rd-roof/inspection.html: no unfilled {{placeholders}}
+PASS  2026-12-28-1418-palm-key-rd-roof/inspection.html: no "free" wording
+PASS  2026-12-28-1418-palm-key-rd-roof/scope.html: no external URL except the footer
+PASS  2026-12-28-1418-palm-key-rd-roof/scope.html: no remote src/href besides the footer link
+PASS  2026-12-28-1418-palm-key-rd-roof/scope.html: no <script src>
+PASS  2026-12-28-1418-palm-key-rd-roof/scope.html: no tracking, remote loading or forms
+PASS  2026-12-28-1418-palm-key-rd-roof/scope.html: footer line present once
+PASS  2026-12-28-1418-palm-key-rd-roof/scope.html: no unfilled {{placeholders}}
+PASS  2026-12-28-1418-palm-key-rd-roof/scope.html: no "free" wording
+PASS  2026-12-28-hall-bathroom-sacramento/after.html: no external URL except the footer
+PASS  2026-12-28-hall-bathroom-sacramento/after.html: no remote src/href besides the footer link
+PASS  2026-12-28-hall-bathroom-sacramento/after.html: no <script src>
+PASS  2026-12-28-hall-bathroom-sacramento/after.html: no tracking, remote loading or forms
+PASS  2026-12-28-hall-bathroom-sacramento/after.html: footer line present once
+PASS  2026-12-28-hall-bathroom-sacramento/after.html: no unfilled {{placeholders}}
+PASS  2026-12-28-hall-bathroom-sacramento/after.html: no "free" wording
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: no external URL except the footer
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: no remote src/href besides the footer link
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: no <script src>
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: no tracking, remote loading or forms
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: footer line present once
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: no unfilled {{placeholders}}
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: no "free" wording
+PASS  2026-12-28-hall-bathroom-sacramento/index.html: no external URL except the footer
+PASS  2026-12-28-hall-bathroom-sacramento/index.html: no remote src/href besides the footer link
+PASS  2026-12-28-hall-bathroom-sacramento/index.html: no <script src>
+PASS  2026-12-28-hall-bathroom-sacramento/index.html: no tracking, remote loading or forms
+PASS  2026-12-28-hall-bathroom-sacramento/index.html: footer line present once
+PASS  2026-12-28-hall-bathroom-sacramento/index.html: no unfilled {{placeholders}}
+PASS  2026-12-28-hall-bathroom-sacramento/index.html: no "free" wording
+PASS  2026-12-28-hall-bathroom-sacramento/inputs.html: no external URL except the footer
+PASS  2026-12-28-hall-bathroom-sacramento/inputs.html: no remote src/href besides the footer link
+PASS  2026-12-28-hall-bathroom-sacramento/inputs.html: no <script src>
+PASS  2026-12-28-hall-bathroom-sacramento/inputs.html: no tracking, remote loading or forms
+PASS  2026-12-28-hall-bathroom-sacramento/inputs.html: footer line present once
+PASS  2026-12-28-hall-bathroom-sacramento/inputs.html: no unfilled {{placeholders}}
+PASS  2026-12-28-hall-bathroom-sacramento/inputs.html: no "free" wording
+PASS  2026-12-28-hall-bathroom-sacramento/inspection.html: no external URL except the footer
+PASS  2026-12-28-hall-bathroom-sacramento/inspection.html: no remote src/href besides the footer link
+PASS  2026-12-28-hall-bathroom-sacramento/inspection.html: no <script src>
+PASS  2026-12-28-hall-bathroom-sacramento/inspection.html: no tracking, remote loading or forms
+PASS  2026-12-28-hall-bathroom-sacramento/inspection.html: footer line present once
+PASS  2026-12-28-hall-bathroom-sacramento/inspection.html: no unfilled {{placeholders}}
+PASS  2026-12-28-hall-bathroom-sacramento/inspection.html: no "free" wording
+PASS  2026-12-28-hall-bathroom-sacramento/scope.html: no external URL except the footer
+PASS  2026-12-28-hall-bathroom-sacramento/scope.html: no remote src/href besides the footer link
+PASS  2026-12-28-hall-bathroom-sacramento/scope.html: no <script src>
+PASS  2026-12-28-hall-bathroom-sacramento/scope.html: no tracking, remote loading or forms
+PASS  2026-12-28-hall-bathroom-sacramento/scope.html: footer line present once
+PASS  2026-12-28-hall-bathroom-sacramento/scope.html: no unfilled {{placeholders}}
+PASS  2026-12-28-hall-bathroom-sacramento/scope.html: no "free" wording
+PASS  index.html: no external URL except the footer
+PASS  index.html: no remote src/href besides the footer link
+PASS  index.html: no <script src>
+PASS  index.html: no tracking, remote loading or forms
+PASS  index.html: footer line present once
+PASS  index.html: no unfilled {{placeholders}}
+PASS  index.html: no "free" wording
+PASS  style.css: no external URL except the footer
+PASS  style.css: no remote src/href besides the footer link
+PASS  style.css: no <script src>
+PASS  style.css: no tracking, remote loading or forms
+INFO  14 files scanned, 13 URL occurrences in total (footer only)
+PASS  2026-12-28-1418-palm-key-rd-roof/after.html: drawing labeled "Illustration, not to scale"
+PASS  2026-12-28-1418-palm-key-rd-roof/scope.html: has a "Not in scope" section
+PASS  2026-12-28-1418-palm-key-rd-roof/inspection.html: draft label or empty state
+PASS  2026-12-28-hall-bathroom-sacramento/after.html: drawing labeled "Illustration, not to scale"
+PASS  2026-12-28-hall-bathroom-sacramento/scope.html: has a "Not in scope" section
+PASS  2026-12-28-hall-bathroom-sacramento/inspection.html: draft label or empty state
+PASS  2026-12-28-1418-palm-key-rd-roof/estimate.html: "Internal estimate - not a customer quote" label present
+PASS  2026-12-28-1418-palm-key-rd-roof/estimate.html: line 1 1 x 750 = 750.00 (page says 750)
+PASS  2026-12-28-1418-palm-key-rd-roof/estimate.html: line 2 18 x 110 = 1980.00 (page says 1980)
+PASS  2026-12-28-1418-palm-key-rd-roof/estimate.html: line 3 5 x 110 = 550.00 (page says 550)
+PASS  2026-12-28-1418-palm-key-rd-roof/estimate.html: line 4 1 x 450 = 450.00 (page says 450)
+PASS  2026-12-28-1418-palm-key-rd-roof/estimate.html: line 5 1 x 350 = 350.00 (page says 350)
+PASS  2026-12-28-1418-palm-key-rd-roof/estimate.html: line 6 18 x 95 = 1710.00 (page says 1710)
+PASS  2026-12-28-1418-palm-key-rd-roof/estimate.html: line 7 18 x 360 = 6480.00 (page says 6480)
+PASS  2026-12-28-1418-palm-key-rd-roof/estimate.html: line 8 1 x 1400 = 1400.00 (page says 1400)
+PASS  2026-12-28-1418-palm-key-rd-roof/estimate.html: line 9 120 x 12 = 1440.00 (page says 1440)
+PASS  2026-12-28-1418-palm-key-rd-roof/estimate.html: subtotal re-added = 15110.00 (page says 15110)
+PASS  2026-12-28-1418-palm-key-rd-roof/estimate.html: contingency 10% of 15110.00 = 1511.00 (page says 1511)
+PASS  2026-12-28-1418-palm-key-rd-roof/estimate.html: total re-added = 16621.00 (page says 16621)
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: "Internal estimate - not a customer quote" label present
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: line 1 1 x 150 = 150.00 (page says 150)
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: line 2 40 x 5 = 200.00 (page says 200)
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: line 3 1 x 450 = 450.00 (page says 450)
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: line 4 1 x 150 = 150.00 (page says 150)
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: line 5 40 x 3.5 = 140.00 (page says 140)
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: line 6 1 x 250 = 250.00 (page says 250)
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: line 7 1 x 650 = 650.00 (page says 650)
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: line 8 1 x 550 = 550.00 (page says 550)
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: line 9 1 x 120 = 120.00 (page says 120)
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: line 10 1 x 280 = 280.00 (page says 280)
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: line 11 45 x 3.5 = 157.50 (page says 157.5)
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: line 12 40 x 1.5 = 60.00 (page says 60)
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: line 13 1 x 110 = 110.00 (page says 110)
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: line 14 1 x 120 = 120.00 (page says 120)
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: line 15 1 x 85 = 85.00 (page says 85)
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: line 16 20 x 3 = 60.00 (page says 60)
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: line 17 1 x 250 = 250.00 (page says 250)
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: subtotal re-added = 3782.50 (page says 3782.5)
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: contingency 10% of 3782.50 = 378.25 (page says 378.25)
+PASS  2026-12-28-hall-bathroom-sacramento/estimate.html: total re-added = 4160.75 (page says 4160.75)
+
+OK: 0 failure(s).

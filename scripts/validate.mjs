@@ -354,6 +354,9 @@ export class SkillChecks {
     for (const ref of text.matchAll(/`((?:templates|examples)\/[^`]+)`/g)) {
       r.check(this.repo.exists(`${Layout.SKILLS}/${dir}/${ref[1]}`), `${rel} references missing file ${ref[1]}`);
     }
+    for (const ref of text.matchAll(/`\.\.\/([a-z0-9-]+)\/((?:templates|examples)\/[^`]+)`/g)) {
+      r.check(this.repo.exists(`${Layout.SKILLS}/${ref[1]}/${ref[2]}`), `${rel} references missing sibling-skill file ../${ref[1]}/${ref[2]}`);
+    }
     if (dir !== 'contractor-skills') {
       const label = dir.toLowerCase().replace(/-/g, ' ');
       const menuNorm = menu.toLowerCase().replace(/-/g, ' ');
@@ -409,7 +412,8 @@ export class HardLineChecks {
       if (this.isImage(f)) continue;
       const t = this.repo.read(f);
       r.check(!/\b(cron|setInterval|crontab|launchd|systemd|nohup)\b/i.test(t), `${f} mentions scheduling/background tooling`);
-      r.check(!HardLineChecks.URL_PATTERN.test(t), `${f} contains a URL or domain (no URLs allowed under ${Layout.SKILLS}/)`);
+      const scanned = JobSiteTemplateChecks.withoutAllowedFooterUrl(f, t);
+      r.check(!HardLineChecks.URL_PATTERN.test(scanned), `${f} contains a URL or domain (no URLs allowed under ${Layout.SKILLS}/ except the job site footer link in ${JobSiteTemplateChecks.FOOTER_FILE})`);
       const promoHit = t.match(HardLineChecks.SKILL_PROMO) || t.match(HardLineChecks.SUBSCRIPTION_PRICE);
       r.check(!promoHit, `${f} contains promotional/free/trial/sign-up wording ("${promoHit ? promoHit[0] : ''}")`);
     }
@@ -438,6 +442,129 @@ export class HardLineChecks {
   }
 }
 
+export class JobSiteTemplateChecks {
+  // The local job site (docs/RULES.md "Job site"): static pages the skills write into the
+  // contractor's own folder. Offline, no remote anything, print-friendly, labeled honestly.
+  static DIR = `${Layout.SKILLS}/contractor-skills/templates`;
+  static GUIDE = `${JobSiteTemplateChecks.DIR}/job-site.md`;
+  static STYLE = `${JobSiteTemplateChecks.DIR}/job-site-style.md`;
+  static FOOTER_FILE = `${JobSiteTemplateChecks.DIR}/job-site-pages.md`;
+  static ILLUSTRATION = `${JobSiteTemplateChecks.DIR}/job-site-illustration.md`;
+  static FOOTER_URL = 'https://dataripple.com/contractor-skills';
+  static FOOTER_TEXT = 'Made with Contractor Skills by DataRipple';
+  static INTERNAL_LABEL = 'Internal estimate - not a customer quote';
+  static ILLUSTRATION_LABEL = 'Illustration, not to scale';
+  static GUIDE_USERS = [`${Layout.SKILLS}/estimate/SKILL.md`, `${Layout.SKILLS}/inspection-report/SKILL.md`];
+  static EXTERNAL_REF = /(?:https?:)?\/\/[a-z0-9][a-z0-9.-]*\.[a-z]{2,}|\b(?:src|href|action|poster|data)\s*=\s*["']?\s*(?:https?:|\/\/|ftp:)|url\(\s*["']?\s*(?:https?:|\/\/)/i;
+  static SCRIPT_SRC = /<script\b[^>]*\bsrc\s*=/i;
+  static SCRIPT_ANY = /<script\b/i;
+  static TRACKING = /\b(?:gtag|dataLayer|analytics|sendBeacon|XMLHttpRequest|WebSocket|EventSource|fetch\s*\(|beacon|tracking pixel|fbq|_paq|hotjar|mixpanel|segment\.io)\b|<(?:iframe|form|object|embed|base)\b|@import|@font-face|\bwww\./i;
+  static FREE = /\bfree\b/i;
+
+  /** The footer URL is allowed exactly once, in exactly one template file; strip that one copy before scanning. */
+  static withoutAllowedFooterUrl(rel, text) {
+    if (rel !== JobSiteTemplateChecks.FOOTER_FILE) return text;
+    return text.replace(JobSiteTemplateChecks.FOOTER_URL, '');
+  }
+
+  constructor(repo, report) { this.repo = repo; this.report = report; }
+
+  run() {
+    const r = this.report;
+    const files = [JobSiteTemplateChecks.GUIDE, JobSiteTemplateChecks.STYLE, JobSiteTemplateChecks.FOOTER_FILE, JobSiteTemplateChecks.ILLUSTRATION];
+    const texts = new Map();
+    for (const f of files) {
+      if (r.check(this.repo.exists(f), `job site template ${f} is missing`)) texts.set(f, this.repo.read(f));
+    }
+    if (texts.size !== files.length) return;
+    this.footer(texts);
+    this.offline(texts);
+    this.style(texts.get(JobSiteTemplateChecks.STYLE));
+    this.labels(texts);
+    this.guideUsers();
+  }
+
+  footer(texts) {
+    const r = this.report;
+    const pages = texts.get(JobSiteTemplateChecks.FOOTER_FILE);
+    const url = JobSiteTemplateChecks.FOOTER_URL;
+    r.check(pages.split(url).length - 1 === 1, `${JobSiteTemplateChecks.FOOTER_FILE} must hold the footer URL exactly once`);
+    const footer = /<footer class="foot">([\s\S]*?)<\/footer>/.exec(pages);
+    r.check(
+      Boolean(footer) && footer[1].includes(`href="${url}"`) && footer[1].includes(JobSiteTemplateChecks.FOOTER_TEXT) &&
+        !/\$\d|\b(?:price|pricing|RippleCore|upgrade|trial)\b/i.test(footer[1]),
+      `${JobSiteTemplateChecks.FOOTER_FILE} page shell needs the one plain footer line ("${JobSiteTemplateChecks.FOOTER_TEXT}" linking ${url}), with no price, upsell or RippleCore pitch`
+    );
+    for (const rel of this.repo.files(Layout.PLUGIN)) {
+      if (rel === JobSiteTemplateChecks.FOOTER_FILE || this.isImage(rel)) continue;
+      if (rel.startsWith(`${Layout.SKILLS}/`)) {
+        this.report.check(!this.repo.read(rel).includes(url), `${rel} must not repeat the job site footer URL (only ${JobSiteTemplateChecks.FOOTER_FILE} may hold it)`);
+      }
+    }
+  }
+
+  offline(texts) {
+    const r = this.report;
+    for (const [f, raw] of texts) {
+      const t = JobSiteTemplateChecks.withoutAllowedFooterUrl(f, raw);
+      const ext = t.match(JobSiteTemplateChecks.EXTERNAL_REF);
+      r.check(!ext, `${f} has an external reference ("${ext ? ext[0] : ''}"): the job site must work offline with no web requests`);
+      r.check(!JobSiteTemplateChecks.SCRIPT_SRC.test(t), `${f} has a <script src>`);
+      r.check(!JobSiteTemplateChecks.SCRIPT_ANY.test(t), `${f} has a <script>: the job site uses no scripts (expand/collapse is <details>)`);
+      const track = t.match(JobSiteTemplateChecks.TRACKING);
+      r.check(!track, `${f} has tracking, remote loading or a form ("${track ? track[0] : ''}")`);
+      const free = t.match(JobSiteTemplateChecks.FREE);
+      r.check(!free, `${f} has "free" wording`);
+    }
+    const pages = texts.get(JobSiteTemplateChecks.FOOTER_FILE);
+    const sheets = [...pages.matchAll(/<link\b[^>]*>/gi)].map((m) => m[0]);
+    r.check(
+      sheets.length >= 1 && sheets.every((l) => /rel="stylesheet"/.test(l) && /href="\{\{root\}\}style\.css"/.test(l)),
+      `${JobSiteTemplateChecks.FOOTER_FILE} may link only the shared {{root}}style.css`
+    );
+  }
+
+  style(text) {
+    const r = this.report;
+    const css = (/^````css\n([\s\S]*?)\n````/m.exec(text) || [])[1] || '';
+    r.check(css.length > 0 && /^File: style\.css$/m.test(text), `${JobSiteTemplateChecks.STYLE} must hold "File: style.css" and one css block`);
+    r.check(/@media print\s*\{/.test(css), `${JobSiteTemplateChecks.STYLE} needs @media print rules`);
+    r.check(/@page\s*\{[^}]*size:\s*Letter/i.test(css), `${JobSiteTemplateChecks.STYLE} needs @page { size: Letter }`);
+    r.check(/@media print\s*\{[\s\S]*\.side\s*\{\s*display:\s*none/.test(css), `${JobSiteTemplateChecks.STYLE} print rules must hide the sidebar`);
+    r.check(!/url\(/i.test(css), `${JobSiteTemplateChecks.STYLE} must not load anything with url()`);
+  }
+
+  labels(texts) {
+    const r = this.report;
+    const pages = texts.get(JobSiteTemplateChecks.FOOTER_FILE);
+    r.check(pages.includes(JobSiteTemplateChecks.INTERNAL_LABEL), `${JobSiteTemplateChecks.FOOTER_FILE} estimate page must carry "${JobSiteTemplateChecks.INTERNAL_LABEL}"`);
+    r.check(texts.get(JobSiteTemplateChecks.GUIDE).includes(JobSiteTemplateChecks.INTERNAL_LABEL), `${JobSiteTemplateChecks.GUIDE} must name the "${JobSiteTemplateChecks.INTERNAL_LABEL}" label`);
+    const ships = texts.get(JobSiteTemplateChecks.ILLUSTRATION).includes('<svg');
+    if (ships) {
+      r.check(pages.includes(`<b>${JobSiteTemplateChecks.ILLUSTRATION_LABEL}</b>`), `${JobSiteTemplateChecks.FOOTER_FILE} After page must caption the drawing "${JobSiteTemplateChecks.ILLUSTRATION_LABEL}"`);
+      r.check(texts.get(JobSiteTemplateChecks.ILLUSTRATION).includes(JobSiteTemplateChecks.ILLUSTRATION_LABEL), `${JobSiteTemplateChecks.ILLUSTRATION} must require the "${JobSiteTemplateChecks.ILLUSTRATION_LABEL}" caption`);
+    }
+    for (const page of ['index.html', 'inputs.html', 'scope.html', 'inspection.html', 'estimate.html', 'after.html']) {
+      r.check(pages.includes(`/${page}"`), `${JobSiteTemplateChecks.FOOTER_FILE} sidebar job block must link ${page}`);
+    }
+    r.check(/Not in scope/.test(pages), `${JobSiteTemplateChecks.FOOTER_FILE} scope page needs a "Not in scope" section`);
+    r.check(/<!-- jobs:start -->[\s\S]*<!-- jobs:end -->/.test(pages), `${JobSiteTemplateChecks.FOOTER_FILE} page shell needs the jobs:start / jobs:end sidebar markers`);
+  }
+
+  guideUsers() {
+    for (const rel of JobSiteTemplateChecks.GUIDE_USERS) {
+      const t = this.repo.exists(rel) ? this.repo.read(rel) : '';
+      this.report.check(t.includes('`../contractor-skills/templates/job-site.md`'), `${rel} must point to ../contractor-skills/templates/job-site.md for the job site`);
+      this.report.check(t.includes('./dataripple-jobs'), `${rel} must suggest ./dataripple-jobs as the default job site folder`);
+    }
+  }
+
+  isImage(rel) {
+    const idx = rel.lastIndexOf('.');
+    return idx !== -1 && HardLineChecks.IMAGE_EXTS.has(rel.slice(idx).toLowerCase());
+  }
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root = fileURLToPath(new URL('..', import.meta.url));
   const repo = new Repo(root);
@@ -446,5 +573,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   new DocsAndLicenseChecks(repo, report).run(claude);
   new SkillChecks(repo, report).run(claude);
   new HardLineChecks(repo, report).run();
+  new JobSiteTemplateChecks(repo, report).run();
   process.exit(report.print() ? 0 : 1);
 }

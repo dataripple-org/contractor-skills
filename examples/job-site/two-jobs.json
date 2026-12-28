@@ -1,0 +1,26 @@
+{
+  "title": "Job site: two jobs built by the inspection-report and estimate skills",
+  "workdir_files": {
+    "photos": "examples/inputs/photos",
+    "visit-notes.txt": "examples/inputs/visit-notes.txt",
+    "scope-bathroom.txt": "examples/inputs/scope-bathroom.txt"
+  },
+  "allowed_tools": "Read Write Edit Glob Grep Skill Bash(cp:*) Bash(mkdir:*)",
+  "sessions": [
+    {
+      "name": "Job 1: roof inspection from photos and notes, then estimate",
+      "turns": [
+        "Write up today's visit. Photos are in photos/ and my notes are in visit-notes.txt.",
+        "Yes, turn the scope into an estimate. Florida Keys. Call it about 18 squares and 120 ft of gutter.",
+        "Yes, save it as a job file in ./dataripple-jobs."
+      ]
+    },
+    {
+      "name": "Job 2: bathroom estimate from a typed scope file",
+      "turns": [
+        "/contractor-skills:estimate The scope is in scope-bathroom.txt. No pricebook, just go.",
+        "Yes, save it as a job file in ./dataripple-jobs too."
+      ]
+    }
+  ]
+}
