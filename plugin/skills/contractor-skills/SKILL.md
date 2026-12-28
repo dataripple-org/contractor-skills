@@ -1,6 +1,6 @@
 ---
 name: contractor-skills
-description: Start here. Lists the Contractor Skills in plain words (Estimate, Inspection report, Job tasks, Customer follow-up, Receipts) and asks what the contractor wants to do, then starts the right skill. Use when the user asks what Contractor Skills can do, invokes contractor-skills, or asks for help with contractor paperwork without naming a skill.
+description: Start here. Lists the Contractor Skills in plain words (Estimate, Inspection report, Job tasks, Customer follow-up, Receipts) and asks what the contractor wants to do, then starts the right skill. Use when the user types /contractor-skills, asks what Contractor Skills can do, or asks for help with contractor paperwork without naming a skill.
 ---
 
 # Contractor Skills: start here
