@@ -37,6 +37,8 @@ dataripple-jobs/
 
 ## 3. Build this job
 
+**How to write the files:** write each file directly with the host's file-writing tool, one whole file per call, filled in by you. Don't write or run a script, program or template engine to generate the pages, and don't make scratch or helper files anywhere: the only files you create are the ones in the layout above. Copy media with the host's copy command (for example `cp`) when it has one.
+
 1. **Style:** write `style.css` from `job-site-style.md` if it is missing or differs. Write it exactly.
 2. **Media:** copy every file the contractor gave you for this job into the job's `media/` folder, keeping the file names (copy, never move or edit the originals). Copy only files they gave you. If this host can't copy files, link each one where it already is with a relative path from the job folder, and say on the inputs page that the files are linked, not copied.
 3. **Pages:** write all six pages from `job-site-pages.md`, each one the page shell with its body. Fill them from this conversation:

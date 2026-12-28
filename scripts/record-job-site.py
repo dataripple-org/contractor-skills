@@ -6,7 +6,10 @@ shares the same working folder, so a second session (a second job) adds to the j
 first session made. Each session is a separate conversation (no --resume between sessions).
 
 Usage:
-  python3 scripts/record-job-site.py <case.json> <out-dir> [--plugin-dir plugin] [--model <id>]
+  python3 scripts/record-job-site.py <case.json> <out-dir> [--plugin-dir plugin] [--model <id>] [--state /tmp/x.json]
+
+With --state, each call runs only the next turn and saves progress there, so a long recording can
+be driven one bounded call at a time.
 
 case.json: {"title": "...", "workdir_files": {"dest": "src"}, "allowed_tools": "...",
             "sessions": [{"name": "...", "turns": ["prompt", "reply", ...]}, ...]}
@@ -60,13 +63,14 @@ class Base64Scrubber:
 class HeadlessSession:
     """One conversation: the first turn starts it, later turns --resume it."""
 
-    def __init__(self, workdir: Path, plugin_dir: Path, allowed_tools: str, model: str, timeout: int = 1500):
+    def __init__(self, workdir: Path, plugin_dir: Path, allowed_tools: str, model: str, timeout: int = 560):
         self.workdir = workdir
         self.plugin_dir = plugin_dir
         self.allowed_tools = allowed_tools
         self.model = model
         self.timeout = timeout
         self.session_id = None
+        self.timed_out = False
         self.events = []
 
     def send(self, prompt: str) -> list:
@@ -77,11 +81,20 @@ class HeadlessSession:
                "--model", self.model]
         if self.session_id:
             cmd += ["--resume", self.session_id]
-        proc = subprocess.run(cmd, cwd=self.workdir, capture_output=True, text=True,
-                              timeout=self.timeout, stdin=subprocess.DEVNULL)
-        events = [json.loads(line) for line in proc.stdout.splitlines() if line.strip().startswith("{")]
+        self.timed_out = False
+        try:
+            proc = subprocess.run(cmd, cwd=self.workdir, capture_output=True, text=True,
+                                  timeout=self.timeout, stdin=subprocess.DEVNULL)
+            stdout, stderr = proc.stdout, proc.stderr
+        except subprocess.TimeoutExpired as exc:
+            self.timed_out = True
+            stdout = exc.stdout.decode() if isinstance(exc.stdout, bytes) else (exc.stdout or "")
+            stderr = ""
+        events = [json.loads(line) for line in stdout.splitlines() if line.strip().startswith("{")]
+        if self.timed_out:
+            events.append({"type": "result", "subtype": "recorder_timeout_will_continue"})
         if not events:
-            events = [{"type": "result", "subtype": "error_no_output", "stderr_tail": proc.stderr[-400:]}]
+            events = [{"type": "result", "subtype": "error_no_output", "stderr_tail": stderr[-400:]}]
         for ev in events:
             if ev.get("session_id"):
                 self.session_id = ev["session_id"]
@@ -165,24 +178,51 @@ class JobSiteCase:
     def listing(workdir: Path) -> list:
         return sorted(str(p.relative_to(workdir)) for p in workdir.rglob("*") if p.is_file())
 
-    def run(self, out_dir: Path):
-        workdir = Path(tempfile.mkdtemp(prefix=f"cs-{self.slug}-"))
-        try:
+    def run(self, out_dir: Path, state_path: Path = None):
+        """Run every turn, or with state_path only the next pending turn (resumable across calls)."""
+        state = RecorderState(state_path)
+        if state.data is None:
+            workdir = Path(tempfile.mkdtemp(prefix=f"cs-{self.slug}-"))
             self.stage_inputs(workdir)
-            writer = TranscriptWriter(self.spec["title"], workdir, self.plugin_dir, self.model, self.sha(), self.secrets)
-            all_events = []
-            tools = self.spec.get("allowed_tools", "Read Write Edit Glob Grep Skill")
-            for session in self.spec["sessions"]:
+            state.start(workdir, self.sha())
+        workdir = Path(state.data["workdir"])
+        writer = TranscriptWriter(self.spec["title"], workdir, self.plugin_dir, self.model, state.data["sha"], self.secrets)
+        if state.data["lines"]:
+            writer.lines = state.data["lines"]
+        tools = self.spec.get("allowed_tools", "Read Write Edit Glob Grep Skill")
+        sessions = self.spec["sessions"]
+        while state.data["session"] < len(sessions):
+            session = sessions[state.data["session"]]
+            run = HeadlessSession(workdir, self.plugin_dir, tools, self.model)
+            run.session_id = state.data["session_id"]
+            i = state.data["turn"]
+            resuming = bool(state.data.get("continue"))
+            if i == 0 and not resuming:
                 writer.session(session["name"])
-                run = HeadlessSession(workdir, self.plugin_dir, tools, self.model)
-                for i, prompt in enumerate(session["turns"]):
-                    events = run.send(prompt)
-                    if i == 0:
-                        writer.init(events)
-                    writer.turn(prompt, events)
-                    print(f"{self.slug} / {session['name']} / turn {i + 1}: {next((e.get('subtype') for e in events if e.get('type') == 'result'), '?')}", flush=True)
+                state.data["events"].append({"type": "recorder_session", "name": session["name"]})
+            prompt = "Please continue where you left off." if state.data.get("continue") else session["turns"][i]
+            events = run.send(prompt)
+            if i == 0 and not resuming:
+                writer.init(events)
+            writer.turn(prompt, events)
+            state.data["events"] += events
+            print(f"{self.slug} / {session['name']} / turn {i + 1}: {next((e.get('subtype') for e in events if e.get('type') == 'result'), '?')}", flush=True)
+            state.data["session_id"] = run.session_id
+            state.data["continue"] = run.timed_out and bool(run.session_id)
+            state.data["turn"] = i if state.data["continue"] else i + 1
+            if state.data["turn"] >= len(session["turns"]):
                 writer.files(self.listing(workdir))
-                all_events += [{"type": "recorder_session", "name": session["name"]}] + run.events
+                state.data.update(session=state.data["session"] + 1, turn=0, session_id=None)
+            state.data["lines"] = writer.lines
+            state.save()
+            if state.path and state.data["session"] < len(sessions):
+                print("pending turns remain; run again with the same --state", flush=True)
+                return
+        self.finish(out_dir, workdir, writer, state.data["events"])
+        state.clear()
+
+    def finish(self, out_dir: Path, workdir: Path, writer, all_events: list):
+        try:
             out_dir.mkdir(parents=True, exist_ok=True)
             (out_dir / f"{self.slug}.md").write_text(writer.text())
             scrub = Base64Scrubber()
@@ -199,13 +239,35 @@ class JobSiteCase:
             shutil.rmtree(workdir, ignore_errors=True)
 
 
+class RecorderState:
+    """Progress of a resumable recording, kept in a JSON file outside the repo (never committed).
+    Holds raw events, so it is scrubbed of auth values before every write."""
+
+    def __init__(self, path: Path = None):
+        self.path = path
+        self.data = json.loads(path.read_text()) if path and path.exists() else None
+
+    def start(self, workdir: Path, sha: str):
+        self.data = {"workdir": str(workdir), "sha": sha, "session": 0, "turn": 0,
+                     "session_id": None, "lines": [], "events": []}
+
+    def save(self):
+        if self.path:
+            self.path.write_text(SecretScrubber().clean(json.dumps(self.data)))
+
+    def clear(self):
+        if self.path and self.path.exists():
+            self.path.unlink()
+
+
 if __name__ == "__main__":
     args = sys.argv[1:]
     if len(args) < 2:
         sys.exit("Usage: python3 scripts/record-job-site.py <case.json> <out-dir> [--plugin-dir plugin] [--model <id>]")
-    opts = {"--plugin-dir": "plugin", "--model": "claude-sonnet-5-5"}
+    opts = {"--plugin-dir": "plugin", "--model": "claude-sonnet-5-5", "--state": None}
     for flag in opts:
         if flag in args:
             opts[flag] = args[args.index(flag) + 1]
     repo_root = Path(__file__).resolve().parent.parent
-    JobSiteCase(Path(args[0]), repo_root, repo_root / opts["--plugin-dir"], opts["--model"]).run(Path(args[1]))
+    JobSiteCase(Path(args[0]), repo_root, repo_root / opts["--plugin-dir"], opts["--model"]).run(
+        Path(args[1]), Path(opts["--state"]) if opts["--state"] else None)
