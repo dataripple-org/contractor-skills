@@ -4,7 +4,7 @@ One plugin carries every skill. A skill is a folder under `plugin/skills/`. Ever
 
 ## 1. Pass the one-line test first
 
-Would the AI do anything without being asked, remember it, or share it? If yes, or unclear, it's a RippleCore (paid) feature, not a free skill. Ask Jonathon before building it. Read [RULES.md](RULES.md).
+Would the AI do anything without being asked, remember it, or share it? If yes, or unclear, it's a RippleCore (paid) feature, not a free skill. Ask the DataRipple team before building it. Read [RULES.md](RULES.md).
 
 ## 2. Create the folder
 

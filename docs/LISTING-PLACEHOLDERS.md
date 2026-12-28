@@ -15,8 +15,8 @@ All `.invalid` placeholders from v0.1.0 have been replaced with real DataRipple 
 | Icons | `plugin/.claude-plugin/icon.png` (512×512), `plugin/assets/icon.png` (512×512), `plugin/assets/logo.png` (1024×1024); source at `brand/icon.svg` | DataRipple D wave mark on `#0B111D` navy | Set (verified PNG IHDR dimensions) |
 | License | `LICENSE`, `plugin/LICENSE`, `plugin/TRADEMARK.md`, `license: "SEE LICENSE IN LICENSE"` | DataRipple Free Use License (source-available) | Set (mirrors Praxeic Free Use License; Jonathon confirms wording) |
 
-## Remaining pre-submission gates (Jonathon / deploy)
+## Remaining pre-submission gates (DataRipple / deploy)
 
-- **Make `dataripple-org/contractor-skills` public** before Anthropic directory listing goes live (can stay private during internal testing).
+- **Public repo:** done 2026-12-28 (`dataripple-org/contractor-skills` is public; full-history gitleaks scan clean).
 - **OpenAI identity verification & submission:** submit the built `dist/contractor-skills-0.2.0-openai.zip` from an organization owner account with verified DataRipple business identity.
 - **OpenAI no-upsell review:** confirm the single plain RippleCore capability sentence in skill refusal paths passes OpenAI's no-freemium-upsell policy (no link, no price, no "free" wording).

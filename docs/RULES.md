@@ -2,7 +2,7 @@
 
 **Answers when you ask. RippleCore does the work for you.**
 
-These rules come from the Contractor Skills plugin page in the DataRipple research hub (sections 2–3). Every skill must follow them. Wording is Jonathon's call.
+These rules come from the Contractor Skills plugin page in the DataRipple research hub (sections 2–3). Every skill must follow them. Wording is DataRipple's call.
 
 ## A skill may
 
@@ -22,7 +22,7 @@ These rules come from the Contractor Skills plugin page in the DataRipple resear
 
 And it must never be crippled to force an upgrade: no watermarks, page limits, nag screens, fake locked buttons or deliberately worse output.
 
-**One-line test for a new skill idea:** would the AI do anything without being asked, remember it, or share it? If yes, or unclear, it's paid; ask Jonathon before building it.
+**One-line test for a new skill idea:** would the AI do anything without being asked, remember it, or share it? If yes, or unclear, it's paid; ask the DataRipple team before building it.
 
 ## What this means for the repo
 
