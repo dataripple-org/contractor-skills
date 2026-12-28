@@ -65,7 +65,7 @@ Then open Codex and ask for Contractor Skills or use one of the prompts below.
 - **Processes only what you bring:** When you run skills such as `customer-follow-up`, `receipts`, `estimate`, `inspection-report`, or `job-tasks`, your AI app processes the notes, photos, pricebooks, customer details (names, emails, phone numbers), and receipt payment details you explicitly paste or point it at.
 - **Sends nothing to DataRipple:** The plugin makes no network calls and transmits no data to DataRipple or any third party.
 - **Saves files only where you say:** Nothing is written to disk unless you ask and name the folder. If your host cannot write files, all output is delivered inline in the conversation.
-- **Zero retention:** The plugin stores nothing between conversations.
+- **Nothing kept by the plugin:** The plugin stores nothing between conversations. Your AI app's provider handles the conversation under its own privacy terms.
 - **Privacy policy:** [dataripple.com/privacy-policy](https://dataripple.com/privacy-policy)
 
 ## What it won't do

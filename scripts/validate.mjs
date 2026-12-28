@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Local checks for the Contractor Skills plugin (plugin/ layout). Zero dependencies.
 // Run from the repo root: node scripts/validate.mjs
-// Exit code 1 on any error. Placeholders are reported as TODO warnings.
+// Exit code 1 on any error, including placeholders.
 import { readFileSync, readdirSync, existsSync, lstatSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -80,6 +80,7 @@ export class PngInspector {
 
 export class ManifestChecks {
   static PLACEHOLDER = 'placeholder.invalid';
+  static PLACEHOLDER_PATTERN = /(?:placeholder\.invalid|\b(?:TODO|TBD|FIXME|CHANGEME|REPLACE_ME)\b|<placeholder>)/i;
   static OPENAI_CATEGORIES = new Set([
     'Productivity',
     'Creativity',
@@ -106,7 +107,7 @@ export class ManifestChecks {
     const m = {};
     for (const f of files) {
       if (!this.report.check(this.repo.exists(f), `${f} is missing`)) continue;
-      try { m[f] = this.repo.json(f); this.report.check(true, ''); }
+      try { m[f] = this.repo.json(f); }
       catch (e) { this.report.error(`${f} is not valid JSON: ${e.message}`); }
     }
     const claude = m[Layout.CLAUDE];
@@ -266,8 +267,8 @@ export class ManifestChecks {
 
   placeholders(file, data) {
     const walk = (v, path) => {
-      if (typeof v === 'string' && v.includes(ManifestChecks.PLACEHOLDER)) {
-        this.report.warn(`${file} ${path} is a placeholder (${v})`);
+      if (typeof v === 'string' && ManifestChecks.PLACEHOLDER_PATTERN.test(v)) {
+        this.report.error(`${file} ${path} is a placeholder (${v})`);
       } else if (v && typeof v === 'object') {
         for (const [k, x] of Object.entries(v)) walk(x, path ? `${path}.${k}` : k);
       }

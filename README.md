@@ -53,7 +53,7 @@ codex plugin add contractor-skills@contractor-skills
 
 ## Data handling
 
-Contractor Skills runs strictly inside your AI app with no account, no login, and no backend server. Skills such as `customer-follow-up` and `receipts` process whatever customer details (names, emails, phone numbers) or payment details you provide inside that conversation only. The plugin sends nothing to DataRipple, makes no network calls, keeps nothing between conversations, and saves files only where you ask. See [dataripple.com/privacy-policy](https://dataripple.com/privacy-policy).
+Contractor Skills runs strictly inside your AI app with no account, no login, and no backend server. When you run skills such as `customer-follow-up` and `receipts`, your AI app's provider processes whatever customer details (names, emails, phone numbers) or payment details you provide inside that conversation. **Nothing kept by the plugin:** the plugin sends nothing to DataRipple, makes no network calls, stores nothing between conversations, and saves files only where you ask. Your AI app's provider handles the conversation under its own privacy terms. See [dataripple.com/privacy-policy](https://dataripple.com/privacy-policy).
 
 ## Repository layout
 
@@ -77,4 +77,4 @@ node scripts/pack-openai-zip.mjs
 
 ## License
 
-DataRipple Free Use License (source-available, not open source). See [LICENSE](LICENSE) and [`plugin/TRADEMARK.md`](plugin/TRADEMARK.md).
+Source-available for personal and commercial use (not open source). See [LICENSE](LICENSE) and [`plugin/TRADEMARK.md`](plugin/TRADEMARK.md).
