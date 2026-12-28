@@ -1,83 +1,55 @@
-# Estimate: Roof repair/replacement and gutters, 1418 Palm Key Rd
+# Draft Estimate
 
-**Location:** Florida Keys (Monroe County, FL) · **Date:** 2026-12-24 · **Prepared by:** [contractor fills in]
+**Job:** Roof storm repair and gutters, 1418 Palm Key Rd
+**Location:** Florida Keys
+**Date:** 2026-12-28
+**Prepared by:** [contractor fills in]
 
-> **Draft estimate. Prices marked Estimate are best guesses, not quotes. Review before sending.**
-
-No pricebook was provided, so every line is `Estimate`, priced as typical installed rates with a Keys premium (island labor, material freight, and hauling).
-
-## Line items
-
-**A. Emergency protection and inspection**
+**Draft estimate. Prices marked Estimate are best guesses, not quotes. Review before sending.**
 
 | # | Item | Qty | Unit | Unit cost | Line total | Source |
-|---|------|-----|------|-----------|-----------|--------|
-| 1 | Tarp / dry-in exposed roof areas | 1 | LS | $900 | $900 | Estimate |
-| 2 | Roof, attic and bedroom ceiling moisture inspection | 1 | visit | $250 | $250 | Estimate |
+|---|---|---|---|---|---|---|
+| **Site and prep** | | | | | | |
+| 1 | Temporary tarp over exposed areas | 1 | lot | $600 | $600 | Estimate |
+| 2 | Mobilization and material delivery (Keys premium) | 1 | lot | $500 | $500 | Estimate |
+| 3 | Permit | 1 | lot | $450 | $450 | Estimate |
+| **Roof** | | | | | | |
+| 4 | Tear off existing 3-tab shingles (1 layer) | 18 | sq | $85 | $1,530 | Estimate |
+| 5 | Replace damaged decking (allowance, about 10 sheets) | 10 | sheet | $120 | $1,200 | Estimate |
+| 6 | Underlayment (peel-and-stick or synthetic) | 18 | sq | $95 | $1,710 | Estimate |
+| 7 | Install new shingles, materials and labor | 18 | sq | $520 | $9,360 | Estimate |
+| 8 | Ridge cap, drip edge and flashing (allowance) | 1 | lot | $1,100 | $1,100 | Estimate |
+| **Gutters** | | | | | | |
+| 9 | Re-secure rear gutters and replace damaged sections | 120 | ft | $7 | $840 | Estimate |
+| **Interior and cleanup** | | | | | | |
+| 10 | Back bedroom ceiling repair (allowance) | 1 | lot | $900 | $900 | Estimate |
+| 11 | Debris haul-away and disposal | 1 | lot | $900 | $900 | Estimate |
 
-**B. Roofing**
+**Subtotal:** $19,090
+**Contingency (10%):** $1,909
+**Total:** $20,999
 
-| # | Item | Qty | Unit | Unit cost | Line total | Source |
-|---|------|-----|------|-----------|-----------|--------|
-| 3 | Tear off existing shingles and underlayment | 18 | sq | $85 | $1,530 | Estimate |
-| 4 | Replace wet/soft roof decking (allowance) | 5 | sheets | $125 | $625 | Estimate |
-| 5 | Re-nail roof deck with ring-shank nails | 18 | sq | $40 | $720 | Estimate |
-| 6 | Self-adhered secondary water barrier | 18 | sq | $110 | $1,980 | Estimate |
-| 7 | Architectural shingles, installed (replacing 3-tab) | 18 | sq | $325 | $5,850 | Estimate |
-| 8 | Drip edge, qty to confirm | 170 | lf | $6 | $1,020 | Estimate |
-| 9 | Ridge cap, qty to confirm | 60 | lf | $9 | $540 | Estimate |
-| 10 | Flashing, vent boots and penetration reseal (allowance) | 1 | LS | $600 | $600 | Estimate |
-
-**C. Gutters**
-
-| # | Item | Qty | Unit | Unit cost | Line total | Source |
-|---|------|-----|------|-----------|-----------|--------|
-| 11 | Re-secure and reseal loose back gutters | 120 | lf | $6 | $720 | Estimate |
-
-**D. Interior**
-
-| # | Item | Qty | Unit | Unit cost | Line total | Source |
-|---|------|-----|------|-----------|-----------|--------|
-| 12 | Back bedroom ceiling drywall repair and paint (allowance) | 1 | LS | $650 | $650 | Estimate |
-
-**E. Permit and disposal**
-
-| # | Item | Qty | Unit | Unit cost | Line total | Source |
-|---|------|-----|------|-----------|-----------|--------|
-| 13 | Roofing permit | 1 | LS | $750 | $750 | Estimate |
-| 14 | Dumpster, haul-off and disposal (Keys) | 1 | LS | $900 | $900 | Estimate |
-
-## Totals
-- A: $1,150
-- B: $12,865
-- C: $720
-- D: $650
-- E: $1,650
-- **Subtotal:** $1,150 + $12,865 + $720 + $650 + $1,650 = **$17,035**
-- **Contingency (10%):** $1,703.50
-- **Total: $18,738.50**
+Math: 600 + 500 + 450 + 1,530 + 1,200 + 1,710 + 9,360 + 1,100 + 840 + 900 + 900 = 19,090. 19,090 × 0.10 = 1,909. 19,090 + 1,909 = 20,999.
 
 ## Assumptions
-- **Full roof replacement of about 18 squares.** This is the contractor's number. Replacement was chosen over a spot repair because the roof looks like aged original 3-tab and storm-damaged.
-- **Shingles:** architectural shingles replace the 3-tab.
-- **Roof type:** simple roof, one layer to tear off, normal access (the house is raised, so a lift or extra labor may apply).
-- **Decking:** 5 sheets is a guess because no one has been on the roof yet.
-- **Gutters:** 120 ft of the existing gutters are re-secured, not replaced.
-- **Code upgrades:** the secondary water barrier and ring-shank re-nailing are included for Keys wind requirements. Confirm what the county permit actually requires.
-- **Unit costs:** unit costs are installed rates. Add overhead and profit if they aren't already built in.
-- **Interior repair:** ceiling repair is limited to the back bedroom.
+- 18 squares is the whole roof, with a full tear-off and re-roof. If only patching the damaged areas, lines 4, 6, 7 and 8 drop a lot.
+- New shingles are architectural, one layer of existing roofing, no structural work.
+- About 10 sheets of decking are bad (a guess; the roof wasn't accessed).
+- Gutters are re-secured with a few sections replaced, priced on 120 ft.
+- Typical Keys-level pricing with a premium for delivery and labor. No pricebook used.
+- Back bedroom is a single-room patch, texture and paint.
 
 ## Not included
-- Rotted rafters, fascia or soffit repair beyond the allowance.
-- Insulation replacement, mold remediation, and interior repairs beyond the ceiling in the one bedroom.
-- Replacing the gutters (about $1,700 more if needed, at roughly $14/ft installed).
-- Engineering, or any HOA/flood-zone requirements.
-- Landscaping or storm debris cleanup around the house.
-- Insurance paperwork or claim negotiation.
+- Rafter, truss or fascia repair
+- Full gutter replacement
+- Interior water damage beyond the one ceiling patch (insulation, mold, other rooms)
+- Engineering, or upgrades required by inspection
+- Tree and debris removal around the house
+- Insurance paperwork or claim work
 
 ## Check before sending
-- **Shingle line (#7, $5,850):** this is the biggest number. Check your supplier price for architectural shingles and Keys delivery.
-- **Decking (#4):** the 5-sheet allowance is a guess. Go up top before you commit.
-- **Photo mismatch:** the photos don't clearly match the address (see the report). Confirm the 18 squares and that these are the right photos.
-- **Permit (#13) and disposal (#14):** call the Monroe County permit office and your hauler for real numbers.
-- **Leak source:** the leak is over the back bedroom but the visible damage is on the front slope. The back slope could change scope.
+- Roof scope (lines 4, 6, 7) is most of the total. Confirm full roof vs. repair.
+- Decking (line 5) is the biggest unknown. Soft decking could double it.
+- Full gutter replacement of 120 ft would be about $1,560 to $1,800 instead of $840.
+- Confirm the Monroe County permit fee and any wind-mitigation or underlayment requirements.
+- Check current shingle and delivery costs with your Keys suppliers.

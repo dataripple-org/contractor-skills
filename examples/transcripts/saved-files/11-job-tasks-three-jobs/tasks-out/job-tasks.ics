@@ -1,0 +1,53 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DataRipple//Contractor Skills//EN
+BEGIN:VEVENT
+UID:job-task-1@contractor-skills
+DTSTAMP:20260504T120000Z
+DTSTART;VALUE=DATE:20260506
+SUMMARY:Oak St Roof - Order 3 bundles of ridge cap shingles (Mike)
+DESCRIPTION:Status: Blocked. Blocker: Waiting on homeowner to pick driftwood or charcoal.
+END:VEVENT
+BEGIN:VEVENT
+UID:job-task-2@contractor-skills
+DTSTAMP:20260504T120000Z
+DTSTART;VALUE=DATE:20260507
+SUMMARY:Oak St Roof - Call haul-off company to confirm dumpster pickup (unassigned)
+DESCRIPTION:Status: To do. Blocker: none.
+END:VEVENT
+BEGIN:VEVENT
+UID:job-task-3@contractor-skills
+DTSTAMP:20260504T120000Z
+DTSTART;VALUE=DATE:20260508
+SUMMARY:Oak St Roof - Dumpster pickup (Haul-off company)
+DESCRIPTION:Status: To do. Blocker: none.
+END:VEVENT
+BEGIN:VEVENT
+UID:job-task-4@contractor-skills
+DTSTAMP:20260504T120000Z
+DTSTART;VALUE=DATE:20260505
+SUMMARY:Maple Ave Bath Remodel - Subfloor patch target (Carlos)
+DESCRIPTION:Status: In progress. Blocker: none.
+END:VEVENT
+BEGIN:VEVENT
+UID:job-task-5@contractor-skills
+DTSTAMP:20260504T120000Z
+DTSTART;VALUE=DATE:20260507
+SUMMARY:Maple Ave Bath Remodel - Rough-in plumbing inspection (Dana)
+DESCRIPTION:Status: To do. Blocker: none.
+END:VEVENT
+BEGIN:VEVENT
+UID:job-task-6@contractor-skills
+DTSTAMP:20260504T120000Z
+DTSTART;VALUE=DATE:20260505
+SUMMARY:Maple Ave Bath Remodel - Call supplier for 36 in vanity ETA (Dana)
+DESCRIPTION:Status: Blocked. Blocker: Backordered; waiting on supplier ETA.
+END:VEVENT
+BEGIN:VEVENT
+UID:job-task-7@contractor-skills
+DTSTAMP:20260504T120000Z
+DTSTART;VALUE=DATE:20260506
+SUMMARY:Cedar Ln Deck - Start framing (Sam)
+DESCRIPTION:Status: Blocked. Blocker: Needs 2x10 joists delivered first.
+END:VEVENT
+END:VCALENDAR

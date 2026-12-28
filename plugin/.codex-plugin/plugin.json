@@ -1,0 +1,56 @@
+{
+  "name": "contractor-skills",
+  "version": "0.2.0",
+  "description": "Get your evenings back: finish estimates, inspection write-ups, job task lists, customer follow-ups and receipt sheets in minutes, right in the conversation. Works on the notes, photos and files you bring, and never sends, schedules or stores anything on its own.",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": "https://github.com/dataripple-org/contractor-skills",
+  "keywords": [
+    "contractor",
+    "home services",
+    "estimate",
+    "inspection report",
+    "scope of work",
+    "job tasks",
+    "customer follow-up",
+    "receipts",
+    "bookkeeping",
+    "construction"
+  ],
+  "author": {
+    "name": "DataRipple",
+    "url": "https://dataripple.com"
+  },
+  "homepage": "https://dataripple.com/contractor-skills",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Contractor Skills",
+    "shortDescription": "Get your evenings back",
+    "longDescription": "Get your evenings back: finish estimates, inspection write-ups, job task lists, customer follow-ups and receipt sheets in minutes, right in the conversation. Contractor Skills gives home-service and trades owners five focused paperwork skills in one place. Estimate turns a typed, pasted or file scope into line items with best-guess costs clearly labeled as estimates, or uses your own pricebook rates when you bring one. Inspection Report turns job-visit photos and notes into an observation-first report and draft scope of work that hands straight to Estimate. Job Tasks turns messy notes across active jobs into a clean task list with owners, due dates, blockers and per-job status summaries, with optional CSV or calendar files only when asked. Customer Follow-Up reviews a customer list you paste or share and drafts a recommended next step and short follow-up message for each row, flagging duplicates and missing contact details without sending anything. Receipts reads receipt photos or text to extract vendor, date, total, tax and payment details (masking card numbers to the last 4 digits) with suggested categories to review, clearly noted as not tax advice. Start with Contractor Skills to see every skill in plain words. Data handling and limits: everything runs inside your AI app on the notes, files, customer sheets and receipts you provide. No account, no server, nothing sent to DataRipple, nothing kept between conversations, and files are saved only where you choose. It never sends messages, schedules reminders or acts on its own.",
+    "developerName": "DataRipple",
+    "category": "Productivity",
+    "capabilities": [
+      "Draft line-item estimates from a scope or your pricebook",
+      "Turn job photos and notes into an inspection report and scope",
+      "Turn messy job notes into a task list with owners and due dates",
+      "Draft customer follow-up messages from a spreadsheet or list",
+      "Extract and categorize receipts into a reviewable CSV"
+    ],
+    "websiteURL": "https://dataripple.com/contractor-skills",
+    "supportURL": "https://dataripple.com/contractor-skills#support",
+    "privacyPolicyURL": "https://dataripple.com/privacy-policy",
+    "termsOfServiceURL": "https://dataripple.com/terms",
+    "defaultPrompt": [
+      "Show me the Contractor Skills and help me pick one.",
+      "Write an estimate from this scope or turn these photos into an inspection report.",
+      "Turn my job notes into tasks, draft customer follow-ups, or sort my receipts."
+    ],
+    "brandColor": "#0B111D",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/contractor-skills/SKILL.md"
+    }
+  }
+}

@@ -6,9 +6,10 @@
   "plugins": [
     {
       "name": "contractor-skills",
+      "version": "0.2.0",
       "source": {
         "source": "local",
-        "path": "./"
+        "path": "./plugin"
       },
       "policy": {
         "installation": "AVAILABLE",

@@ -1,88 +1,80 @@
 # Contractor Skills
 
-One plugin, many skills for contractors. Contractor Skills helps contractors and home-service pros get paperwork done fast, right in the chat: write an estimate from a scope, or turn job photos into a draft inspection report and scope of work. It works the same way in **Claude Code** and in **OpenAI Codex / ChatGPT**, because every provider reads the same `skills/` folder.
+by DataRipple · installs as `contractor-skills@contractor-skills`
 
-It is free and **prompt-and-response only**: it answers when you ask, in that conversation, and stops. It never sends anything, never runs on a schedule, and keeps no customer or job records. See [docs/RULES.md](docs/RULES.md).
+**Get your evenings back: finish estimates, inspection write-ups, job task lists, customer follow-ups and receipt sheets in minutes, right in the conversation.**
 
-> Status: V1 framework, private. Skill wording is a first draft. Listing URLs (homepage, privacy, terms, support) are placeholders; see [docs/LISTING-PLACEHOLDERS.md](docs/LISTING-PLACEHOLDERS.md).
+This repository holds the Contractor Skills plugin for **Claude Code** and **OpenAI Codex / ChatGPT**. The installable plugin lives in the [`plugin/`](plugin/) subfolder; its full directory README is [`plugin/README.md`](plugin/README.md). Every provider reads the same `plugin/skills/` folder.
+
+> The repository is private until launch; installing needs read access.
 
 ## Skills
 
 | Skill | What it does |
 |---|---|
-| `contractor-skills` | **Start here.** Lists the skills in plain words and asks what you want to do. In Claude Code: `/contractor-skills`. |
-| `estimate` | Scope (typed, pasted or a file) → line items with best-guess costs labeled as estimates, in Markdown plus a CSV. Uses your pricebook prices if you bring one. |
-| `inspection-report` | Photos (+ notes) from one visit → draft inspection report and scope of work, then offers to hand the scope to `estimate`. |
+| `contractor-skills` | **Start here.** Lists every skill in plain words and asks what you want to get done. |
+| `estimate` | Turns a typed, pasted or file scope into line items with labeled best-guess costs in Markdown and CSV, or uses your own pricebook rates when you bring one. |
+| `inspection-report` | Turns photos and notes from one job visit into an observation-first inspection report and draft scope of work, ready to hand straight to `estimate`. |
+| `job-tasks` | Turns messy notes across active jobs into a structured task list with owners, due dates, blockers and per-job status summaries, with optional CSV or calendar files only when asked. |
+| `customer-follow-up` | Reviews a customer spreadsheet or pasted list and drafts a recommended next step and short email or text per row, flagging duplicates and missing contact details without sending anything. |
+| `receipts` | Reads receipt photos or text to extract vendor, date, total, tax and payment details (masking card numbers to the last 4 digits) with suggested expense categories and a reviewable CSV. |
 
-## Install in Claude Code
+## Install
 
-Requires Claude Code 2.1.275 or later and access to this private repo (GitHub sign-in on your machine).
+### Claude Code
 
 ```text
 /plugin marketplace add dataripple-org/contractor-skills
 /plugin install contractor-skills@contractor-skills
 ```
 
-Or in one step:
-
-```text
-/plugin install contractor-skills --marketplace dataripple-org/contractor-skills
-```
-
-From a local checkout instead of GitHub:
+Or from a terminal:
 
 ```bash
-git clone https://github.com/dataripple-org/contractor-skills.git
-claude plugin marketplace add ./contractor-skills
+claude plugin marketplace add dataripple-org/contractor-skills
 claude plugin install contractor-skills@contractor-skills
 ```
 
-Then type `/contractor-skills` (Claude Code may show it as `/contractor-skills:contractor-skills`), or just ask: "Write an estimate for this scope…".
-
-## Install in OpenAI Codex / ChatGPT
-
-The repo is a Codex marketplace (`.agents/plugins/marketplace.json`) and the plugin root carries the OpenAI package files (`plugin.json` + `.codex-plugin/plugin.json`).
-
-Codex CLI:
+### OpenAI Codex / ChatGPT
 
 ```bash
 codex plugin marketplace add dataripple-org/contractor-skills
+codex plugin add contractor-skills@contractor-skills
 ```
 
-Then restart the ChatGPT desktop app (or Codex), open the **Plugins Directory**, choose the **Contractor Skills** source, install **Contractor Skills**, and start a new chat with one of its starter prompts ("Show me the Contractor Skills and help me pick one.").
+## Example prompts
 
-From a local checkout, the OpenAI docs also describe a personal marketplace: copy this folder to `~/.codex/plugins/contractor-skills` and add an entry to `~/.agents/plugins/marketplace.json` pointing at it. Public listing in the plugin directory is a separate submission step (not done; that is the owner's call).
+1. *"Show me the Contractor Skills and help me pick one."*
+2. *"Write a draft estimate for a hall bathroom remodel using my pricebook."*
+3. *"Turn these roof visit photos and notes into an inspection report and draft scope."*
+4. *"Turn these messy notes from three active jobs into a task list with owners, due dates, and blockers."*
+5. *"Review this customer spreadsheet and draft a next-step follow-up text or email for each row."*
+6. *"Sort these receipt photos into a categorized expense CSV with card numbers masked to the last 4 digits."*
 
-## How the packaging works
+## Data handling
 
-```text
-contractor-skills/
-├── skills/                      ← the ONLY place skill content lives (shared by every provider)
-│   ├── contractor-skills/SKILL.md   (entry menu + shared rules)
-│   ├── estimate/                    (SKILL.md, templates/, examples/)
-│   └── inspection-report/           (SKILL.md, templates/)
-├── .claude-plugin/plugin.json   ← Claude Code manifest (thin)
-├── .claude-plugin/marketplace.json  ← Claude Code marketplace catalog (this repo)
-├── plugin.json                  ← portable Agent Plugins manifest (OpenAI's current format)
-├── .codex-plugin/plugin.json    ← OpenAI/Codex settings: listing interface, skills path, onboarding skill
-├── .agents/plugins/marketplace.json ← Codex/ChatGPT repo marketplace
-├── assets/                      ← icon + logo (placeholders)
-├── docs/                        ← rules, how to add a skill, listing placeholders, OpenAI format notes
-├── examples/                    ← real transcripts from running the installed plugin
-└── scripts/validate.mjs         ← local checks (manifests agree, paths exist, no hooks/automation)
-```
+Contractor Skills runs strictly inside your AI app with no account, no login, and no backend server. When you run skills such as `customer-follow-up` and `receipts`, your AI app's provider processes whatever customer details (names, emails, phone numbers) or payment details you provide inside that conversation. **Nothing kept by the plugin:** the plugin sends nothing to DataRipple, makes no network calls, stores nothing between conversations, and saves files only where you ask. Your AI app's provider handles the conversation under its own privacy terms. See [dataripple.com/privacy-policy](https://dataripple.com/privacy-policy).
 
-Each provider file is a thin adapter pointing at the same `skills/` folder; nothing is copied per provider. This is the same pattern claude-mem uses (one shared core, thin `.claude-plugin` / `.codex-plugin` adapters), built independently.
+## Repository layout
 
-Add a skill: [docs/ADDING-A-SKILL.md](docs/ADDING-A-SKILL.md).
+| Path | What it is |
+|---|---|
+| `plugin/` | The installable plugin: six skills, Claude & Codex manifests, 512/1024 listing icons, `README.md`, `CHANGELOG.md`, `LICENSE`, and `TRADEMARK.md`. Holds only Markdown, text, JSON, YAML, and PNG/image files. |
+| `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json` | Marketplace catalogs for Claude Code and Codex pointing at `./plugin`. |
+| `brand/` | Editable vector source (`brand/icon.svg`) for the DataRipple mark (outside `plugin/`). |
+| `docs/` | Product rules ([`docs/RULES.md`](docs/RULES.md)), adding a skill ([`docs/ADDING-A-SKILL.md`](docs/ADDING-A-SKILL.md)), listing status ([`docs/LISTING-PLACEHOLDERS.md`](docs/LISTING-PLACEHOLDERS.md)), and OpenAI format notes ([`docs/OPENAI-FORMAT.md`](docs/OPENAI-FORMAT.md)). |
+| `examples/` | Sample inputs, test cases, and recorded transcripts. |
+| `scripts/` | Zero-dependency tooling: `validate.mjs`, `audit-plugin-files.mjs`, `pack-openai-zip.mjs`, `make-icons.mjs`, and example helpers. |
 
 ## Check it locally
 
 ```bash
-node scripts/validate.mjs          # manifests, paths, hard-line checks
-claude plugin validate .           # Claude Code's own validator
+node scripts/validate.mjs
+node scripts/audit-plugin-files.mjs
+claude plugin validate plugin --profile directory --strict
+node scripts/pack-openai-zip.mjs
 ```
 
 ## License
 
-Apache-2.0 (see [LICENSE](LICENSE)). The license may change before the repo is made public.
+Source-available for personal and commercial use (not open source). See [LICENSE](LICENSE) and [`plugin/TRADEMARK.md`](plugin/TRADEMARK.md).

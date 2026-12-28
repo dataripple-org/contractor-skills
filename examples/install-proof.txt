@@ -1,65 +1,226 @@
+# Contractor Skills 0.2.0: Claude Code install proof
+# Recorded 2026-12-28 07:24 UTC, epic branch epic/contractor-skills-0-2-0 @ 0c65c2ed0d7b24947ae4b4b29853f053dd7c4d7d
+# Brand-new empty CLAUDE_CONFIG_DIR (fresh temp dir, no settings, no plugins).
+#
+# Git access note: dataripple-org/contractor-skills is PRIVATE until release. `claude plugin marketplace add
+# dataripple-org/contractor-skills` runs `git clone` with prompts disabled, so it needs a git credential that can read
+# dataripple-org (a credential helper, `gh auth login`, or an SSH key). The recording container has none of these:
+# no credential.helper, no ~/.git-credentials, no gh CLI, no SSH key. Section 1 is the exact error that produces.
+# Expected: it succeeds once the repo is public, or for anyone with read access to dataripple-org.
+# Section 2 is the same install from a fresh clone of the epic branch (cloned through the Sulla GitHub broker,
+# HTTPS, token never written to disk or this file). No Mac host credentials were used.
+# Paths are replaced: <fresh-clone> = the fresh clone, <claude-config> = the empty CLAUDE_CONFIG_DIR.
+
 $ claude --version
 2.1.329 (Claude Code)
+[exit 0]
 
-$ claude plugin validate .
-Validating marketplace manifest: <fresh-clone>/.claude-plugin/marketplace.json
+$ ls -A <claude-config>
+[exit 0]
 
-Provides:
+## 1. Straight from GitHub (private repo)
 
-  ❯ skills: contractor-skills:contractor-skills
-  ❯ skills: contractor-skills:estimate
-  ❯ skills: contractor-skills:inspection-report
+$ timeout 120 claude plugin marketplace add dataripple-org/contractor-skills#epic/contractor-skills-0-2-0
+Adding marketplace…✘ Failed to add marketplace: Fetching the marketplace from GitHub failed on both attempts. HTTPS (https://github.com/dataripple-org/contractor-skills.git): Failed to clone marketplace repository: HTTPS authentication failed. Please ensure your credential helper is configured (e.g., gh auth login). Claude Code runs this clone with terminal prompts and askpass programs turned off and tells credential helpers not to prompt, so git needs a credential it can get without asking you, such as one a credential helper already holds.
 
-Hosts not read for: skills (3)
+Original error: Cloning into '<claude-config>/plugins/marketplaces/dataripple-org-contractor-skills..clone'...
+fatal: could not read Username for 'https://github.com': terminal prompts disabled
 
-Plugin directory checks for <fresh-clone>. The plugin directory is the catalog that plugins are submitted to; this is a subset of what it runs.
+SSH (git@github.com:dataripple-org/contractor-skills.git): Failed to clone marketplace repository: SSH authentication failed. Please ensure your SSH keys are configured for GitHub, or use an HTTPS URL instead.
 
-About these checks:
+Original error: Cloning into '<claude-config>/plugins/marketplaces/dataripple-org-contractor-skills..clone'...
+No user exists for uid 501 
+fatal: Could not read from remote repository.
 
-  ❯ This folder also holds a marketplace manifest. The plugin directory treats such a folder as a plugin, so these checks cover only the plugin in this folder. To check another plugin that the marketplace lists, run validate on that plugin's folder.
+Please make sure you have the correct access rights
+and the repository exists.
 
-✔ These checks found nothing to report
+[exit 1]
 
-The directory also runs a safety scan and a policy review that this command does not.
+## 2. From a fresh clone of the epic branch
 
-✔ Validation passed
+$ git log -1 --format=%H %s
+0c65c2ed0d7b24947ae4b4b29853f053dd7c4d7d Polish skills, masking/CSV rules, and add 0.2.0 example fixtures (#8)
+[exit 0]
 
-$ claude plugin marketplace add <fresh clone>
+$ git status --short --branch
+## epic/contractor-skills-0-2-0...origin/epic/contractor-skills-0-2-0
+[exit 0]
+
+$ timeout 120 claude plugin marketplace add <fresh-clone>
 Adding marketplace…✔ Successfully added marketplace: contractor-skills (declared in user settings)
+[exit 0]
 
-$ claude plugin install contractor-skills@contractor-skills
+$ timeout 120 claude plugin install contractor-skills@contractor-skills
 Installing plugin "contractor-skills@contractor-skills"...✔ Successfully installed plugin: contractor-skills@contractor-skills (scope: user)
+[exit 0]
 
 $ claude plugin list
 Installed plugins:
 
   ❯ contractor-skills@contractor-skills
-    Version: 0.1.0
-    Read from: <fresh-clone>
+    Version: 0.2.0
+    Read from: <fresh-clone>/plugin
     Scope: user
     Status: ✔ enabled
 
+[exit 0]
 
 $ claude plugin details contractor-skills@contractor-skills
-contractor-skills 0.1.0
-  Description: Estimate from a scope, and turn job photos into a draft inspection report and scope. Prompt-and-response only.
+Contractor Skills (contractor-skills) 0.2.0
+  Description: Get your evenings back: finish estimates, inspection write-ups, job task lists, customer follow-ups and receipt sheets in minutes, right in the conversation. Works on the notes, photos and files you bring, and never sends, schedules or stores anything on its own.
   Source: contractor-skills@contractor-skills
 
 Component inventory
-  Skills (3)  contractor-skills, estimate, inspection-report
+  Skills (6)  contractor-skills, customer-follow-up, estimate, inspection-report, job-tasks, receipts
   Agents (0)
   Hooks (0)
   MCP servers (0)
   LSP servers (0)
 
 Projected token cost
-  Always-on:   ~294 tok   added to every session
+  Always-on:   ~836 tok   added to every session
 
 Per-component (rounded)
-  component          always-on  on-invoke
-  inspection-report       ~100       ~970
-  contractor-skills        ~90       ~760
-  estimate                ~110      ~1.3k
+  component           always-on  on-invoke
+  job-tasks                ~140      ~1.7k
+  inspection-report        ~140      ~1.4k
+  customer-follow-up       ~130      ~2.1k
+  receipts                 ~150      ~2.2k
+  contractor-skills        ~130      ~1.6k
+  estimate                 ~150      ~1.8k
 
   On-invoke cost is paid each time a skill or agent fires.
   Token counts are estimates and may differ from actual usage.
+[exit 0]
+
+## 3. Directory validation
+
+$ claude plugin validate plugin --profile directory --strict
+Validating plugin manifest: <fresh-clone>/plugin/.claude-plugin/plugin.json
+
+Provides:
+
+  ❯ skills: contractor-skills:contractor-skills
+  ❯ skills: contractor-skills:customer-follow-up
+  ❯ skills: contractor-skills:estimate
+  ❯ skills: contractor-skills:inspection-report
+  ❯ skills: contractor-skills:job-tasks
+  ❯ skills: contractor-skills:receipts
+
+Hosts not read for: skills (6)
+
+Plugin directory checks for <fresh-clone>/plugin. The plugin directory is the catalog that plugins are submitted to; this is a subset of what it runs.
+
+✔ These checks found nothing to report
+
+The directory also runs a safety scan and a policy review that this command does not.
+
+✔ Validation passed
+[exit 0]
+
+$ node scripts/validate.mjs
+
+223 checks passed, 0 failed, 0 TODO.
+[exit 0]
+
+$ node scripts/audit-plugin-files.mjs
+file                                                              ext    bytes  verdict  reason
+.claude-plugin/icon.png                                           png     52566  allowed  allowed image
+.claude-plugin/plugin.json                                        json     1137  allowed  allowed text
+.codex-plugin/plugin.json                                         json     3699  allowed  allowed text
+CHANGELOG.md                                                      md       1289  allowed  allowed text
+LICENSE                                                           (none)    2036  allowed  allowed text
+README.md                                                         md       5783  allowed  allowed text
+TRADEMARK.md                                                      md        355  allowed  allowed text
+assets/icon.png                                                   png     52566  allowed  allowed image
+assets/logo.png                                                   png    131138  allowed  allowed image
+skills/contractor-skills/SKILL.md                                 md       5079  allowed  allowed text
+skills/customer-follow-up/SKILL.md                                md       6599  allowed  allowed text
+skills/customer-follow-up/templates/follow-up-template.md         md       1316  allowed  allowed text
+skills/estimate/SKILL.md                                          md       5757  allowed  allowed text
+skills/estimate/examples/sample-pricebook.md                      md        564  allowed  allowed text
+skills/estimate/templates/estimate-template.md                    md        735  allowed  allowed text
+skills/inspection-report/SKILL.md                                 md       4473  allowed  allowed text
+skills/inspection-report/templates/inspection-report-template.md  md        836  allowed  allowed text
+skills/job-tasks/SKILL.md                                         md       5580  allowed  allowed text
+skills/job-tasks/templates/job-tasks-template.md                  md       1264  allowed  allowed text
+skills/receipts/SKILL.md                                          md       7017  allowed  allowed text
+skills/receipts/templates/receipts-template.md                    md       1918  allowed  allowed text
+
+non-image files: 55437 bytes (54.1 KiB of 500 KiB)
+total files: 21 of 512
+command lines scanned: 0; commands naming a shipped file: 0; image names outside manifest listing fields: 0
+credential-pattern hits for human review ($VAR, env reads, API key, token, credential, cookie, password, user session or browser profile): 0
+
+21 files, 21 allowed, 0 denied.
+[exit 0]
+
+## 4. Re-check at the final epic head (eb33bbe, after PR #9)
+# PR #9 changed wording in plugin/README.md and the estimate question budget in plugin/skills/estimate/SKILL.md, and made
+# scripts/validate.mjs strict about placeholders. Transcripts stay at 0c65c2e (no skill behavior they exercise changed);
+# the validators and directory check were re-run on the rebased examples branch at eb33bbe. <branch-clone> = that checkout.
+
+$ git log -1 --format=%H %s
+eb33bbea354141d14282e9d023ddaccc7677d4eb Epic review polish: data-handling wording, estimate question budget, strict placeholders (#9)
+[exit 0]
+
+$ claude plugin validate plugin --profile directory --strict
+Validating plugin manifest: <branch-clone>/plugin/.claude-plugin/plugin.json
+
+Provides:
+
+  ❯ skills: contractor-skills:contractor-skills
+  ❯ skills: contractor-skills:customer-follow-up
+  ❯ skills: contractor-skills:estimate
+  ❯ skills: contractor-skills:inspection-report
+  ❯ skills: contractor-skills:job-tasks
+  ❯ skills: contractor-skills:receipts
+
+Hosts not read for: skills (6)
+
+Plugin directory checks for <branch-clone>/plugin. The plugin directory is the catalog that plugins are submitted to; this is a subset of what it runs.
+
+✔ These checks found nothing to report
+
+The directory also runs a safety scan and a policy review that this command does not.
+
+✔ Validation passed
+[exit 0]
+
+$ node scripts/validate.mjs
+
+219 checks passed, 0 failed, 0 TODO.
+[exit 0]
+
+$ node scripts/audit-plugin-files.mjs
+file                                                              ext    bytes  verdict  reason
+.claude-plugin/icon.png                                           png     52566  allowed  allowed image
+.claude-plugin/plugin.json                                        json     1137  allowed  allowed text
+.codex-plugin/plugin.json                                         json     3699  allowed  allowed text
+CHANGELOG.md                                                      md       1289  allowed  allowed text
+LICENSE                                                           (none)    2036  allowed  allowed text
+README.md                                                         md       5872  allowed  allowed text
+TRADEMARK.md                                                      md        355  allowed  allowed text
+assets/icon.png                                                   png     52566  allowed  allowed image
+assets/logo.png                                                   png    131138  allowed  allowed image
+skills/contractor-skills/SKILL.md                                 md       5079  allowed  allowed text
+skills/customer-follow-up/SKILL.md                                md       6599  allowed  allowed text
+skills/customer-follow-up/templates/follow-up-template.md         md       1316  allowed  allowed text
+skills/estimate/SKILL.md                                          md       5823  allowed  allowed text
+skills/estimate/examples/sample-pricebook.md                      md        564  allowed  allowed text
+skills/estimate/templates/estimate-template.md                    md        735  allowed  allowed text
+skills/inspection-report/SKILL.md                                 md       4473  allowed  allowed text
+skills/inspection-report/templates/inspection-report-template.md  md        836  allowed  allowed text
+skills/job-tasks/SKILL.md                                         md       5580  allowed  allowed text
+skills/job-tasks/templates/job-tasks-template.md                  md       1264  allowed  allowed text
+skills/receipts/SKILL.md                                          md       7017  allowed  allowed text
+skills/receipts/templates/receipts-template.md                    md       1918  allowed  allowed text
+
+non-image files: 55592 bytes (54.3 KiB of 500 KiB)
+total files: 21 of 512
+command lines scanned: 0; commands naming a shipped file: 0; image names outside manifest listing fields: 0
+credential-pattern hits for human review ($VAR, env reads, API key, token, credential, cookie, password, user session or browser profile): 0
+
+21 files, 21 allowed, 0 denied.
+[exit 0]

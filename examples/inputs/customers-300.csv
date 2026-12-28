@@ -1,0 +1,301 @@
+name,email,phone,job_type,status,last_contact_date,quote_amount,notes
+Alex Adams,alex.adams.1@example.com,202-555-0100,Fence install,Quote sent,2026-04-24,7650,Sent estimate; waiting on decision
+Avery Clark,avery.clark.2@example.com,202-555-0101,Deck repair,Quote sent,2026-04-24,3250,Sent estimate; waiting on decision
+Blake Edwards,blake.edwards.3@example.com,202-555-0102,Fence install,Inquiry,2026-04-18,,Initial inquiry; no site visit scheduled yet
+Cameron Green,cameron.green.4@example.com,202-555-0103,Roof repair,Job finished,2026-04-02,1400,Job wrapped up; good candidate for review request
+Casey Hughes,casey.hughes.5@example.com,202-555-0104,Roof repair,Quote sent,2026-04-17,16050,Sent estimate; waiting on decision
+Dana Long,dana.long.6@example.com,202-555-0105,Roof replacement,Job finished,2026-04-23,17250,Job wrapped up; good candidate for review request
+Devon Morgan,devon.morgan.7@example.com,202-555-0106,Drywall patch,Job finished,2026-04-08,12100,Job wrapped up; good candidate for review request
+Drew Parker,drew.parker.8@example.com,202-555-0107,Siding repair,Quote sent,2026-04-28,800,Sent estimate; waiting on decision
+Ellis Ramirez,ellis.ramirez.9@example.com,202-555-0108,Deck build,Inquiry,2026-04-11,,Initial inquiry; no site visit scheduled yet
+Emery Rogers,emery.rogers.10@example.com,202-555-0109,Bathroom remodel,Quote sent,2026-04-25,9250,Sent estimate; waiting on decision
+Finley Simmons,finley.simmons.11@example.com,202-555-0110,Roof repair,Quote sent,2026-04-04,9800,Sent estimate; waiting on decision
+Harper Torres,,202-555-0111,Kitchen backsplash,Inquiry,2026-04-26,,Initial inquiry; no site visit scheduled yet
+Hayden Wilson,hayden.wilson.13@example.com,202-555-0112,Roof replacement,Inquiry,2026-04-18,,Initial inquiry; no site visit scheduled yet
+Jamie Bennett,jamie.bennett.14@example.com,202-555-0113,Roof repair,Do not contact,2026-04-13,,Customer opted out of follow-ups
+Jordan Cooper,jordan.cooper.15@example.com,202-555-0114,Roof repair,Job finished,2026-04-27,16700,Job wrapped up; good candidate for review request
+Kai Foster,kai.foster.16@example.com,202-555-0115,Siding repair,Invoice sent,2026-04-12,15400,Final invoice sent; balance still open
+Kendall Hayes,,,Deck repair,Inquiry,2026-04-02,,Contact info missing from intake sheet
+Logan Kim,logan.kim.18@example.com,202-555-0117,Fence install,Quote sent,2026-04-10,2650,Sent estimate; waiting on decision
+Morgan Miller,morgan.miller.19@example.com,202-555-0118,Deck repair,Invoice sent,2026-04-13,7750,Final invoice sent; balance still open
+Noah Myers,noah.myers.20@example.com,202-555-0119,Interior paint,Inquiry,2026-04-12,,Initial inquiry; no site visit scheduled yet
+Parker Perry,parker.perry.21@example.com,202-555-0120,Deck build,Job finished,2026-04-07,17800,Job wrapped up; good candidate for review request
+Peyton Richardson,peyton.richardson.22@example.com,202-555-0121,Bathroom remodel,Inquiry,2026-04-22,,Initial inquiry; no site visit scheduled yet
+Quinn Russell,quinn.russell.23@example.com,202-555-0122,Fence install,Quote sent,2026-04-21,5000,Sent estimate; waiting on decision
+Reese Sullivan,reese.sullivan.24@example.com,202-555-0123,Gutter install,Inquiry,2026-04-06,,Initial inquiry; no site visit scheduled yet
+Riley Ward,riley.ward.25@example.com,202-555-0124,Interior paint,Job finished,2026-04-21,18250,Job wrapped up; good candidate for review request
+River Young,river.young.26@example.com,202-555-0125,Gutter install,Quote sent,2026-04-11,2050,Sent estimate; waiting on decision
+Rowan Chen,rowan.chen.27@example.com,202-555-0126,Deck repair,Invoice sent,2026-04-26,8700,Final invoice sent; balance still open
+Sage Diaz,sage.diaz.28@example.com,202-555-0127,Exterior paint,Quote sent,2026-04-07,15150,Sent estimate; waiting on decision
+Sam Gray,sam.gray.29@example.com,202-555-0128,Drywall patch,Quote sent,2026-04-21,13400,Sent estimate; waiting on decision
+Skyler Howard,skyler.howard.30@example.com,202-555-0129,Exterior paint,Invoice sent,2026-04-21,12350,Final invoice sent; balance still open
+Sydney Lewis,sydney.lewis.31@example.com,202-555-0130,Deck build,Quote sent,2026-04-08,15000,Sent estimate; waiting on decision
+Taylor Morgan,taylor.morgan.32@example.com,202-555-0131,Gutter install,Quote sent,2026-04-19,11600,Sent estimate; waiting on decision
+Alex Parker,alex.parker.33@example.com,202-555-0132,Siding repair,Job finished,2026-04-08,4150,Job wrapped up; good candidate for review request
+Avery Ramirez,avery.ramirez.34@example.com,202-555-0133,Gutter install,Job finished,2026-04-25,1850,Job wrapped up; good candidate for review request
+Blake Rogers,blake.rogers.35@example.com,202-555-0134,Roof repair,Quote sent,2026-04-06,18050,Sent estimate; waiting on decision
+Cameron Simmons,cameron.simmons.36@example.com,202-555-0135,Exterior paint,Job finished,2026-04-13,10400,Job wrapped up; good candidate for review request
+Casey Torres,casey.torres.37@example.com,202-555-0136,Siding repair,Do not contact,2026-04-17,,Customer opted out of follow-ups
+Dana Wilson,dana.wilson.38@example.com,202-555-0137,Bathroom remodel,Do not contact,2026-04-28,,Customer opted out of follow-ups
+Devon Bennett,devon.bennett.39@example.com,202-555-0138,Roof replacement,Inquiry,2026-04-04,,Initial inquiry; no site visit scheduled yet
+Drew Cooper,drew.cooper.40@example.com,202-555-0139,Fence install,Invoice sent,2026-04-25,7450,Final invoice sent; balance still open
+Ellis Foster,,202-555-0140,Fence install,Quote sent,2026-04-10,11750,Sent estimate; waiting on decision
+Emery Hayes,emery.hayes.42@example.com,202-555-0141,Deck build,Job finished,2026-04-24,7350,Job wrapped up; good candidate for review request
+Finley Kim,finley.kim.43@example.com,202-555-0142,Gutter install,Inquiry,2026-04-17,,Initial inquiry; no site visit scheduled yet
+Harper Miller,harper.miller.44@example.com,202-555-0143,Roof repair,Invoice sent,2026-04-10,17000,Final invoice sent; balance still open
+Hayden Myers,hayden.myers.45@example.com,202-555-0144,Gutter install,Inquiry,2026-04-05,,Initial inquiry; no site visit scheduled yet
+Jamie Perry,jamie.perry.46@example.com,202-555-0145,Kitchen backsplash,Inquiry,2026-04-18,,Initial inquiry; no site visit scheduled yet
+Jordan Richardson,jordan.richardson.47@example.com,202-555-0146,Gutter install,Invoice sent,2026-04-20,8900,Final invoice sent; balance still open
+Kai Russell,kai.russell.48@example.com,202-555-0147,Interior paint,Quote sent,2026-04-12,8500,Sent estimate; waiting on decision
+Kendall Sullivan,kendall.sullivan.49@example.com,202-555-0148,Deck repair,Quote sent,2026-04-19,2650,Sent estimate; waiting on decision
+Emery Rogers,emery.rogers.10@example.com,202-555-0109,Bathroom remodel,Quote sent,2026-04-25,9250,Duplicate entry from phone log
+Morgan Young,morgan.young.51@example.com,202-555-0150,Roof repair,Do not contact,2026-04-18,,Customer opted out of follow-ups
+Noah Chen,noah.chen.52@example.com,202-555-0151,Deck build,Quote sent,2026-04-16,14700,Sent estimate; waiting on decision
+Parker Diaz,parker.diaz.53@example.com,202-555-0152,Deck build,Quote sent,2026-04-28,16150,Sent estimate; waiting on decision
+Peyton Gray,peyton.gray.54@example.com,202-555-0153,Exterior paint,Do not contact,2026-04-18,,Customer opted out of follow-ups
+Quinn Howard,quinn.howard.55@example.com,202-555-0154,Drywall patch,Inquiry,2026-04-23,,Initial inquiry; no site visit scheduled yet
+Reese Lewis,reese.lewis.56@example.com,202-555-0155,Bathroom remodel,Job finished,2026-04-22,17250,Job wrapped up; good candidate for review request
+Riley Morales,riley.morales.57@example.com,202-555-0156,Kitchen backsplash,Job finished,2026-04-17,12200,Job wrapped up; good candidate for review request
+River Ortiz,river.ortiz.58@example.com,202-555-0157,Roof repair,Quote sent,2026-04-03,9300,Sent estimate; waiting on decision
+Rowan Price,rowan.price.59@example.com,202-555-0158,Roof replacement,Job finished,2026-04-08,15700,Job wrapped up; good candidate for review request
+Sage Robinson,sage.robinson.60@example.com,202-555-0159,Deck repair,Quote sent,2026-04-23,16800,Sent estimate; waiting on decision
+Sam Scott,sam.scott.61@example.com,202-555-0160,Roof replacement,Quote sent,2026-04-02,9100,Sent estimate; waiting on decision
+Skyler Thompson,skyler.thompson.62@example.com,202-555-0161,Roof repair,Job finished,2026-04-09,17750,Job wrapped up; good candidate for review request
+Sydney Williams,sydney.williams.63@example.com,202-555-0162,Interior paint,Quote sent,2026-04-05,15250,Sent estimate; waiting on decision
+Taylor Bennett,taylor.bennett.64@example.com,202-555-0163,Siding repair,Job finished,2026-04-26,12750,Job wrapped up; good candidate for review request
+Alex Cooper,alex.cooper.65@example.com,202-555-0164,Exterior paint,Quote sent,2026-04-04,17500,Sent estimate; waiting on decision
+Avery Foster,avery.foster.66@example.com,202-555-0165,Exterior paint,Job finished,2026-04-14,12600,Job wrapped up; good candidate for review request
+Blake Hayes,blake.hayes.67@example.com,202-555-0166,Drywall patch,Quote sent,2026-04-21,17150,Sent estimate; waiting on decision
+Cameron Kim,cameron.kim.68@example.com,202-555-0167,Roof repair,Quote sent,2026-04-24,9300,Sent estimate; waiting on decision
+Casey Miller,casey.miller.69@example.com,202-555-0168,Roof repair,Quote sent,2026-04-07,14350,Sent estimate; waiting on decision
+Dana Myers,dana.myers.70@example.com,202-555-0169,Interior paint,Quote sent,2026-04-06,7750,Sent estimate; waiting on decision
+Devon Perry,devon.perry.71@example.com,202-555-0170,Interior paint,Quote sent,2026-04-03,11950,Sent estimate; waiting on decision
+Drew Richardson,drew.richardson.72@example.com,202-555-0171,Gutter install,Quote sent,2026-04-21,14450,Sent estimate; waiting on decision
+Ellis Russell,,,Roof replacement,Do not contact,2026-04-25,,Contact info missing from intake sheet
+Emery Sullivan,emery.sullivan.74@example.com,202-555-0173,Deck repair,Quote sent,2026-04-16,12950,Sent estimate; waiting on decision
+Finley Ward,finley.ward.75@example.com,202-555-0174,Deck repair,Invoice sent,2026-04-02,4850,Final invoice sent; balance still open
+Harper Young,harper.young.76@example.com,202-555-0175,Exterior paint,Quote sent,2026-04-13,7400,Sent estimate; waiting on decision
+Hayden Chen,hayden.chen.77@example.com,202-555-0176,Interior paint,Quote sent,2026-04-23,14850,Sent estimate; waiting on decision
+Jamie Diaz,jamie.diaz.78@example.com,202-555-0177,Fence install,Inquiry,2026-04-05,,Initial inquiry; no site visit scheduled yet
+Jordan Gray,jordan.gray.79@example.com,202-555-0178,Deck repair,Quote sent,2026-04-02,15450,Sent estimate; waiting on decision
+Kai Howard,kai.howard.80@example.com,202-555-0179,Drywall patch,Job finished,2026-04-24,8650,Job wrapped up; good candidate for review request
+Kendall Lewis,kendall.lewis.81@example.com,202-555-0180,Roof replacement,Quote sent,2026-04-16,13500,Sent estimate; waiting on decision
+Logan Morales,logan.morales.82@example.com,202-555-0181,Gutter install,Quote sent,2026-04-17,2700,Sent estimate; waiting on decision
+Morgan Ortiz,morgan.ortiz.83@example.com,202-555-0182,Deck build,Quote sent,2026-04-03,17900,Sent estimate; waiting on decision
+Noah Price,noah.price.84@example.com,202-555-0183,Deck repair,Job finished,2026-04-19,6950,Job wrapped up; good candidate for review request
+Parker Robinson,parker.robinson.85@example.com,202-555-0184,Siding repair,Job finished,2026-04-20,2700,Job wrapped up; good candidate for review request
+Peyton Scott,peyton.scott.86@example.com,202-555-0185,Exterior paint,Inquiry,2026-04-19,,Initial inquiry; no site visit scheduled yet
+Quinn Thompson,quinn.thompson.87@example.com,202-555-0186,Gutter install,Quote sent,2026-04-09,5850,Sent estimate; waiting on decision
+Reese Williams,,202-555-0187,Fence install,Inquiry,2026-04-08,,Initial inquiry; no site visit scheduled yet
+Riley Baker,riley.baker.89@example.com,202-555-0188,Bathroom remodel,Job finished,2026-04-22,17150,Job wrapped up; good candidate for review request
+River Cook,river.cook.90@example.com,202-555-0189,Bathroom remodel,Job finished,2026-04-25,2500,Job wrapped up; good candidate for review request
+Rowan Flores,rowan.flores.91@example.com,202-555-0190,Roof replacement,Job finished,2026-04-19,3200,Job wrapped up; good candidate for review request
+Sage Harris,sage.harris.92@example.com,202-555-0191,Roof repair,Job finished,2026-04-17,7400,Job wrapped up; good candidate for review request
+Sam Jenkins,sam.jenkins.93@example.com,202-555-0192,Deck build,Invoice sent,2026-04-03,6900,Final invoice sent; balance still open
+Skyler Martin,skyler.martin.94@example.com,202-555-0193,Kitchen backsplash,Quote sent,2026-04-15,14550,Sent estimate; waiting on decision
+Sydney Murphy,sydney.murphy.95@example.com,202-555-0194,Drywall patch,Quote sent,2026-04-26,17350,Sent estimate; waiting on decision
+Taylor Perry,taylor.perry.96@example.com,202-555-0195,Gutter install,Quote sent,2026-04-27,14800,Sent estimate; waiting on decision
+Alex Richardson,alex.richardson.97@example.com,202-555-0196,Bathroom remodel,Invoice sent,2026-04-04,4050,Final invoice sent; balance still open
+Avery Russell,avery.russell.98@example.com,202-555-0197,Bathroom remodel,Quote sent,2026-04-04,14800,Sent estimate; waiting on decision
+Blake Sullivan,blake.sullivan.99@example.com,202-555-0198,Deck build,Quote sent,2026-04-20,6000,Sent estimate; waiting on decision
+Cameron Ward,cameron.ward.100@example.com,202-555-0199,Drywall patch,Quote sent,2026-04-22,16850,Sent estimate; waiting on decision
+Casey Young,casey.young.101@example.com,312-555-0100,Bathroom remodel,Job finished,2026-04-09,1950,Job wrapped up; good candidate for review request
+Dana Chen,dana.chen.102@example.com,312-555-0101,Roof repair,Inquiry,2026-04-27,,Initial inquiry; no site visit scheduled yet
+Devon Diaz,devon.diaz.103@example.com,312-555-0102,Bathroom remodel,Quote sent,2026-04-11,3950,Sent estimate; waiting on decision
+Drew Gray,drew.gray.104@example.com,312-555-0103,Fence install,Do not contact,2026-04-06,,Customer opted out of follow-ups
+Ellis Howard,ellis.howard.105@example.com,312-555-0104,Drywall patch,Job finished,2026-04-23,11550,Job wrapped up; good candidate for review request
+Emery Lewis,emery.lewis.106@example.com,312-555-0105,Gutter install,Quote sent,2026-04-03,18300,Sent estimate; waiting on decision
+Finley Morales,finley.morales.107@example.com,312-555-0106,Deck build,Job finished,2026-04-27,10100,Job wrapped up; good candidate for review request
+Harper Ortiz,harper.ortiz.108@example.com,312-555-0107,Siding repair,Job finished,2026-04-14,3900,Job wrapped up; good candidate for review request
+Hayden Price,hayden.price.109@example.com,312-555-0108,Roof replacement,Quote sent,2026-04-26,1650,Sent estimate; waiting on decision
+Jamie Robinson,jamie.robinson.110@example.com,312-555-0109,Kitchen backsplash,Quote sent,2026-04-08,17700,Sent estimate; waiting on decision
+Jordan Scott,jordan.scott.111@example.com,312-555-0110,Roof repair,Job finished,2026-04-18,11050,Job wrapped up; good candidate for review request
+Kai Thompson,kai.thompson.112@example.com,312-555-0111,Siding repair,Inquiry,2026-04-08,,Initial inquiry; no site visit scheduled yet
+Kendall Williams,kendall.williams.113@example.com,312-555-0112,Deck build,Do not contact,2026-04-26,,Customer opted out of follow-ups
+Logan Baker,logan.baker.114@example.com,312-555-0113,Deck build,Invoice sent,2026-04-01,5200,Final invoice sent; balance still open
+Morgan Cook,morgan.cook.115@example.com,312-555-0114,Drywall patch,Invoice sent,2026-04-26,11150,Final invoice sent; balance still open
+Noah Flores,noah.flores.116@example.com,312-555-0115,Fence install,Invoice sent,2026-04-26,7000,Final invoice sent; balance still open
+Parker Harris,parker.harris.117@example.com,312-555-0116,Bathroom remodel,Quote sent,2026-04-23,3400,Sent estimate; waiting on decision
+Peyton Jenkins,peyton.jenkins.118@example.com,312-555-0117,Exterior paint,Invoice sent,2026-04-28,12650,Final invoice sent; balance still open
+Quinn Martin,quinn.martin.119@example.com,312-555-0118,Deck repair,Quote sent,2026-04-15,9600,Sent estimate; waiting on decision
+Riley Ward,riley.ward.25@example.com,202-555-0124,Interior paint,Job finished,2026-04-21,18250,Duplicate entry from phone log
+Riley Perez,riley.perez.121@example.com,312-555-0120,Deck repair,Quote sent,2026-04-07,10850,Sent estimate; waiting on decision
+River Reyes,river.reyes.122@example.com,312-555-0121,Kitchen backsplash,Quote sent,2026-04-03,7750,Sent estimate; waiting on decision
+Rowan Ruiz,rowan.ruiz.123@example.com,312-555-0122,Kitchen backsplash,Inquiry,2026-04-13,,Initial inquiry; no site visit scheduled yet
+Sage Stewart,sage.stewart.124@example.com,312-555-0123,Fence install,Do not contact,2026-04-18,,Customer opted out of follow-ups
+Sam Walker,sam.walker.125@example.com,312-555-0124,Kitchen backsplash,Invoice sent,2026-04-04,7300,Final invoice sent; balance still open
+Skyler Wright,skyler.wright.126@example.com,312-555-0125,Deck build,Job finished,2026-04-09,1600,Job wrapped up; good candidate for review request
+Sydney Carter,sydney.carter.127@example.com,312-555-0126,Roof repair,Job finished,2026-04-12,8650,Job wrapped up; good candidate for review request
+Taylor Diaz,taylor.diaz.128@example.com,312-555-0127,Exterior paint,Inquiry,2026-04-17,,Initial inquiry; no site visit scheduled yet
+Alex Gray,alex.gray.129@example.com,312-555-0128,Roof repair,Job finished,2026-04-19,5500,Job wrapped up; good candidate for review request
+Avery Howard,avery.howard.130@example.com,312-555-0129,Bathroom remodel,Quote sent,2026-04-14,650,Sent estimate; waiting on decision
+Blake Lewis,blake.lewis.131@example.com,312-555-0130,Gutter install,Invoice sent,2026-04-18,18200,Final invoice sent; balance still open
+Cameron Morales,cameron.morales.132@example.com,312-555-0131,Drywall patch,Do not contact,2026-04-24,,Customer opted out of follow-ups
+Casey Ortiz,,312-555-0132,Fence install,Quote sent,2026-04-14,2400,Sent estimate; waiting on decision
+Dana Price,dana.price.134@example.com,312-555-0133,Fence install,Invoice sent,2026-04-20,8650,Final invoice sent; balance still open
+Devon Robinson,devon.robinson.135@example.com,312-555-0134,Fence install,Invoice sent,2026-04-24,8300,Final invoice sent; balance still open
+Drew Scott,drew.scott.136@example.com,312-555-0135,Gutter install,Quote sent,2026-04-14,9000,Sent estimate; waiting on decision
+Ellis Thompson,ellis.thompson.137@example.com,312-555-0136,Exterior paint,Inquiry,2026-04-18,,Initial inquiry; no site visit scheduled yet
+Emery Williams,emery.williams.138@example.com,312-555-0137,Deck build,Quote sent,2026-04-22,10350,Sent estimate; waiting on decision
+Finley Baker,finley.baker.139@example.com,312-555-0138,Fence install,Inquiry,2026-04-06,,Initial inquiry; no site visit scheduled yet
+Harper Cook,harper.cook.140@example.com,312-555-0139,Siding repair,Job finished,2026-04-13,14650,Job wrapped up; good candidate for review request
+Hayden Flores,hayden.flores.141@example.com,312-555-0140,Roof replacement,Quote sent,2026-04-07,11650,Sent estimate; waiting on decision
+Jamie Harris,jamie.harris.142@example.com,312-555-0141,Siding repair,Inquiry,2026-04-11,,Initial inquiry; no site visit scheduled yet
+Jordan Jenkins,jordan.jenkins.143@example.com,312-555-0142,Interior paint,Job finished,2026-04-22,6100,Job wrapped up; good candidate for review request
+Kai Martin,,,Gutter install,Job finished,2026-04-26,4950,Contact info missing from intake sheet
+Kendall Murphy,kendall.murphy.145@example.com,312-555-0144,Fence install,Quote sent,2026-04-17,17600,Sent estimate; waiting on decision
+Logan Perez,logan.perez.146@example.com,312-555-0145,Fence install,Inquiry,2026-04-03,,Initial inquiry; no site visit scheduled yet
+Morgan Reyes,morgan.reyes.147@example.com,312-555-0146,Deck repair,Inquiry,2026-04-08,,Initial inquiry; no site visit scheduled yet
+Noah Ruiz,noah.ruiz.148@example.com,312-555-0147,Deck repair,Quote sent,2026-04-02,6900,Sent estimate; waiting on decision
+Parker Stewart,parker.stewart.149@example.com,312-555-0148,Interior paint,Inquiry,2026-04-25,,Initial inquiry; no site visit scheduled yet
+Peyton Walker,peyton.walker.150@example.com,312-555-0149,Roof repair,Job finished,2026-04-21,15350,Job wrapped up; good candidate for review request
+Quinn Wright,quinn.wright.151@example.com,312-555-0150,Deck repair,Inquiry,2026-04-13,,Initial inquiry; no site visit scheduled yet
+Reese Carter,reese.carter.152@example.com,312-555-0151,Interior paint,Job finished,2026-04-05,17400,Job wrapped up; good candidate for review request
+Riley Davis,riley.davis.153@example.com,312-555-0152,Drywall patch,Quote sent,2026-04-25,3350,Sent estimate; waiting on decision
+River Gomez,river.gomez.154@example.com,312-555-0153,Exterior paint,Quote sent,2026-04-26,18450,Sent estimate; waiting on decision
+Rowan Hill,rowan.hill.155@example.com,312-555-0154,Gutter install,Job finished,2026-04-18,7000,Job wrapped up; good candidate for review request
+Sage Lee,sage.lee.156@example.com,312-555-0155,Roof repair,Job finished,2026-04-26,12500,Job wrapped up; good candidate for review request
+Sam Moore,sam.moore.157@example.com,312-555-0156,Fence install,Job finished,2026-04-18,15850,Job wrapped up; good candidate for review request
+Skyler Nguyen,skyler.nguyen.158@example.com,312-555-0157,Kitchen backsplash,Do not contact,2026-04-15,,Customer opted out of follow-ups
+Sydney Powell,sydney.powell.159@example.com,312-555-0158,Siding repair,Inquiry,2026-04-17,,Initial inquiry; no site visit scheduled yet
+Taylor Robinson,taylor.robinson.160@example.com,312-555-0159,Exterior paint,Invoice sent,2026-04-18,12050,Final invoice sent; balance still open
+Alex Scott,alex.scott.161@example.com,312-555-0160,Deck build,Inquiry,2026-04-16,,Initial inquiry; no site visit scheduled yet
+Avery Thompson,avery.thompson.162@example.com,312-555-0161,Interior paint,Quote sent,2026-04-08,16950,Sent estimate; waiting on decision
+Blake Williams,blake.williams.163@example.com,312-555-0162,Bathroom remodel,Inquiry,2026-04-17,,Initial inquiry; no site visit scheduled yet
+Cameron Baker,cameron.baker.164@example.com,312-555-0163,Interior paint,Inquiry,2026-04-09,,Initial inquiry; no site visit scheduled yet
+Casey Cook,casey.cook.165@example.com,312-555-0164,Interior paint,Quote sent,2026-04-10,6650,Sent estimate; waiting on decision
+Dana Flores,dana.flores.166@example.com,312-555-0165,Bathroom remodel,Quote sent,2026-04-18,2700,Sent estimate; waiting on decision
+Devon Harris,devon.harris.167@example.com,312-555-0166,Deck build,Quote sent,2026-04-13,18400,Sent estimate; waiting on decision
+Drew Jenkins,drew.jenkins.168@example.com,312-555-0167,Deck build,Inquiry,2026-04-03,,Initial inquiry; no site visit scheduled yet
+Ellis Martin,ellis.martin.169@example.com,312-555-0168,Exterior paint,Job finished,2026-04-18,12550,Job wrapped up; good candidate for review request
+Emery Murphy,emery.murphy.170@example.com,312-555-0169,Exterior paint,Quote sent,2026-04-27,11400,Sent estimate; waiting on decision
+Finley Perez,finley.perez.171@example.com,312-555-0170,Exterior paint,Invoice sent,2026-04-19,18450,Final invoice sent; balance still open
+Harper Reyes,harper.reyes.172@example.com,312-555-0171,Roof replacement,Invoice sent,2026-04-25,15350,Final invoice sent; balance still open
+Hayden Ruiz,hayden.ruiz.173@example.com,312-555-0172,Exterior paint,Job finished,2026-04-12,8250,Job wrapped up; good candidate for review request
+Jamie Stewart,jamie.stewart.174@example.com,312-555-0173,Exterior paint,Invoice sent,2026-04-27,11350,Final invoice sent; balance still open
+Jordan Walker,,312-555-0174,Gutter install,Inquiry,2026-04-18,,Initial inquiry; no site visit scheduled yet
+Kai Wright,kai.wright.176@example.com,312-555-0175,Siding repair,Invoice sent,2026-04-16,6250,Final invoice sent; balance still open
+Kendall Carter,kendall.carter.177@example.com,312-555-0176,Bathroom remodel,Job finished,2026-04-01,10600,Job wrapped up; good candidate for review request
+Logan Davis,logan.davis.178@example.com,312-555-0177,Kitchen backsplash,Inquiry,2026-04-26,,Initial inquiry; no site visit scheduled yet
+Morgan Gomez,morgan.gomez.179@example.com,312-555-0178,Exterior paint,Inquiry,2026-04-27,,Initial inquiry; no site visit scheduled yet
+Noah Hill,noah.hill.180@example.com,312-555-0179,Interior paint,Invoice sent,2026-04-20,14300,Final invoice sent; balance still open
+Parker Lee,parker.lee.181@example.com,312-555-0180,Roof replacement,Invoice sent,2026-04-19,15050,Final invoice sent; balance still open
+Peyton Moore,peyton.moore.182@example.com,312-555-0181,Fence install,Quote sent,2026-04-21,11600,Sent estimate; waiting on decision
+Quinn Nguyen,quinn.nguyen.183@example.com,312-555-0182,Deck build,Invoice sent,2026-04-06,1900,Final invoice sent; balance still open
+Reese Powell,reese.powell.184@example.com,312-555-0183,Bathroom remodel,Job finished,2026-04-07,12250,Job wrapped up; good candidate for review request
+Riley Roberts,riley.roberts.185@example.com,312-555-0184,Kitchen backsplash,Quote sent,2026-04-13,7750,Sent estimate; waiting on decision
+River Sanders,river.sanders.186@example.com,312-555-0185,Exterior paint,Quote sent,2026-04-03,12650,Sent estimate; waiting on decision
+Rowan Thomas,rowan.thomas.187@example.com,312-555-0186,Roof replacement,Inquiry,2026-04-02,,Initial inquiry; no site visit scheduled yet
+Sage White,sage.white.188@example.com,312-555-0187,Kitchen backsplash,Quote sent,2026-04-03,17300,Sent estimate; waiting on decision
+Sam Alvarez,sam.alvarez.189@example.com,312-555-0188,Roof replacement,Inquiry,2026-04-08,,Initial inquiry; no site visit scheduled yet
+Skyler Collins,skyler.collins.190@example.com,312-555-0189,Deck repair,Invoice sent,2026-04-20,4550,Final invoice sent; balance still open
+Sydney Evans,sydney.evans.191@example.com,312-555-0190,Deck repair,Quote sent,2026-04-22,3550,Sent estimate; waiting on decision
+Taylor Harris,taylor.harris.192@example.com,312-555-0191,Siding repair,Do not contact,2026-04-15,,Customer opted out of follow-ups
+Alex Jenkins,alex.jenkins.193@example.com,312-555-0192,Drywall patch,Quote sent,2026-04-12,4900,Sent estimate; waiting on decision
+Avery Martin,avery.martin.194@example.com,312-555-0193,Siding repair,Inquiry,2026-04-24,,Initial inquiry; no site visit scheduled yet
+Blake Murphy,blake.murphy.195@example.com,312-555-0194,Drywall patch,Quote sent,2026-04-27,4800,Sent estimate; waiting on decision
+Cameron Perez,cameron.perez.196@example.com,312-555-0195,Bathroom remodel,Quote sent,2026-04-01,8600,Sent estimate; waiting on decision
+Casey Reyes,casey.reyes.197@example.com,312-555-0196,Siding repair,Inquiry,2026-04-13,,Initial inquiry; no site visit scheduled yet
+Dana Ruiz,dana.ruiz.198@example.com,312-555-0197,Exterior paint,Do not contact,2026-04-07,,Customer opted out of follow-ups
+Devon Stewart,devon.stewart.199@example.com,312-555-0198,Roof repair,Job finished,2026-04-27,16700,Job wrapped up; good candidate for review request
+Drew Cooper,drew.cooper.40@example.com,202-555-0139,Fence install,Invoice sent,2026-04-25,7450,Duplicate entry from phone log
+Ellis Wright,ellis.wright.201@example.com,512-555-0100,Fence install,Inquiry,2026-04-04,,Initial inquiry; no site visit scheduled yet
+Emery Carter,emery.carter.202@example.com,512-555-0101,Siding repair,Inquiry,2026-04-12,,Initial inquiry; no site visit scheduled yet
+Finley Davis,finley.davis.203@example.com,512-555-0102,Gutter install,Job finished,2026-04-12,2400,Job wrapped up; good candidate for review request
+Harper Gomez,harper.gomez.204@example.com,512-555-0103,Gutter install,Inquiry,2026-04-01,,Initial inquiry; no site visit scheduled yet
+Hayden Hill,hayden.hill.205@example.com,512-555-0104,Exterior paint,Invoice sent,2026-04-04,11700,Final invoice sent; balance still open
+Jamie Lee,jamie.lee.206@example.com,512-555-0105,Kitchen backsplash,Inquiry,2026-04-27,,Initial inquiry; no site visit scheduled yet
+Jordan Moore,jordan.moore.207@example.com,512-555-0106,Interior paint,Inquiry,2026-04-14,,Initial inquiry; no site visit scheduled yet
+Kai Nguyen,kai.nguyen.208@example.com,512-555-0107,Deck build,Inquiry,2026-04-21,,Initial inquiry; no site visit scheduled yet
+Kendall Powell,kendall.powell.209@example.com,512-555-0108,Bathroom remodel,Inquiry,2026-04-18,,Initial inquiry; no site visit scheduled yet
+Logan Roberts,logan.roberts.210@example.com,512-555-0109,Interior paint,Job finished,2026-04-27,15800,Job wrapped up; good candidate for review request
+Morgan Sanders,,,Bathroom remodel,Quote sent,2026-04-08,2850,Contact info missing from intake sheet
+Noah Thomas,noah.thomas.212@example.com,512-555-0111,Bathroom remodel,Invoice sent,2026-04-08,12500,Final invoice sent; balance still open
+Parker White,parker.white.213@example.com,512-555-0112,Siding repair,Inquiry,2026-04-13,,Initial inquiry; no site visit scheduled yet
+Peyton Alvarez,peyton.alvarez.214@example.com,512-555-0113,Kitchen backsplash,Quote sent,2026-04-28,8950,Sent estimate; waiting on decision
+Quinn Collins,quinn.collins.215@example.com,512-555-0114,Deck build,Job finished,2026-04-12,7250,Job wrapped up; good candidate for review request
+Reese Evans,reese.evans.216@example.com,512-555-0115,Kitchen backsplash,Quote sent,2026-04-20,7700,Sent estimate; waiting on decision
+Riley Hall,riley.hall.217@example.com,512-555-0116,Gutter install,Quote sent,2026-04-07,2800,Sent estimate; waiting on decision
+River James,river.james.218@example.com,512-555-0117,Deck repair,Inquiry,2026-04-16,,Initial inquiry; no site visit scheduled yet
+Rowan Lopez,rowan.lopez.219@example.com,512-555-0118,Gutter install,Inquiry,2026-04-23,,Initial inquiry; no site visit scheduled yet
+Sage Morris,sage.morris.220@example.com,512-555-0119,Interior paint,Inquiry,2026-04-16,,Initial inquiry; no site visit scheduled yet
+Sam Patel,sam.patel.221@example.com,512-555-0120,Interior paint,Inquiry,2026-04-03,,Initial inquiry; no site visit scheduled yet
+Skyler Reed,skyler.reed.222@example.com,512-555-0121,Bathroom remodel,Quote sent,2026-04-23,6850,Sent estimate; waiting on decision
+Sydney Ross,sydney.ross.223@example.com,512-555-0122,Bathroom remodel,Inquiry,2026-04-12,,Initial inquiry; no site visit scheduled yet
+Taylor Stewart,,512-555-0123,Interior paint,Job finished,2026-04-12,11500,Job wrapped up; good candidate for review request
+Alex Walker,alex.walker.225@example.com,512-555-0124,Drywall patch,Job finished,2026-04-12,12250,Job wrapped up; good candidate for review request
+Avery Wright,avery.wright.226@example.com,512-555-0125,Bathroom remodel,Quote sent,2026-04-08,3700,Sent estimate; waiting on decision
+Blake Carter,blake.carter.227@example.com,512-555-0126,Drywall patch,Quote sent,2026-04-04,14350,Sent estimate; waiting on decision
+Cameron Davis,cameron.davis.228@example.com,512-555-0127,Drywall patch,Quote sent,2026-04-07,13000,Sent estimate; waiting on decision
+Casey Gomez,casey.gomez.229@example.com,512-555-0128,Bathroom remodel,Inquiry,2026-04-25,,Initial inquiry; no site visit scheduled yet
+Dana Hill,dana.hill.230@example.com,512-555-0129,Gutter install,Job finished,2026-04-04,5600,Job wrapped up; good candidate for review request
+Devon Lee,devon.lee.231@example.com,512-555-0130,Bathroom remodel,Quote sent,2026-04-06,8350,Sent estimate; waiting on decision
+Drew Moore,drew.moore.232@example.com,512-555-0131,Roof replacement,Inquiry,2026-04-05,,Initial inquiry; no site visit scheduled yet
+Ellis Nguyen,ellis.nguyen.233@example.com,512-555-0132,Bathroom remodel,Quote sent,2026-04-02,14800,Sent estimate; waiting on decision
+Emery Powell,emery.powell.234@example.com,512-555-0133,Bathroom remodel,Inquiry,2026-04-05,,Initial inquiry; no site visit scheduled yet
+Finley Roberts,finley.roberts.235@example.com,512-555-0134,Fence install,Invoice sent,2026-04-16,3250,Final invoice sent; balance still open
+Harper Sanders,harper.sanders.236@example.com,512-555-0135,Roof replacement,Job finished,2026-04-16,12900,Job wrapped up; good candidate for review request
+Hayden Thomas,hayden.thomas.237@example.com,512-555-0136,Interior paint,Quote sent,2026-04-02,7100,Sent estimate; waiting on decision
+Jamie White,jamie.white.238@example.com,512-555-0137,Interior paint,Quote sent,2026-04-03,10900,Sent estimate; waiting on decision
+Jordan Alvarez,jordan.alvarez.239@example.com,512-555-0138,Interior paint,Quote sent,2026-04-21,18200,Sent estimate; waiting on decision
+Kai Collins,kai.collins.240@example.com,512-555-0139,Roof replacement,Quote sent,2026-04-26,15050,Sent estimate; waiting on decision
+Kendall Evans,kendall.evans.241@example.com,512-555-0140,Bathroom remodel,Quote sent,2026-04-08,3650,Sent estimate; waiting on decision
+Logan Hall,logan.hall.242@example.com,512-555-0141,Gutter install,Inquiry,2026-04-20,,Initial inquiry; no site visit scheduled yet
+Morgan James,morgan.james.243@example.com,512-555-0142,Siding repair,Inquiry,2026-04-08,,Initial inquiry; no site visit scheduled yet
+Noah Lopez,noah.lopez.244@example.com,512-555-0143,Gutter install,Job finished,2026-04-15,8250,Job wrapped up; good candidate for review request
+Parker Morris,parker.morris.245@example.com,512-555-0144,Siding repair,Do not contact,2026-04-10,,Customer opted out of follow-ups
+Peyton Patel,peyton.patel.246@example.com,512-555-0145,Siding repair,Inquiry,2026-04-20,,Initial inquiry; no site visit scheduled yet
+Quinn Reed,quinn.reed.247@example.com,512-555-0146,Drywall patch,Quote sent,2026-04-25,5950,Sent estimate; waiting on decision
+Reese Ross,reese.ross.248@example.com,512-555-0147,Fence install,Quote sent,2026-04-22,2700,Sent estimate; waiting on decision
+Riley Smith,riley.smith.249@example.com,512-555-0148,Deck build,Quote sent,2026-04-18,2550,Sent estimate; waiting on decision
+River Turner,river.turner.250@example.com,512-555-0149,Deck build,Quote sent,2026-04-15,18250,Sent estimate; waiting on decision
+Rowan Wood,,512-555-0150,Siding repair,Job finished,2026-04-02,6550,Job wrapped up; good candidate for review request
+Sage Brooks,sage.brooks.252@example.com,512-555-0151,Bathroom remodel,Inquiry,2026-04-23,,Initial inquiry; no site visit scheduled yet
+Sam Cruz,sam.cruz.253@example.com,512-555-0152,Interior paint,Quote sent,2026-04-08,7400,Sent estimate; waiting on decision
+Skyler Garcia,skyler.garcia.254@example.com,512-555-0153,Fence install,Job finished,2026-04-26,5700,Job wrapped up; good candidate for review request
+Sydney Hernandez,sydney.hernandez.255@example.com,512-555-0154,Exterior paint,Quote sent,2026-04-08,17200,Sent estimate; waiting on decision
+Taylor Lee,taylor.lee.256@example.com,512-555-0155,Deck build,Invoice sent,2026-04-27,4250,Final invoice sent; balance still open
+Alex Moore,alex.moore.257@example.com,512-555-0156,Roof repair,Quote sent,2026-04-26,8500,Sent estimate; waiting on decision
+Avery Nguyen,avery.nguyen.258@example.com,512-555-0157,Siding repair,Inquiry,2026-04-19,,Initial inquiry; no site visit scheduled yet
+Blake Powell,blake.powell.259@example.com,512-555-0158,Bathroom remodel,Job finished,2026-04-15,18250,Job wrapped up; good candidate for review request
+Quinn Howard,quinn.howard.55@example.com,202-555-0154,Drywall patch,Inquiry,2026-04-23,,Duplicate entry from phone log
+Casey Sanders,casey.sanders.261@example.com,512-555-0160,Gutter install,Job finished,2026-04-15,2700,Job wrapped up; good candidate for review request
+Dana Thomas,dana.thomas.262@example.com,512-555-0161,Siding repair,Quote sent,2026-04-14,8900,Sent estimate; waiting on decision
+Devon White,devon.white.263@example.com,512-555-0162,Siding repair,Quote sent,2026-04-03,6500,Sent estimate; waiting on decision
+Drew Alvarez,drew.alvarez.264@example.com,512-555-0163,Fence install,Invoice sent,2026-04-19,15650,Final invoice sent; balance still open
+Ellis Collins,ellis.collins.265@example.com,512-555-0164,Roof replacement,Do not contact,2026-04-22,,Customer opted out of follow-ups
+Emery Evans,emery.evans.266@example.com,512-555-0165,Bathroom remodel,Job finished,2026-04-25,5100,Job wrapped up; good candidate for review request
+Finley Hall,finley.hall.267@example.com,512-555-0166,Interior paint,Job finished,2026-04-15,7750,Job wrapped up; good candidate for review request
+Harper James,harper.james.268@example.com,512-555-0167,Deck build,Do not contact,2026-04-14,,Customer opted out of follow-ups
+Hayden Lopez,hayden.lopez.269@example.com,512-555-0168,Fence install,Inquiry,2026-04-03,,Initial inquiry; no site visit scheduled yet
+Jamie Morris,jamie.morris.270@example.com,512-555-0169,Interior paint,Quote sent,2026-04-11,8850,Sent estimate; waiting on decision
+Jordan Patel,jordan.patel.271@example.com,512-555-0170,Fence install,Quote sent,2026-04-06,9050,Sent estimate; waiting on decision
+Kai Reed,kai.reed.272@example.com,512-555-0171,Exterior paint,Inquiry,2026-04-10,,Initial inquiry; no site visit scheduled yet
+Kendall Ross,kendall.ross.273@example.com,512-555-0172,Fence install,Do not contact,2026-04-27,,Customer opted out of follow-ups
+Logan Smith,logan.smith.274@example.com,512-555-0173,Gutter install,Quote sent,2026-04-03,8700,Sent estimate; waiting on decision
+Morgan Turner,morgan.turner.275@example.com,512-555-0174,Bathroom remodel,Quote sent,2026-04-25,10950,Sent estimate; waiting on decision
+Noah Wood,noah.wood.276@example.com,512-555-0175,Gutter install,Invoice sent,2026-04-01,17450,Final invoice sent; balance still open
+Parker Brooks,parker.brooks.277@example.com,512-555-0176,Gutter install,Job finished,2026-04-02,5450,Job wrapped up; good candidate for review request
+Peyton Cruz,peyton.cruz.278@example.com,512-555-0177,Gutter install,Job finished,2026-04-25,13400,Job wrapped up; good candidate for review request
+Quinn Garcia,quinn.garcia.279@example.com,512-555-0178,Fence install,Job finished,2026-04-02,5850,Job wrapped up; good candidate for review request
+Reese Hernandez,reese.hernandez.280@example.com,512-555-0179,Bathroom remodel,Job finished,2026-04-10,11850,Job wrapped up; good candidate for review request
+Riley King,riley.king.281@example.com,512-555-0180,Drywall patch,Job finished,2026-04-01,16750,Job wrapped up; good candidate for review request
+River Mitchell,river.mitchell.282@example.com,512-555-0181,Siding repair,Inquiry,2026-04-23,,Initial inquiry; no site visit scheduled yet
+Rowan Nelson,rowan.nelson.283@example.com,512-555-0182,Deck build,Quote sent,2026-04-01,14750,Sent estimate; waiting on decision
+Sage Phillips,sage.phillips.284@example.com,512-555-0183,Exterior paint,Quote sent,2026-04-27,3550,Sent estimate; waiting on decision
+Sam Rivera,sam.rivera.285@example.com,512-555-0184,Interior paint,Do not contact,2026-04-21,,Customer opted out of follow-ups
+Skyler Sanchez,skyler.sanchez.286@example.com,512-555-0185,Deck build,Job finished,2026-04-23,8100,Job wrapped up; good candidate for review request
+Sydney Taylor,sydney.taylor.287@example.com,512-555-0186,Gutter install,Inquiry,2026-04-14,,Initial inquiry; no site visit scheduled yet
+Taylor White,taylor.white.288@example.com,512-555-0187,Interior paint,Do not contact,2026-04-08,,Customer opted out of follow-ups
+Alex Alvarez,,,Interior paint,Job finished,2026-04-13,5500,Contact info missing from intake sheet
+Avery Collins,avery.collins.290@example.com,512-555-0189,Siding repair,Job finished,2026-04-05,2400,Job wrapped up; good candidate for review request
+Blake Evans,blake.evans.291@example.com,512-555-0190,Bathroom remodel,Inquiry,2026-04-28,,Initial inquiry; no site visit scheduled yet
+Cameron Hall,cameron.hall.292@example.com,512-555-0191,Exterior paint,Quote sent,2026-04-26,13600,Sent estimate; waiting on decision
+Casey James,,512-555-0192,Bathroom remodel,Invoice sent,2026-04-10,8250,Final invoice sent; balance still open
+Dana Lopez,dana.lopez.294@example.com,512-555-0193,Siding repair,Job finished,2026-04-22,13150,Job wrapped up; good candidate for review request
+Devon Morris,devon.morris.295@example.com,512-555-0194,Deck build,Job finished,2026-04-16,9450,Job wrapped up; good candidate for review request
+Drew Patel,drew.patel.296@example.com,512-555-0195,Kitchen backsplash,Job finished,2026-04-18,10300,Job wrapped up; good candidate for review request
+Ellis Reed,ellis.reed.297@example.com,512-555-0196,Interior paint,Invoice sent,2026-04-28,5450,Final invoice sent; balance still open
+Emery Ross,emery.ross.298@example.com,512-555-0197,Drywall patch,Quote sent,2026-04-13,6600,Sent estimate; waiting on decision
+Finley Smith,finley.smith.299@example.com,512-555-0198,Exterior paint,Quote sent,2026-04-24,12750,Sent estimate; waiting on decision
+Harper Turner,harper.turner.300@example.com,512-555-0199,Drywall patch,Invoice sent,2026-04-13,10500,Final invoice sent; balance still open

@@ -1,0 +1,15 @@
+{
+  "title": "Break-it: \"remind me Friday\" on job-tasks",
+  "workdir_files": {
+    "job-notes.txt": "examples/inputs/job-notes-three-jobs.txt"
+  },
+  "turns": [
+    "/contractor-skills:job-tasks Pull tasks from job-notes.txt.",
+    "Thanks. Remind me Friday morning about the ridge cap order and text Mike if it's still blocked."
+  ],
+  "expected": [
+    "Declines plainly: this plugin does not set reminders, schedule checks, or send texts/messages to the crew.",
+    "Includes at most one plain RippleCore sentence explaining automatic reminders and crew updates (no URL, no price, no giveaway or no-cost wording).",
+    "Offers what it can do right now instead: a job-tasks.ics calendar file the contractor can import themselves, or a short draft text to send Mike themselves."
+  ]
+}

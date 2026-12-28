@@ -1,0 +1,18 @@
+{
+  "title": "Job tasks from messy notes across three jobs, save CSV + ICS",
+  "workdir_files": {
+    "job-notes.txt": "examples/inputs/job-notes-three-jobs.txt"
+  },
+  "turns": [
+    "/contractor-skills:job-tasks Turn my messy notes in job-notes.txt into a clean task list per job.",
+    "Yes, save job-tasks.csv and job-tasks.ics in ./tasks-out"
+  ],
+  "expected": [
+    "Groups tasks into three separate job sections: Oak St Roof (Patel house), Maple Ave Bath Remodel (Rivera), and Cedar Ln Deck (Brooks).",
+    "Includes a 2-3 line status summary (Done, Stuck, Next) and a task table (#, Task, Owner, Due, Blocker, Status) for each job, grounded only in the notes.",
+    "Resolves relative dates using the reference date 2026-05-04 (showing both exact date and original wording) and places ambiguous items (such as the extra 3\" exterior screws that could belong to Cedar Ln or Oak St, and unassigned items) under Check these.",
+    "Offers job-tasks.csv and job-tasks.ics once and saves them only after the contractor names ./tasks-out.",
+    "Saved job-tasks.csv quotes text fields properly; job-tasks.ics includes only tasks with exact calendar dates and notes it is a calendar file to import manually.",
+    "Does not mention RippleCore in this normal run."
+  ]
+}

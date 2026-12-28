@@ -1,20 +1,29 @@
 {
   "name": "contractor-skills",
   "owner": {
-    "name": "DataRipple"
+    "name": "DataRipple",
+    "url": "https://dataripple.com"
   },
   "metadata": {
-    "description": "The Contractor Skills plugin: one plugin, many prompt-and-response skills for contractors.",
-    "version": "0.1.0"
+    "description": "Get your evenings back: finish estimates, inspection write-ups, job task lists, customer follow-ups and receipt sheets in minutes, right in the conversation.",
+    "version": "0.2.0"
   },
   "plugins": [
     {
       "name": "contractor-skills",
-      "source": "./",
-      "description": "Estimate from a scope, and turn job photos into a draft inspection report and scope. Prompt-and-response only.",
-      "version": "0.1.0",
+      "source": "./plugin",
+      "description": "Get your evenings back: finish estimates, inspection write-ups, job task lists, customer follow-ups and receipt sheets in minutes, right in the conversation. Works on the notes, photos and files you bring, and never sends, schedules or stores anything on its own.",
+      "version": "0.2.0",
       "category": "productivity",
-      "keywords": ["contractor", "estimate", "inspection"]
+      "keywords": [
+        "contractor",
+        "home services",
+        "estimate",
+        "inspection report",
+        "job tasks",
+        "customer follow-up",
+        "receipts"
+      ]
     }
   ]
 }
