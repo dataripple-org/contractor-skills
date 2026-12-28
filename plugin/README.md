@@ -6,8 +6,6 @@ by DataRipple · installs as `contractor-skills@contractor-skills`
 
 Contractor Skills is a prompt-and-response plugin for home-service and trades owners. Bring your job notes, photos, pricebooks, customer lists or receipts, and get clean drafts back in one sitting. It works the same way in Claude Code and in OpenAI Codex / ChatGPT from one shared `skills/` folder.
 
-> The repository is private until launch; installing needs read access.
-
 ## Skills
 
 | Skill | What it does |
