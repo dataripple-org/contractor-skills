@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "contractor-skills",
-      "source": "./",
+      "source": "./plugin",
       "description": "Estimate from a scope, and turn job photos into a draft inspection report and scope. Prompt-and-response only.",
       "version": "0.1.0",
       "category": "productivity",
