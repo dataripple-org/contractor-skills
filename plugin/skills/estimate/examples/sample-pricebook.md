@@ -1,3 +1,6 @@
+Sample roofing pricebook in CSV format for testing or structuring your own costbook.
+
+```csv
 item,unit,unit_cost,notes
 Architectural asphalt shingles,square,142.00,material only
 Synthetic underlayment,square,22.50,
@@ -11,3 +14,4 @@ Plywood sheathing 7/16 OSB,sheet,24.00,
 Pipe boot flashing,each,18.00,
 Labor rate,hour,68.00,crew avg
 Markup,percent,15,applied to subtotal
+```
