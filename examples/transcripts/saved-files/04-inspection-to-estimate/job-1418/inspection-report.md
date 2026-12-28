@@ -1,37 +1,46 @@
-# Inspection report: 1418 Palm Key Rd
+# Draft Inspection Report
 
-**Visit date:** 2026-12-24 · **Type:** Roof / storm leak · **Inspected by:** [contractor fills in]
+**Property:** 1418 Palm Key Rd (single-story, raised on pilings, per notes)
+**Date of visit:** 2026-12-28
+**Inspection type:** Roof / storm damage (reported leak)
+**Inspected by:** [contractor fills in]
 
-> Draft report from photos. Confirm on site before relying on it.
+**Draft report from photos. Confirm on site before relying on it.**
+
+## Check before using this report
+**Photo 2 may not be this house.** The notes say a raised house on pilings. `roof-01` shows that kind of house. `roof-02` shows a house on a slab or stem wall at ground level, with a front porch and steps. Confirm `roof-02` is from 1418 Palm Key Rd. If it isn't, leave it out.
 
 ## Summary
-The customer reports a leak over the back bedroom after last week's storm. Photo 2 shows large areas of exposed dark roof underlayment where shingles are missing. Photo 1 shows a distant view of a raised house with a worn roof and heavy storm debris. The roof was not accessed (ladder too short), so the roof surface, decking and the leak source are unconfirmed.
+The roof in both photos has areas where the shingles are missing or worn. In `roof-02` the dark underlayment shows across large patches. That fits the leak the customer reported over the back bedroom. The roof wasn't accessed, so the extent of the damage, the decking condition, and where the water gets in are unconfirmed. The back gutters were noted as loose, but no photo shows them.
 
 ## Findings
 
 | # | Area | What the photo shows | Likely cause / meaning (inference) | Severity | Photo |
-|---|------|----------------------|------------------------------------|----------|-------|
-| 1 | Roof, front slope | Several large patches of dark, bare underlayment across the upper roof where shingles are gone. The remaining shingles are brown. | Storm wind stripped the shingles. Exposed underlayment is a likely path for water, but the back bedroom is on the opposite side, so this may not be the leak source. | Urgent | roof-02-missing-shingles.jpg |
-| 2 | Roof, overall (raised house) | Distant, elevated view. The roof surface looks weathered and mottled, with possible bare areas along the ridge. Heavy tree and palm damage and debris surround the house. | Consistent with the notes about aged original shingles. Detail is too small to count missing shingles. Debris suggests the roof may have been hit by impact or wind. | Soon | roof-01-missing-shingles.jpg |
-| 3 | Gutters, back side | Not visible in either photo. | Your notes say they look loose, and that is the only source for this finding. | Monitor | none (notes only) |
+|---|---|---|---|---|---|
+| 1 | Roof, front slope (raised house) | Roof surface looks patchy and dark, with what may be bare or exposed areas near the left end. Seen from a distance and low resolution. Heavy storm debris and downed trees around the house. | Possible storm shingle loss. Can't confirm from this distance. | Urgent (pending on-site check) | roof-01-missing-shingles.jpg |
+| 2 | Roof, front slope (slab-style house) | Large dark patches where shingles are gone, exposing the underlayment, mostly on the left half plus smaller patches toward the right. Remaining shingles are brown. | Wind loss of shingles. Exposed underlayment could let water in. | Urgent | roof-02-missing-shingles.jpg |
+| 3 | Rear gutters | No photo. Notes say they look loose. | Unknown. | Monitor (unconfirmed) | none |
+| 4 | Back bedroom ceiling | No photo. Customer reports a leak after last week's storm. | Possibly linked to roof loss, but the photos don't show the back slope. | Urgent (unconfirmed) | none |
 
 ## Needs on-site check
-- **Photos vs. address:** Photo 2 shows a ground-level house on a slab or stem wall, and Photo 1 shows a house on pilings. The notes say the house is on pilings. Confirm which photo is 1418 Palm Key Rd. Photo 2 may be a different property.
-- Get on the roof, or use a taller ladder or drone, for the back slope over the bedroom.
-- Check the back bedroom ceiling and attic for moisture, staining, wet insulation and the water entry point.
-- Check roof decking for soft or wet spots, and check flashing, vents and penetrations.
-- Count and measure the missing or damaged shingle areas, and get the total roof area and pitch.
-- Confirm shingle type and age (the notes say they look like original 3-tab).
-- Check how loose the back gutters are, and measure the length and fasteners.
-- Check for storm debris damage and other roof edges, such as fascia and drip edge.
+- Confirm which house `roof-02` shows.
+- Get on the roof, or use a taller ladder or a drone, to see the back slope over the back bedroom.
+- Measure the missing or damaged area and the total roof area, and count the slopes.
+- Check the decking for soft spots or water damage.
+- Check the back bedroom ceiling and attic for moisture and wet insulation.
+- Confirm shingle type and age (notes say original 3-tab).
+- Check gutter fasteners and the fascia behind them.
+- Look at the roof edge, flashing and vents for storm damage.
+- Check for debris impact damage (roof-01 shows downed trees).
 
 ## Scope of work (draft)
-1. Temporary protection: tarp or dry-in exposed roof areas, qty to confirm.
-2. Inspect and document the back slope and the interior leak area, 1 visit.
-3. Remove damaged or loose shingles and debris, qty to confirm.
-4. Repair or replace roof decking found wet or soft, qty to confirm.
-5. Install new underlayment where it is damaged or exposed, qty to confirm.
-6. Replace missing shingles with matching 3-tab (or replace the full roof if repair isn't practical, a decision after on-site check), qty to confirm.
-7. Check and reseal flashing and penetrations around the leak area, qty to confirm.
-8. Re-secure or replace loose back-side gutters, linear feet to confirm.
-9. Repair interior ceiling drywall and paint in the back bedroom, if damaged, qty to confirm.
+1. Place a temporary tarp over the exposed or leaking roof areas. Qty to confirm.
+2. Tear off and remove damaged 3-tab shingles in the affected areas. Qty to confirm (squares).
+3. Inspect the roof decking and replace any damaged sheathing. Qty to confirm.
+4. Install new underlayment over the repair areas. Qty to confirm.
+5. Install new shingles to match, including ridge and edge cap as needed. Qty to confirm.
+6. Re-secure the rear gutters or replace damaged sections. Qty to confirm (linear feet).
+7. Repair interior ceiling damage in the back bedroom after the leak is fixed. Qty to confirm.
+8. Haul away debris. 1 lot.
+
+If the on-site check shows most of the roof is damaged or at the end of its life, a full replacement may be the better option.
