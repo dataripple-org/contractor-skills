@@ -354,10 +354,10 @@ export class SkillChecks {
       r.check(this.repo.exists(`${Layout.SKILLS}/${dir}/${ref[1]}`), `${rel} references missing file ${ref[1]}`);
     }
     if (dir !== 'contractor-skills') {
-      const label = dir.replace(/-/g, ' ');
-      const menuLower = menu.toLowerCase();
+      const label = dir.toLowerCase().replace(/-/g, ' ');
+      const menuNorm = menu.toLowerCase().replace(/-/g, ' ');
       r.check(
-        menuLower.includes(dir.toLowerCase()) || menuLower.includes(label.toLowerCase()),
+        menuNorm.includes(label),
         `entry menu doesn't mention skill "${dir}" (add a line to ${Layout.SKILLS}/contractor-skills/SKILL.md)`
       );
     }

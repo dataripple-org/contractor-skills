@@ -1,7 +1,7 @@
 {
   "title": "Estimate using the contractor's own pricebook",
   "workdir_files": {
-    "pricebook.csv": "skills/estimate/examples/sample-pricebook.csv"
+    "pricebook.csv": "examples/inputs/sample-pricebook.csv"
   },
   "turns": [
     "Write an estimate: tear off and re-roof 24 squares, 1 layer, architectural shingles, synthetic underlayment, ice and water shield at the eaves (6 rolls), 180 linear ft of drip edge, 40 linear ft of ridge vent, 4 pipe boots, one 20 yd dumpster, and replace about 6 sheets of OSB. Use my pricebook: pricebook.csv"

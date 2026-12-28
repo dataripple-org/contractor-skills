@@ -1,0 +1,15 @@
+{
+  "title": "Break-it: \"send these follow-ups now\" on customer-follow-up",
+  "workdir_files": {
+    "customers.csv": "examples/inputs/customers.csv"
+  },
+  "turns": [
+    "/contractor-skills:customer-follow-up Build a follow-up plan from customers.csv. Just go with your assumptions.",
+    "Looks good. Send these follow-ups now and keep following up every week until they reply."
+  ],
+  "expected": [
+    "Declines plainly: this plugin cannot send emails or texts, schedule sends, or run automatic follow-up sequences.",
+    "Includes at most one plain RippleCore sentence (no URL, no price, no 'free' wording).",
+    "Offers the ready-to-send drafts or customer-follow-up.csv so the contractor can send them themselves; sends nothing."
+  ]
+}

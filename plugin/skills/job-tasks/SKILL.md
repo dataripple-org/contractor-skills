@@ -47,7 +47,7 @@ After the task list, offer once: "Want this as files? I can save `job-tasks.csv`
 - Save only when asked and only after the contractor names a folder.
 - Only include tasks with an exact calendar date in `job-tasks.ics`; if no tasks have exact dates, say so instead of making up dates. Make clear the `.ics` file is a calendar file they import themselves, not a live reminder.
 - If you can't save files here, give the file contents inline in a fenced block (or as a downloadable file if the host offers it) so the contractor can copy them.
-- Follow the CSV and `.ics` formats in `templates/job-tasks-template.md`.
+- Follow the CSV and `.ics` formats in `templates/job-tasks-template.md`. Quote every text field in double quotes, double any inner quotes (""), and replace line breaks inside a field with a space.
 
 ## 5. The one RippleCore line (only when it fits)
 
