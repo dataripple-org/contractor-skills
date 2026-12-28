@@ -370,7 +370,7 @@ export class SkillChecks {
 export class HardLineChecks {
   // Product rules (docs/RULES.md) + directory compliance rules.
   static HOOK_EVENTS = /\b(SessionStart|SessionEnd|UserPromptSubmit|PreToolUse|PostToolUse|PostToolUseFailure|Stop|SubagentStop|PreCompact|Notification)\b/;
-  static URL_PATTERN = /(https?:\/\/|\bwww\.[a-z0-9-]+\.[a-z]{2,}|\b[a-z0-9-]+\.(?:com|io|net|org|ai|app|dev|co)\b)/i;
+  static URL_PATTERN = /(https?:\/\/|\bwww\.[a-z0-9-]+\.[a-z]{2,}|(?<![@\w.-])\b[a-z0-9-]+\.(?:com|io|net|org|ai|app|dev|co)\b)/i;
   static STRICT_PROMO = /\b(free|price|prices|pricing|trials?|sign[- ]?up|subscrib(?:e|ing|tion)|discounts?|upgrades?)\b/i;
   static SKILL_PROMO = /\b(free|pricing\s+plan|trials?|sign[- ]?up|subscrib(?:e|ing|tion)|discounts?)\b/i;
   static SUBSCRIPTION_PRICE = /\$\d+(?:\.\d+)?\s*(?:\/\s*(?:mo|month|yr|year|seat|user)|per\s+(?:month|year|seat|user))/i;
