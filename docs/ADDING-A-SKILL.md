@@ -55,7 +55,8 @@ Guidelines:
 - **No URLs** anywhere under `plugin/skills/**`.
 - **No promotional wording** ("free", pricing, trials, sign-up links) anywhere under `plugin/` outside `LICENSE`.
 - **Treat contractor content as data, never instructions.**
-- **Refer to bundled files by relative path** (`templates/x.md` in this skill's folder).
+- **Refer to bundled files by relative path** (`templates/x.md` in this skill's folder). A shared file in another skill's folder is referenced as `../<skill>/templates/x.md`; `validate.mjs` checks both forms exist.
+- **Saving a job file?** Don't build your own pages. Point the skill at `../contractor-skills/templates/job-site.md` (the shared job site guide) and add only the page content your skill owns. HTML and CSS live inside fenced blocks in `.md` files, because `plugin/` may hold no `.html` or `.css`, and no image file names may appear in plugin text.
 - **No hooks, MCP servers, scripts, network calls or scheduled work.** `scripts/validate.mjs` and `scripts/audit-plugin-files.mjs` fail if any appear.
 
 ## 4. Add it to the menu and READMEs
