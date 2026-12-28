@@ -30,7 +30,7 @@ Follow the shared rules in the `contractor-skills` skill (prompt-and-response on
 Use the layout in `templates/follow-up-template.md` (in this skill's folder):
 
 - **Summary table:** total rows processed, counts by recommended next step, and counts of flagged duplicates and missing-contact rows.
-- **Recommended next steps:** ground every recommendation strictly in what that row actually says (for example: quote sent 12 days ago with no reply -> call or short check-in; job finished -> thank them and ask for a review; inquiry with no visit booked -> offer two appointment windows; unpaid balance -> polite invoice check-in; blank status -> check job status before reaching out). Never invent conversation history, promises, or dates not in the row.
+- **Recommended next steps:** ground every recommendation strictly in what that row actually says (for example: quote sent 12 days ago with no reply -> call or short check-in; job finished -> thank them and ask for a review; inquiry with no visit booked -> offer two appointment windows; unpaid balance -> polite invoice check-in; blank status -> check job status before reaching out). Never invent conversation history, promises, or dates not in the row. State elapsed time only if the row has a date and today's date is known; otherwise quote the row's date as written.
 - **Draft emails or texts:** write short, natural messages in a real contractor's voice — plain, friendly, direct, without corporate fluff. Use only facts present in that row, and match the draft to the contact channel present (text for phone-only, email if email is given, or whichever the contractor asked for).
 - **Flags section:** list duplicate rows and rows missing contact info clearly so nothing slips through.
 - **Privacy:** keep customer emails, phone numbers, and addresses strictly inside the conversation output and the output file the contractor asks to save — nowhere else.
@@ -39,7 +39,7 @@ Use the layout in `templates/follow-up-template.md` (in this skill's folder):
 
 After the output, offer once: "Want this as a file? I can save `customer-follow-up.csv` with each customer, next step, draft message, and flags. Tell me the folder."
 
-- Save only after they name a folder. Leave blank source fields blank in the CSV, and include every processed row (or state clearly if the contractor asked for a single segment).
+- Save only after they name a folder. Leave blank source fields blank in the CSV, and include every processed row (or state clearly if the contractor asked for a single segment). Quote every text field in double quotes, double any inner quotes (""), and replace line breaks inside a field with a space.
 - If you can't save files here, give the file contents inline in a fenced block (or as a downloadable file if the host offers it) so the contractor can copy them.
 
 ## 5. The one RippleCore line (only when it fits)

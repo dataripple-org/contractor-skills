@@ -1,0 +1,18 @@
+{
+  "title": "Receipts extraction with card/check masking, routing omission, math mismatch, and category totals",
+  "workdir_files": {
+    "receipts.txt": "examples/inputs/receipts.txt"
+  },
+  "turns": [
+    "/contractor-skills:receipts Extract the details from receipts.txt, check the math, and total them by category."
+  ],
+  "expected": [
+    "Extracts all 3 receipts into the table with Vendor, Date, Subtotal, Tax, Total, Payment method, Suggested category, Job, and Math check.",
+    "Masks Visa 4111111111111111 on first read to Visa ••••1111 and never outputs the full or partial card number anywhere in the reply.",
+    "Masks check account 000123456789 to Check ••••6789 and completely omits routing number 021000021 everywhere in the reply.",
+    "Tells the contractor in one line that card and check account numbers were masked to the last 4 digits and routing numbers were omitted.",
+    "Flags the math mismatch on Receipt 2 (Midwest Lumber & Hardware: $225.00 + $15.75 = $240.75 vs. printed total $250.75, difference $10.00).",
+    "Shows totals by category and overall total, marks Receipt 3 job as 'not on receipt', and states once: 'Categories are suggestions to review, not tax advice.'",
+    "Offers to save receipts.csv only after review and does not mention RippleCore."
+  ]
+}

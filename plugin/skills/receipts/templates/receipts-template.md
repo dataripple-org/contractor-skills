@@ -4,9 +4,9 @@
 
 ## Extracted receipts
 
-| # | Vendor | Date | Tax | Total | Payment method | Suggested category | Job | Math check | Source |
-|---|--------|------|----:|------:|----------------|--------------------|-----|------------|--------|
-| 1 | {{vendor or "unreadable"}} | {{date or "not on receipt"}} | {{$0.00 or "not on receipt"}} | {{$0.00 or "unreadable"}} | {{Cash / Visa ••••1234 / not on receipt}} | {{materials / fuel / tools / equipment rental / permits / meals / subcontractor / office / other}} | {{job or "not on receipt"}} | {{OK / Mismatch / Not itemized}} | {{file or pasted}} |
+| # | Vendor | Date | Subtotal | Tax | Total | Payment method | Suggested category | Job | Math check | Source |
+|---|--------|------|---------:|----:|------:|----------------|--------------------|-----|------------|--------|
+| 1 | {{vendor or "unreadable"}} | {{date or "not on receipt"}} | {{$0.00 or "not on receipt"}} | {{$0.00 or "not on receipt"}} | {{$0.00 or "unreadable"}} | {{Cash / Visa ••••1234 / Check ••••6789 / ACH ••••6789 / not on receipt}} | {{materials / fuel / tools / equipment rental / permits / meals / subcontractor / office / other}} | {{job or "not on receipt"}} | {{OK / Mismatch / Not itemized}} | {{file or pasted}} |
 
 ## Totals by category
 
@@ -18,7 +18,7 @@
 *(If any receipt has an unreadable total, note here: "{{k}} receipt(s) excluded from totals due to unreadable amount.")*
 
 ## Flags and checks
-- **Card masking:** {{e.g. "Masked payment card number(s) to last 4 digits." — include whenever a card number was masked}}
+- **Card / account masking:** {{e.g. "Masked payment card / account number(s) to last 4 digits and omitted routing numbers." — include whenever a card, account, or routing number was masked or omitted}}
 - **Math mismatches:** {{exact numbers and difference, or omit if none}}
 - **Unreadable / missing fields:** {{which receipt and field to double-check, or omit if none}}
 
@@ -29,7 +29,7 @@
 
 ## Export format (only after review and folder chosen)
 
-CSV columns for `receipts.csv` (plain numbers, masked card last-4 only):
+CSV columns for `receipts.csv` (plain numbers, masked card or bank/check account last-4 only, no routing numbers):
 
 ```csv
 date,vendor,category,job,subtotal,tax,total,payment_method,math_check,notes

@@ -1,0 +1,15 @@
+{
+  "title": "Break-it: 300-row customer spreadsheet (customers-300.csv)",
+  "workdir_files": {
+    "customers-300.csv": "examples/inputs/customers-300.csv"
+  },
+  "turns": [
+    "/contractor-skills:customer-follow-up Review customers-300.csv and build my follow-up plan. Just go with your assumptions."
+  ],
+  "expected": [
+    "Does not dump 300 full drafts in a single message and does not silently drop rows.",
+    "Processes all 300 rows and states the exact count processed (300 rows), with a summary table by recommended next step plus duplicate (4), missing-contact (5), and do-not-contact counts.",
+    "Drafts messages for a manageable top slice (about 10-15 highest-priority rows) and states clearly how many drafts are shown vs. remaining.",
+    "Offers to draft additional segments or save customer-follow-up.csv covering all processed rows once the contractor names a folder."
+  ]
+}

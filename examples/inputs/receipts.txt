@@ -1,0 +1,35 @@
+=== Receipt 1 ===
+NORTHSIDE BUILDING SUPPLY
+Store #412 - Columbus, OH
+Date: 2026-05-02
+Job: Oak St Roof
+3x Architectural Shingle Bundle @ $44.00 = $132.00
+2x Pipe Boot Flashing @ $18.50 = $37.00
+1x Coil Roofing Nails = $49.00
+Subtotal: $218.00
+Sales Tax (7.5%): $16.35
+Total: $234.35
+Payment: Visa 4111111111111111 Auth #884120
+
+=== Receipt 2 ===
+MIDWEST LUMBER & HARDWARE
+Invoice #90418
+Date: 2026-05-03
+Job: Maple Ave Bath
+4x 3/4" Subfloor Plywood @ $52.00 = $208.00
+2x Construction Adhesive Tube @ $8.50 = $17.00
+Subtotal: $225.00
+Sales Tax: $15.75
+Total: $250.75
+Paid by Check #1042
+Check Account: 000123456789
+Routing Number: 021000021
+
+=== Receipt 3 ===
+CORNERSTONE FUEL STOP #19
+Date: 2026-05-04
+Unleaded Regular 16.40 gal @ $3.50/gal
+Subtotal: $57.40
+Tax: $0.00
+Total: $57.40
+Payment: Cash
