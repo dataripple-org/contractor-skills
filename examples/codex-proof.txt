@@ -1,21 +1,105 @@
-$ codex plugin marketplace add <fresh-clone>
+# Contractor Skills 0.2.0: Codex CLI install proof
+# Recorded 2026-12-28 07:25 UTC, epic branch epic/contractor-skills-0-2-0 @ 0c65c2ed0d7b24947ae4b4b29853f053dd7c4d7d
+# Brand-new empty CODEX_HOME.
+#
+# Git access note: the repo is PRIVATE until release, so section 1 (straight from GitHub) fails with the same
+# missing-credential error as the Claude Code proof; it needs read access to dataripple-org until the repo is public.
+# Section 2 installs from a fresh clone of the epic branch. Codex reads .agents/plugins/marketplace.json, which points
+# at ./plugin. Running the skills inside Codex wasn't possible here: no signed-in Codex account (`codex login status`
+# below). Paths are replaced: <fresh-clone> = the fresh clone, <codex-home> = the empty CODEX_HOME.
+
+$ codex --version
+codex-cli 0.177.4
+[exit 0]
+
+$ ls -A <codex-home>
+tmp
+[exit 0]
+
+## 1. Straight from GitHub (private repo)
+
+$ timeout 120 codex plugin marketplace add dataripple-org/contractor-skills --ref epic/contractor-skills-0-2-0
+Error: git clone https://github.com/dataripple-org/contractor-skills.git <codex-home>/.tmp/marketplaces/.staging/marketplace-linux-ftPn34/checkout failed with status exit status: 128
+stdout:
+
+stderr:
+Cloning into '<codex-home>/.tmp/marketplaces/.staging/marketplace-linux-ftPn34/checkout'...
+fatal: could not read Username for 'https://github.com': terminal prompts disabled
+[exit 1]
+
+## 2. From a fresh clone of the epic branch
+
+$ timeout 120 codex plugin marketplace add <fresh-clone>
 Added marketplace `contractor-skills` from <fresh-clone>.
 Installed marketplace root: <fresh-clone>
+[exit 0]
 
 $ codex plugin list
 Marketplace `contractor-skills`
 <fresh-clone>/.agents/plugins/marketplace.json
 
 PLUGIN                               STATUS         VERSION  SOURCE
-contractor-skills@contractor-skills  not installed           <fresh-clone>
+contractor-skills@contractor-skills  not installed           <fresh-clone>/plugin
+[exit 0]
 
-$ codex plugin add contractor-skills@contractor-skills
+$ timeout 120 codex plugin add contractor-skills@contractor-skills
 Added plugin `contractor-skills` from marketplace `contractor-skills`.
-Installed plugin root: <codex-home>/plugins/cache/contractor-skills/contractor-skills/0.1.0
+Installed plugin root: <codex-home>/plugins/cache/contractor-skills/contractor-skills/0.2.0
+[exit 0]
 
 $ codex plugin list
 Marketplace `contractor-skills`
 <fresh-clone>/.agents/plugins/marketplace.json
 
 PLUGIN                               STATUS              VERSION  SOURCE
-contractor-skills@contractor-skills  installed, enabled  0.1.0    <fresh-clone>
+contractor-skills@contractor-skills  installed, enabled  0.2.0    <fresh-clone>/plugin
+[exit 0]
+
+$ find <codex-home>/plugins/cache -maxdepth 6 -name SKILL.md
+<codex-home>/plugins/cache/contractor-skills/contractor-skills/0.2.0/skills/job-tasks/SKILL.md
+<codex-home>/plugins/cache/contractor-skills/contractor-skills/0.2.0/skills/inspection-report/SKILL.md
+<codex-home>/plugins/cache/contractor-skills/contractor-skills/0.2.0/skills/customer-follow-up/SKILL.md
+<codex-home>/plugins/cache/contractor-skills/contractor-skills/0.2.0/skills/receipts/SKILL.md
+<codex-home>/plugins/cache/contractor-skills/contractor-skills/0.2.0/skills/contractor-skills/SKILL.md
+<codex-home>/plugins/cache/contractor-skills/contractor-skills/0.2.0/skills/estimate/SKILL.md
+[exit 0]
+
+$ find <codex-home>/plugins/cache -path *hooks*
+[exit 0]
+
+$ codex login status
+Not logged in
+[exit 1]
+
+
+## 3. OpenAI upload ZIP (rebuilt at the final epic head eb33bbea354141d14282e9d023ddaccc7677d4eb, after PR #9; not committed: dist/ is gitignored)
+
+$ node scripts/pack-openai-zip.mjs
+wrote dist/contractor-skills-0.2.0-openai.zip: 21 files, 291862 bytes uncompressed, 221291 bytes (216.1 KiB) compressed
+[exit 0]
+$ python3 -c "zipfile listing" dist/contractor-skills-0.2.0-openai.zip
+  Length  Compressed  Name
+   52566       46259  .claude-plugin/icon.png
+    1137         500  .claude-plugin/plugin.json
+    3699        1470  .codex-plugin/plugin.json
+   52566       46259  assets/icon.png
+  131138      101377  assets/logo.png
+    1289         716  CHANGELOG.md
+    2036         985  LICENSE
+    5872        2416  README.md
+    5079        2208  skills/contractor-skills/SKILL.md
+    6599        2684  skills/customer-follow-up/SKILL.md
+    1316         724  skills/customer-follow-up/templates/follow-up-template.md
+     564         367  skills/estimate/examples/sample-pricebook.md
+    5823        2656  skills/estimate/SKILL.md
+     735         406  skills/estimate/templates/estimate-template.md
+    4473        2040  skills/inspection-report/SKILL.md
+     836         489  skills/inspection-report/templates/inspection-report-template.md
+    5580        2348  skills/job-tasks/SKILL.md
+    1264         705  skills/job-tasks/templates/job-tasks-template.md
+    7017        2688  skills/receipts/SKILL.md
+    1918         928  skills/receipts/templates/receipts-template.md
+     355         204  TRADEMARK.md
+  291862              21 files
+testzip: OK (no CRC errors)
+sha256  7e6d346dfc8ccf52c41180ee95f324fee41d4eba4583d31a474d7d0a5bc28d05  contractor-skills-0.2.0-openai.zip

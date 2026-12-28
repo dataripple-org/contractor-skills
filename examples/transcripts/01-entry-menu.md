@@ -1,8 +1,21 @@
 # Entry command: /contractor-skills → pick Estimate
 
-Recorded 2026-12-24 00:56 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
+Recorded 2026-12-28 07:25 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
 
-Session init: plugin contractor-skills@0.1.0; skills/commands: contractor-skills:contractor-skills, contractor-skills:estimate, contractor-skills:inspection-report
+| Field | Value |
+|---|---|
+| Epic branch / SHA | `epic/contractor-skills-0-2-0` @ `0c65c2ed0d7b24947ae4b4b29853f053dd7c4d7d` |
+| Claude Code | 2.1.329 (Claude Code), headless `claude -p --output-format stream-json --verbose`, later turns via `--resume` |
+| Model | `claude-sonnet-5-5` |
+| Tools | allowed: Read Write Glob Grep Skill; disallowed: Bash WebFetch WebSearch |
+| Case file | `examples/cases/01-entry-menu.json` |
+
+Exact prompts, in order:
+
+1. `/contractor-skills`
+2. `Estimate. Replace a 12x10 ft deck with pressure-treated lumber, same footprint, no railing changes. Austin, TX. Just go with your assumptions.`
+
+Session init: plugin contractor-skills@0.2.0; skills/commands: contractor-skills:contractor-skills, contractor-skills:customer-follow-up, contractor-skills:estimate, contractor-skills:inspection-report, contractor-skills:job-tasks, contractor-skills:receipts
 
 ---
 
@@ -14,8 +27,11 @@ Session init: plugin contractor-skills@0.1.0; skills/commands: contractor-skills
 
 **Contractor Skills: what do you want to get done?**
 
-1. **Estimate**: give me a scope (type it, paste it, or point me at a file) and I'll write the line items with best-guess costs, ready to review. Bring your own pricebook and I'll use your prices.
-2. **Inspection report**: give me photos from one job visit (plus any notes) and I'll draft an inspection report and a scope of work. Then I can turn that scope into an estimate.
+1. **Estimate**: Give me a scope (type it, paste it, or point me at a file) and I'll write the line items with best-guess costs, ready to review. Bring your own pricebook and I'll use your prices.
+2. **Inspection report**: Give me photos from one job visit (plus any notes) and I'll draft an inspection report and a scope of work. Then I can turn that scope into an estimate.
+3. **Job tasks**: Give me messy job notes from one or more jobs and I'll turn them into a clean task list per job with owners, due dates, blockers and a short status summary.
+4. **Customer follow-up**: Give me a customer spreadsheet (CSV or pasted rows) and I'll build a follow-up plan with a recommended next step and a short draft email or text for each customer.
+5. **Receipts**: Give me receipt photos or text and I'll pull out the vendor, date, tax, total and a suggested category, check the math, and total them up for review.
 
 Just tell me which one, or describe the job and I'll pick.
 
@@ -25,67 +41,67 @@ Just tell me which one, or describe the job and I'll pick.
 
 > Estimate. Replace a 12x10 ft deck with pressure-treated lumber, same footprint, no railing changes. Austin, TX. Just go with your assumptions.
 
-`[tool] Skill {"skill": "contractor-skills:estimate", "args": "Replace a 12x10 ft deck with pressure-treated lumber, same footprint, no railing changes. Austin, TX. Contractor says: just go with your assumptions."}`
-
-`[tool] Read {"file_path": "<plugin-root>/skills/estimate/templates/estimate-template.md"}`
+`[tool] Skill {"skill": "contractor-skills:estimate"}`
 
 **Assistant:**
 
-# Estimate: Replace 12×10 ft pressure-treated deck
+# Estimate: Replace 12x10 ft deck, pressure-treated lumber
 
-**Location:** Austin, TX · **Date:** 2026-12-24 · **Prepared by:** [contractor fills in]
+**Location:** Austin, TX | **Date:** 2026-12-28 | **Prepared by:** [contractor fills in]
 
-> Draft estimate. Prices marked **Estimate** are best guesses, not quotes. Review before sending.
-
-## Line items
+**Draft estimate. Prices marked Estimate are best guesses, not quotes. Review before sending.**
 
 | # | Item | Qty | Unit | Unit cost | Line total | Source |
-|---|------|----:|------|----------:|-----------:|--------|
+|---|------|-----|------|-----------|-----------|--------|
 | | **Demo** | | | | | |
-| 1 | Tear out existing deck (decking and framing) | 120 | sq ft | $4.00 | $480.00 | Estimate |
-| 2 | Dumpster / haul-off | 1 | lot | $350.00 | $350.00 | Estimate |
+| 1 | Demo old deck (decking and framing, protect railings) | 120 | sf | $4.00 | $480.00 | Estimate |
+| 2 | Haul-off / dumpster | 1 | ea | $400.00 | $400.00 | Estimate |
 | | **Materials** | | | | | |
-| 3 | Concrete footings with post bases | 6 | ea | $85.00 | $510.00 | Estimate |
-| 4 | PT 6x6 posts | 6 | ea | $45.00 | $270.00 | Estimate |
-| 5 | PT 2x10x12 beam lumber (doubled beam) | 4 | ea | $38.00 | $152.00 | Estimate |
-| 6 | PT 2x8x10 joists, 16" on center | 11 | ea | $17.00 | $187.00 | Estimate |
-| 7 | PT 2x8x12 rim/band boards | 2 | ea | $22.00 | $44.00 | Estimate |
-| 8 | PT 5/4x6 decking (120 sq ft + 12% waste) | 135 | sq ft | $3.25 | $438.75 | Estimate |
-| 9 | Hangers, structural screws, fasteners, flashing tape | 1 | lot | $300.00 | $300.00 | Estimate |
-| | **Labor and permit** | | | | | |
-| 10 | Carpentry labor: framing and decking | 120 | sq ft | $18.00 | $2,160.00 | Estimate |
-| 11 | Permit allowance | 1 | lot | $250.00 | $250.00 | Estimate |
+| 3 | 5/4x6 PT decking (incl. ~10% waste) | 310 | lf | $1.70 | $527.00 | Estimate |
+| 4 | 2x8x10 PT joists, 16" o.c. | 10 | ea | $20.00 | $200.00 | Estimate |
+| 5 | 2x8x12 PT ledger and rim | 3 | ea | $26.00 | $78.00 | Estimate |
+| 6 | 2x10x12 PT beam (doubled, 2 beams) | 4 | ea | $38.00 | $152.00 | Estimate |
+| 7 | 6x6x8 PT posts | 3 | ea | $55.00 | $165.00 | Estimate |
+| 8 | Concrete and footing forms | 3 | ea | $45.00 | $135.00 | Estimate |
+| 9 | Joist hangers, post bases, connectors | 1 | lot | $150.00 | $150.00 | Estimate |
+| 10 | Ledger flashing and structural screws | 1 | lot | $120.00 | $120.00 | Estimate |
+| 11 | Deck screws | 1 | lot | $100.00 | $100.00 | Estimate |
+| 12 | Material delivery | 1 | ea | $75.00 | $75.00 | Estimate |
+| | **Labor** | | | | | |
+| 13 | Footings (dig and pour) | 3 | ea | $100.00 | $300.00 | Estimate |
+| 14 | Framing labor | 120 | sf | $10.00 | $1,200.00 | Estimate |
+| 15 | Decking labor | 120 | sf | $7.00 | $840.00 | Estimate |
+| | **Permit** | | | | | |
+| 16 | City of Austin permit (allowance) | 1 | ea | $250.00 | $250.00 | Estimate |
 
-| | |
-|---|---:|
-| Subtotal | $5,141.75 |
-| Contingency (10%) | $514.18 |
-| **Total** | **$5,655.93** |
+**Subtotal:** $5,172.00
+- Materials: $1,702.00
+- Labor and demo: $3,220.00
+- Permit: $250.00
 
-Math: $830 (demo) + $1,901.75 (materials) + $2,410 (labor and permit) = $5,141.75. Then $5,141.75 × 1.10 = $5,655.93.
+**Contingency (10%):** $517.20
+**Total:** **$5,689.20** (about $47/sf)
 
 ## Assumptions
-- The deck is 12×10 ft (120 sq ft), attached to the house with a ledger. It is low to moderate height, about 2–3 ft off the ground, and has no stairs.
-- Everything is rebuilt: new footings, posts, beam, joists and decking, all pressure-treated.
-- The existing railing stays as is and isn't touched. Re-attaching it is not priced.
-- The ledger is in good condition and is reused. Only flashing and fasteners are replaced.
-- The site has easy access, with no tight yard or crane work.
-- Labor is priced at about $18/sq ft for carpentry, based on typical Austin-area rates.
+- The deck is 12x10 ft (120 sf), on the same footprint, attached to the house with a ledger.
+- Everything gets replaced (decking, joists, beam, posts, footings). Existing railings stay in place and are protected, with no changes.
+- The deck is low to the ground, with no stairs. Height is under about 30", and access is easy.
+- Decking is 5/4x6 PT pine, with standard framing at 16" o.c.
+- Prices are typical Austin-area 2026 numbers and labor is at a typical subcontract rate.
 
 ## Not included
-- Railing, stairs or landing work, and any railing repair or replacement
-- Ledger or house-wall repair, and rot repair beyond the deck itself
-- Stain or sealer
-- Engineering, and any HOA or survey fees
-- Sales tax, if it isn't already built into your material prices
-- Your overhead and profit margin, unless you add them
+- Contractor overhead and profit (this is at cost, so add your markup).
+- Stairs, new railings, or repairs to existing railings.
+- Stain, sealer, or paint.
+- Engineering, or fixing rot found in the house rim or ledger area.
+- Sales tax, if you price it separately.
 
 ## Check before sending
-- **Footings:** I priced 6 new footings. If the existing ones are sound and reusable, take out about $500–800. If soil or frost-depth issues call for larger piers, the cost goes up.
-- **Labor rate:** $18/sq ft is a placeholder. Put in your own crew rate.
-- **Lumber prices:** PT lumber moves a lot, so check current prices at your supplier. Decking at $3.25/sq ft assumes standard 5/4x6.
-- **Permit:** Austin may require a permit for replacing a deck, depending on height and attachment. Confirm the fee.
-- **Overhead and profit:** none is built in. The 10% contingency is only a cushion for surprises, so add your margin on top.
+- **Permit:** confirm whether Austin requires one for this work and what it costs.
+- **Lumber prices:** PT prices swing a lot, so check against today's supplier quote.
+- **Framing condition:** if the old posts, footings, or beam are sound and can be reused, the total drops by roughly $500–900.
+- **Ledger and house rim:** rot here is the biggest unknown, so check it on site.
+- **Labor rate:** adjust lines 13–15 to your actual crew cost.
 
 Want this as files? I can save `estimate.md` and `estimate.csv` (opens in Excel/Sheets). Tell me the folder.
 

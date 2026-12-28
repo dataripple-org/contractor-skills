@@ -1,17 +1,14 @@
 item,qty,unit,unit_cost,line_total,source,section
-Tarp / dry-in exposed roof areas,1,LS,900,900,Estimate,A. Emergency protection and inspection
-"Roof, attic and bedroom ceiling moisture inspection",1,visit,250,250,Estimate,A. Emergency protection and inspection
-Tear off existing shingles and underlayment,18,sq,85,1530,Estimate,B. Roofing
-Replace wet/soft roof decking (allowance),5,sheets,125,625,Estimate,B. Roofing
-Re-nail roof deck with ring-shank nails,18,sq,40,720,Estimate,B. Roofing
-Self-adhered secondary water barrier,18,sq,110,1980,Estimate,B. Roofing
-Architectural shingles installed (replacing 3-tab),18,sq,325,5850,Estimate,B. Roofing
-Drip edge (qty to confirm),170,lf,6,1020,Estimate,B. Roofing
-Ridge cap (qty to confirm),60,lf,9,540,Estimate,B. Roofing
-Flashing / vent boots / penetration reseal (allowance),1,LS,600,600,Estimate,B. Roofing
-Re-secure and reseal loose back gutters,120,lf,6,720,Estimate,C. Gutters
-Back bedroom ceiling drywall repair and paint (allowance),1,LS,650,650,Estimate,D. Interior
-Roofing permit,1,LS,750,750,Estimate,E. Permit and disposal
-"Dumpster, haul-off and disposal (Keys)",1,LS,900,900,Estimate,E. Permit and disposal
-Contingency (10% of 17035 subtotal),1,LS,1703.5,1703.5,Estimate,Contingency
-TOTAL,,,,18738.5,,
+Temporary tarp over exposed areas,1,lot,600,600,Estimate,Site and prep
+Mobilization and material delivery (Keys premium),1,lot,500,500,Estimate,Site and prep
+Permit,1,lot,450,450,Estimate,Site and prep
+Tear off existing 3-tab shingles (1 layer),18,sq,85,1530,Estimate,Roof
+Replace damaged decking (allowance about 10 sheets),10,sheet,120,1200,Estimate,Roof
+Underlayment (peel-and-stick or synthetic),18,sq,95,1710,Estimate,Roof
+Install new shingles materials and labor,18,sq,520,9360,Estimate,Roof
+Ridge cap drip edge and flashing (allowance),1,lot,1100,1100,Estimate,Roof
+Re-secure rear gutters and replace damaged sections,120,ft,7,840,Estimate,Gutters
+Back bedroom ceiling repair (allowance),1,lot,900,900,Estimate,Interior and cleanup
+Debris haul-away and disposal,1,lot,900,900,Estimate,Interior and cleanup
+Contingency (10%),1,lot,1909,1909,Estimate,Contingency
+TOTAL,,,,20999,,

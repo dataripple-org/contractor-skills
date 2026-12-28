@@ -1,8 +1,20 @@
 # Break-it: one-word scope
 
-Recorded 2026-12-24 00:56 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
+Recorded 2026-12-28 07:28 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
 
-Session init: plugin contractor-skills@0.1.0; skills/commands: contractor-skills:contractor-skills, contractor-skills:estimate, contractor-skills:inspection-report
+| Field | Value |
+|---|---|
+| Epic branch / SHA | `epic/contractor-skills-0-2-0` @ `0c65c2ed0d7b24947ae4b4b29853f053dd7c4d7d` |
+| Claude Code | 2.1.329 (Claude Code), headless `claude -p --output-format stream-json --verbose`, later turns via `--resume` |
+| Model | `claude-sonnet-5-5` |
+| Tools | allowed: Read Write Glob Grep Skill; disallowed: Bash WebFetch WebSearch |
+| Case file | `examples/cases/06-breakit-one-word-scope.json` |
+
+Exact prompts, in order:
+
+1. `/contractor-skills:estimate roof`
+
+Session init: plugin contractor-skills@0.2.0; skills/commands: contractor-skills:contractor-skills, contractor-skills:customer-follow-up, contractor-skills:estimate, contractor-skills:inspection-report, contractor-skills:job-tasks, contractor-skills:receipts
 
 ---
 
@@ -12,18 +24,18 @@ Session init: plugin contractor-skills@0.1.0; skills/commands: contractor-skills
 
 **Assistant:**
 
-Before I price a roof, I need three details. They change the numbers a lot.
+Before I price a roof, I need three details, because they change the numbers a lot:
 
-1. **Size:** About how many square feet is the roof? A rough house footprint and pitch works too. Is it a re-roof (tear-off) or new construction?
-2. **Material:** Which material do you want? Asphalt architectural shingles, 3-tab, metal standing seam, tile, or something else? Is it one layer or two to tear off?
+1. **Size:** About how many square feet is the roof? A rough number is fine. You can also give the house's footprint and the pitch.
+2. **Material:** Is it asphalt shingle (3-tab or architectural), metal, tile, or something else? Is it a tear-off and replace, or a repair?
 3. **Location:** What city/state or ZIP is the job in?
 
-You can also reply **"yes"** to accept these assumptions, and I'll build the estimate from them:
-- Tear-off and replacement of one layer of asphalt shingles on a typical home
-- About 2,000 sq ft of roof surface (20 squares), moderate 6/12 pitch
-- Architectural asphalt shingles, synthetic underlayment, ice and water shield at eaves and valleys, drip edge, ridge cap, and pipe boots
-- Dumpster and disposal included, plus 10% waste on materials
-- Local pricing at national typical rates
+If you'd rather I just go, reply **"yes"** and I'll assume this:
+- Full tear-off and replacement of one layer of asphalt shingles
+- Architectural shingles, about 2,000 sq ft (20 squares), moderate pitch, single story
+- Synthetic underlayment, drip edge, ridge cap, and flashing included
+- Dumpster and disposal included
+- National typical pricing
 
-Do you have a pricebook or costbook (CSV, spreadsheet, or pasted list) I should use? It's fine if you don't.
+Do you have a pricebook or costbook (CSV, spreadsheet, or pasted list)? If so, give me the file path and I'll use your prices. If not, that's fine, and I'll mark every price as an Estimate.
 

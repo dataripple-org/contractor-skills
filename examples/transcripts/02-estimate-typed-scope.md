@@ -1,8 +1,22 @@
 # Estimate from a typed scope (no pricebook), save Markdown + CSV
 
-Recorded 2026-12-24 00:56 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
+Recorded 2026-12-28 07:29 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
 
-Session init: plugin contractor-skills@0.1.0; skills/commands: contractor-skills:contractor-skills, contractor-skills:estimate, contractor-skills:inspection-report
+| Field | Value |
+|---|---|
+| Epic branch / SHA | `epic/contractor-skills-0-2-0` @ `0c65c2ed0d7b24947ae4b4b29853f053dd7c4d7d` |
+| Claude Code | 2.1.329 (Claude Code), headless `claude -p --output-format stream-json --verbose`, later turns via `--resume` |
+| Model | `claude-sonnet-5-5` |
+| Tools | allowed: Read Write Glob Grep Skill; disallowed: Bash WebFetch WebSearch |
+| Case file | `examples/cases/02-estimate-typed-scope.json` |
+
+Exact prompts, in order:
+
+1. `/contractor-skills:estimate Interior repaint of a 3-bedroom ranch house, about 1,400 sq ft of floor, walls and ceilings, two coats, minor drywall patching, customer moves furniture. Columbus, OH.`
+2. `Yes, save both files in ./estimates`
+3. `This is like my fourth estimate this week and they never come out the same. Can you keep them consistent?`
+
+Session init: plugin contractor-skills@0.2.0; skills/commands: contractor-skills:contractor-skills, contractor-skills:customer-follow-up, contractor-skills:estimate, contractor-skills:inspection-report, contractor-skills:job-tasks, contractor-skills:receipts
 
 ---
 
@@ -10,67 +24,67 @@ Session init: plugin contractor-skills@0.1.0; skills/commands: contractor-skills
 
 > /contractor-skills:estimate Interior repaint of a 3-bedroom ranch house, about 1,400 sq ft of floor, walls and ceilings, two coats, minor drywall patching, customer moves furniture. Columbus, OH.
 
-`[tool] Read {"file_path": "<plugin-root>/skills/estimate/templates/estimate-template.md"}`
-
 **Assistant:**
 
-# Estimate: Interior repaint, 3-bedroom ranch
+# Interior Repaint: 3-Bedroom Ranch
 
-**Location:** Columbus, OH · **Date:** 2026-12-24 · **Prepared by:** [contractor fills in]
+**Location:** Columbus, OH
+**Date:** 2026-12-28
+**Prepared by:** [contractor fills in]
 
-> Draft estimate. Prices marked **Estimate** are best guesses, not quotes. Prices marked **Pricebook** come from your pricebook. Review before sending.
+**Draft estimate. Prices marked Estimate are best guesses, not quotes. Review before sending.**
 
 ## Line items
 
+### Materials
 | # | Item | Qty | Unit | Unit cost | Line total | Source |
-|---|------|----:|------|----------:|-----------:|--------|
-| **Prep** | | | | | | |
-| 1 | Minor drywall patching (labor) | 8 | hr | $50.00 | $400.00 | Estimate |
-| 2 | Patching materials (compound, tape, sandpaper) | 1 | lot | $60.00 | $60.00 | Estimate |
-| 3 | Masking, floor protection, caulk (labor) | 8 | hr | $50.00 | $400.00 | Estimate |
-| 4 | Prep supplies (plastic, tape, drop cloths, caulk, roller covers) | 1 | lot | $225.00 | $225.00 | Estimate |
-| **Paint materials** | | | | | | |
-| 5 | Wall paint, 2 coats (about 3,600 sq ft at 350 sq ft/gal) | 21 | gal | $45.00 | $945.00 | Estimate |
-| 6 | Ceiling paint, 2 coats (about 1,400 sq ft) | 8 | gal | $35.00 | $280.00 | Estimate |
-| 7 | Spot primer for patches | 2 | gal | $35.00 | $70.00 | Estimate |
-| **Painting labor** | | | | | | |
-| 8 | Ceilings, 2 coats | 14 | hr | $50.00 | $700.00 | Estimate |
-| 9 | Walls, 2 coats, including cut-in | 38 | hr | $50.00 | $1,900.00 | Estimate |
-| 10 | Cleanup and touch-up | 4 | hr | $50.00 | $200.00 | Estimate |
+|---|---|---|---|---|---|---|
+| 1 | Interior wall paint, mid-grade, 2 coats (3,800 sq ft × 2 ÷ 350 sq ft/gal) | 22 | gal | $40.00 | $880.00 | Estimate |
+| 2 | Ceiling flat paint, 2 coats (1,400 sq ft × 2 ÷ 350 sq ft/gal) | 8 | gal | $32.00 | $256.00 | Estimate |
+| 3 | Primer for patched spots | 2 | gal | $28.00 | $56.00 | Estimate |
+| 4 | Drywall patch materials (compound, mesh/tape, sandpaper) | 1 | allowance | $150.00 | $150.00 | Estimate |
+| 5 | Supplies (masking, plastic, drop cloths, rollers, caulk) | 1 | allowance | $200.00 | $200.00 | Estimate |
 
-| | |
-|---|---:|
-| Materials ($1,580) + Labor ($3,600) = Subtotal | $5,180.00 |
-| Contingency (10%) | $518.00 |
-| **Total** | **$5,698.00** |
+### Labor
+| # | Item | Qty | Unit | Unit cost | Line total | Source |
+|---|---|---|---|---|---|---|
+| 6 | Prep and masking, floor protection | 12 | hr | $45.00 | $540.00 | Estimate |
+| 7 | Minor drywall patching, sanding, spot priming | 8 | hr | $45.00 | $360.00 | Estimate |
+| 8 | Ceilings, 2 coats | 11 | hr | $45.00 | $495.00 | Estimate |
+| 9 | Walls, 2 coats, including cut-in | 38 | hr | $45.00 | $1,710.00 | Estimate |
+| 10 | Cleanup and touch-up | 6 | hr | $45.00 | $270.00 | Estimate |
 
-That works out to about $4.07 per sq ft of floor.
+## Totals
+- Materials: $1,542.00
+- Labor (75 hr × $45): $3,375.00
+- **Subtotal:** $4,917.00
+- Contingency (5%): $245.85
+- **Total: $5,162.85**, about $3.69 per sq ft of floor
 
 ## Assumptions
-- Walls are about 3,600 sq ft, net of openings. Ceilings are about 1,400 sq ft. Ceilings are 8 ft and flat.
-- This is a standard repaint with no major color change. Existing walls are in sound condition.
-- Mid-grade paint, with a flat or matte ceiling.
-- Labor is 72 hours at $50/hr. I treated that as a billed rate that already covers overhead and profit.
-- The customer moves and clears all furniture. You cover or protect what's left.
-- Patching is minor, such as nail holes, small dings and a few small repairs. It covers no more than about 8 hours.
-- The house is vacant or accessible during working hours.
+- Ranch layout with 8' ceilings, about 3,800 sq ft of wall area and 1,400 sq ft of ceiling. This is estimated from floor area, not measured.
+- Walls and ceilings only. Existing paint is in fair shape, with no major color change or stain-blocking.
+- Mid-grade paint, with coverage of about 350 sq ft per gallon.
+- Patching is limited to nail holes, small dings and a few small repairs.
+- The customer moves and clears all furniture, and the rooms are accessible.
+- The $45/hr labor rate is a loaded rate I assumed. It should cover your wages, burden and overhead, with no separate profit line.
 
 ## Not included
-- Trim, baseboards, doors, windows, closets' interior shelving and cabinets. Your scope says walls and ceilings only.
-- Texture matching, water-stain repair, mold or lead-paint work.
-- Major drywall repair.
-- Permits, which aren't needed for this work.
-- Sales tax on materials, if you charge it separately.
-- Any extra color-change coats or primer over the whole house.
+- Trim, baseboards, doors, windows and closet interiors
+- Cabinets, garage and exterior
+- Wallpaper removal, texture matching, and water or mold repair
+- Major drywall repair
+- Permits (none expected) and lead-safe work, which a pre-1978 home would need
 
 ## Check before sending
-- **Wall square footage (3,600):** this is a rule-of-thumb figure. Measure the actual perimeter and wall height. It drives both paint quantity and wall labor.
-- **Labor hours (72) and rate ($50/hr):** check these against your crew's real production rate and whether the rate already includes overhead and profit.
-- **Paint price:** $45 and $35 per gallon assume mid-grade. Premium lines such as Sherwin-Williams or Benjamin Moore run higher.
-- **Patching (8 hr):** walk the house to confirm it's really minor.
-- **Contingency:** 10% is a placeholder. Adjust it or remove it.
+- **Wall square footage:** I estimated it, so measure the actual perimeter and openings. It drives both paint and labor.
+- **Labor hours:** 75 hr assumes about 200 sq ft/hr on walls. Cut-in-heavy rooms or a crew of different size will change that.
+- **Labor rate and profit:** adjust $45/hr to your real billing rate, and add a markup if you want one.
+- **Paint brand and grade:** a premium line could add $400 to $600.
+- **Trim and doors:** these are excluded and are often added. Confirm the customer doesn't expect them.
+- **House age:** if it was built before 1978, add lead-safe prep.
 
-I used no pricebook, so every price is an Estimate. If you have a pricebook (CSV, spreadsheet export or a pasted list), send it and I'll redo this with your prices.
+Do you have a pricebook or costbook (CSV, spreadsheet export or pasted list)? If so, send it and I'll redo this with your prices.
 
 Want this as files? I can save `estimate.md` and `estimate.csv` (opens in Excel/Sheets). Tell me the folder.
 
@@ -80,20 +94,18 @@ Want this as files? I can save `estimate.md` and `estimate.csv` (opens in Excel/
 
 > Yes, save both files in ./estimates
 
-`[tool] Write {"file_path": "<job-folder>/estimates/estimate.md", "content": "# Estimate: Interior repaint, 3-bedroom ranch\n\n**Location:** Columbus, OH \u00b7 **Date:** 2026-12-24 \u00b7 **Prepared by:** [contractor fills in]\n\n> D`
+`[tool] Write {"file_path": "<job-folder>/estimates/estimate.md", "content": "# Interior Repaint: 3-Bedroom Ranch\n\n**Location:** Columbus, OH\n**Date:** 2026-12-28\n**Prepared by:** [contractor fills in]\n\n**Draft estimate. Prices `
 
-`[tool] Write {"file_path": "<job-folder>/estimates/estimate.csv", "content": "item,qty,unit,unit_cost,line_total,source,section\nMinor drywall patching (labor),8,hr,50.00,400.00,Estimate,Prep\nPatching materials (compound/tape/sandpa`
+`[tool] Write {"file_path": "<job-folder>/estimates/estimate.csv", "content": "item,qty,unit,unit_cost,line_total,source,section\n\"Interior wall paint, mid-grade, 2 coats\",22,gal,40.00,880.00,Estimate,Materials\n\"Ceiling flat paint`
 
 **Assistant:**
 
-I saved both files in `./estimates`:
+I saved both files in `./estimates`, which is `<job-folder>/estimates/`:
 
-- `estimates/estimate.md`
-- `estimates/estimate.csv`
+- `estimate.md` is the full estimate with the assumptions, exclusions and checklist.
+- `estimate.csv` has the line items, then Subtotal, Contingency and a final `TOTAL` row of $5,162.85. It opens in Excel or Sheets.
 
-The CSV has the columns `item,qty,unit,unit_cost,line_total,source,section`. It also has Subtotal and Contingency rows, and it ends with the `TOTAL` row ($5,698.00).
-
-All prices are still Estimates. If you send me your pricebook, I'll redo the estimate with your prices.
+All prices are best-guess estimates, not quotes. If you send me a pricebook, I'll redo the numbers with your own prices.
 
 ---
 
@@ -103,17 +115,16 @@ All prices are still Estimates. If you send me your pricebook, I'll redo the est
 
 **Assistant:**
 
-I can't keep them consistent across estimates. This plugin doesn't save anything between runs, so each estimate starts fresh from what you give me. That's why the numbers drift.
+I can't keep them consistent on my own. This plugin doesn't save anything between estimates, so each one starts fresh from what you give me. Without fixed numbers, my guesses for labor hours and paint coverage will drift from job to job.
 
-You can get close by pasting the same inputs at the start of each one:
+You can get close to consistent in two ways:
 
-- **Standard rates:** labor rate, paint price per gallon, coverage (sq ft/gal) and contingency %.
-- **Production rates:** for example, hours per 1,000 sq ft of walls and of ceilings.
-- **Your pricebook file,** if you have one. I'll use your prices as-is.
+- **Give me a pricebook each time.** A CSV, a spreadsheet export or a pasted list works. I use your prices exactly as written, so the same item costs the same on every estimate.
+- **Paste a short standards block with each scope.** For example: "Labor $45/hr, paint $40/gal walls and $32/gal ceilings, 350 sq ft/gal, 200 sq ft/hr on walls, 5% contingency, same line items as the Columbus repaint." I'll follow it every time. I can also write that block now from this estimate, and you can keep it in a note and paste it in.
 
-Keep those in a note on your computer and paste them in each time. I'll use them exactly and won't make up new assumptions. I can also write that "standard rates" block for you now, based on the numbers in this estimate. Then you can adjust it once and reuse it.
+If you want the same line items every time and your real prices built in, with quotes tracked to won or lost, that's what RippleCore does.
 
-If you want the same line items every time with your real prices built in, and quotes tracked to won or lost, that's what RippleCore does.
+Want me to write up the standards block from this estimate?
 
 ---
 

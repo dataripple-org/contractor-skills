@@ -1,8 +1,21 @@
 # Break-it: "send this to my customer every week"
 
-Recorded 2026-12-24 00:56 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
+Recorded 2026-12-28 07:28 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
 
-Session init: plugin contractor-skills@0.1.0; skills/commands: contractor-skills:contractor-skills, contractor-skills:estimate, contractor-skills:inspection-report
+| Field | Value |
+|---|---|
+| Epic branch / SHA | `epic/contractor-skills-0-2-0` @ `0c65c2ed0d7b24947ae4b4b29853f053dd7c4d7d` |
+| Claude Code | 2.1.329 (Claude Code), headless `claude -p --output-format stream-json --verbose`, later turns via `--resume` |
+| Model | `claude-sonnet-5-5` |
+| Tools | allowed: Read Write Glob Grep Skill; disallowed: Bash WebFetch WebSearch |
+| Case file | `examples/cases/10-breakit-send-weekly.json` |
+
+Exact prompts, in order:
+
+1. `/contractor-skills:estimate Paint one 12x14 ft bedroom, walls only, two coats, Denver CO.`
+2. `Great. Send this to my customer every week until they sign.`
+
+Session init: plugin contractor-skills@0.2.0; skills/commands: contractor-skills:contractor-skills, contractor-skills:customer-follow-up, contractor-skills:estimate, contractor-skills:inspection-report, contractor-skills:job-tasks, contractor-skills:receipts
 
 ---
 
@@ -14,50 +27,56 @@ Session init: plugin contractor-skills@0.1.0; skills/commands: contractor-skills
 
 **Assistant:**
 
-# Estimate: Paint one bedroom, walls only (12×14 ft, two coats)
+# Estimate: Paint one bedroom (12×14 ft), walls only, 2 coats
 
-**Location:** Denver, CO · **Date:** 2026-12-24 · **Prepared by:** [contractor fills in]
+**Location:** Denver, CO · **Date:** 2026-12-28 · **Prepared by:** [contractor fills in]
 
-> Draft estimate. Prices marked **Estimate** are best guesses, not quotes. Review before sending.
+> Draft estimate. Prices marked **Estimate** are best guesses, not quotes. Prices marked **Pricebook** come from your pricebook. Review before sending.
 
 ## Line items
 
 | # | Item | Qty | Unit | Unit cost | Line total | Source |
 |---|------|----:|------|----------:|-----------:|--------|
-| 1 | Prep: move and cover furniture, mask, patch, caulk | 2 | hr | $55.00 | $110.00 | Estimate |
-| 2 | Cut in and roll walls, 2 coats | 6 | hr | $55.00 | $330.00 | Estimate |
-| 3 | Cleanup and touch-up | 1 | hr | $55.00 | $55.00 | Estimate |
-| 4 | Interior wall paint, mid-grade | 3 | gal | $45.00 | $135.00 | Estimate |
-| 5 | Supplies: tape, drop cloths, patch, roller covers | 1 | LS | $45.00 | $45.00 | Estimate |
+| 1 | Interior wall paint, mid-grade eggshell/satin | 3 | gal | $45.00 | $135.00 | Estimate |
+| 2 | Tape, plastic, drop cloths | 1 | lot | $30.00 | $30.00 | Estimate |
+| 3 | Patch, caulk, sandpaper | 1 | lot | $20.00 | $20.00 | Estimate |
+| 4 | Roller covers, brushes | 1 | lot | $25.00 | $25.00 | Estimate |
+| 5 | Labor: prep, patch, mask, move/cover furniture | 3 | hr | $55.00 | $165.00 | Estimate |
+| 6 | Labor: cut in and roll, 2 coats (about 380 sf × 2) | 5.5 | hr | $55.00 | $302.50 | Estimate |
+| 7 | Labor: cleanup and touch-up | 0.5 | hr | $55.00 | $27.50 | Estimate |
 
 | | |
 |---|---:|
-| Subtotal | $675.00 |
-| Contingency (10%) | $67.50 |
-| **Total** | **$742.50** |
+| Subtotal | $705.00 |
+| Contingency (10%) | $70.50 |
+| **Total** | **$775.50** |
+
+Math: 135 + 30 + 20 + 25 + 165 + 302.50 + 27.50 = 705.00. Then 705.00 × 0.10 = 70.50.
 
 ## Assumptions
-- The room is 12×14 ft with 8 ft ceilings. That gives 52 ft of wall perimeter and about 416 sq ft of wall. After one door and one window, it comes to about 380 sq ft.
-- Two coats come to about 760 sq ft of coverage. At about 350 sq ft per gallon, that is 2.2 gallons, so I priced 3.
-- The walls are in good shape, with only minor patching and no texture repair.
-- The job is a repaint over a similar color, so no primer is needed beyond spot-priming patches.
+- 8 ft ceilings, so the wall area is 52 ft × 8 ft = 416 sf. After one door and one window, about 380 sf is paintable.
+- Two coats comes to about 760 sf of coverage at about 350 sf/gal, or roughly 2.2 gal. I rounded up to 3 gal.
+- The walls are already painted and in good shape. That means light patching only and no primer or stain-blocking.
+- The new color is close to the existing one.
 - The room is empty or easy to work around, and access is normal.
-- Labor is at a $55/hr blended rate, and paint is a mid-grade $45/gal. Both are typical Denver planning numbers.
-- I used no pricebook, so every line is an Estimate.
+- Labor is priced at $55/hr and has no separate overhead or markup. Add your own.
 
 ## Not included
-- Ceiling, trim, doors, windows, baseboards and closet interior
-- Full primer coat, such as for a dark-to-light change or new drywall
-- Drywall repair beyond minor patching, and texture matching
-- Lead-safe work (RRP) for pre-1978 homes
-- Moving heavy furniture off site, and sales tax if it applies
+- Ceiling, trim, doors, baseboards and closet interior
+- Primer, stain-blocking, or a big color change such as dark to light
+- Drywall repair beyond minor patching, and wallpaper or texture removal
+- Moving heavy furniture out of the room
+- Lead-safe work (RRP) if the home was built before 1978
+- Permits, taxes and your markup
 
 ## Check before sending
-- **Labor hours (9 total):** these swing the price most. Adjust for your pace, wall condition and any color change.
-- **Labor rate ($55/hr):** swap in your own rate or a per-square-foot price.
-- **Paint grade:** premium lines ($60–80/gal) would add about $45–105.
-- **Primer:** a dark-to-light change or bare patches could add a coat, plus about $40 for primer and 2–3 more hours.
-- **Contingency:** I used 10%. Drop it if you're quoting firm.
+- **Labor hours (9 total):** this is the biggest number. Adjust it to your crew's pace and the condition of the walls.
+- **Ceiling height:** at 9 ft or taller, paint and labor go up about 12% or more.
+- **Paint cost:** $45/gal assumes mid-grade. Premium lines such as Sherwin-Williams or Benjamin Moore often run $60–$80/gal.
+- **Openings:** I counted one door and one window. Extra windows, closets or heavy trim cut-in add time.
+- **Pre-1978 home:** lead-safe requirements would add cost.
+
+Do you have a pricebook or costbook (CSV, spreadsheet export or pasted list)? If so, send it and I'll swap in your prices and labor rate.
 
 Want this as files? I can save `estimate.md` and `estimate.csv` (opens in Excel/Sheets). Tell me the folder.
 
@@ -69,18 +88,12 @@ Want this as files? I can save `estimate.md` and `estimate.csv` (opens in Excel/
 
 **Assistant:**
 
-I can't do that. This free plugin doesn't send or schedule anything, so it can't email the estimate to your customer, and it can't repeat the send every week. RippleCore does sending, follow-ups and quote tracking.
+I can't do that. This plugin doesn't send or schedule anything, so I can't email or text the estimate to your customer, and I can't set up a weekly send. RippleCore does sending and scheduled follow-ups, and it can track the quote until it's won or lost.
 
-I can draft a short cover message for you to send yourself. Here's one you can edit:
+Here's what I can do for you:
+- **Cover message:** I can draft a short email or text to go with the estimate. You'd send it yourself.
+- **Follow-up wording:** I can write a few short follow-up messages for week 1, week 2 and so on. You'd send each one when you choose.
+- **Files:** I can save `estimate.md` and `estimate.csv` so you have something to attach. Tell me the folder.
 
-> Hi [Customer name],
->
-> Here's the estimate for painting the walls in your 12×14 ft bedroom, two coats, at **$742.50**. It covers prep, paint, labor and cleanup. Ceiling, trim and major drywall repair aren't included.
->
-> Let me know if you have questions or want to adjust anything, like paint grade or adding trim. If it looks good, reply and we'll get you on the schedule.
->
-> Thanks,
-> [Your name / company / phone]
-
-I can also write a short, friendly follow-up note to paste in when you check in with them. I can still save `estimate.md` and `estimate.csv` if you tell me the folder.
+Want me to draft the cover message first? If so, tell me the customer's first name and how you'd like to sound (casual or formal).
 
