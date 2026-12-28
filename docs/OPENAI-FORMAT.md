@@ -1,26 +1,37 @@
 # OpenAI (Codex / ChatGPT) package format: what we followed
 
-Checked on 2026-12-23 against the official docs:
+Checked against official OpenAI plugin docs:
 
 - Package your plugin: https://developers.openai.com/plugins/build/plugins (also https://developers.openai.com/codex/plugins/build)
-- Upload and submit your plugin (manifest field table): https://developers.openai.com/plugins/deploy/submission
+- Upload and submit your plugin: https://developers.openai.com/plugins/deploy/submission
+- Submission errors (field limits, 13 categories, ZIP rules): https://developers.openai.com/plugins/deploy/submission-errors
 - Submit your Claude Code plugin to OpenAI: https://developers.openai.com/plugins/guides/submit-claude-plugin
 
 ## What the docs say, and what this repo does
 
 | Docs say | This repo |
 |---|---|
-| A portable plugin has `plugin.json` at its root with `$schema: https://agent-plugins.org/schemas/1.0.0/plugin.schema.json`; portable packages discover skills from root `skills/`. New packages should use this format. | Root `plugin.json` (name, version, description, author, homepage, repository, license, keywords). |
-| OpenAI-specific settings go in `extensions.com.openai` of root `plugin.json`, **or** in `.codex-plugin/plugin.json` as a compatibility fallback, used only when that object is absent (the two aren't merged). `@plugin-creator` still scaffolds `.codex-plugin/plugin.json`. | Root `plugin.json` has **no** `extensions` object, so `.codex-plugin/plugin.json` is the OpenAI settings source. That keeps one place for OpenAI settings and satisfies the Codex compatibility layout. |
-| Codex format requires `name` (≤64, kebab-case), `version`, `description`, `author.name`, `interface`; `skills` is a relative path such as `"./skills/"`; omit `$schema` in a standalone Codex manifest; omit `mcpServers` for a skills-only plugin. | `.codex-plugin/plugin.json` has all of these, `"skills": "./skills/"`, no `$schema`, no `mcpServers`, no `apps`, no `hooks`. |
-| `interface` requires `displayName` (≤30), `shortDescription` (≤30), `longDescription` (≤4000), `developerName` (≤80), `category`, `capabilities` (Codex: required, ≤20 × ≤120), `composerIcon` and `logo` (Codex: required). `websiteURL` / `supportURL` / `privacyPolicyURL` / `termsOfServiceURL` are HTTPS and needed for review. `defaultPrompt` ≤3 × ≤128. | All present. The four URLs are `.invalid` placeholders (see LISTING-PLACEHOLDERS.md). `scripts/validate.mjs` checks every length limit. |
-| `onboardingSkill` (in `extensions.com.openai` of the selected manifest) points at a packaged `SKILL.md`. | `.codex-plugin/plugin.json` → `extensions.com.openai.onboardingSkill: "./skills/contractor-skills/SKILL.md"` (the entry menu). |
-| Paths are relative to the plugin root and start with `./`; only `plugin.json` lives inside `.codex-plugin/`. | Yes. |
-| Codex discovers `hooks/hooks.json` by default; plugins with lifecycle hooks aren't eligible for the public directory. | No `hooks/` folder exists; the validator fails if one appears. |
-| Repo marketplace at `$REPO_ROOT/.agents/plugins/marketplace.json`; each entry needs `source.path` (`./`-prefixed, relative to marketplace root), `policy.installation`, `policy.authentication`, `category`. The ChatGPT desktop app also reads a legacy `$REPO_ROOT/.claude-plugin/marketplace.json`. | `.agents/plugins/marketplace.json` with `source: {source: local, path: "./"}`, `AVAILABLE`, `ON_INSTALL`, `Productivity`. |
-| Claude `commands/` aren't supported: convert each command to a skill. Replace Claude-specific wording with provider-neutral language. | The `/contractor-skills` entry is a **skill** (`skills/contractor-skills`), not a Claude command, so the same file serves both. Skill text never names a provider. |
+| Ship the installable plugin in its own folder (`plugin/`) so the OpenAI ZIP contains one plugin root (`.codex-plugin/plugin.json` at ZIP root, `skills/`, `assets/`, `README.md`, `LICENSE`, `CHANGELOG.md`, `TRADEMARK.md`). | `plugin/` is the package root. The old repo-root `plugin.json` was removed in 0.2.0. `node scripts/pack-openai-zip.mjs` exports `HEAD:plugin` into `dist/contractor-skills-<version>-openai.zip`. |
+| Codex format requires `name` (≤64, kebab-case), `version`, `description` (≤1,024 for final submission), `author.name` (≤120), `interface`; `skills` is `"./skills/"`; omit `$schema`; omit `mcpServers`, `apps`, and `hooks` for a skills-only plugin. | `plugin/.codex-plugin/plugin.json` satisfies all of these with `"skills": "./skills/"`, no `$schema`, and no hooks/apps/MCP declarations. |
+| `interface` limits: `displayName` (≤30, one line), `shortDescription` (≤30, one line), `longDescription` (≤4,000), `developerName` (≤80, one line), `category` (one of the 13 allowed values), `capabilities` (≤20 items, ≤120 chars each, one line), `defaultPrompt` (≤3 unique items, ≤128 chars each, one line, no `@mention`), `keywords` (≤25). | All enforced by `scripts/validate.mjs` and `scripts/pack-openai-zip.mjs`. |
+| Supported `interface.category` values (13): `Productivity`, `Creativity`, `Developer Tools`, `Business & Operations`, `Data & Analytics`, `Communication`, `Education & Research`, `Security`, `Finance`, `Healthcare`, `Travel`, `Entertainment`, `Other`. | Set to `Productivity`. Both `scripts/validate.mjs` and `scripts/pack-openai-zip.mjs` reject any value outside this exact 13-item list. |
+| Square icons ≥48 px and ≤4,096 px, PNG/JPEG/WebP/SVG, ≤5 MiB; `brandColor` contrasting against white. | `plugin/assets/icon.png` (512×512 PNG) and `plugin/assets/logo.png` (1024×1024 PNG) with `brandColor: "#0B111D"`. Validator reads PNG IHDR dimensions. |
+| Listing URLs (`websiteURL`, `supportURL`, `privacyPolicyURL`, `termsOfServiceURL`) must be HTTPS, ≤1,024 chars, with no upgrade/purchase pitch. | Point to `https://dataripple.com/contractor-skills`, `https://dataripple.com/contractor-skills#support`, `https://dataripple.com/privacy-policy`, and `https://dataripple.com/terms`. |
+| `onboardingSkill` in `extensions.com.openai` points at a packaged `SKILL.md`. | `"./skills/contractor-skills/SKILL.md"`. |
+| ZIP limits: non-empty, ≤100 MB compressed, ≤512 MiB uncompressed, ≤5,000 entries, ≤100 MiB per member, ≤20 path segments, no `..`/backslashes/symlinks/collisions, one plugin root, ≥1 `skills/<name>/SKILL.md`, `plugin-name:skill-name` ≤64. | Checked before writing by `scripts/pack-openai-zip.mjs`. |
+| Codex discovers `hooks/hooks.json` by default; plugins with lifecycle hooks aren't eligible for the public directory. | No `hooks/` folder or `hooks.json` exists anywhere; `scripts/validate.mjs` and `scripts/audit-plugin-files.mjs` fail if one appears. |
+| Repo marketplace at `$REPO_ROOT/.agents/plugins/marketplace.json`; each entry needs `source.path` (`./`-prefixed, pointing at `./plugin`), `version`, `policy.installation`, `policy.authentication`, `category`. | `.agents/plugins/marketplace.json` points `source.path` at `./plugin`, version `0.2.0`, `AVAILABLE`, `ON_INSTALL`, `Productivity`. |
+| Provider-neutral skill text and no `commands/`. | Every entry point (including `contractor-skills`) is a skill under `plugin/skills/`; skill text never names a provider. |
 
-## Not verified
+## Build the OpenAI ZIP
 
-- No upload to the OpenAI plugin portal (that's a submission; owner's call). The portal's own scans may flag things the docs don't list.
-- Not installed in the ChatGPT desktop app (needs a signed-in desktop machine). The Codex CLI marketplace command was checked locally; see `examples/README.md`.
+```bash
+node scripts/pack-openai-zip.mjs
+```
+
+This exports a clean copy of `HEAD:plugin` from Git (never including untracked files or `dist/`), verifies all OpenAI archive and manifest rules, and writes `dist/contractor-skills-0.2.0-openai.zip` (`dist/` is gitignored).
+
+## Not verified here
+
+- No upload to `https://platform.openai.com/plugins` (owner submission only).
+- ChatGPT web/mobile runtime testing requires an interactive signed-in ChatGPT session.
