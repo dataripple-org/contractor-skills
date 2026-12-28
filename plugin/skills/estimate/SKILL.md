@@ -13,9 +13,9 @@ Follow the shared rules in the `contractor-skills` skill (prompt-and-response on
 
 - If the scope came with the request (typed, pasted, a file path, or handed over from `inspection-report`), use it. Read files the contractor points to; don't go looking for other files.
 - If there is no scope at all, ask one question: "What's the job? Type or paste the scope, or tell me the file it's in."
-- Ask **at most 3** short questions, and only ones that change the numbers a lot: size/quantity (square feet, linear feet, count), key material or quality level, and location (city/state or ZIP, for rough local pricing). If the contractor wants you to just go, make sensible assumptions and list them.
+- Ask **at most 3** short questions in total (including the pricebook question below), and only ones that change the numbers a lot: size/quantity (square feet, linear feet, count), key material or quality level, and location (city/state or ZIP, for rough local pricing). If the contractor wants you to just go, make sensible assumptions and list them.
 - If the scope is one or two words (like "roof" or "kitchen"), don't guess a whole job. Ask the 1–3 questions above, or offer a short list of common assumptions they can accept with "yes".
-- Ask whether they have a pricebook or costbook (CSV, spreadsheet export, or a pasted list) only if they haven't mentioned one. One question, and it's fine if they don't.
+- Within that 3-question budget, ask whether they have a pricebook or costbook (CSV, spreadsheet export, or a pasted list) only if they haven't mentioned one — it's fine if they don't.
 
 ## 2. Price it
 
