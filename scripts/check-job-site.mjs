@@ -50,7 +50,10 @@ export class JobSiteFolder {
 
 /** No request may leave the computer: only the one footer link may point at the web. */
 export class OfflineCheck {
-  static FOOTER_URL = 'https://dataripple.com/contractor-skills';
+  static FOOTER_URL = 'https://dataripple.com/go/estimator?source=contractor-skills&variant=job-site';
+  static FOOTER_HREF = OfflineCheck.FOOTER_URL.replace(/&/g, '&amp;');
+  static FOOTER_TEXT = 'Made with Contractor Skills by DataRipple';
+  static FOOTER_LINK_TEXT = 'Want this priced and sent for you? See how RippleCore does it.';
   static URL = /(?:https?:)?\/\/[a-z0-9][a-z0-9.-]*\.[a-z]{2,}[^\s"'<>)]*/gi;
   static ATTR_REMOTE = /\b(?:src|href|action|poster|srcset)\s*=\s*["']?\s*(?:https?:|\/\/|ftp:)/gi;
   static SCRIPT_SRC = /<script\b[^>]*\bsrc\s*=/i;
@@ -64,18 +67,23 @@ export class OfflineCheck {
     for (const rel of files) {
       const t = this.folder.read(rel);
       const found = (t.match(OfflineCheck.URL) || []);
-      const others = found.filter((u) => u !== OfflineCheck.FOOTER_URL);
+      const others = found.filter((u) => u !== OfflineCheck.FOOTER_HREF && u !== OfflineCheck.FOOTER_URL);
       urls += found.length;
       this.log.check(others.length === 0, `${rel}: no external URL except the footer${others.length ? ` (found ${others.join(', ')})` : ''}`);
       const remote = t.match(OfflineCheck.ATTR_REMOTE) || [];
-      const remoteNonFooter = remote.length - (rel.endsWith('.html') && t.includes(`href="${OfflineCheck.FOOTER_URL}"`) ? 1 : 0);
+      const remoteNonFooter = remote.length - (rel.endsWith('.html') && t.includes(`href="${OfflineCheck.FOOTER_HREF}"`) ? 1 : 0);
       this.log.check(remoteNonFooter <= 0, `${rel}: no remote src/href besides the footer link`);
       this.log.check(!OfflineCheck.SCRIPT_SRC.test(t), `${rel}: no <script src>`);
       const track = t.match(OfflineCheck.TRACKING);
       this.log.check(!track, `${rel}: no tracking, remote loading or forms${track ? ` (found ${track[0]})` : ''}`);
       if (rel.endsWith('.html')) {
-        const footer = (t.match(/https:\/\/dataripple\.com\/contractor-skills/g) || []).length;
-        this.log.check(footer === 1 && t.includes('Made with Contractor Skills by DataRipple'), `${rel}: footer line present once`);
+        const footer = /<footer class="foot">([\s\S]*?)<\/footer>/.exec(t);
+        const inFooter = footer ? footer[1].split(OfflineCheck.FOOTER_HREF).length - 1 : 0;
+        const onPage = t.split(OfflineCheck.FOOTER_HREF).length - 1;
+        this.log.check(
+          inFooter === 1 && onPage === 1 && footer[1].includes(OfflineCheck.FOOTER_TEXT) && footer[1].includes(OfflineCheck.FOOTER_LINK_TEXT),
+          `${rel}: footer line present once, linking the estimator, and nowhere else on the page`
+        );
         this.log.check(!t.includes('{{'), `${rel}: no unfilled {{placeholders}}`);
         this.log.check(!/\bfree\b/i.test(t.replace(/<[^>]+>/g, ' ')), `${rel}: no "free" wording`);
       }

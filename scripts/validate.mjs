@@ -450,8 +450,11 @@ export class JobSiteTemplateChecks {
   static STYLE = `${JobSiteTemplateChecks.DIR}/job-site-style.md`;
   static FOOTER_FILE = `${JobSiteTemplateChecks.DIR}/job-site-pages.md`;
   static ILLUSTRATION = `${JobSiteTemplateChecks.DIR}/job-site-illustration.md`;
-  static FOOTER_URL = 'https://dataripple.com/contractor-skills';
+  // The one allowed external link: the RippleCore estimator funnel, tagged so visits from job sites can be told apart.
+  static FOOTER_URL = 'https://dataripple.com/go/estimator?source=contractor-skills&variant=job-site';
+  static FOOTER_HREF = JobSiteTemplateChecks.FOOTER_URL.replace(/&/g, '&amp;');
   static FOOTER_TEXT = 'Made with Contractor Skills by DataRipple';
+  static FOOTER_LINK_TEXT = 'Want this priced and sent for you? See how RippleCore does it.';
   static INTERNAL_LABEL = 'Internal estimate - not a customer quote';
   static ILLUSTRATION_LABEL = 'Illustration, not to scale';
   static GUIDE_USERS = [`${Layout.SKILLS}/estimate/SKILL.md`, `${Layout.SKILLS}/inspection-report/SKILL.md`];
@@ -464,7 +467,7 @@ export class JobSiteTemplateChecks {
   /** The footer URL is allowed exactly once, in exactly one template file; strip that one copy before scanning. */
   static withoutAllowedFooterUrl(rel, text) {
     if (rel !== JobSiteTemplateChecks.FOOTER_FILE) return text;
-    return text.replace(JobSiteTemplateChecks.FOOTER_URL, '');
+    return text.replace(JobSiteTemplateChecks.FOOTER_HREF, '');
   }
 
   constructor(repo, report) { this.repo = repo; this.report = report; }
@@ -487,18 +490,20 @@ export class JobSiteTemplateChecks {
   footer(texts) {
     const r = this.report;
     const pages = texts.get(JobSiteTemplateChecks.FOOTER_FILE);
-    const url = JobSiteTemplateChecks.FOOTER_URL;
-    r.check(pages.split(url).length - 1 === 1, `${JobSiteTemplateChecks.FOOTER_FILE} must hold the footer URL exactly once`);
+    const url = JobSiteTemplateChecks.FOOTER_HREF;
+    r.check(pages.split('dataripple.com/').length - 1 === 1 && pages.split(url).length - 1 === 1, `${JobSiteTemplateChecks.FOOTER_FILE} must hold the footer URL exactly once, and no other dataripple.com link`);
     const footer = /<footer class="foot">([\s\S]*?)<\/footer>/.exec(pages);
+    const links = footer ? footer[1].match(/<a\b/g) || [] : [];
     r.check(
-      Boolean(footer) && footer[1].includes(`href="${url}"`) && footer[1].includes(JobSiteTemplateChecks.FOOTER_TEXT) &&
-        !/\$\d|\b(?:price|pricing|RippleCore|upgrade|trial)\b/i.test(footer[1]),
-      `${JobSiteTemplateChecks.FOOTER_FILE} page shell needs the one plain footer line ("${JobSiteTemplateChecks.FOOTER_TEXT}" linking ${url}), with no price, upsell or RippleCore pitch`
+      Boolean(footer) && links.length === 1 && footer[1].includes(`href="${url}"`) && footer[1].includes(JobSiteTemplateChecks.FOOTER_TEXT) &&
+        footer[1].includes(JobSiteTemplateChecks.FOOTER_LINK_TEXT) &&
+        !/\$\d|\b(?:price|pricing|free|upgrade|trial|discount|sign[- ]?up)\b/i.test(footer[1].replace(/<[^>]+>/g, ' ')),
+      `${JobSiteTemplateChecks.FOOTER_FILE} page shell needs the one plain footer line ("${JobSiteTemplateChecks.FOOTER_TEXT}. ${JobSiteTemplateChecks.FOOTER_LINK_TEXT}" linking ${JobSiteTemplateChecks.FOOTER_URL}), with no price, no-cost or trial wording`
     );
     for (const rel of this.repo.files(Layout.PLUGIN)) {
       if (rel === JobSiteTemplateChecks.FOOTER_FILE || this.isImage(rel)) continue;
       if (rel.startsWith(`${Layout.SKILLS}/`)) {
-        this.report.check(!this.repo.read(rel).includes(url), `${rel} must not repeat the job site footer URL (only ${JobSiteTemplateChecks.FOOTER_FILE} may hold it)`);
+        this.report.check(!this.repo.read(rel).includes('dataripple.com/go/estimator'), `${rel} must not repeat the job site footer URL (only ${JobSiteTemplateChecks.FOOTER_FILE} may hold it)`);
       }
     }
   }

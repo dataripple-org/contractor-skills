@@ -34,7 +34,7 @@ Writing rules for every page:
 </nav>
 <main class="main">
 {{page body}}
-<footer class="foot"><a href="https://dataripple.com/contractor-skills" rel="noopener">Made with Contractor Skills by DataRipple</a></footer>
+<footer class="foot">Made with Contractor Skills by DataRipple. <a href="https://dataripple.com/go/estimator?source=contractor-skills&amp;variant=job-site" rel="noopener">Want this priced and sent for you? See how RippleCore does it.</a></footer>
 </main>
 </div>
 </body>

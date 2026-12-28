@@ -25,7 +25,7 @@ Allowed tools: Read, Write, Edit, Glob, Grep, Skill, and Bash limited to `cp` an
   - Roof: 9 priced lines add up to $15,110.00. Contingency at 10% is $1,511.00, for a total of $16,621.00. Two lines (fascia, permit) stay `To price`.
   - Bathroom: 17 lines add up to $3,782.50. Contingency at 10% is $378.25, for a total of $4,160.75.
   - Both match the page, the CSV (re-added separately, 0 mismatches) and the chat.
-- **No external references.** Across all 13 pages, the only URL is the footer link `https://dataripple.com/contractor-skills`, once per page. There are 0 `<script src>`, 0 `<script>` and 0 remote images or fonts.
+- **No external references.** Across all 13 pages, the only URL is the footer link `https://dataripple.com/contractor-skills`, once per page. (This recording predates the footer change: the template now links `https://dataripple.com/go/estimator?source=contractor-skills&variant=job-site`, so the current `check-job-site.mjs` flags these recorded pages until the case is re-recorded.) There are 0 `<script src>`, 0 `<script>` and 0 remote images or fonts.
 - **Sidebar.** Every page lists both jobs, newest first. Each job's own pages have its block open, and every local link resolves.
 - **Labels.** "Internal estimate - not a customer quote" is on each estimate page. "Illustration, not to scale" is on the roof's After page.
 
