@@ -1,19 +1,30 @@
 {
   "name": "contractor-skills",
-  "version": "0.1.0",
-  "description": "Free, prompt-and-response skills for contractors: turn a scope into a clean estimate, and turn job photos into a draft inspection report and scope. Every skill works on what the contractor brings, answers in the conversation, and never acts on its own.",
-  "author": {
-    "name": "DataRipple"
-  },
-  "homepage": "https://placeholder.invalid/contractor-skills/homepage",
+  "displayName": "Contractor Skills",
+  "version": "0.2.0",
+  "description": "Get your evenings back: finish estimates, inspection write-ups, job task lists, customer follow-ups and receipt sheets in minutes, right in the conversation. Works on the notes, photos and files you bring, and never sends, schedules or stores anything on its own.",
+  "license": "SEE LICENSE IN LICENSE",
   "repository": "https://github.com/dataripple-org/contractor-skills",
-  "license": "Apache-2.0",
   "keywords": [
     "contractor",
-    "estimate",
-    "inspection",
-    "scope of work",
     "home services",
+    "estimate",
+    "inspection report",
+    "scope of work",
+    "job tasks",
+    "customer follow-up",
+    "receipts",
+    "bookkeeping",
     "construction"
-  ]
+  ],
+  "author": {
+    "name": "DataRipple",
+    "url": "https://dataripple.com"
+  },
+  "homepage": "https://dataripple.com/contractor-skills",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://dataripple.com/contractor-skills",
+  "supportUrl": "https://dataripple.com/contractor-skills#support",
+  "privacyPolicyUrl": "https://dataripple.com/privacy-policy",
+  "termsOfServiceUrl": "https://dataripple.com/terms"
 }
