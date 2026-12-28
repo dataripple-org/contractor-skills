@@ -1,0 +1,44 @@
+# Job site proof: two real jobs, one local job site (0.3.0)
+
+These files come from **real headless Claude Code runs**. Nothing here was written by hand. The runs used Claude Code 2.1.329, `claude -p --output-format stream-json --verbose` with `--resume` between turns, and model `claude-sonnet-5-5`. The plugin was loaded with `--plugin-dir` from a local clone at `e976065`, and each run used a brand-new temporary `CLAUDE_CONFIG_DIR`. Recorded on 2026-12-28 UTC.
+
+| File | What it is |
+|------|------------|
+| [two-jobs.json](two-jobs.json) | The case: input files and the contractor's exact prompts |
+| [two-jobs.md](two-jobs.md) | Readable transcript, with every tool call summarized |
+| [two-jobs.jsonl](two-jobs.jsonl) | Raw event stream. Photo bytes and local paths are replaced |
+| [site/dataripple-jobs/](site/dataripple-jobs/index.html) | The job site exactly as the assistant wrote it |
+| [check-results.txt](check-results.txt) | Output of `node scripts/check-job-site.mjs examples/job-site/site/dataripple-jobs` |
+
+## What happened
+
+Both jobs ran in **one working folder** but in **two separate conversations**, so the second job had to find and keep the first one.
+
+1. **Job 1, roof.** "Write up today's visit": two photos plus `visit-notes.txt` went to `inspection-report`. "Turn the scope into an estimate" went to `estimate`. "Save it as a job file in ./dataripple-jobs" made `dataripple-jobs/` with the root index, `style.css`, and `2026-12-28-1418-palm-key-rd-roof/`. That folder holds all six pages, `estimate.csv`, and copies of the photos and notes in `media/`.
+2. **Job 2, bathroom.** `/contractor-skills:estimate` read `scope-bathroom.txt`. "Save it as a job file too" added `2026-12-28-hall-bathroom-sacramento/` at the top of the sidebar on every page, old and new. It left job 1's content alone.
+
+Allowed tools: Read, Write, Edit, Glob, Grep, Skill, and Bash limited to `cp` and `mkdir`. WebFetch and WebSearch were disabled.
+
+## Checks (all pass, 189 PASS / 0 FAIL)
+
+- **Estimates re-added independently.** The checker reads every line's qty and unit cost and re-adds each total.
+  - Roof: 9 priced lines add up to $15,110.00. Contingency at 10% is $1,511.00, for a total of $16,621.00. Two lines (fascia, permit) stay `To price`.
+  - Bathroom: 17 lines add up to $3,782.50. Contingency at 10% is $378.25, for a total of $4,160.75.
+  - Both match the page, the CSV (re-added separately, 0 mismatches) and the chat.
+- **No external references.** Across all 13 pages, the only URL is the footer link `https://dataripple.com/contractor-skills`, once per page. (This recording predates the footer change: the template now links `https://dataripple.com/go/estimator?source=contractor-skills&variant=job-site`, so the current `check-job-site.mjs` flags these recorded pages until the case is re-recorded.) There are 0 `<script src>`, 0 `<script>` and 0 remote images or fonts.
+- **Sidebar.** Every page lists both jobs, newest first. Each job's own pages have its block open, and every local link resolves.
+- **Labels.** "Internal estimate - not a customer quote" is on each estimate page. "Illustration, not to scale" is on the roof's After page.
+
+## What the first attempt taught us
+
+The first recording of job 1 found a real problem. The model tried to generate the pages with a Python script and left scratch files outside the jobs folder. Bash only allowed `cp` and `mkdir`, so the build stopped and nothing was saved. `templates/job-site.md` now says: write each file directly, one file per call, with no scripts and no scratch files. The recording above was made after that fix.
+
+## Reproduce
+
+```bash
+export CLAUDE_CONFIG_DIR=$(mktemp -d)   # clean, temporary profile
+# authenticate this one command from your own environment; nothing is stored
+python3 scripts/record-job-site.py examples/job-site/two-jobs.json examples/job-site --state /tmp/job-site-state.json
+# repeat the same command until it prints "wrote transcript and site copy" (one turn per call)
+node scripts/check-job-site.mjs examples/job-site/site/dataripple-jobs
+```

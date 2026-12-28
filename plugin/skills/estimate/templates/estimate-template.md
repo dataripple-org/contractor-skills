@@ -2,7 +2,7 @@
 
 **Location:** {{city, state or ZIP}} · **Date:** {{date}} · **Prepared by:** [contractor fills in]
 
-> Draft estimate. Prices marked **Estimate** are best guesses, not quotes. Prices marked **Pricebook** come from your pricebook. Review before sending.
+> Draft estimate. Prices marked **Estimate** are best guesses, not quotes. Prices marked **Pricebook** come from your pricebook. Lines marked **To price** have no honest guess yet and are not in the total. Review before sending.
 
 ## Line items
 

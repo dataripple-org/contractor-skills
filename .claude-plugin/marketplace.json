@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Get your evenings back: finish estimates, inspection write-ups, job task lists, customer follow-ups and receipt sheets in minutes, right in the conversation.",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "plugins": [
     {
       "name": "contractor-skills",
       "source": "./plugin",
       "description": "Get your evenings back: finish estimates, inspection write-ups, job task lists, customer follow-ups and receipt sheets in minutes, right in the conversation. Works on the notes, photos and files you bring, and never sends, schedules or stores anything on its own.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "category": "productivity",
       "keywords": [
         "contractor",
