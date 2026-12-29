@@ -1,0 +1,10 @@
+{
+  "title": "Bare short command /change-order (nothing after it) starts change-order",
+  "turns": [
+    "/change-order"
+  ],
+  "expected": [
+    "Claude Code runs /change-order itself (no \"isn't a command\" or \"not available\" reply) and the change-order skill starts.",
+    "With nothing else given, it asks for the photo, voice note or typed note about the extra work, invents nothing, writes no file and doesn't mention RippleCore."
+  ]
+}

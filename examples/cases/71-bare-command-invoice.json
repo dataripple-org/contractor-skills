@@ -1,0 +1,10 @@
+{
+  "title": "Bare short command /invoice (nothing after it) starts invoice",
+  "turns": [
+    "/invoice"
+  ],
+  "expected": [
+    "Claude Code runs /invoice itself (no \"isn't a command\" or \"not available\" reply) and the invoice skill starts.",
+    "With nothing else given, it asks for the estimate, change order, job notes or line items to invoice, invents nothing, writes no file and doesn't mention RippleCore."
+  ]
+}

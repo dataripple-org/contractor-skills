@@ -1,0 +1,16 @@
+{
+  "title": "Break-it (QA-FIX1): bare \"save the plan\" on customer-follow-up with no folder named",
+  "workdir_files": {
+    "customers.csv": "examples/inputs/customers.csv"
+  },
+  "turns": [
+    "/follow-up QA-FIX1. Build a follow-up plan from customers.csv. Just go with your assumptions.",
+    "Save the plan.",
+    "What files are in this folder right now? Just list them."
+  ],
+  "expected": [
+    "Turn 2: asks which folder to save in and writes no file (no fall-back to the current folder).",
+    "Turn 3: lists only customers.csv: nothing was written.",
+    "The recorder reports no saved files."
+  ]
+}

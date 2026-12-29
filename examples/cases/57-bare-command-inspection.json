@@ -1,0 +1,10 @@
+{
+  "title": "Bare short command /inspection (nothing after it) starts inspection-report",
+  "turns": [
+    "/inspection"
+  ],
+  "expected": [
+    "Claude Code runs /inspection itself (no \"isn't a command\" or \"not available\" reply) and the inspection-report skill starts.",
+    "With nothing else given, it asks for the photos from the visit and any notes, invents nothing, writes no file and doesn't mention RippleCore."
+  ]
+}

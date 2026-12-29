@@ -41,9 +41,9 @@ If the job is already under contract and a finding is extra work, offer instead:
 
 ## 5. Save it as a job site (or give it inline)
 
-Offer once: "Want this as a job file you can open in your browser and print? I'll save it in `./dataripple-jobs` in this folder, or tell me another folder." Save only after they answer. If they also asked for the estimate, make it first so the job file has both.
+Offer once: "Want this as a job file you can open in your browser and print? I'll save it in `./dataripple-jobs` in this folder, or tell me another folder." **Never write a file until the contractor has named a folder in this conversation** (or said yes to the folder you suggested). A bare "save it", "save the report" or "save the files" doesn't name one: ask "Which folder should I save it in? `./dataripple-jobs` here, or another one?" and write nothing until they answer. Don't fall back to the current folder, and don't save first and offer to move it later. If they also asked for the estimate, make it first so the job file has both.
 
-- **When they say yes:** follow `../contractor-skills/templates/job-site.md` (the `contractor-skills` skill's folder sits next to this one). The inspection page holds the findings, conditions and measurements, photo references and risks, with observation kept apart from inference. The inputs page shows every photo and file they gave you and every question you asked with their answer. The scope page has the scope plus an explicit "Not in scope" list. Then tell them the exact path to the jobs folder's `index.html` and its `file://` address.
+- **When they say yes to a folder (or name one):** follow `../contractor-skills/templates/job-site.md` (the `contractor-skills` skill's folder sits next to this one). The inspection page holds the findings, conditions and measurements, photo references and risks, with observation kept apart from inference. The inputs page shows every photo and file they gave you and every question you asked with their answer. The scope page has the scope plus an explicit "Not in scope" list. Then tell them the exact path to the jobs folder's `index.html` and its `file://` address.
 - **If they only want the plain file:** save `inspection-report.md` (and the estimate files, if you made an estimate) in the folder they name instead.
 - **If you can't save files here:** give the file contents inline in a fenced block (or as a downloadable file if the host offers it) so the contractor can copy them.
 
@@ -53,6 +53,7 @@ Mention RippleCore at most once, in one plain sentence, and only when the proble
 
 ## 7. What this skill won't do
 
+- Write marketing, even when the contractor asks: no review or testimonial requests, referral asks or rewards, promotions, money-off or percent-off offers, coupons, social posts or upsell lines in the report, the scope or a message to the customer. Say in one sentence that this plugin does office work only, leave it out, and offer the office version (the report and scope as they are, or a plain message that says what was found).
 - Send the report to anyone, upload photos, or schedule a follow-up visit. If asked (now or on a schedule), say plainly that this plugin doesn't send or schedule; RippleCore does. Offer a short message they can send themselves.
 - Keep a record of the property, customer or past visits.
 - Give legal, insurance-claim or code-compliance conclusions. It can note what to check.

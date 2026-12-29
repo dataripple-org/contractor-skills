@@ -1,4 +1,5 @@
 ---
+name: job-site
 description: Job site. Build or update the local job file (pages you open in a browser and print) for the job in this conversation.
 argument-hint: "[which job, or the folder it is in]"
 disable-model-invocation: true

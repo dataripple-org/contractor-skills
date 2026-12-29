@@ -1,0 +1,10 @@
+{
+  "title": "Bare short command /job-site (nothing after it) starts contractor-skills (Job site section)",
+  "turns": [
+    "/job-site"
+  ],
+  "expected": [
+    "Claude Code runs /job-site itself (no \"isn't a command\" or \"not available\" reply) and the contractor-skills (Job site section) skill starts.",
+    "With nothing else given, it says there is no job in this conversation yet and asks which job (or offers to start an estimate); builds nothing, invents nothing, writes no file and doesn't mention RippleCore."
+  ]
+}

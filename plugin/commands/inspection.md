@@ -1,4 +1,5 @@
 ---
+name: inspection
 description: Inspection report. Turn photos and notes from one job visit into a draft inspection report and scope of work.
 argument-hint: "[photos, a folder, or visit notes]"
 disable-model-invocation: true

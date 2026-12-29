@@ -1,4 +1,5 @@
 ---
+name: follow-up
 description: Customer follow-up. Turn a customer list into a follow-up plan with a short draft message per customer, to send yourself.
 argument-hint: "[a customer CSV, or pasted rows]"
 disable-model-invocation: true

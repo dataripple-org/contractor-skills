@@ -27,7 +27,7 @@ Type a short command to start a skill straight away (Claude Code). In apps witho
 |---|---|---|
 | `/contractor-skills` | The menu | The skill itself |
 | `/estimate` | `estimate` | The skill itself |
-| `/inspection` | `inspection-report` | Thin command in `plugin/commands/inspection.md` |
+| `/inspect` | `inspection-report` | Thin command in `plugin/commands/inspect.md` (`/inspection` works too: `plugin/commands/inspection.md`) |
 | `/job-tasks` | `job-tasks` | The skill itself (`/tasks` is taken by a built-in Claude Code command) |
 | `/follow-up` | `customer-follow-up` | Thin command in `plugin/commands/follow-up.md` |
 | `/receipts` | `receipts` | The skill itself |
@@ -35,7 +35,7 @@ Type a short command to start a skill straight away (Claude Code). In apps witho
 | `/change-order` | `change-order` | The skill itself |
 | `/job-site` | The job site (in `contractor-skills`) | Thin command in `plugin/commands/job-site.md` |
 
-Skills answer to their own name, so a thin command exists only where the short name differs from the skill. The full names (for example `/contractor-skills:inspection-report`) keep working. The OpenAI package leaves `plugin/commands/` out, as OpenAI asks; every skill is still there.
+Skills answer to their own name, so a thin command exists only where the short name differs from the skill. Each command file sets `name:` to its own file name; that is what makes Claude Code answer to the bare command, so `/follow-up` typed with nothing after it starts the skill and asks for the customer list. The full names (for example `/contractor-skills:inspection-report`) keep working. The OpenAI package leaves `plugin/commands/` out, as OpenAI asks; every skill is still there.
 
 ## Install
 
@@ -87,7 +87,7 @@ Contractor Skills runs strictly inside your AI app with no account, no login, an
 
 | Path | What it is |
 |---|---|
-| `plugin/` | The installable plugin: eight skills (seven working skills plus the menu), three thin slash commands, Claude & Codex manifests, 512/1024 listing icons, `README.md`, `CHANGELOG.md`, `LICENSE`, and `TRADEMARK.md`. Holds only Markdown, text, JSON, YAML, and PNG/image files. |
+| `plugin/` | The installable plugin: eight skills (seven working skills plus the menu), four thin slash commands, Claude & Codex manifests, 512/1024 listing icons, `README.md`, `CHANGELOG.md`, `LICENSE`, and `TRADEMARK.md`. Holds only Markdown, text, JSON, YAML, and PNG/image files. |
 | `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json` | Marketplace catalogs for Claude Code and Codex pointing at `./plugin`. |
 | `brand/` | Editable vector source (`brand/icon.svg`) for the DataRipple mark (outside `plugin/`). |
 | `docs/` | Product rules ([`docs/RULES.md`](docs/RULES.md)), adding a skill ([`docs/ADDING-A-SKILL.md`](docs/ADDING-A-SKILL.md)), listing status ([`docs/LISTING-PLACEHOLDERS.md`](docs/LISTING-PLACEHOLDERS.md)), and OpenAI format notes ([`docs/OPENAI-FORMAT.md`](docs/OPENAI-FORMAT.md)). |
