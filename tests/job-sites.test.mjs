@@ -54,8 +54,9 @@ class ChangeOrderFixture {
   addRow(status, total) {
     const p = join(this.root, this.job, 'change-orders.html');
     const html = readFileSync(p, 'utf8');
-    const row = `<table><tbody><tr data-co="CO-99" data-status="${status}" data-co-total="${total}"><td>CO-99</td></tr></tbody></table>`;
-    writeFileSync(p, html.replace('</main>', `${row}\n</main>`));
+    const row = `<table><tbody><tr data-co="CO-99" data-status="${status}" data-co-total="${total}" data-co-tax-rate="none"><td>CO-99</td></tr></tbody></table>`;
+    const doc = '<section data-co-document="CO-99"><p>No tax applies to this change order</p></section>';
+    writeFileSync(p, html.replace('</main>', `${row}\n${doc}\n</main>`));
   }
   dispose() { rmSync(this.dir, { recursive: true, force: true }); }
 }

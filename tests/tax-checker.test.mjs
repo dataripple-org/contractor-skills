@@ -40,6 +40,14 @@ class TaxedSite {
     writeFileSync(p, html.split(text).join(''));
     return this;
   }
+  /** Replaces a literal string in a page; throws when absent. */
+  swap(page, from, to) {
+    const p = join(this.root, this.job, page);
+    const html = readFileSync(p, 'utf8');
+    if (!html.includes(from)) throw new Error(`fixture drift: ${page} lacks ${from}`);
+    writeFileSync(p, html.split(from).join(to));
+    return this;
+  }
   check() {
     const r = spawnSync(process.execPath, [repo.abs('scripts/check-job-site.mjs'), this.root], { cwd: repo.root, encoding: 'utf8' });
     return { code: r.status, out: `${r.stdout}${r.stderr}` };
@@ -117,6 +125,89 @@ test('stale invoices page after a CO (Summary still shows the pre-CO contract to
     assert.equal(r.code, 1, r.out);
     assert.match(s.failures(r.out), /invoices\.html: Contract total including stated tax \(data-contract-total-incl-tax\) matches the overview 3215\.02 \(page says 2906\.51\)/);
   });
+});
+
+// Story: a homeowner never sees a job-site overview that silently omits the contract, revised contract or balance due.
+// Asked: 2026-12-28 · Source: Epic Q acceptance Q14 (taxed overview numbers equal document numbers to the cent).
+// Catches: a missing overview total on a job whose estimate states a tax-inclusive total passing the checker.
+for (const [attr, value, msg] of [
+  ['data-original-contract', '2906.51', /Original contract has a data-original-contract amount/],
+  ['data-revised-contract', '3215.02', /Revised contract is required/],
+  ['data-balance-due', '2250.51', /Balance due is required/],
+]) {
+  test(`overview missing ${attr} fails`, () => {
+    withSite((s) => {
+      s.drop('index.html', ` ${attr}="${value}"`);
+      const r = s.check();
+      assert.equal(r.code, 1, r.out);
+      assert.match(s.failures(r.out), msg);
+    });
+  });
+}
+
+// Story: every change order tells the homeowner whether tax applies, on taxed and untaxed jobs.
+// Asked: 2026-12-28 · Source: Epic Q acceptance Q14 (change orders show whether tax applies).
+// Catches: a CO with a missing/contradictory tax rate, or a document without the matching tax sentence, passing.
+test('CO with a tax amount but no tax rate fails as incomplete', () => {
+  withSite((s) => {
+    s.drop('change-orders.html', ' data-co-tax-rate="8.25"');
+    const r = s.check();
+    assert.equal(r.code, 1, r.out);
+    assert.match(s.failures(r.out), /CO-1 has a tax amount but no valid tax-rate metadata/);
+  });
+});
+
+test('CO rate none with nonzero tax fails', () => {
+  withSite((s) => {
+    s.set('change-orders.html', 'data-co-tax-rate', '8.25', 'none');
+    const r = s.check();
+    assert.equal(r.code, 1, r.out);
+    assert.match(s.failures(r.out), /CO-1 reports zero tax when its tax rate is none \(page says 23\.51\)/);
+  });
+});
+
+test('CO document missing its tax sentence fails', () => {
+  withSite((s) => {
+    s.swap('change-orders.html', 'Tax applies at 8.25% to all three lines', 'Taxes included');
+    const r = s.check();
+    assert.equal(r.code, 1, r.out);
+    assert.match(s.failures(r.out), /CO-1 document states tax applies at 8\.25%/);
+  });
+});
+
+test('correct untaxed CO (rate none, tax 0.00, "No tax applies") raises no change-order tax failure', () => {
+  withSite((s) => {
+    s.set('change-orders.html', 'data-co-tax-rate', '8.25', 'none')
+      .set('change-orders.html', 'data-co-tax', '23.51', '0.00')
+      .set('change-orders.html', 'data-co-total', '308.51', '285.00')
+      .swap('change-orders.html', 'Tax applies at 8.25% to all three lines (net $285.00)', 'No tax applies to this change order');
+    const f = s.failures(s.check().out);
+    assert.doesNotMatch(f, /CO-1 (states|has a tax|reports zero|document|rounds|total effect)/);
+  });
+});
+
+// Story: a homeowner's line amounts are right to the cent (2.5 x 18.99 = 47.48).
+// Asked: 2026-12-28 · Source: Epic Q fix round 1 brief (half-cent rounding).
+// Catches: float rounding making a correct estimate line fail, or a one-cent-off line pass.
+for (const [total, shouldFail] of [['47.48', false], ['47.47', true]]) {
+  test(`estimate line 2.5 x 18.99 = ${total} ${shouldFail ? 'fails' : 'passes the line check'}`, () => {
+    withSite((s) => {
+      s.swap('estimate.html', 'data-qty="1" data-unit-cost="2000.00" data-line-total="2000.00"', `data-qty="2.5" data-unit-cost="18.99" data-line-total="${total}"`);
+      const f = s.failures(s.check().out);
+      if (shouldFail) assert.match(f, /line 1 2\.5 x 18\.99 = 47\.48 \(page says 47\.47\)/);
+      else assert.doesNotMatch(f, /line 1 /);
+    });
+  });
+}
+
+test('Money.round handles float half-cent edges', () => {
+  // Story: tax and totals are right to the cent. Asked: 2026-12-28 · Source: Epic Q fix round 1 brief.
+  // Catches: binary-float rounding off by a cent.
+  assert.equal(Money.round(2.5 * 18.99), 47.48);
+  assert.equal(Money.round(1090.60 * 7.5 / 100), 81.80);
+  assert.equal(Money.round(1.004999999999), 1.00);
+  assert.equal(Money.round(-1.004999999999), -1.00);
+  assert.equal(Money.round(-0.125), -0.13);
 });
 
 test('money rounds half away from zero to cents: 1.005 -> 1.01, 3215.025 -> 3215.03, -37.125 -> -37.13', () => {
