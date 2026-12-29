@@ -124,15 +124,21 @@ test('no tax rate given is recorded as not-given, never as zero tax', () => {
   const zero = new NoRateFixture(source);
   try {
     good.addRow();
-    const r = runner.run(good.root);
-    assert.ok(r.ok, `a not-given tax row falsely failed:\n${JobSiteRunner.failures(r.out)}`);
-    assert.match(r.out, /no rate given, so no tax amount/);
+    const unmarked = runner.run(good.root);
+    assert.ok(!unmarked.ok, 'a not-given estimate turns on strict tax checks, so an overview without the no-rate caveat must fail');
+    assert.match(unmarked.out, /no rate given, so the overview says estimate tax is not included yet/);
     zero.addRow(NoRateFixture.ROW.replace('data-tax-rate="not-given"', 'data-tax-rate="not-given" data-tax="0.00"'));
     const bad = runner.run(zero.root);
     assert.ok(!bad.ok, 'a not-given rate recorded with a zero tax amount must fail');
     good.markStrictOverview();
     const strict = runner.run(good.root);
     assert.ok(strict.ok, `a not-given estimate on a strict-tax overview falsely failed:\n${JobSiteRunner.failures(strict.out)}`);
+    assert.match(strict.out, /no rate given, so no tax amount/);
+    const invoicesPath = join(good.root, NoRateFixture.JOB, 'invoices.html');
+    const invoicesHtml = readFileSync(invoicesPath, 'utf8');
+    writeFileSync(invoicesPath, invoicesHtml.replace('</main>', '<span data-contract-total-incl-tax="1.00"></span></main>'));
+    assert.ok(!runner.run(good.root).ok, 'a not-given estimate with a stale tax-inclusive invoice contract total must fail');
+    writeFileSync(invoicesPath, invoicesHtml);
     const inclusive = new NoRateFixture(source);
     try {
       inclusive.addRow();

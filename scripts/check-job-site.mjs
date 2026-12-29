@@ -326,9 +326,9 @@ export class ContractMoneyCheck {
       || coRates || billed.some((t) => Number.isFinite(t) && t > 0);
   }
 
-  /** Strict tax mode: on whenever the overview is marked or any source document has tax data. Computed once per job. */
+  /** Strict tax mode: on whenever the overview is marked, any source document has tax data, or the estimate's rate was not given. Computed once per job. */
   taxPolicy() {
-    if (this.strict === undefined) this.strict = this.hasTaxMarker() || this.hasTaxData();
+    if (this.strict === undefined) this.strict = this.hasTaxMarker() || this.hasTaxData() || this.rateNotGiven();
     return this.strict;
   }
 
@@ -336,6 +336,8 @@ export class ContractMoneyCheck {
   labeledAmounts(label) {
     const out = [];
     for (const [page, attr] of ContractMoneyCheck.LABELED[label] || []) {
+      // No rate given: an invoice "including stated tax" total is never a valid source for the contract.
+      if (attr === 'data-contract-total-incl-tax' && this.rateNotGiven()) continue;
       for (const m of this.page(page).matchAll(new RegExp(`\\b${attr}="([^"]*)"`, 'g'))) out.push(DataAttrs.num(m[1]));
     }
     // No rate given: the estimate records no tax-inclusive total, so its pre-tax total is the labeled original contract.
@@ -511,6 +513,11 @@ export class ContractMoneyCheck {
     if (rateNotGiven) {
       this.log.check(estimateData.one('data-tax') === null && estimateInclusive === null && estimateData.one('data-taxable-subtotal') === null, `${this.job}/estimate.html: no rate given, so no tax amount or tax-inclusive total is recorded`);
       this.log.check(/Tax: not included \(add your rate\)/.test(this.page('estimate.html')), `${this.job}/estimate.html: no-rate tax row says "Tax: not included (add your rate)"`);
+      const invoices = new DataAttrs(this.page('invoices.html'));
+      this.log.check(invoices.one('data-contract-total-incl-tax') === null, `${this.job}/invoices.html: no rate given, so the Summary has no data-contract-total-incl-tax`);
+      if (invoices.one('data-contract-total') !== null) {
+        this.log.check(/\bdata-contract-tax-status="estimate-rate-not-given"/.test(this.page('invoices.html')), `${this.job}/invoices.html: no-rate contract total is marked data-contract-tax-status="estimate-rate-not-given"`);
+      }
     }
     if (strictTax && estimateTotal !== null && !rateNotGiven) {
       this.log.check(estimateInclusive !== null, `${this.job}/estimate.html: tax-inclusive estimate contract total is recorded`);
