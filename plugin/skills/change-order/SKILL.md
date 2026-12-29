@@ -57,8 +57,8 @@ After the change order, outside the customer document, give the contractor:
 
 Offer once, after the change order, and save nothing until they answer:
 
-- If this job has a job site: "Want me to add this to the job file for {{job}}? Or I can save `change-order.md` in a folder you name."
-- If not: "Want this saved? Tell me the folder and I'll save `change-order.md` there."
+- If this job has a job site (you wrote one earlier in this conversation, or the contractor pointed you at a `dataripple-jobs` folder): "Want me to add this to the job file for {{job}}? Or I can save `change-order.md` in a folder you name."
+- Otherwise (the usual case, including when a job name or address is all you have): "Want this saved? Tell me the folder and I'll save `change-order.md` there."
 
 - **Job site:** a job has one when it was made earlier in this conversation, or the contractor points at a `dataripple-jobs` folder or a job folder in it. When they say yes, follow the section "Pages added by other skills" in `../contractor-skills/templates/job-site.md` (the `contractor-skills` skill's folder sits next to this one). In short:
   1. Write `change-orders.html` in that job's folder from `templates/job-site-page.md` (in this skill's folder), wrapped in the page shell from `../contractor-skills/templates/job-site-pages.md`. It lists every change order for the job, newest first: a summary table with one row per change order (number, short title, status Draft or Approved, total effect), then each one's full text. Keep the change orders already on the page; replace only one with the same number.
