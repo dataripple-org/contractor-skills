@@ -36,15 +36,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # The two-jobs site predates Epic Q and is being re-recorded: reported as a GAP, never fails CI.
-          gap="examples/job-site/site/dataripple-jobs"
           status=0
           for site in $(git ls-files 'examples/**/dataripple-jobs/index.html' | xargs -n1 dirname | sort -u); do
             echo "::group::$site"
             if node scripts/check-job-site.mjs "$site"; then
               echo "PASS $site"
-            elif [ "$site" = "$gap" ]; then
-              echo "::warning file=$site/index.html::GAP: pre-Epic Q job site fails check-job-site (being re-recorded)"
             else
               echo "::error file=$site/index.html::check-job-site failed on $site"
               status=1

@@ -156,8 +156,7 @@ test('the job-site shell names the product only in footer.foot and the style hid
 });
 
 for (const root of ExampleSites.roots(repo)) {
-  const gap = ExampleSites.GAP.includes(root);
-  test(`${root}: RippleCore appears only in the print-hidden page footer`, { skip: gap ? 'GAP: pre-Epic Q site, being re-recorded' : false }, () => {
+  test(`${root}: RippleCore appears only in the print-hidden page footer`, () => {
     const pages = repo.files().filter((f) => f.startsWith(root + '/') && f.endsWith('.html'));
     assert.ok(pages.length > 0);
     const hits = [];

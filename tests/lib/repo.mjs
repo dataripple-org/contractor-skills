@@ -47,9 +47,8 @@ export class Repo {
   static lineOf(text, index) { return text.slice(0, index).split('\n').length; }
 }
 
-/** Every example jobs folder recorded for Epic Q (the pre-Epic Q two-jobs site is a known GAP). */
+/** Every example jobs folder recorded in the repo; each one must pass check-job-site. */
 export class ExampleSites {
-  static GAP = ['examples/job-site/site/dataripple-jobs'];
   static roots(repo) {
     const set = new Set();
     for (const f of repo.files()) {

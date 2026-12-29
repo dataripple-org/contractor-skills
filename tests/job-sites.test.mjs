@@ -33,8 +33,7 @@ test('Epic Q example job sites exist (change-order input site and shortcut site)
 });
 
 for (const root of roots) {
-  const gap = ExampleSites.GAP.includes(root);
-  test(`check-job-site passes on ${root}`, { skip: gap ? 'GAP: pre-Epic Q two-jobs site, being re-recorded' : false }, () => {
+  test(`check-job-site passes on ${root}`, () => {
     const r = runner.run(root);
     assert.ok(r.ok, `check-job-site failed on ${root}:\n${JobSiteRunner.failures(r.out)}`);
     assert.match(r.out, /change-orders\.html exists/);
