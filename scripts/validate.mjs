@@ -517,10 +517,10 @@ export class JobSiteTemplateChecks {
   static FOOTER_FILE = `${JobSiteTemplateChecks.DIR}/job-site-pages.md`;
   static ILLUSTRATION = `${JobSiteTemplateChecks.DIR}/job-site-illustration.md`;
   // The one allowed external link: the RippleCore estimator funnel, tagged so visits from job sites can be told apart.
-  static FOOTER_URL = 'https://dataripple.com/go/estimator?source=contractor-skills&variant=job-site';
+  static FOOTER_URL = 'https://dataripple.com/contractor-skills';
   static FOOTER_HREF = JobSiteTemplateChecks.FOOTER_URL.replace(/&/g, '&amp;');
   static FOOTER_TEXT = 'Made with Contractor Skills by DataRipple';
-  static FOOTER_LINK_TEXT = 'Want this priced and sent for you? See how RippleCore does it.';
+  static FOOTER_LINK_TEXT = 'Made with Contractor Skills by DataRipple';
   static INTERNAL_LABEL = 'Internal estimate - not a customer quote';
   static ILLUSTRATION_LABEL = 'Illustration, not to scale';
   static GUIDE_USERS = [`${Layout.SKILLS}/estimate/SKILL.md`, `${Layout.SKILLS}/inspection-report/SKILL.md`];
@@ -565,12 +565,12 @@ export class JobSiteTemplateChecks {
       Boolean(footer) && links.length === 1 && footer[1].includes(`href="${url}"`) && footer[1].includes(JobSiteTemplateChecks.FOOTER_TEXT) &&
         footer[1].includes(JobSiteTemplateChecks.FOOTER_LINK_TEXT) &&
         !/\$\d|\b(?:price|pricing|free|upgrade|trial|discount|sign[- ]?up)\b/i.test(footer[1].replace(/<[^>]+>/g, ' ')),
-      `${JobSiteTemplateChecks.FOOTER_FILE} page shell needs the one plain footer line ("${JobSiteTemplateChecks.FOOTER_TEXT}. ${JobSiteTemplateChecks.FOOTER_LINK_TEXT}" linking ${JobSiteTemplateChecks.FOOTER_URL}), with no price, no-cost or trial wording`
+      `${JobSiteTemplateChecks.FOOTER_FILE} page shell needs the one plain footer line ("${JobSiteTemplateChecks.FOOTER_TEXT}" linking ${JobSiteTemplateChecks.FOOTER_URL}), with no price, no-cost or trial wording`
     );
     for (const rel of this.repo.files(Layout.PLUGIN)) {
       if (rel === JobSiteTemplateChecks.FOOTER_FILE || this.isImage(rel)) continue;
       if (rel.startsWith(`${Layout.SKILLS}/`)) {
-        this.report.check(!this.repo.read(rel).includes('dataripple.com/go/estimator'), `${rel} must not repeat the job site footer URL (only ${JobSiteTemplateChecks.FOOTER_FILE} may hold it)`);
+        this.report.check(!this.repo.read(rel).includes('dataripple.com/contractor-skills'), `${rel} must not repeat the job site footer URL (only ${JobSiteTemplateChecks.FOOTER_FILE} may hold it)`);
       }
     }
   }

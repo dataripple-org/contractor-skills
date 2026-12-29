@@ -2,7 +2,7 @@
 
 by DataRipple · installs as `contractor-skills@contractor-skills`
 
-**Get your evenings back: finish estimates, inspection write-ups, change orders, invoices and payment reminders, job task lists, customer follow-ups and receipt sheets in minutes, right in the conversation.**
+**Office paperwork for contractors: estimates, inspection write-ups, change orders, invoices and payment reminders, job task lists, customer follow-ups and receipt sheets, drafted in the conversation.**
 
 This repository holds the Contractor Skills plugin for **Claude Code** and **OpenAI Codex / ChatGPT**. The installable plugin lives in the [`plugin/`](plugin/) subfolder; its full directory README is [`plugin/README.md`](plugin/README.md). Every provider reads the same `plugin/skills/` folder.
 
