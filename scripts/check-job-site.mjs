@@ -276,20 +276,24 @@ export class ContractMoneyCheck {
     const rows = new DataAttrs(html).rows('data-invoice');
     if (rows.length === 0) {
       this.log.check(/class="empty"/.test(html), `${rel}: empty state when there are no invoices`);
-      return { count: 0, invoiced: 0, paid: 0 };
+      return { count: 0, invoiced: 0, taxBilled: 0, paid: 0 };
     }
     let invoiced = 0;
+    let taxBilled = 0;
     let paid = 0;
     rows.forEach((r) => {
       const amount = DataAttrs.num(r['data-amount']);
+      const billedTax = DataAttrs.num(r['data-tax-billed']);
       const got = DataAttrs.num(r['data-paid']);
       const balance = DataAttrs.num(r['data-balance']);
       this.log.check(['full', 'deposit', 'progress', 'final'].includes(r['data-type']), `${rel}: ${r['data-invoice']} type is full|deposit|progress|final (${r['data-type']})`);
+      this.log.check(Number.isFinite(billedTax), `${rel}: ${r['data-invoice']} tax billed is a plain number (${r['data-tax-billed']})`);
       this.log.check(ContractMoneyCheck.close(ContractMoneyCheck.money(amount - got), balance), `${rel}: ${r['data-invoice']} balance ${amount} - ${got} = ${ContractMoneyCheck.money(amount - got).toFixed(2)} (page says ${r['data-balance']})`);
       invoiced += Number.isFinite(amount) ? amount : 0;
+      taxBilled += Number.isFinite(billedTax) ? billedTax : 0;
       paid += Number.isFinite(got) ? got : 0;
     });
-    return { count: rows.length, invoiced: ContractMoneyCheck.money(invoiced), paid: ContractMoneyCheck.money(paid) };
+    return { count: rows.length, invoiced: ContractMoneyCheck.money(invoiced), taxBilled: ContractMoneyCheck.money(taxBilled), paid: ContractMoneyCheck.money(paid) };
   }
 
   /** One overview number: absent (Not given) only when allowed, otherwise equal to the re-added value. */
@@ -322,8 +326,10 @@ export class ContractMoneyCheck {
     this.expect(attrs, 'data-revised-contract', revised, 'Revised contract');
     this.expect(attrs, 'data-invoiced', inv.invoiced, 'Invoiced');
     this.expect(attrs, 'data-paid', inv.paid, 'Paid');
-    this.expect(attrs, 'data-balance-due', revised === null ? null : ContractMoneyCheck.money(revised - inv.paid), 'Balance due');
-    return { job: this.job, original, changeOrders: cos.count, approvedChangeOrders: cos.approved, revised, invoices: inv.count, invoiced: inv.invoiced, paid: inv.paid, balanceDue: revised === null ? null : ContractMoneyCheck.money(revised - inv.paid) };
+    this.log.check(/includes tax billed/i.test(block), `${this.job}/index.html: note says Balance due includes tax billed`);
+    const balanceDue = revised === null ? null : ContractMoneyCheck.money(revised + inv.taxBilled - inv.paid);
+    this.expect(attrs, 'data-balance-due', balanceDue, 'Balance due');
+    return { job: this.job, original, changeOrders: cos.count, approvedChangeOrders: cos.approved, revised, invoices: inv.count, invoiced: inv.invoiced, taxBilled: inv.taxBilled, paid: inv.paid, balanceDue };
   }
 }
 
