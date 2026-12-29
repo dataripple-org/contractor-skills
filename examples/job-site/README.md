@@ -1,6 +1,6 @@
 # Job site proof: real runs that build the local job site (0.3.0)
 
-These files come from **real headless Claude Code runs**. Nothing here was written by hand. The runs used Claude Code 2.1.329, `claude -p --output-format stream-json --verbose` with `--resume` between turns, and model `claude-sonnet-5-5`. The plugin was loaded with `--plugin-dir` from a local clone at `e976065`, and each run used a brand-new temporary `CLAUDE_CONFIG_DIR`. Recorded on 2026-12-28 UTC.
+These files come from **real headless Claude Code runs**. Nothing here was written by hand. The runs used Claude Code 2.1.329, `claude -p --output-format stream-json --verbose` with `--resume` between turns, and model `claude-sonnet-5-5`. The plugin was loaded with `--plugin-dir` from a local clone at `63212c4` (the Epic Q branch, with the change-order and invoice skills and the current footer), and each run used a brand-new temporary `CLAUDE_CONFIG_DIR`. Recorded on 2026-12-29 UTC.
 
 | File | What it is |
 |------|------------|
@@ -14,24 +14,25 @@ These files come from **real headless Claude Code runs**. Nothing here was writt
 
 Both jobs ran in **one working folder** but in **two separate conversations**, so the second job had to find and keep the first one.
 
-1. **Job 1, roof.** "Write up today's visit": two photos plus `visit-notes.txt` went to `inspection-report`. "Turn the scope into an estimate" went to `estimate`. "Save it as a job file in ./dataripple-jobs" made `dataripple-jobs/` with the root index, `style.css`, and `2026-12-28-1418-palm-key-rd-roof/`. That folder holds all six pages, `estimate.csv`, and copies of the photos and notes in `media/`.
-2. **Job 2, bathroom.** `/contractor-skills:estimate` read `scope-bathroom.txt`. "Save it as a job file too" added `2026-12-28-hall-bathroom-sacramento/` at the top of the sidebar on every page, old and new. It left job 1's content alone.
+1. **Job 1, roof.** "Write up today's visit": two photos plus `visit-notes.txt` went to `inspection-report`. "Turn the scope into an estimate" went to `estimate`. "Save it as a job file in ./dataripple-jobs" made `dataripple-jobs/` with the root index, `style.css`, and `2026-12-29-1418-palm-key-rd-roof/`. That folder holds all eight pages (including the empty Change orders and Invoices pages), `estimate.csv`, and copies of the photos and notes in `media/`.
+2. **Job 2, bathroom.** `/contractor-skills:estimate` read `scope-bathroom.txt`. "Save it as a job file too" added `2026-12-29-hall-bathroom-sacramento/` with its own eight pages, and put it at the top of the sidebar on every page, old and new. It left job 1's content alone.
 
-Allowed tools: Read, Write, Edit, Glob, Grep, Skill, and Bash limited to `cp` and `mkdir`. WebFetch and WebSearch were disabled.
+Allowed tools: Read, Write, Edit, Glob, Grep, Skill, and Bash limited to `cp` and `mkdir`. WebFetch and WebSearch were disabled. The assistant tried a few other shell commands (`sed -i` edits and compound `cd ... && ...` lines). The allowlist denied every one, so nothing was written outside the jobs folder, and each page was written directly with Write or Edit.
 
-## Checks (all pass, 189 PASS / 0 FAIL)
+## Checks (all pass, 259 PASS / 0 FAIL)
 
 - **Estimates re-added independently.** The checker reads every line's qty and unit cost and re-adds each total.
-  - Roof: 9 priced lines add up to $15,110.00. Contingency at 10% is $1,511.00, for a total of $16,621.00. Two lines (fascia, permit) stay `To price`.
-  - Bathroom: 17 lines add up to $3,782.50. Contingency at 10% is $378.25, for a total of $4,160.75.
-  - Both match the page, the CSV (re-added separately, 0 mismatches) and the chat.
-- **No external references.** Across all 13 pages, the only URL is the footer link `https://dataripple.com/contractor-skills`, once per page. (This recording predates the footer change: the template now links `https://dataripple.com/go/estimator?source=contractor-skills&variant=job-site`, so the current `check-job-site.mjs` flags these recorded pages until the case is re-recorded.) There are 0 `<script src>`, 0 `<script>` and 0 remote images or fonts.
+  - Roof: 9 priced lines add up to $17,100.00. Contingency at 10% is $1,710.00, for a total of $18,810.00. One line (back bedroom ceiling drywall and paint) stays `To price`.
+  - Bathroom: 15 lines add up to $3,911.00. Contingency at 10% is $391.10, for a total of $4,302.10.
+  - Both match the page, the CSV (its lines re-added separately, plus its Subtotal, Contingency and TOTAL rows) and the chat.
+- **Overview money block.** Each job's overview shows Original contract, Approved change orders, Revised contract, Invoiced, Paid and Balance due. No change orders or invoices exist yet, so Revised contract = Balance due = the estimate total ($18,810.00 and $4,302.10), and the Change orders and Invoices pages are empty states.
+- **No external references.** Across all 17 pages, the only URL is the footer link `https://dataripple.com/contractor-skills` ("Made with Contractor Skills by DataRipple"), once per page, and the footer is hidden in print. There are 0 `<script src>`, 0 `<script>` and 0 remote images or fonts.
 - **Sidebar.** Every page lists both jobs, newest first. Each job's own pages have its block open, and every local link resolves.
 - **Labels.** "Internal estimate - not a customer quote" is on each estimate page. "Illustration, not to scale" is on the roof's After page.
 
 ## Change orders, invoices and `/job-site` (Epic Q)
 
-Since Epic Q every job has eight pages: the six above plus **Change orders** (`change-orders.html`) and **Invoices** (`invoices.html`). The build writes both as empty states, so the sidebar links to them on every page from the start and never break. The overview gains the contract and payment numbers: Original contract, Approved change orders, Revised contract, Invoiced, Paid and Balance due. The `change-order` and `invoice` skills fill in their pages later and recompute those numbers, writing only inside that job's folder (`plugin/skills/contractor-skills/templates/job-site.md`, section 8 "Pages added by other skills").
+Since Epic Q every job has eight pages: the six core pages (overview, inputs, inspection, scope, estimate, after) plus **Change orders** (`change-orders.html`) and **Invoices** (`invoices.html`). The build writes both as empty states, so the sidebar links to them on every page from the start and never break. The overview gains the contract and payment numbers: Original contract, Approved change orders, Revised contract, Invoiced, Paid and Balance due. The `change-order` and `invoice` skills fill in their pages later and recompute those numbers, writing only inside that job's folder (`plugin/skills/contractor-skills/templates/job-site.md`, section 8 "Pages added by other skills").
 
 `node scripts/check-job-site.mjs` now also checks the two new pages (empty state, or every row's plain-number `data-` attributes), re-adds each invoice's balance, sums the approved change orders (drafts never count) and re-adds the overview numbers: Revised = Original + approved change orders, Balance due = Revised - Paid.
 
@@ -40,8 +41,6 @@ Since Epic Q every job has eight pages: the six above plus **Change orders** (`c
 | [shortcut/46-shortcut-job-site.md](shortcut/46-shortcut-job-site.md) | `/estimate` on `scope-bathroom.txt`, then `/job-site`, then "Yes, use ./dataripple-jobs". Real run, one turn per call, plugin loaded with `--plugin-dir` from the `q/shared` clone in a brand-new `CLAUDE_CONFIG_DIR` |
 | [shortcut/site/dataripple-jobs/](shortcut/site/dataripple-jobs/index.html) | The site it wrote: one job, all eight pages, empty Change orders and Invoices pages, and the overview numbers (Original contract = Revised contract = Balance due = $3,974.30, the estimate total; Invoiced and Paid $0.00) |
 | [shortcut/check-results.txt](shortcut/check-results.txt) | `node scripts/check-job-site.mjs examples/job-site/shortcut/site/dataripple-jobs`: 139 PASS, 0 FAIL |
-
-The two-jobs site above was recorded before Epic Q, so it has six pages per job and no overview money block; the current checker flags it (missing `change-orders.html` and `invoices.html`, and the old footer link) until the case is re-recorded.
 
 ## What the first attempt taught us
 
