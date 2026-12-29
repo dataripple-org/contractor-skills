@@ -116,15 +116,15 @@ Uses the shell with `{{root}}` empty and `aria-current="page"` on "All jobs". On
 <section>
 <h2>Contract and payments</h2>
 <!-- money:start -->
-<div class="stats">
-<div class="stat"><b data-original-contract="{{10000.00}}">{{$10,000.00}}</b><span>Original contract</span></div>
-<div class="stat"><b data-approved-change-orders="{{0.00}}">{{$0.00}}</b><span>Approved change orders</span></div>
-<div class="stat"><b data-revised-contract="{{10000.00}}">{{$10,000.00}}</b><span>Revised contract</span></div>
-<div class="stat"><b data-invoiced="{{0.00}}">{{$0.00}}</b><span>Invoiced</span></div>
+<div class="stats" data-tax-rounding="per-source-document-once">
+<div class="stat"><b data-original-contract="{{10000.00}}">{{$10,000.00}}</b><span>Original contract (including stated tax)</span></div>
+<div class="stat"><b data-approved-change-orders="{{0.00}}">{{$0.00}}</b><span>Approved change orders (including each CO's stated tax)</span></div>
+<div class="stat"><b data-revised-contract="{{10000.00}}">{{$10,000.00}}</b><span>Revised contract total (including stated tax)</span></div>
+<div class="stat"><b data-invoiced="{{0.00}}">{{$0.00}}</b><span>Invoiced to date</span></div>
 <div class="stat"><b data-paid="{{0.00}}">{{$0.00}}</b><span>Paid</span></div>
 <div class="stat"><b data-balance-due="{{10000.00}}">{{$10,000.00}}</b><span>Balance due</span></div>
 </div>
-<p class="note">Balance due includes tax billed. {{one line: where the original contract came from, for example "Original contract is the internal estimate total; confirm it matches what the customer signed."}}</p>
+<p class="note">Tax rounding: tax each source document once at its stated rate, half up to cents; never recompute tax from the combined job. Balance due = revised contract total including stated tax − payments received; invoice tax billed is already included and is not added again. {{one line: where the original contract came from, for example "Original contract is the estimate's total including its stated tax; confirm it matches what the customer signed."}}</p>
 <!-- money:end -->
 </section>
 <section>
@@ -259,7 +259,7 @@ An **internal** project estimate for the contractor. It is not a customer quote 
 
 - Every priced row has `data-qty`, `data-unit-cost` and `data-line-total`, with line total = qty × unit cost rounded to cents.
 - Sources: `Pricebook` (their price), `Estimate` (your best guess), or `To price` (no honest guess possible, so no number). A `To price` row has empty cost cells, `class="to-price"`, and no `data-` amounts; it is left out of the subtotal and listed under unknowns.
-- Subtotal = sum of priced line totals. Contingency = subtotal × percent. Total = subtotal + contingency. Re-add every line and total before saving, and say on the page that you did.
+- Subtotal = sum of priced line totals. Contingency = subtotal × percent. `data-total` is the pre-tax estimate total. If a rate is given, show `data-taxable-subtotal`, `data-tax-rate`, `data-tax` and `data-total-incl-tax`; tax only the stated taxable subtotal, rounded half up once for this estimate. If no tax applies, state `Tax: none`, use rate `none` and tax `0.00`; `data-total-incl-tax` equals `data-total`. Do not calculate tax again from the combined job.
 
 ````html
 {{page header with page name "Estimate (internal)"}}
@@ -277,9 +277,11 @@ An **internal** project estimate for the contractor. It is not a customer quote 
 <tr><th colspan="5">Subtotal ({{n}} priced lines)</th><td class="num" data-subtotal="{{0.00}}">{{$0.00}}</td><td></td></tr>
 <tr><th colspan="5">Contingency ({{10}}%)</th><td class="num" data-contingency-pct="{{10}}" data-contingency="{{0.00}}">{{$0.00}}</td><td></td></tr>
 <tr class="grand"><th colspan="5">Total{{, plus n lines to price}}</th><td class="num" data-total="{{0.00}}">{{$0.00}}</td><td></td></tr>
+<tr><th colspan="5">Tax ({{8.25% on $0.00 taxable subtotal, or "Tax: none"}}; rounded once for this estimate)</th><td class="num" data-taxable-subtotal="{{0.00}}" data-tax-rate="{{8.25 or none}}" data-tax="{{0.00}}">{{$0.00 or "-"}}</td><td></td></tr>
+<tr class="grand"><th colspan="5">Contract total including this estimate's tax</th><td class="num" data-total-incl-tax="{{0.00}}">{{$0.00}}</td><td></td></tr>
 </tfoot>
 </table></div>
-<p class="note">Math checked: every line total is qty × unit cost, and the subtotal, contingency and total were re-added from the lines above.</p>
+<p class="note">Math checked: every line total is qty × unit cost, and the subtotal, contingency, tax on this estimate's taxable subtotal, and contract total including tax were re-added. Tax is rounded once on this estimate only; no combined-job tax calculation is used.</p>
 </section>
 <section>
 <h2>Assumptions</h2>
