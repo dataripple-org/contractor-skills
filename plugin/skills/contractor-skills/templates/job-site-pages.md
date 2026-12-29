@@ -136,7 +136,7 @@ Uses the shell with `{{root}}` empty and `aria-current="page"` on "All jobs". On
 <li><a href="scope.html"><b>Scope of work</b><span>{{n}} work items, {{n}} not in scope</span></a></li>
 <li><a href="inspection.html"><b>Inspection report</b><span>{{n}} findings, {{n}} to check on site</span></a></li>
 <li><a href="estimate.html"><b>Estimate (internal)</b><span>{{$ total}}, {{n}} assumptions</span></a></li>
-<li><a href="change-orders.html"><b>Change orders</b><span>{{n}} change orders ({{n}} approved), or "None yet"</span></a></li>
+<li><a href="change-orders.html"><b>Change orders</b><span>{{"1 change order" when n=1, otherwise "n change orders"}}, {{n}} approved, or "None yet"</span></a></li>
 <li><a href="invoices.html"><b>Invoices</b><span>{{n}} invoices, {{$ balance due}} due, or "None yet"</span></a></li>
 <li><a href="after.html"><b>After (illustration)</b><span>What the finished job could look like</span></a></li>
 </ul>

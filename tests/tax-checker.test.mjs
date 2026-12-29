@@ -263,6 +263,72 @@ test('not-given CO keeps its pre-tax amount and rejects zero/no-tax invoice trea
   });
 });
 
+// risk: money — a no-rate change order must not be carried as zero tax or omitted from the final invoice.
+test('not-given CO rejects a zero tax row, contradictory wording, and missing invoice carry', () => {
+  withSite((s) => {
+    s.markChangeOrderTaxNotGiven()
+      .swap('change-orders.html',
+        '<tr><th colspan="5">Tax: not included (add your rate)</th><td colspan="2">-</td></tr>',
+        '<tr><th colspan="5">Tax</th><td class="num">$0.00</td><td></td></tr>');
+    const zeroRow = s.check();
+    assert.equal(zeroRow.code, 1, zeroRow.out);
+    assert.match(s.failures(zeroRow.out), /CO-1 with an unspecified rate has no tax amount row/);
+  });
+
+  withSite((s) => {
+    s.markChangeOrderTaxNotGiven()
+      .swap('change-orders.html', 'This change order before any tax not yet included', 'This change order including stated tax');
+    const inclusiveLabel = s.check();
+    assert.equal(inclusiveLabel.code, 1, inclusiveLabel.out);
+    assert.match(s.failures(inclusiveLabel.out), /CO-1 with an unspecified rate does not label a total as including stated tax/);
+
+    s.swap('change-orders.html', 'This change order including stated tax', 'This change order before any tax not yet included')
+      .swap('change-orders.html', 'Tax: not included (add your rate)', 'Tax applies at 8.25% to these lines');
+    const statedRate = s.check();
+    assert.equal(statedRate.code, 1, statedRate.out);
+    assert.match(s.failures(statedRate.out), /CO-1 with an unspecified rate does not claim tax applies at a numeric rate/);
+  });
+
+  withSite((s) => {
+    s.markChangeOrderTaxNotGiven()
+      .swap('invoices.html', 'Change order CO-1:', 'CO-1:')
+      .swap('invoices.html', '; Tax: not included (add your rate)', '')
+      .swap('invoices.html', 'CO-1: Flashing and underlayment replacement, less unused material allowance (approved Dec 29, 2026)', 'CO-1 has no tax');
+    const noTaxClaim = s.check();
+    assert.equal(noTaxClaim.code, 1, noTaxClaim.out);
+    assert.match(s.failures(noTaxClaim.out), /invoice does not bill CO-1 with no tax or label it Tax: none/);
+  });
+
+  withSite((s) => {
+    s.markChangeOrderTaxNotGiven().swap('invoices.html', 'CO-1', 'CO-10');
+    const missingCarry = s.check();
+    assert.equal(missingCarry.code, 1, missingCarry.out);
+    assert.match(s.failures(missingCarry.out), /a full\/final invoice references CO-1/);
+  });
+});
+
+test('not-given CO invoice carry accepts alternate wording and data-co-ref, but still requires the marker', () => {
+  withSite((s) => {
+    s.markChangeOrderTaxNotGiven()
+      .swap('invoices.html', 'Change order CO-1:', 'CO-1:');
+    const alternateWording = s.check();
+    assert.equal(alternateWording.code, 0, s.failures(alternateWording.out));
+
+    s.drop('invoices.html', 'Tax: not included (add your rate)');
+    const missingMarker = s.check();
+    assert.equal(missingMarker.code, 1, missingMarker.out);
+    assert.match(s.failures(missingMarker.out), /invoice carrying CO-1 marks its tax as not included/);
+  });
+
+  withSite((s) => {
+    s.markChangeOrderTaxNotGiven()
+      .swap('invoices.html', 'CO-1', 'source CO')
+      .swap('invoices.html', '<section class="doc" id="qa-inv-f1">', '<section class="doc" id="qa-inv-f1" data-co-ref="CO-1">');
+    const dataReference = s.check();
+    assert.equal(dataReference.code, 0, s.failures(dataReference.out));
+  });
+});
+
 // Story: a homeowner's line amounts are right to the cent (2.5 x 18.99 = 47.48).
 // Asked: 2026-12-28 · Source: Epic Q fix round 1 brief (half-cent rounding).
 // Catches: float rounding making a correct estimate line fail, or a one-cent-off line pass.

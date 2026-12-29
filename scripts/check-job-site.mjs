@@ -374,14 +374,37 @@ export class ContractMoneyCheck {
       .map((row) => row['data-co']);
   }
 
+  changeOrderIdPattern(id) {
+    const escapedId = String(id).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`\\b${escapedId}\\b`, 'i');
+  }
+
+  documentReferencesChangeOrder(doc, id) {
+    return new DataAttrs(doc).rows('data-co-ref').some((row) => row['data-co-ref'] === id)
+      || this.changeOrderIdPattern(id).test(doc);
+  }
+
+  documentHasTaxInclusiveTotal(doc) {
+    // The original estimate's stated-tax total can remain tax-inclusive while a later CO is unknown.
+    const withoutOriginalContractLabel = doc.replace(/\bOriginal contract(?:\s*\([^)]*\))?\s*including stated tax\b/gi, '');
+    return /\bincluding stated tax\b/i.test(withoutOriginalContractLabel);
+  }
+
   validateNotGivenChangeOrderInvoiceCarry() {
     const html = this.page('invoices.html');
     const documents = [...html.matchAll(/<section\b[^>]*class="doc"[^>]*>[\s\S]*?<\/section>/g)].map((m) => m[0]);
+    const hasFullOrFinalInvoice = new DataAttrs(html).rows('data-invoice')
+      .some((row) => ['full', 'final'].includes(String(row['data-type'] || '').trim().toLowerCase()));
     for (const id of this.changeOrderIdsWithUnknownTax()) {
-      const mentions = documents.filter((doc) => new RegExp(`\\bChange order\\s+${id.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')}(?:\\b|:)`, 'i').test(doc));
+      const mentions = documents.filter((doc) => this.documentReferencesChangeOrder(doc, id));
+      if (hasFullOrFinalInvoice) {
+        this.log.check(mentions.length > 0, `${this.job}/invoices.html: a full/final invoice references ${id} when carrying the approved change order`);
+      }
       for (const doc of mentions) {
         this.log.check(doc.includes('Tax: not included (add your rate)'), `${this.job}/invoices.html: invoice carrying ${id} marks its tax as not included (add your rate)`);
-        this.log.check(!/with no tax|Tax:\s*none|No tax applies to this change order/i.test(doc), `${this.job}/invoices.html: invoice does not bill ${id} with no tax or label it Tax: none`);
+        this.log.check(!/\bTax applies at \d+(?:\.\d+)?%/i.test(doc), `${this.job}/invoices.html: invoice carrying ${id} does not claim tax applies at an unstated rate`);
+        this.log.check(!this.documentHasTaxInclusiveTotal(doc), `${this.job}/invoices.html: invoice carrying ${id} does not label its total as including stated tax`);
+        this.log.check(!/\bno tax\b|\bTax:\s*none\b/i.test(doc), `${this.job}/invoices.html: invoice does not bill ${id} with no tax or label it Tax: none`);
       }
     }
   }
@@ -438,7 +461,9 @@ export class ContractMoneyCheck {
       if (doc) {
         if (notGiven) {
           this.log.check(doc[0].includes('Tax: not included (add your rate)'), `${rel}: ${r['data-co']} document says "Tax: not included (add your rate)"`);
-          this.log.check(!doc[0].includes('No tax applies to this change order') && !/\bTax:\s*none\b/i.test(doc[0]), `${rel}: ${r['data-co']} with an unspecified rate is not labeled no tax`);
+          this.log.check(!/\bno tax\b|\bTax:\s*none\b/i.test(doc[0]), `${rel}: ${r['data-co']} with an unspecified rate is not labeled no tax`);
+          this.log.check(!/\bTax applies at \d+(?:\.\d+)?%/i.test(doc[0]), `${rel}: ${r['data-co']} with an unspecified rate does not claim tax applies at a numeric rate`);
+          this.log.check(!this.documentHasTaxInclusiveTotal(doc[0]), `${rel}: ${r['data-co']} with an unspecified rate does not label a total as including stated tax`);
           const taxAmountRows = [...doc[0].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map((m) => m[1])
             .filter((row) => /<th\b[^>]*>\s*Tax(?:\s|:|<)/i.test(row) && !/<th\b[^>]*>\s*Tax\s+treatment\b/i.test(row))
             .filter((row) => /<td\b[^>]*>\s*[+\-]?\$?\s*\d[\d,]*\.\d{2}/i.test(row));

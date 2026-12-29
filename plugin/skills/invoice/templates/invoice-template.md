@@ -39,7 +39,7 @@ For a deposit or progress invoice, title this "Contract summary": it shows what 
 
 | | |
 |---|---:|
-| Contract total, including each source document's stated tax | ${{0.00}} |
+| {{'Contract total, including each source document's stated tax' / 'Contract amount (CO-n tax not included yet)'}} | ${{0.00}} |
 | **Deposit due now ({{30}}% of contract total, or the amount given)** | **${{0.00}}** |
 | Remaining after this deposit | ${{0.00}} |
 
@@ -47,7 +47,7 @@ For a deposit or progress invoice, title this "Contract summary": it shows what 
 
 | | |
 |---|---:|
-| Contract total, including each source document's stated tax | ${{0.00}} |
+| {{'Contract total, including each source document's stated tax' / 'Contract amount (CO-n tax not included yet)'}} | ${{0.00}} |
 | Billed to date ({{60}}% complete) | ${{0.00}} |
 | Less earlier invoices: {{deposit, invoice # / date}} | -${{0.00}} |
 | **Amount due this invoice** | **${{0.00}}** |
@@ -57,7 +57,7 @@ For a deposit or progress invoice, title this "Contract summary": it shows what 
 
 | | |
 |---|---:|
-| Contract total, including each source document's stated tax | ${{0.00}} |
+| {{'Contract total, including each source document's stated tax' / 'Contract amount (CO-n tax not included yet)'}} | ${{0.00}} |
 | Less billed on invoice {{D-1}} ({{deposit}}, {{date or "date not given"}}) | -${{0.00}} |
 | Less billed on invoice {{P-1}} ({{progress}}, {{date or "date not given"}}) | -${{0.00}} |
 | **Amount due this invoice** | **${{0.00}}** |
