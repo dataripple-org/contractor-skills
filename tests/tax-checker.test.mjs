@@ -330,6 +330,23 @@ test('not-given CO invoice accepts the negated label "Contract total (not includ
   });
 });
 
+// risk: money — the overview may name several sources whose tax is not included yet in one sentence (real run 89).
+test('not-given CO overview accepts a combined source list and still requires the CO to be named', () => {
+  withSite((s) => {
+    s.markChangeOrderTaxNotGiven()
+      .swap('index.html', 'CO-1 tax is not included yet (no rate given).', 'CO-1 and CO-2 tax are not included yet (no rate given).');
+    const r = s.check();
+    assert.equal(r.code, 0, r.out);
+  });
+  withSite((s) => {
+    s.markChangeOrderTaxNotGiven()
+      .swap('index.html', 'CO-1 tax is not included yet (no rate given).', 'Some tax is not included yet (no rate given).');
+    const r = s.check();
+    assert.equal(r.code, 1, r.out);
+    assert.match(s.failures(r.out), /CO-1 tax is not included yet/);
+  });
+});
+
 test('not-given CO invoice carry accepts alternate wording and data-co-ref, but still requires the marker', () => {
   withSite((s) => {
     s.markChangeOrderTaxNotGiven()

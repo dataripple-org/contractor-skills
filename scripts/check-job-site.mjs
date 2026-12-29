@@ -384,6 +384,18 @@ export class ContractMoneyCheck {
       || this.changeOrderIdPattern(id).test(doc);
   }
 
+  // Sources named in "X tax is not included yet", including lists such as "Estimate tax and CO-1 tax are not included yet".
+  sourcesNamedTaxNotIncluded(text) {
+    const source = String.raw`(?:estimate|CO-\d+)(?:\s+tax)?`;
+    const list = new RegExp(String.raw`(${source}(?:(?:\s*,\s*(?:and\s+)?|\s+and\s+)${source})*)\s+(?:is|are)\s+not included yet`, 'gi');
+    const named = new Set();
+    for (const m of text.matchAll(list)) {
+      if (!/\btax\s*$/i.test(m[1])) continue;
+      for (const id of m[1].match(/estimate|CO-\d+/gi)) named.add(id.toLowerCase());
+    }
+    return named;
+  }
+
   documentHasTaxInclusiveTotal(doc) {
     // The original estimate's stated-tax total can remain tax-inclusive while a later CO is unknown.
     const withoutOriginalContractLabel = doc.replace(/\bOriginal contract(?:\s*\([^)]*\))?\s*including stated tax\b/gi, '');
@@ -580,9 +592,10 @@ export class ContractMoneyCheck {
       this.log.check(block.includes('<span>Invoiced</span> to date'), `${this.job}/index.html: overview identifies Invoiced to date`);
       if (noRate) {
         const estimateNoRate = this.estimateRateNotGiven();
-        if (estimateNoRate) this.log.check(/Estimate tax is not included yet/i.test(block), `${this.job}/index.html: no rate given, so the overview says estimate tax is not included yet`);
+        const notIncluded = this.sourcesNamedTaxNotIncluded(block);
+        if (estimateNoRate) this.log.check(notIncluded.has('estimate'), `${this.job}/index.html: no rate given, so the overview says estimate tax is not included yet`);
         for (const id of this.changeOrderIdsWithUnknownTax()) {
-          this.log.check(new RegExp(`${id} tax is not included yet`, 'i').test(block), `${this.job}/index.html: ${id} tax is not included yet`);
+          this.log.check(notIncluded.has(id.toLowerCase()), `${this.job}/index.html: ${id} tax is not included yet`);
         }
         this.log.check(!/Contract totals include stated tax|including stated tax/i.test(block), `${this.job}/index.html: no rate given, so the overview never calls the contract tax-inclusive`);
       } else {
