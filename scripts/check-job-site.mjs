@@ -98,7 +98,26 @@ export class OfflineCheck {
  * to cents, half away from zero, so a credit rounds by its size exactly like a charge (-0.125 -> -0.13).
  */
 export class Money {
-  static round(n) { return Math.sign(n) * Math.floor(Math.abs(n) * 100 + 0.500000001) / 100; }
+  static round(n) {
+    if (!Number.isFinite(n) || n === 0) return n;
+    const negative = n < 0;
+    const [coefficient, exponentText = '0'] = Math.abs(n).toString().toLowerCase().split('e');
+    const exponent = Number(exponentText);
+    const [whole, fraction = ''] = coefficient.split('.');
+    const digits = BigInt(`${whole}${fraction}`);
+    const centPower = exponent - fraction.length + 2;
+    let cents;
+    if (centPower >= 0) {
+      cents = digits * (10n ** BigInt(centPower));
+    } else {
+      const divisor = 10n ** BigInt(-centPower);
+      const quotient = digits / divisor;
+      const remainder = digits % divisor;
+      cents = quotient + (remainder * 2n >= divisor ? 1n : 0n);
+    }
+    const amount = Number(`${cents / 100n}.${String(cents % 100n).padStart(2, '0')}`);
+    return negative ? -amount : amount;
+  }
   static close(a, b) { return Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) < 0.005; }
 }
 
@@ -291,12 +310,13 @@ export class ContractMoneyCheck {
     return /data-tax-rounding="per-source-document-once"/.test(this.page('index.html'));
   }
 
-  /** Any source document carries tax data: estimate tax or a rate other than none, any CO tax rate, or invoice tax billed. */
+  /** Any source document carries tax data: estimate tax or a rate other than none, any CO rate other than none, or invoice tax billed. */
   hasTaxData() {
     const estimate = this.page('estimate.html');
     const estimateRates = [...estimate.matchAll(/\bdata-tax-rate="([^"]*)"/g)].map((m) => m[1].trim().toLowerCase());
     const estimateTax = [...estimate.matchAll(/\bdata-tax="([^"]*)"/g)].map((m) => DataAttrs.num(m[1]));
-    const coRates = /\bdata-co-tax-rate="[^"]*"/.test(this.page('change-orders.html'));
+    const coRates = [...this.page('change-orders.html').matchAll(/\bdata-co-tax-rate="([^"]*)"/g)]
+      .some((m) => m[1].trim().toLowerCase() !== '' && m[1].trim().toLowerCase() !== 'none');
     const billed = new DataAttrs(this.page('invoices.html')).rows('data-invoice').map((r) => DataAttrs.num(r['data-tax-billed']));
     return estimateRates.some((r) => r !== '' && r !== 'none') || estimateTax.some((t) => Number.isFinite(t) && t !== 0)
       || coRates || billed.some((t) => Number.isFinite(t) && t > 0);
@@ -341,27 +361,43 @@ export class ContractMoneyCheck {
       const taxable = DataAttrs.num(r['data-co-taxable-subtotal']);
       const tax = DataAttrs.num(r['data-co-tax']);
       const rate = r['data-co-tax-rate'];
-      if (strictTax) {
-        const hasTaxData = Number.isFinite(subtotal) && Number.isFinite(taxable) && Number.isFinite(tax) && Boolean(rate);
-        this.log.check(hasTaxData, `${rel}: ${r['data-co']} states its pre-tax total, taxable subtotal, rate (or none) and tax`);
-        if (hasTaxData) {
-          const expectedTax = rate === 'none' ? 0 : ContractMoneyCheck.money(taxable * Number(rate) / 100);
-          const expectedTotal = ContractMoneyCheck.money(subtotal + expectedTax);
-          this.log.check(ContractMoneyCheck.close(tax, expectedTax), `${rel}: ${r['data-co']} rounds tax once per change order (${rate === 'none' ? 'none' : `${rate}% of ${taxable.toFixed(2)}`} = ${expectedTax.toFixed(2)}, page says ${tax.toFixed(2)})`);
-          this.log.check(ContractMoneyCheck.close(total, expectedTotal), `${rel}: ${r['data-co']} total effect includes its one rounded tax (${expectedTotal.toFixed(2)}, page says ${total.toFixed(2)})`);
-          const doc = documents.find((match) => match[1] === r['data-co']);
-          this.log.check(Boolean(doc), `${rel}: ${r['data-co']} has a full change-order document`);
-          if (doc) {
-            const lineRows = new DataAttrs(doc[0]).rows('data-co-line-total');
-            const lineSum = ContractMoneyCheck.money(lineRows.reduce((sum, line) => sum + DataAttrs.num(line['data-co-line-total']), 0));
-            const taxableSum = ContractMoneyCheck.money(lineRows.filter((line) => line['data-co-taxable'] === 'true').reduce((sum, line) => sum + DataAttrs.num(line['data-co-line-total']), 0));
-            this.log.check(lineRows.length > 0 && ContractMoneyCheck.close(lineSum, subtotal), `${rel}: ${r['data-co']} pre-tax total re-added from its priced lines = ${lineSum.toFixed(2)} (summary says ${subtotal.toFixed(2)})`);
-            this.log.check(ContractMoneyCheck.close(taxableSum, taxable), `${rel}: ${r['data-co']} taxable line subtotal re-added = ${taxableSum.toFixed(2)} (summary says ${taxable.toFixed(2)})`);
-            if (rate === 'none') this.log.check(doc[0].includes('No tax applies to this change order'), `${rel}: ${r['data-co']} document states no tax applies`);
-            else this.log.check(doc[0].includes(`Tax applies at ${rate}%`), `${rel}: ${r['data-co']} document states tax applies at ${rate}%`);
-          }
-          if (r['data-status'] === 'approved') approvedTax += tax;
+      const taxAmountProvided = r['data-co-tax'] !== undefined && r['data-co-tax'] !== '';
+      const normalizedRate = typeof rate === 'string' ? rate.trim().toLowerCase() : '';
+      const noTax = normalizedRate === 'none';
+      const numericRate = /^(?:\d+(?:\.\d+)?|\.\d+)$/.test(normalizedRate) && Number.isFinite(Number(normalizedRate));
+      const validRate = noTax || numericRate;
+      this.log.check(validRate, `${rel}: ${r['data-co']} states an explicit numeric data-co-tax-rate or "none"`);
+      if (taxAmountProvided && !validRate) {
+        this.log.check(false, `${rel}: ${r['data-co']} has a tax amount but no valid tax-rate metadata; tax is incomplete, not untaxed`);
+      }
+      if (noTax && taxAmountProvided) {
+        this.log.check(Number.isFinite(tax) && ContractMoneyCheck.close(tax, 0), `${rel}: ${r['data-co']} reports zero tax when its tax rate is none (page says ${r['data-co-tax']})`);
+      }
+      const hasTaxData = Number.isFinite(subtotal) && Number.isFinite(taxable) && Number.isFinite(tax) && validRate;
+      if (strictTax) this.log.check(hasTaxData, `${rel}: ${r['data-co']} states its pre-tax total, taxable subtotal, rate (or none) and tax`);
+      const doc = documents.find((match) => match[1] === r['data-co']);
+      this.log.check(Boolean(doc), `${rel}: ${r['data-co']} has a full change-order document`);
+      if (doc) {
+        if (validRate) {
+          if (noTax) this.log.check(doc[0].includes('No tax applies to this change order'), `${rel}: ${r['data-co']} document states no tax applies`);
+          else this.log.check(doc[0].includes(`Tax applies at ${rate.trim()}%`), `${rel}: ${r['data-co']} document states tax applies at ${rate.trim()}%`);
+        } else {
+          this.log.check(false, `${rel}: ${r['data-co']} document tax treatment cannot be validated until the row states a numeric rate or "none"`);
         }
+      }
+      if (hasTaxData) {
+        const expectedTax = noTax ? 0 : ContractMoneyCheck.money(taxable * Number(rate) / 100);
+        const expectedTotal = ContractMoneyCheck.money(subtotal + expectedTax);
+        this.log.check(ContractMoneyCheck.close(tax, expectedTax), `${rel}: ${r['data-co']} rounds tax once per change order (${noTax ? 'none' : `${rate.trim()}% of ${taxable.toFixed(2)}`} = ${expectedTax.toFixed(2)}, page says ${tax.toFixed(2)})`);
+        this.log.check(ContractMoneyCheck.close(total, expectedTotal), `${rel}: ${r['data-co']} total effect includes its one rounded tax (${expectedTotal.toFixed(2)}, page says ${total.toFixed(2)})`);
+        if (strictTax && doc) {
+          const lineRows = new DataAttrs(doc[0]).rows('data-co-line-total');
+          const lineSum = ContractMoneyCheck.money(lineRows.reduce((sum, line) => sum + DataAttrs.num(line['data-co-line-total']), 0));
+          const taxableSum = ContractMoneyCheck.money(lineRows.filter((line) => line['data-co-taxable'] === 'true').reduce((sum, line) => sum + DataAttrs.num(line['data-co-line-total']), 0));
+          this.log.check(lineRows.length > 0 && ContractMoneyCheck.close(lineSum, subtotal), `${rel}: ${r['data-co']} pre-tax total re-added from its priced lines = ${lineSum.toFixed(2)} (summary says ${subtotal.toFixed(2)})`);
+          this.log.check(ContractMoneyCheck.close(taxableSum, taxable), `${rel}: ${r['data-co']} taxable line subtotal re-added = ${taxableSum.toFixed(2)} (summary says ${taxable.toFixed(2)})`);
+        }
+        if (r['data-status'] === 'approved') approvedTax += tax;
       }
       if (r['data-status'] === 'approved' && Number.isFinite(total)) approved += total;
     });
@@ -450,13 +486,21 @@ export class ContractMoneyCheck {
       this.log.check(estimateData.one('data-tax') !== null && estimateData.one('data-taxable-subtotal') !== null, `${this.job}/estimate.html: source-document tax and taxable subtotal are recorded`);
     }
     const sourceOriginal = estimateInclusive === null ? estimateTotal : estimateInclusive;
+    if (sourceOriginal !== null) {
+      this.log.check(original !== null, `${this.job}/index.html: Original contract has a data-original-contract amount because the estimate provides a source total (${sourceOriginal.toFixed(2)})`);
+    }
+    if (original !== null) {
+      this.log.check(attrs.one('data-revised-contract') !== null, `${this.job}/index.html: Revised contract is required when Original contract is known`);
+      this.log.check(attrs.one('data-balance-due') !== null, `${this.job}/index.html: Balance due is required when Original contract is known`);
+    }
     const signed = /\bdata-original-source="signed"/.test(block);
     if (original !== null && sourceOriginal !== null && !ContractMoneyCheck.close(original, sourceOriginal)) {
       const msg = `${this.job}/index.html: original contract ${original} differs from the estimate's tax-inclusive total ${sourceOriginal}`;
       if (strictTax && !signed) this.log.check(false, `${msg} and the overview has no data-original-source="signed" marker`);
       else this.log.info(`${msg} (${signed ? 'marked as the signed contract amount' : 'fine only if the contractor gave a signed contract amount; the note should say so'})`);
     }
-    const revised = original === null ? null : ContractMoneyCheck.money(original + cos.approved);
+    const originalForTotals = original === null ? sourceOriginal : original;
+    const revised = originalForTotals === null ? null : ContractMoneyCheck.money(originalForTotals + cos.approved);
     this.expect(attrs, 'data-approved-change-orders', cos.approved, 'Approved change orders');
     this.expect(attrs, 'data-revised-contract', revised, 'Revised contract');
     this.expect(attrs, 'data-invoiced', inv.invoiced, 'Invoiced');
@@ -471,7 +515,7 @@ export class ContractMoneyCheck {
     this.expect(attrs, 'data-balance-due', balanceDue, 'Balance due');
     if (strictTax && revised !== null) {
       const moneyValues = [
-        ['Original contract', original], ['Approved change orders', cos.approved], ['Revised contract', revised],
+        ['Original contract', originalForTotals], ['Approved change orders', cos.approved], ['Revised contract', revised],
         ['Invoiced to date', inv.invoiced], ['Paid', inv.paid], ['Balance due', balanceDue],
       ];
       moneyValues.forEach(([label, value]) => {
