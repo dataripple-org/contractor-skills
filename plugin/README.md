@@ -27,7 +27,7 @@ Type a short command to start a skill straight away (Claude Code). In apps witho
 |---|---|---|
 | `/contractor-skills` | The menu | The skill itself |
 | `/estimate` | `estimate` | The skill itself |
-| `/inspection` | `inspection-report` | Thin command in `commands/inspection.md` |
+| `/inspect` | `inspection-report` | Thin command in `commands/inspect.md` (`/inspection` works too: `commands/inspection.md`) |
 | `/job-tasks` | `job-tasks` | The skill itself (`/tasks` is taken by a built-in Claude Code command) |
 | `/follow-up` | `customer-follow-up` | Thin command in `commands/follow-up.md` |
 | `/receipts` | `receipts` | The skill itself |
@@ -35,7 +35,7 @@ Type a short command to start a skill straight away (Claude Code). In apps witho
 | `/change-order` | `change-order` | The skill itself |
 | `/job-site` | The job site (in `contractor-skills`) | Thin command in `commands/job-site.md` |
 
-Skills answer to their own name, so a thin command exists only where the short name differs from the skill. The full names (for example `/contractor-skills:inspection-report`) keep working. The OpenAI package leaves `commands/` out, as OpenAI asks; every skill is still there.
+Skills answer to their own name, so a thin command exists only where the short name differs from the skill. Each command file sets `name:` to its own file name; that is what makes Claude Code answer to the bare command, so `/follow-up` typed with nothing after it starts the skill and asks for the customer list. The full names (for example `/contractor-skills:inspection-report`) keep working. The OpenAI package leaves `commands/` out, as OpenAI asks; every skill is still there.
 
 ## Install
 

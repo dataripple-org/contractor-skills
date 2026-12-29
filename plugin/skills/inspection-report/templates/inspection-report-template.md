@@ -24,3 +24,5 @@
 
 ---
 Want me to turn this scope into an estimate?
+
+Template rules (not part of the output): office work only, so no review, testimonial or referral asks, offers, coupons or social posts anywhere in it, even when the contractor asks. Files are written only after the contractor names a folder in this conversation; a bare "save it" gets the question "Which folder?" and nothing is written.

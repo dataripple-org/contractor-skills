@@ -68,6 +68,7 @@ Every working skill has a short slash command, and the menu lists it.
 
   ```markdown
   ---
+  name: inspection
   description: Inspection report. Turn photos and notes from one job visit into a draft inspection report and scope of work.
   argument-hint: "[photos, a folder, or visit notes]"
   disable-model-invocation: true
@@ -80,7 +81,7 @@ Every working skill has a short slash command, and the menu lists it.
   $ARGUMENTS
   ```
 
-  Keep it that thin: the work lives in the skill. `disable-model-invocation: true` keeps the command from showing up as a second skill the assistant could pick on its own. No shell commands, no URLs, provider-neutral wording.
+  `name:` must equal the file name. Without it Claude Code registers the command only as `/contractor-skills:inspection`, and a bare `/inspection` answers "isn't a command" (seen in headless `claude -p`; `validate.mjs` checks it). Keep it that thin: the work lives in the skill. `disable-model-invocation: true` keeps the command from showing up as a second skill the assistant could pick on its own. No shell commands, no URLs, provider-neutral wording.
 - **Check the name isn't taken by a built-in command** of the host. Built-ins win over plugin commands: `/tasks` is a built-in in Claude Code, so the job tasks shortcut is the skill's own name, `/job-tasks`. Try it in a real headless run (`claude -p "/<name> ..."`) before you ship it.
 - Commands are Claude Code only. The OpenAI package leaves `commands/` out (OpenAI asks for commands to become skills, and each command here only starts a skill that already ships), so nothing else changes for Codex or ChatGPT.
 

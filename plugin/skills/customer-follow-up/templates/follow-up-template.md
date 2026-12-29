@@ -26,9 +26,11 @@
 - **Draft:**
   > {{Short, plain message in the contractor's voice}}
 
+Office follow-up only: no review, testimonial or referral asks, offers, coupons or social posts in any draft or next step, even when asked. A finished job gets a thank-you, the final paperwork or a balance check.
+
 ---
 
-## Export format (only when asked)
+## Export format (only when asked, and only after the contractor names a folder)
 
 CSV columns for `customer-follow-up.csv`:
 

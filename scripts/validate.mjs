@@ -490,7 +490,10 @@ export class CommandChecks {
     const fm = /^---\n([\s\S]*?)\n---\n/.exec(text);
     if (!r.check(Boolean(fm), `${rel} needs YAML frontmatter`)) return;
     const keys = [...fm[1].matchAll(/^([a-z-]+):/gm)].map((m) => m[1]);
-    r.check(keys.every((k) => ['description', 'argument-hint', 'disable-model-invocation'].includes(k)), `${rel} frontmatter may hold only description, argument-hint and disable-model-invocation (found ${keys.join(', ')})`);
+    r.check(keys.every((k) => ['name', 'description', 'argument-hint', 'disable-model-invocation'].includes(k)), `${rel} frontmatter may hold only name, description, argument-hint and disable-model-invocation (found ${keys.join(', ')})`);
+    // Claude Code registers a plugin command under its bare name (/inspection) only when the file sets `name`;
+    // without it the command answers only to /contractor-skills:inspection and a bare /inspection is "not a command".
+    r.check(new RegExp(`^name:\\s*${name}\\s*$`, 'm').test(fm[1]), `${rel} needs name: ${name} (without it Claude Code doesn't answer to the bare /${name})`);
     r.check(/^disable-model-invocation:\s*true\s*$/m.test(fm[1]), `${rel} needs disable-model-invocation: true (it runs only when the contractor types it)`);
     const desc = ((/^description:\s*(.+)$/m.exec(fm[1]) || [])[1] || '').trim();
     r.check(desc.length >= 20 && desc.length <= 200, `${rel} description must be 20..200 chars`);
