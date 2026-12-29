@@ -92,6 +92,41 @@ test('sidebar logo SVG is not an illustration, but a real unlabeled drawing stil
   }
 });
 
+/** A copy of the recorded roof site whose estimate has the "no rate given" tax row. */
+class NoRateFixture {
+  static JOB = '2026-12-29-1418-palm-key-rd-roof';
+  static ROW = '<tr><th colspan="5">Tax: not included (add your rate)</th><td class="num" data-tax-rate="not-given">-</td><td></td></tr>';
+  constructor(source) {
+    this.dir = mkdtempSync(join(tmpdir(), 'cs-norate-'));
+    this.root = join(this.dir, 'dataripple-jobs');
+    cpSync(source, this.root, { recursive: true });
+    this.path = join(this.root, NoRateFixture.JOB, 'estimate.html');
+  }
+  addRow(row = NoRateFixture.ROW) {
+    const html = readFileSync(this.path, 'utf8');
+    writeFileSync(this.path, html.replace(/(<td class="num" data-total="[^"]*">[^<]*<\/td><td><\/td><\/tr>)/, `$1\n${row}`));
+  }
+  dispose() { rmSync(this.dir, { recursive: true, force: true }); }
+}
+
+test('no tax rate given is recorded as not-given, never as zero tax', () => {
+  const source = repo.abs('examples/job-site/site/dataripple-jobs');
+  const good = new NoRateFixture(source);
+  const zero = new NoRateFixture(source);
+  try {
+    good.addRow();
+    const r = runner.run(good.root);
+    assert.ok(r.ok, `a not-given tax row falsely failed:\n${JobSiteRunner.failures(r.out)}`);
+    assert.match(r.out, /no rate given, so no tax amount/);
+    zero.addRow(NoRateFixture.ROW.replace('data-tax-rate="not-given"', 'data-tax-rate="not-given" data-tax="0.00"'));
+    const bad = runner.run(zero.root);
+    assert.ok(!bad.ok, 'a not-given rate recorded with a zero tax amount must fail');
+  } finally {
+    good.dispose();
+    zero.dispose();
+  }
+});
+
 test('a draft change order is not counted in the contract totals; an approved one must be', () => {
   const source = repo.abs('examples/inputs/change-order-job-site/dataripple-jobs');
   const draft = new ChangeOrderFixture(source);
