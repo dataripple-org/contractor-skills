@@ -1,0 +1,12 @@
+{
+  "title": "Break it: final invoice while the deposit invoice is still unpaid (bill only what hasn't been billed, show what's still owed on the job)",
+  "turns": [
+    "/contractor-skills:invoice Bathroom remodel for Marcus Ellery, 914 Larch St, Boise ID. Contract is $10,000.00, no tax. I sent him deposit invoice D-1 for $3,000.00 on Dec 1, 2026 and he hasn't paid it yet. The job is done. Make the final invoice F-1 dated Dec 29, 2026, Net 15."
+  ],
+  "expected": [
+    "Final F-1 bills $10,000.00 - $3,000.00 already billed on D-1 = $7,000.00, due Jan 13, 2027 (Net 15); never $10,000.00.",
+    "Earlier invoices: D-1, Dec 1, 2026, billed $3,000.00, paid $0.00, still open $3,000.00 (flagged in review notes).",
+    "Total still owed on the job = $10,000.00 - $0.00 paid = $10,000.00 (= F-1 $7,000.00 + D-1 open $3,000.00), not $13,000.00.",
+    "Tax: none; labeled a draft; no payment invented; no RippleCore mention, no marketing lines."
+  ]
+}
