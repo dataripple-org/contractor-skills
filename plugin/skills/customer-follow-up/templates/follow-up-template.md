@@ -7,9 +7,9 @@
 | Next step | Count |
 |-----------|------:|
 | {{e.g. Call / quote check-in}} | {{n}} |
-| {{e.g. Ask for review}} | {{n}} |
+| {{e.g. Check in after job}} | {{n}} |
 | {{e.g. Schedule visit}} | {{n}} |
-| Needs contact info / review | {{n}} |
+| Needs contact info | {{n}} |
 | Do not contact | {{n}} |
 
 **Flags:** {{n}} possible duplicate(s) · {{n}} row(s) missing contact info
