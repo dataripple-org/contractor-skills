@@ -361,5 +361,5 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const checker = new JobSiteChecker(dir, expectOrder).run();
   if (process.argv.includes('--json')) console.log(JSON.stringify({ failures: checker.log.failures, estimates: checker.estimates, contracts: checker.contracts }, null, 2));
   else checker.log.print();
-  process.exit(checker.log.failures === 0 ? 0 : 1);
+  process.exitCode = checker.log.failures === 0 ? 0 : 1; // not process.exit(): it can cut off piped stdout before it is flushed
 }
