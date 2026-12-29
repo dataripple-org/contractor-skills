@@ -13,6 +13,7 @@ export class Layout {
   static CLAUDE_MARKET = '.claude-plugin/marketplace.json';
   static CODEX_MARKET = '.agents/plugins/marketplace.json';
   static SKILLS = 'plugin/skills';
+  static COMMANDS = 'plugin/commands';
   static PLUGIN_README = 'plugin/README.md';
   static ROOT_README = 'README.md';
   static PLUGIN_CHANGELOG = 'plugin/CHANGELOG.md';
@@ -371,6 +372,32 @@ export class SkillChecks {
   }
 }
 
+/** Claude Code substitutes positional variables in skill and command bodies, so literal money like $1,250 is unsafe. */
+export class PromptSubstitutionChecks {
+  static SKILL_FILE = /^plugin\/skills\/[^/]+\/SKILL\.md$/;
+  static COMMAND_FILE = /^plugin\/commands\/[^/]+\.md$/;
+  static POSITIONAL = /\$[0-9]/;
+
+  constructor(repo, report) { this.repo = repo; this.report = report; }
+
+  run() {
+    const files = this.repo.files(Layout.SKILLS).filter((rel) => PromptSubstitutionChecks.SKILL_FILE.test(rel))
+      .concat(this.repo.files(Layout.COMMANDS).filter((rel) => PromptSubstitutionChecks.COMMAND_FILE.test(rel)));
+    const locations = [];
+    for (const rel of files) {
+      this.repo.read(rel).split(/\r?\n/).forEach((line, index) => {
+        if (PromptSubstitutionChecks.POSITIONAL.test(line)) locations.push(`${rel}:${index + 1}`);
+      });
+    }
+    this.report.check(
+      locations.length === 0,
+      locations.length
+        ? `Claude Code positional substitutions ($<digit>) found at ${locations.join(', ')}`
+        : 'skill and command files contain no Claude Code positional substitutions ($<digit>)'
+    );
+  }
+}
+
 export class HardLineChecks {
   // Product rules (docs/RULES.md) + directory compliance rules.
   static HOOK_EVENTS = /\b(SessionStart|SessionEnd|UserPromptSubmit|PreToolUse|PostToolUse|PostToolUseFailure|Stop|SubagentStop|PreCompact|Notification)\b/;
@@ -654,6 +681,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const claude = new ManifestChecks(repo, report).run();
   new DocsAndLicenseChecks(repo, report).run(claude);
   new SkillChecks(repo, report).run(claude);
+  new PromptSubstitutionChecks(repo, report).run();
   new HardLineChecks(repo, report).run();
   new CommandChecks(repo, report).run(claude);
   new JobSiteTemplateChecks(repo, report).run();

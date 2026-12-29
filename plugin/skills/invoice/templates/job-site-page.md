@@ -2,7 +2,7 @@
 
 **Save gate:** This page guide does not authorize a write by itself. Write only after the contractor named a folder in this conversation. A job-site path explicitly pointed to earlier in this conversation counts; a bare "save the invoice" / "save it" asks for the folder and writes nothing.
 
-The body of the job's Invoices page. Drop it into the page shell from `job-site-pages.md` in the `contractor-skills` skill's templates folder (`{{root}}` is `../`), and use only the classes in that folder's `job-site-style.md`. Follow its writing rules: escape contractor text, nothing remote, money as `$1,234.00` in cells and plain numbers (no `$`, no commas) in `data-` attributes.
+The body of the job's Invoices page. Drop it into the page shell from `job-site-pages.md` in the `contractor-skills` skill's templates folder (`{{root}}` is `../`), and use only the classes in that folder's `job-site-style.md`. Follow its writing rules: escape contractor text, nothing remote, money as `$1,234.00` in cells and plain numbers (no `$`, no commas) in `data-` attributes. When an invoice is added, update the job status on every page to reflect the latest documents (for example, `Invoiced` or `Paid`).
 
 - One summary table row and one invoice section per invoice for this job, oldest first (deposit, progress, final). Keep invoices already on the page; replace only the one you are updating.
 - **One row per invoice** in the "All invoices" table, with `data-invoice`, `data-type` (`full`, `deposit`, `progress` or `final`), `data-amount`, `data-tax-billed` (source-document tax inside that invoice's amount), `data-paid` and `data-balance` (= `data-amount` minus `data-paid`). Record each payment once, under the invoice it paid: a final invoice's own `data-paid` is only what was paid against the final, not the earlier deposit or progress payments. The overview balance is tax-inclusive contract total minus payments received; never add invoice tax billed a second time.
@@ -24,7 +24,7 @@ The body of the job's Invoices page. Drop it into the page shell from `job-site-
 <div class="stat"><b data-contract-total-incl-tax="{{10000.00}}">{{$10,000.00}}</b><span>Contract total including stated tax</span></div>
 <div class="stat"><b data-job-balance-due="{{10000.00}}">{{$10,000.00}}</b><span>Total balance due on the job</span></div>
 </div>
-<p class="note">Tax rounding: tax each source document once, rounded half away from zero to cents. Contract total includes only tax stated on the estimate and each change order; this page's balance due is contract total minus payments received. The overview repeats these amounts.</p>
+<p class="note">Tax is rounded to the cent on each document. Contract total includes only tax stated on the estimate and each change order; this page's balance due is contract total minus payments received. The overview repeats these amounts.</p>
 </section>
 <section>
 <h2>All invoices</h2>

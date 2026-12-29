@@ -12,6 +12,7 @@ The three files this guide uses sit next to it, in this folder:
 
 - Offer once, after the estimate or report is in the conversation: "Want this as a job file you can open in your browser and print? I'll save it in `./dataripple-jobs` in this folder, or tell me another folder."
 - Save nothing until they say yes or name a folder. "Yes" means `./dataripple-jobs` inside the folder you are working in.
+- Never write probe, test or placeholder files. Write only the named files, inside the named job folder.
 - If this host can't save files, don't build the site. Give the estimate or report inline as the skill already says (Markdown, plus the CSV in a fenced block), and say in one line that the job site needs a host that can save files.
 
 ## 2. The folder layout

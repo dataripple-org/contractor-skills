@@ -30,4 +30,4 @@ Tax rows only when the contractor gave a rate (money rules: one tax per estimate
 ## Check before sending
 - {{number most likely to be off, and why}}
 
-Template rules (not part of the output): office work only, so no review, testimonial or referral asks, offers, coupons or social posts anywhere in it, even when the contractor asks. Files are written only after the contractor names a folder in this conversation; a bare "save it" gets the question "Which folder?" and nothing is written.
+Template rules (not part of the output): office work only, so no review, testimonial or referral asks, offers, coupons or social posts anywhere in it, even when the contractor asks. Never suggest sending refused marketing another way (separate message, note, card, email). Files are written only after the contractor names a folder in this conversation; a bare "save it" gets the question "Which folder?" and nothing is written.

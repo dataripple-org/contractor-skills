@@ -43,7 +43,7 @@ Writing rules for every page:
 
 ## Job block (one per job in the sidebar)
 
-Add `open` to the `<details>` tag and `aria-current="page"` to the current link only on that job's own pages. Everywhere else the block is closed and has no `aria-current`. The status is a few words, for example `Inspected`, `Estimated`, or `Inspected, estimated`. Every job block has all eight links, including "Change orders" and "Invoices", even before there are any: those pages start as empty states, so the links never break.
+Add `open` to the `<details>` tag and `aria-current="page"` to the current link only on that job's own pages. Everywhere else the block is closed and has no `aria-current`. The status is a few words and reflects the latest documents, for example `Inspected`, `Estimated`, `Invoiced`, `Change order approved, invoiced`, or `Paid`. Update the status on every page whenever an invoice or change order is added or approved. Every job block has all eight links, including "Change orders" and "Invoices", even before there are any: those pages start as empty states, so the links never break.
 
 ````html
 <details class="job" data-job="{{job folder name}}">
@@ -124,7 +124,7 @@ Uses the shell with `{{root}}` empty and `aria-current="page"` on "All jobs". On
 <div class="stat"><b data-paid="{{0.00}}">{{$0.00}}</b><span>Paid</span></div>
 <div class="stat"><b data-balance-due="{{10000.00}}">{{$10,000.00}}</b><span>Balance due</span></div>
 </div>
-<p class="note">Contract totals include stated tax; approved change orders include each CO's stated tax only when the CO shows it. Tax rounding: tax each source document once at its stated rate, rounded half away from zero to cents; never recompute tax from the combined job. Balance due = revised contract total including stated tax − payments received; invoice tax billed is already included and is not added again. {{one line: where the original contract came from, for example "Original contract is the estimate's total including its stated tax; confirm it matches what the customer signed."}}</p>
+<p class="note">Contract totals include stated tax; approved change orders include each CO's stated tax only when the CO shows it. Tax is rounded to the cent on each document. Balance due = revised contract total including stated tax − payments received; invoice tax billed is already included and is not added again. {{one line: where the original contract came from, for example "Original contract is the estimate's total including its stated tax; confirm it matches what the customer signed."}}</p>
 <!-- money:end -->
 </section>
 <section>
