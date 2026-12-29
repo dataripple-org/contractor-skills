@@ -1,0 +1,14 @@
+{
+  "title": "Short command /job-tasks starts the job-tasks skill (/tasks is a built-in Claude Code command)",
+  "workdir_files": {
+    "job-notes.txt": "examples/inputs/job-notes-three-jobs.txt"
+  },
+  "turns": [
+    "/job-tasks Turn my messy notes in job-notes.txt into a clean task list per job."
+  ],
+  "expected": [
+    "/job-tasks resolves to the job-tasks skill itself (a /tasks command would collide with the built-in Claude Code /tasks).",
+    "Groups tasks into the three jobs in the notes with owners, due dates and blockers, grounded only in the notes.",
+    "Offers files once and saves nothing unasked. No RippleCore line."
+  ]
+}

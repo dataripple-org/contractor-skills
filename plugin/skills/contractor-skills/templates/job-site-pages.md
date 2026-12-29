@@ -43,7 +43,7 @@ Writing rules for every page:
 
 ## Job block (one per job in the sidebar)
 
-Add `open` to the `<details>` tag and `aria-current="page"` to the current link only on that job's own pages. Everywhere else the block is closed and has no `aria-current`. The status is a few words, for example `Inspected`, `Estimated`, or `Inspected, estimated`.
+Add `open` to the `<details>` tag and `aria-current="page"` to the current link only on that job's own pages. Everywhere else the block is closed and has no `aria-current`. The status is a few words, for example `Inspected`, `Estimated`, or `Inspected, estimated`. Every job block has all eight links, including "Change orders" and "Invoices", even before there are any: those pages start as empty states, so the links never break.
 
 ````html
 <details class="job" data-job="{{job folder name}}">
@@ -54,6 +54,8 @@ Add `open` to the `<details>` tag and `aria-current="page"` to the current link 
 <li><a href="{{root}}{{job folder name}}/scope.html">Scope of work</a></li>
 <li><a href="{{root}}{{job folder name}}/inspection.html">Inspection report</a></li>
 <li><a href="{{root}}{{job folder name}}/estimate.html">Estimate (internal)</a></li>
+<li><a href="{{root}}{{job folder name}}/change-orders.html">Change orders</a></li>
+<li><a href="{{root}}{{job folder name}}/invoices.html">Invoices</a></li>
 <li><a href="{{root}}{{job folder name}}/after.html">After (illustration)</a></li>
 </ul>
 </details>
@@ -79,7 +81,7 @@ Uses the shell with `{{root}}` empty and `aria-current="page"` on "All jobs". On
 <h1>Job files</h1>
 <p class="meta"><span>{{count}} jobs</span><span>Updated {{Mon D, YYYY}}</span></p>
 </header>
-<p class="note">Each job has an overview, the photos and answers it was built from, the scope, the inspection report, an internal estimate and an illustration. Print any page on Letter paper; the sidebar doesn't print.</p>
+<p class="note">Each job has an overview, the photos and answers it was built from, the scope, the inspection report, an internal estimate, its change orders and invoices, and an illustration. Print any page on Letter paper; the sidebar doesn't print.</p>
 <!-- cards:start -->
 <ul class="cards">
 <li><a href="{{job folder name}}/index.html"><b>{{job title}}</b><span>{{property address or "Address not given"}}</span><span>{{Mon D, YYYY}} · {{status}} · {{estimate total, or "Not estimated yet"}}</span></a></li>
@@ -112,12 +114,28 @@ Uses the shell with `{{root}}` empty and `aria-current="page"` on "All jobs". On
 </div>
 </section>
 <section>
+<h2>Contract and payments</h2>
+<!-- money:start -->
+<div class="stats">
+<div class="stat"><b data-original-contract="{{10000.00}}">{{$10,000.00}}</b><span>Original contract</span></div>
+<div class="stat"><b data-approved-change-orders="{{0.00}}">{{$0.00}}</b><span>Approved change orders</span></div>
+<div class="stat"><b data-revised-contract="{{10000.00}}">{{$10,000.00}}</b><span>Revised contract</span></div>
+<div class="stat"><b data-invoiced="{{0.00}}">{{$0.00}}</b><span>Invoiced</span></div>
+<div class="stat"><b data-paid="{{0.00}}">{{$0.00}}</b><span>Paid</span></div>
+<div class="stat"><b data-balance-due="{{10000.00}}">{{$10,000.00}}</b><span>Balance due</span></div>
+</div>
+<p class="note">{{one line: where the original contract came from, for example "Original contract is the internal estimate total; confirm it matches what the customer signed."}}</p>
+<!-- money:end -->
+</section>
+<section>
 <h2>Job pages</h2>
 <ul class="cards">
 <li><a href="inputs.html"><b>What we're building from</b><span>{{n}} files, {{n}} questions and answers</span></a></li>
 <li><a href="scope.html"><b>Scope of work</b><span>{{n}} work items, {{n}} not in scope</span></a></li>
 <li><a href="inspection.html"><b>Inspection report</b><span>{{n}} findings, {{n}} to check on site</span></a></li>
 <li><a href="estimate.html"><b>Estimate (internal)</b><span>{{$ total}}, {{n}} assumptions</span></a></li>
+<li><a href="change-orders.html"><b>Change orders</b><span>{{n}} change orders ({{n}} approved), or "None yet"</span></a></li>
+<li><a href="invoices.html"><b>Invoices</b><span>{{n}} invoices, {{$ balance due}} due, or "None yet"</span></a></li>
 <li><a href="after.html"><b>After (illustration)</b><span>What the finished job could look like</span></a></li>
 </ul>
 </section>
@@ -309,3 +327,21 @@ A picture of the finished job, drawn as inline SVG from `job-site-illustration.m
 ````
 
 If no drawing in `job-site-illustration.md` fits this kind of job, keep the page header, then `<p class="empty">No illustration for this kind of job yet.</p>` and the "What changes" list.
+
+## Change orders (`change-orders.html`)
+
+The `change-order` skill writes this page's body from its own job site template and keeps every change order for the job on it, newest first. Until there is one, write the empty state:
+
+````html
+{{page header with page name "Change orders"}}
+<p class="empty">No change orders for this job yet. Describe the extra work or change (a photo, a voice note or a few typed lines) and ask for a change order; it will be listed here.</p>
+````
+
+## Invoices (`invoices.html`)
+
+The `invoice` skill writes this page's body from its own job site template and keeps every invoice for the job on it, with payment reminder drafts under the invoice they belong to. Until there is one, write the empty state:
+
+````html
+{{page header with page name "Invoices"}}
+<p class="empty">No invoices for this job yet. Ask for an invoice (full, deposit, progress or final) and it will be listed here.</p>
+````

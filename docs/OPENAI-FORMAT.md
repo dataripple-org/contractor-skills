@@ -21,7 +21,7 @@ Checked against official OpenAI plugin docs:
 | ZIP limits: non-empty, ≤100 MB compressed, ≤512 MiB uncompressed, ≤5,000 entries, ≤100 MiB per member, ≤20 path segments, no `..`/backslashes/symlinks/collisions, one plugin root, ≥1 `skills/<name>/SKILL.md`, `plugin-name:skill-name` ≤64. | Checked before writing by `scripts/pack-openai-zip.mjs`. |
 | Codex discovers `hooks/hooks.json` by default; plugins with lifecycle hooks aren't eligible for the public directory. | No `hooks/` folder or `hooks.json` exists anywhere; `scripts/validate.mjs` and `scripts/audit-plugin-files.mjs` fail if one appears. |
 | Repo marketplace at `$REPO_ROOT/.agents/plugins/marketplace.json`; each entry needs `source.path` (`./`-prefixed, pointing at `./plugin`), `version`, `policy.installation`, `policy.authentication`, `category`. | `.agents/plugins/marketplace.json` points `source.path` at `./plugin`, version `0.2.0`, `AVAILABLE`, `ON_INSTALL`, `Productivity`. |
-| Provider-neutral skill text and no `commands/`. | Every entry point (including `contractor-skills`) is a skill under `plugin/skills/`; skill text never names a provider. |
+| Provider-neutral skill text and no `commands/` ("Turn each Markdown command into a skill"). | Every entry point (including `contractor-skills`) is a skill under `plugin/skills/`; skill text never names a provider. `plugin/commands/` holds three thin Claude Code shortcuts (`/inspection`, `/follow-up`, `/job-site`) that only start a skill that already ships, so `scripts/pack-openai-zip.mjs` leaves `commands/` out of the ZIP (and fails if a `commands/` or `agents/` entry ever reaches it). The ZIP matches `plugin/` byte for byte apart from `commands/`. In Codex and ChatGPT the contractor asks for the skill by name instead. |
 
 ## Build the OpenAI ZIP
 
@@ -29,7 +29,7 @@ Checked against official OpenAI plugin docs:
 node scripts/pack-openai-zip.mjs
 ```
 
-This exports a clean copy of `HEAD:plugin` from Git (never including untracked files or `dist/`), verifies all OpenAI archive and manifest rules, and writes `dist/contractor-skills-0.2.0-openai.zip` (`dist/` is gitignored).
+This exports a clean copy of `HEAD:plugin` from Git (never including untracked files or `dist/`), leaves out the Claude Code only `commands/` folder (it prints what it left out), verifies all OpenAI archive and manifest rules, and writes `dist/contractor-skills-<version>-openai.zip` (`dist/` is gitignored).
 
 ## Not verified here
 

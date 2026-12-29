@@ -62,7 +62,8 @@ export class PluginFileAudit {
   ]);
   static COMMAND = /^\s*(?:node|python3?|py|bash|sh|zsh|curl|wget|cp|mv|cat|less|head|tail|source|deno|bun|npx|ruby|perl|chmod|exec|open|start)\s+\S/;
   static CREDENTIAL = [
-    [/\$[A-Z_]{3,}/, '$UPPER_VAR environment variable'],
+    // $ARGUMENTS is the slash-command placeholder for the contractor's own words, not an environment variable.
+    [/\$(?!ARGUMENTS\b)[A-Z_]{3,}/, '$UPPER_VAR environment variable'],
     [/process\.env|os\.environ|getenv\(/, 'environment read'],
     [/api[_-]?key/i, 'API key'],
     [/\btokens?\b/i, 'token'],

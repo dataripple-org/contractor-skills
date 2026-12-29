@@ -1,4 +1,4 @@
-# Job site proof: two real jobs, one local job site (0.3.0)
+# Job site proof: real runs that build the local job site (0.3.0)
 
 These files come from **real headless Claude Code runs**. Nothing here was written by hand. The runs used Claude Code 2.1.329, `claude -p --output-format stream-json --verbose` with `--resume` between turns, and model `claude-sonnet-5-5`. The plugin was loaded with `--plugin-dir` from a local clone at `e976065`, and each run used a brand-new temporary `CLAUDE_CONFIG_DIR`. Recorded on 2026-12-28 UTC.
 
@@ -28,6 +28,20 @@ Allowed tools: Read, Write, Edit, Glob, Grep, Skill, and Bash limited to `cp` an
 - **No external references.** Across all 13 pages, the only URL is the footer link `https://dataripple.com/contractor-skills`, once per page. (This recording predates the footer change: the template now links `https://dataripple.com/go/estimator?source=contractor-skills&variant=job-site`, so the current `check-job-site.mjs` flags these recorded pages until the case is re-recorded.) There are 0 `<script src>`, 0 `<script>` and 0 remote images or fonts.
 - **Sidebar.** Every page lists both jobs, newest first. Each job's own pages have its block open, and every local link resolves.
 - **Labels.** "Internal estimate - not a customer quote" is on each estimate page. "Illustration, not to scale" is on the roof's After page.
+
+## Change orders, invoices and `/job-site` (Epic Q)
+
+Since Epic Q every job has eight pages: the six above plus **Change orders** (`change-orders.html`) and **Invoices** (`invoices.html`). The build writes both as empty states, so the sidebar links to them on every page from the start and never break. The overview gains the contract and payment numbers: Original contract, Approved change orders, Revised contract, Invoiced, Paid and Balance due. The `change-order` and `invoice` skills fill in their pages later and recompute those numbers, writing only inside that job's folder (`plugin/skills/contractor-skills/templates/job-site.md`, section 8 "Pages added by other skills").
+
+`node scripts/check-job-site.mjs` now also checks the two new pages (empty state, or every row's plain-number `data-` attributes), re-adds each invoice's balance, sums the approved change orders (drafts never count) and re-adds the overview numbers: Revised = Original + approved change orders, Balance due = Revised - Paid.
+
+| Folder | What it is |
+|------|------------|
+| [shortcut/46-shortcut-job-site.md](shortcut/46-shortcut-job-site.md) | `/estimate` on `scope-bathroom.txt`, then `/job-site`, then "Yes, use ./dataripple-jobs". Real run, one turn per call, plugin loaded with `--plugin-dir` from the `q/shared` clone in a brand-new `CLAUDE_CONFIG_DIR` |
+| [shortcut/site/dataripple-jobs/](shortcut/site/dataripple-jobs/index.html) | The site it wrote: one job, all eight pages, empty Change orders and Invoices pages, and the overview numbers (Original contract = Revised contract = Balance due = $3,974.30, the estimate total; Invoiced and Paid $0.00) |
+| [shortcut/check-results.txt](shortcut/check-results.txt) | `node scripts/check-job-site.mjs examples/job-site/shortcut/site/dataripple-jobs`: 139 PASS, 0 FAIL |
+
+The two-jobs site above was recorded before Epic Q, so it has six pages per job and no overview money block; the current checker flags it (missing `change-orders.html` and `invoices.html`, and the old footer link) until the case is re-recorded.
 
 ## What the first attempt taught us
 

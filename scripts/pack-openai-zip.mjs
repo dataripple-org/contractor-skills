@@ -151,6 +151,22 @@ export class GitPluginExporter {
   }
 }
 
+/**
+ * Leaves out the parts of plugin/ that only Claude Code reads. OpenAI's Claude-plugin guide says
+ * commands/ must not ship (convert to skills); every command here is a thin shortcut to a skill
+ * that already ships, so dropping commands/ loses no behavior. Everything else is copied as is.
+ */
+export class OpenAiPackageFilter {
+  static CLAUDE_ONLY = ['commands/'];
+
+  split(files) {
+    const kept = [];
+    const dropped = [];
+    for (const f of files) (OpenAiPackageFilter.CLAUDE_ONLY.some((p) => f.path.startsWith(p)) ? dropped : kept).push(f);
+    return { kept, dropped };
+  }
+}
+
 /** Validates OpenAI ZIP archive and manifest rules before writing. */
 export class OpenAiArchiveValidator {
   static MAX_ENTRIES = 5000;
@@ -197,6 +213,7 @@ export class OpenAiArchiveValidator {
       normalized.add(norm);
       if (/(^|\/)\.DS_Store$/i.test(p)) errors.push(`disallowed OS metadata file: ${p}`);
       if (/(^|\/)(hooks\/|hooks\.json$|\.?mcp\.json$)/i.test(p)) errors.push(`disallowed hooks/MCP file: ${p}`);
+      if (/^(commands|agents)\//.test(p)) errors.push(`disallowed Claude-only folder (convert to skills): ${p}`);
       byPath.set(p, f.data);
     }
 
@@ -301,7 +318,7 @@ export class OpenAiZipPacker {
 
   run() {
     const exporter = new GitPluginExporter(this.repoRoot, this.ref, 'plugin');
-    const files = exporter.exportFiles();
+    const { kept: files, dropped } = new OpenAiPackageFilter().split(exporter.exportFiles());
     const validator = new OpenAiArchiveValidator();
     const { errors, manifest, uncompressedBytes } = validator.validate(files);
     if (errors.length > 0) {
@@ -330,6 +347,7 @@ export class OpenAiZipPacker {
     return {
       outputPath: relative(this.repoRoot, targetPath).split(sep).join('/'),
       fileCount: files.length,
+      droppedClaudeOnly: dropped.map((f) => f.path),
       uncompressedBytes,
       compressedBytes: zipBuf.length,
       version,
@@ -350,4 +368,5 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   console.log(
     `wrote ${res.outputPath}: ${res.fileCount} files, ${res.uncompressedBytes} bytes uncompressed, ${res.compressedBytes} bytes (${(res.compressedBytes / 1024).toFixed(1)} KiB) compressed`
   );
+  if (res.droppedClaudeOnly.length) console.log(`left out (Claude Code only): ${res.droppedClaudeOnly.join(', ')}`);
 }
