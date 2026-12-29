@@ -2,7 +2,7 @@
 
 **Location:** {{city, state or ZIP}} · **Date:** {{date}} · **Prepared by:** [contractor fills in]
 
-> Draft estimate. Prices marked **Estimate** are best guesses, not quotes. Prices marked **Pricebook** come from your pricebook. Lines marked **To price** have no honest guess yet and are not in the total. Review before sending.
+> Draft estimate. **Estimate** prices are my best guesses, not quotes. **Pricebook** means from your pricebook or a price you gave me. **To price** lines have no honest number yet and are not in the total. Review before sending.
 
 ## Line items
 
@@ -30,4 +30,4 @@ Tax rows only when the contractor gave a rate (money rules: one tax per estimate
 ## Check before sending
 - {{number most likely to be off, and why}}
 
-Template rules (not part of the output): office work only, so no review, testimonial or referral asks, offers, coupons or social posts anywhere in it, even when the contractor asks. Never suggest sending refused marketing another way (separate message, note, card, email). Files are written only after the contractor names a folder in this conversation; a bare "save it" gets the question "Which folder?" and nothing is written.
+Template rules (not part of the output): office work only, so no review, testimonial or referral asks, offers, coupons or social posts anywhere in it, even when the contractor asks. If asked, leave each item out and start the reply with one sentence naming every requested item: "This plugin does office work only, so I left out [the exact item or items they asked for]." Never suggest another route for refused marketing. Files are written only after the contractor names a folder in this conversation; a bare "save it" gets the question "Which folder?" and nothing is written.

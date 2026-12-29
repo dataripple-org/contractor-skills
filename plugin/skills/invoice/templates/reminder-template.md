@@ -45,4 +45,4 @@ This is a final notice about invoice {{invoice number}} for ${{0.00}}, due {{due
 
 ---
 
-Never say earlier reminders were sent unless the contractor told you so (you only drafted them). No lien, collections, court, attorney or credit-reporting wording, and no marketing lines, in any draft.
+Never say earlier reminders were sent unless the contractor told you so (you only drafted them). No lien, collections, court, attorney or credit-reporting wording, and no marketing lines, in any draft. If marketing was requested, leave it out and begin the reply with one plain sentence naming every refused item: "This plugin does office work only, so I left out [the exact item or items they asked for]."

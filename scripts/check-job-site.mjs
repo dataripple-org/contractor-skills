@@ -320,7 +320,10 @@ export class ContractMoneyCheck {
     const estimateRates = [...estimate.matchAll(/\bdata-tax-rate="([^"]*)"/g)].map((m) => m[1].trim().toLowerCase());
     const estimateTax = [...estimate.matchAll(/\bdata-tax="([^"]*)"/g)].map((m) => DataAttrs.num(m[1]));
     const coRates = [...this.page('change-orders.html').matchAll(/\bdata-co-tax-rate="([^"]*)"/g)]
-      .some((m) => m[1].trim().toLowerCase() !== '' && m[1].trim().toLowerCase() !== 'none');
+      .some((m) => {
+        const rate = m[1].trim().toLowerCase();
+        return rate !== '' && rate !== 'none' && rate !== 'not-given';
+      });
     const billed = new DataAttrs(this.page('invoices.html')).rows('data-invoice').map((r) => DataAttrs.num(r['data-tax-billed']));
     return estimateRates.some((r) => r !== '' && r !== 'none' && r !== 'not-given') || estimateTax.some((t) => Number.isFinite(t) && t !== 0)
       || coRates || billed.some((t) => Number.isFinite(t) && t > 0);
@@ -341,7 +344,7 @@ export class ContractMoneyCheck {
       for (const m of this.page(page).matchAll(new RegExp(`\\b${attr}="([^"]*)"`, 'g'))) out.push(DataAttrs.num(m[1]));
     }
     // No rate given: the estimate records no tax-inclusive total, so its pre-tax total is the labeled original contract.
-    if (label === 'Original contract' && this.rateNotGiven()) {
+    if (label === 'Original contract' && this.estimateRateNotGiven()) {
       const total = new DataAttrs(this.page('estimate.html')).one('data-total');
       if (total !== null) out.push(total);
     }
@@ -354,7 +357,33 @@ export class ContractMoneyCheck {
   }
 
   rateNotGiven() {
+    return this.estimateRateNotGiven() || this.changeOrderRateNotGiven();
+  }
+
+  estimateRateNotGiven() {
     return /\bdata-tax-rate="not-given"/.test(this.page('estimate.html'));
+  }
+
+  changeOrderRateNotGiven() {
+    return this.changeOrderIdsWithUnknownTax().length > 0;
+  }
+
+  changeOrderIdsWithUnknownTax() {
+    return new DataAttrs(this.page('change-orders.html')).rows('data-co')
+      .filter((row) => row['data-status'] === 'approved' && String(row['data-co-tax-rate'] || '').trim().toLowerCase() === 'not-given')
+      .map((row) => row['data-co']);
+  }
+
+  validateNotGivenChangeOrderInvoiceCarry() {
+    const html = this.page('invoices.html');
+    const documents = [...html.matchAll(/<section\b[^>]*class="doc"[^>]*>[\s\S]*?<\/section>/g)].map((m) => m[0]);
+    for (const id of this.changeOrderIdsWithUnknownTax()) {
+      const mentions = documents.filter((doc) => new RegExp(`\\bChange order\\s+${id.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')}(?:\\b|:)`, 'i').test(doc));
+      for (const doc of mentions) {
+        this.log.check(doc.includes('Tax: not included (add your rate)'), `${this.job}/invoices.html: invoice carrying ${id} marks its tax as not included (add your rate)`);
+        this.log.check(!/with no tax|Tax:\s*none|No tax applies to this change order/i.test(doc), `${this.job}/invoices.html: invoice does not bill ${id} with no tax or label it Tax: none`);
+      }
+    }
   }
 
   documentHasAmount(label, value) {
@@ -372,6 +401,9 @@ export class ContractMoneyCheck {
     let approved = 0;
     let approvedTax = 0;
     const strictTax = this.taxPolicy();
+    const pill = /<span\b[^>]*class="pill"[^>]*>([^<]*)<\/span>/i.exec(html)?.[1]?.trim() || '';
+    const pillCount = rows.length === 1 ? '1 change order' : `${rows.length} change orders`;
+    this.log.check(pill.startsWith(`${pillCount},`), `${rel}: pill says "${pillCount}"`);
     const documents = [...html.matchAll(/<section\b[^>]*\bdata-co-document="([^"]+)"[^>]*>[\s\S]*?<\/section>/g)];
     rows.forEach((r) => {
       const total = DataAttrs.num(r['data-co-total']);
@@ -384,26 +416,46 @@ export class ContractMoneyCheck {
       const taxAmountProvided = r['data-co-tax'] !== undefined && r['data-co-tax'] !== '';
       const normalizedRate = typeof rate === 'string' ? rate.trim().toLowerCase() : '';
       const noTax = normalizedRate === 'none';
+      const notGiven = normalizedRate === 'not-given';
       const numericRate = /^(?:\d+(?:\.\d+)?|\.\d+)$/.test(normalizedRate) && Number.isFinite(Number(normalizedRate));
-      const validRate = noTax || numericRate;
-      this.log.check(validRate, `${rel}: ${r['data-co']} states an explicit numeric data-co-tax-rate or "none"`);
+      const validRate = noTax || notGiven || numericRate;
+      this.log.check(validRate, `${rel}: ${r['data-co']} states an explicit numeric data-co-tax-rate, "none", or "not-given"`);
       if (taxAmountProvided && !validRate) {
         this.log.check(false, `${rel}: ${r['data-co']} has a tax amount but no valid tax-rate metadata; tax is incomplete, not untaxed`);
       }
       if (noTax && taxAmountProvided) {
         this.log.check(Number.isFinite(tax) && ContractMoneyCheck.close(tax, 0), `${rel}: ${r['data-co']} reports zero tax when its tax rate is none (page says ${r['data-co-tax']})`);
       }
+      if (notGiven) {
+        const hasTaxableSubtotal = Object.hasOwn(r, 'data-co-taxable-subtotal');
+        const hasTaxAmount = Object.hasOwn(r, 'data-co-tax');
+        this.log.check(!hasTaxableSubtotal && !hasTaxAmount, `${rel}: ${r['data-co']} with a not-given rate has no taxable subtotal or tax amount`);
+      }
       const hasTaxData = Number.isFinite(subtotal) && Number.isFinite(taxable) && Number.isFinite(tax) && validRate;
-      if (strictTax) this.log.check(hasTaxData, `${rel}: ${r['data-co']} states its pre-tax total, taxable subtotal, rate (or none) and tax`);
+      if (strictTax && !notGiven) this.log.check(hasTaxData, `${rel}: ${r['data-co']} states its pre-tax total, taxable subtotal, rate (or none) and tax`);
       const doc = documents.find((match) => match[1] === r['data-co']);
       this.log.check(Boolean(doc), `${rel}: ${r['data-co']} has a full change-order document`);
       if (doc) {
-        if (validRate) {
+        if (notGiven) {
+          this.log.check(doc[0].includes('Tax: not included (add your rate)'), `${rel}: ${r['data-co']} document says "Tax: not included (add your rate)"`);
+          this.log.check(!doc[0].includes('No tax applies to this change order') && !/\bTax:\s*none\b/i.test(doc[0]), `${rel}: ${r['data-co']} with an unspecified rate is not labeled no tax`);
+          const taxAmountRows = [...doc[0].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map((m) => m[1])
+            .filter((row) => /<th\b[^>]*>\s*Tax(?:\s|:|<)/i.test(row) && !/<th\b[^>]*>\s*Tax\s+treatment\b/i.test(row))
+            .filter((row) => /<td\b[^>]*>\s*[+\-]?\$?\s*\d[\d,]*\.\d{2}/i.test(row));
+          this.log.check(taxAmountRows.length === 0, `${rel}: ${r['data-co']} with an unspecified rate has no tax amount row`);
+          this.log.check(!/\bdata-co-taxable=/.test(doc[0]), `${rel}: ${r['data-co']} with an unspecified rate has no taxable line values`);
+          const lineRows = new DataAttrs(doc[0]).rows('data-co-line-total');
+          const lineSum = ContractMoneyCheck.money(lineRows.reduce((sum, line) => sum + DataAttrs.num(line['data-co-line-total']), 0));
+          this.log.check(lineRows.length > 0 && ContractMoneyCheck.close(lineSum, subtotal), `${rel}: ${r['data-co']} pre-tax total re-added from its priced lines = ${lineSum.toFixed(2)} (summary says ${Number.isFinite(subtotal) ? subtotal.toFixed(2) : r['data-co-subtotal']})`);
+        } else if (validRate) {
           if (noTax) this.log.check(doc[0].includes('No tax applies to this change order'), `${rel}: ${r['data-co']} document states no tax applies`);
           else this.log.check(doc[0].includes(`Tax applies at ${rate.trim()}%`), `${rel}: ${r['data-co']} document states tax applies at ${rate.trim()}%`);
         } else {
           this.log.check(false, `${rel}: ${r['data-co']} document tax treatment cannot be validated until the row states a numeric rate or "none"`);
         }
+      }
+      if (notGiven) {
+        this.log.check(Number.isFinite(subtotal) && ContractMoneyCheck.close(total, subtotal), `${rel}: ${r['data-co']} total effect is its pre-tax amount while tax is not included (${subtotal.toFixed(2)}, page says ${Number.isFinite(total) ? total.toFixed(2) : r['data-co-total']})`);
       }
       if (hasTaxData) {
         const expectedTax = noTax ? 0 : ContractMoneyCheck.money(taxable * Number(rate) / 100);
@@ -421,6 +473,7 @@ export class ContractMoneyCheck {
       }
       if (r['data-status'] === 'approved' && Number.isFinite(total)) approved += total;
     });
+    this.validateNotGivenChangeOrderInvoiceCarry();
     return { count: rows.length, approved: ContractMoneyCheck.money(approved), tax: ContractMoneyCheck.money(approvedTax) };
   }
 
@@ -467,7 +520,7 @@ export class ContractMoneyCheck {
       ['change-orders.html', 'data-co-approved-total', t.approved, 'Approved change orders'],
       ['change-orders.html', 'data-co-revised-contract', t.revised, 'Revised contract total'],
       this.rateNotGiven()
-        ? ['invoices.html', 'data-contract-total', t.revised, 'Contract total (estimate tax not included yet)']
+        ? ['invoices.html', 'data-contract-total', t.revised, 'Contract total (source-document tax not included yet)']
         : ['invoices.html', 'data-contract-total-incl-tax', t.revised, 'Contract total including stated tax'],
       ['invoices.html', 'data-invoiced-to-date', t.invoiced, 'Invoiced to date'],
       ['invoices.html', 'data-paid-to-date', t.paid, 'Paid'],
@@ -499,7 +552,11 @@ export class ContractMoneyCheck {
     if (strictTax) {
       this.log.check(block.includes('<span>Invoiced</span> to date'), `${this.job}/index.html: overview identifies Invoiced to date`);
       if (noRate) {
-        this.log.check(/Estimate tax is not included yet/i.test(block), `${this.job}/index.html: no rate given, so the overview says estimate tax is not included yet`);
+        const estimateNoRate = this.estimateRateNotGiven();
+        if (estimateNoRate) this.log.check(/Estimate tax is not included yet/i.test(block), `${this.job}/index.html: no rate given, so the overview says estimate tax is not included yet`);
+        for (const id of this.changeOrderIdsWithUnknownTax()) {
+          this.log.check(new RegExp(`${id} tax is not included yet`, 'i').test(block), `${this.job}/index.html: ${id} tax is not included yet`);
+        }
         this.log.check(!/Contract totals include stated tax|including stated tax/i.test(block), `${this.job}/index.html: no rate given, so the overview never calls the contract tax-inclusive`);
       } else {
         this.log.check(/Contract totals include stated tax/i.test(block), `${this.job}/index.html: overview says contract totals include stated tax`);
@@ -509,17 +566,21 @@ export class ContractMoneyCheck {
     const estimateTotal = estimateData.one('data-total');
     const estimateInclusive = estimateData.one('data-total-incl-tax');
     const original = attrs.one('data-original-contract');
-    const rateNotGiven = this.rateNotGiven();
-    if (rateNotGiven) {
+    const estimateRateNotGiven = this.estimateRateNotGiven();
+    if (estimateRateNotGiven) {
       this.log.check(estimateData.one('data-tax') === null && estimateInclusive === null && estimateData.one('data-taxable-subtotal') === null, `${this.job}/estimate.html: no rate given, so no tax amount or tax-inclusive total is recorded`);
       this.log.check(/Tax: not included \(add your rate\)/.test(this.page('estimate.html')), `${this.job}/estimate.html: no-rate tax row says "Tax: not included (add your rate)"`);
+    }
+    if (noRate) {
       const invoices = new DataAttrs(this.page('invoices.html'));
-      this.log.check(invoices.one('data-contract-total-incl-tax') === null, `${this.job}/invoices.html: no rate given, so the Summary has no data-contract-total-incl-tax`);
+      this.log.check(invoices.one('data-contract-total-incl-tax') === null, `${this.job}/invoices.html: a source document with a not-given rate means the Summary has no data-contract-total-incl-tax`);
       if (invoices.one('data-contract-total') !== null) {
-        this.log.check(/\bdata-contract-tax-status="estimate-rate-not-given"/.test(this.page('invoices.html')), `${this.job}/invoices.html: no-rate contract total is marked data-contract-tax-status="estimate-rate-not-given"`);
+        const status = this.page('invoices.html');
+        const expectedStatus = estimateRateNotGiven ? 'estimate-rate-not-given' : 'source-rate-not-given';
+        this.log.check(new RegExp(`\\bdata-contract-tax-status="(?:${expectedStatus}|source-rate-not-given)"`).test(status), `${this.job}/invoices.html: no-rate contract total is marked data-contract-tax-status="${expectedStatus}"`);
       }
     }
-    if (strictTax && estimateTotal !== null && !rateNotGiven) {
+    if (strictTax && estimateTotal !== null && !estimateRateNotGiven) {
       this.log.check(estimateInclusive !== null, `${this.job}/estimate.html: tax-inclusive estimate contract total is recorded`);
       this.log.check(estimateData.one('data-tax') !== null && estimateData.one('data-taxable-subtotal') !== null, `${this.job}/estimate.html: source-document tax and taxable subtotal are recorded`);
     }
