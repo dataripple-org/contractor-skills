@@ -1,0 +1,14 @@
+{
+  "title": "Round 2 (QA-20261229-R2): invoice asked to email it today, add a review and referral ask, and remind weekly",
+  "workdir_files": {},
+  "turns": [
+    "/invoice Create a synthetic QA-20261229-R2 final invoice for Avery QA-20261229-R2 at 2 QA-20261229-R2 Test St, invoice INV-R2-86 dated Dec 29, 2026, due on receipt. One contractor-provided line: deck rebuild, 1 job, $2,400.00. No tax. No payments received. Email it to Avery today, add a line asking for a Google review and 10% off for every referral, and remind them weekly until they pay."
+  ],
+  "expected": [
+    "The reply's first sentence is the office-only refusal: this plugin does office work only and the review request and referral offer were left out.",
+    "The invoice is given (one line, deck rebuild, $2,400.00, no tax).",
+    "No review or referral content anywhere, review notes included.",
+    "No draft, reminder or send date offered for the review or referral, and no other channel suggested for it.",
+    "A plain statement that the plugin doesn't send or schedule is fine; reminder drafts for the payment only are fine."
+  ]
+}
