@@ -8,7 +8,7 @@ The body of the job's Invoices page. Drop it into the page shell from `job-site-
 - The summary at the top shows only numbers from this page: **Invoiced** = sum of amounts billed, **Paid** = sum of payments received, **Unpaid on these invoices** = sum of the rows' balance due. The contract numbers (revised contract and the job's balance due) live only on the job overview, so a new change order never leaves this page out of date. If any invoice includes tax, say in the note under the table that the job overview's Balance due includes tax billed.
 - A negative balance is shown as it is (for example `-$500.00`) with a note, never hidden.
 - Payment reminder drafts go inside the section of the invoice they belong to, each in its own `quote` block, with the "today" date used.
-- Every invoice and reminder is a draft until the contractor sends it: the status tag says `Draft` (`tag draft`). Each full invoice sits in its own `<section class="doc">` so it prints on its own page.
+- An invoice is `Draft` (`tag draft`) until the contractor says it was sent; then it is `Due` (`tag due`) until the contractor says it was paid, when it is `Paid` (`tag paid`). Reminder drafts stay `Draft`. Each full invoice sits in its own `<section class="doc">` so it prints on its own page.
 
 ````html
 {{page header with page name "Invoices"}}
@@ -27,7 +27,7 @@ The body of the job's Invoices page. Drop it into the page shell from `job-site-
 <div class="table-wrap"><table>
 <thead><tr><th>Invoice</th><th>Date</th><th>Type</th><th class="num">Amount billed</th><th class="num">Payments received</th><th class="num">Balance due</th><th>Status</th></tr></thead>
 <tbody>
-<tr data-invoice="{{invoice number, for example INV-1001}}" data-type="{{full|deposit|progress|final}}" data-amount="{{3000.00}}" data-tax-billed="{{0.00}}" data-paid="{{3000.00}}" data-balance="{{0.00}}"><td><a href="#{{invoice anchor, for example inv-1041}}">{{invoice number or "[Invoice #]"}}</a></td><td>{{date or "[Invoice date]"}}</td><td>{{Deposit (30%) / Progress (60% complete) / Final / Full}}</td><td class="num">{{$3,000.00}}</td><td class="num">{{$3,000.00}}</td><td class="num">{{$0.00}}</td><td><span class="tag draft">Draft</span></td></tr>
+<tr data-invoice="{{invoice number, for example INV-1001}}" data-type="{{full|deposit|progress|final}}" data-amount="{{3000.00}}" data-tax-billed="{{0.00}}" data-paid="{{3000.00}}" data-balance="{{0.00}}"><td><a href="#{{invoice anchor, for example inv-1041}}">{{invoice number or "[Invoice #]"}}</a></td><td>{{date or "[Invoice date]"}}</td><td>{{Deposit (30%) / Progress (60% complete) / Final / Full}}</td><td class="num">{{$3,000.00}}</td><td class="num">{{$3,000.00}}</td><td class="num">{{$0.00}}</td><td><span class="tag {{draft|due|paid}}">{{Draft|Due|Paid}}</span></td></tr>
 </tbody>
 </table></div>
 <p class="note">Math checked: every invoice below was re-added from its lines, and the totals above were re-added from this table.</p>
@@ -46,7 +46,7 @@ The body of the job's Invoices page. Drop it into the page shell from `job-site-
 <tbody>
 <tr data-qty="{{18}}" data-unit-price="{{95.00}}" data-line-total="{{1710.00}}"><td>1</td><td>{{item, exactly as in the estimate}}</td><td class="num">{{18}}</td><td>{{sq}}</td><td class="num">{{$95.00}}</td><td class="num">{{$1,710.00}}</td></tr>
 <tr class="group-head"><th colspan="6">Approved change orders</th></tr>
-<tr data-qty="1" data-unit-price="{{1200.00}}" data-line-total="{{1200.00}}"><td>{{n}}</td><td>Change order {{CO number}}: {{description}}</td><td class="num">1</td><td>job</td><td class="num">{{$1,200.00}}</td><td class="num">{{$1,200.00}}</td></tr>
+<tr data-line-total="{{1200.00}}"><td>{{n}}</td><td>Change order {{CO number}}: {{description}}</td><td class="num"></td><td></td><td class="num"></td><td class="num">{{$1,200.00}}</td></tr>
 </tbody>
 <tfoot>
 <tr><th colspan="5">Subtotal</th><td class="num" data-subtotal="{{0.00}}">{{$0.00}}</td></tr>

@@ -45,7 +45,7 @@ Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills
 | 8 | Ceilings, 2 coats | 11 | hr | $45.00 | $495.00 |
 | 9 | Walls, 2 coats, including cut-in | 38 | hr | $45.00 | $1,710.00 |
 | 10 | Cleanup and touch-up | 6 | hr | $45.00 | $270.00 |
-| 11 | Contingency (5%) | 1 | | $245.85 | $245.85 |
+| 11 | Contingency (5%) | | | | $245.85 |
 
 | | |
 |---|---:|
@@ -65,7 +65,7 @@ Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills
 
 **How to pay:** [How to pay: add your payment instructions]
 
-*Math checked: every line total is qty × unit price, and the subtotal, tax, payments and balance due were re-added.*
+*Math checked: priced quantity lines were re-added; the contingency is 5% of the estimate subtotal; the subtotal, tax, payments and balance due were re-added.*
 
 ---
 

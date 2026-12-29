@@ -19,7 +19,7 @@ For a deposit or progress invoice, title this "Contract summary": it shows what 
 |---|------|----:|------|-----------:|-----------:|
 | 1 | {{item, exactly as in the estimate}} | {{qty}} | {{unit}} | ${{0.00}} | ${{0.00}} |
 | {{n}} | {{a line with no qty or unit in the source, e.g. "Contingency (5%)"}} | | | | ${{0.00}} |
-| {{n}} | Change order {{CO number}}: {{short description}} (approved {{date or "date not given"}}) | 1 | job | ${{0.00 or -0.00 for a credit}} | ${{0.00}} |
+| {{n}} | Change order {{CO number}}: {{short description}} (approved {{date or "date not given"}}) | | | | ${{0.00 or -0.00 for a credit}} |
 
 | | |
 |---|---:|
@@ -88,7 +88,7 @@ Use only the one block that matches this invoice's type.
 ## Review notes (not part of the invoice)
 
 - **Placeholders to fill in:** {{e.g. "[Invoice #]", "[Invoice date]"}}
-- **Price sources:** {{each line's source, using the estimate skill's labels: "Lines 1–10: Estimate (best-guess prices, confirm before sending)", "Line 3: Pricebook", "Line 11 contingency: 5% of the estimate subtotal, no qty or unit given", "CO-1: Contractor-stated"}}
+- **Price sources:** {{each line's source, using the estimate skill's labels: "Lines 1–10: Estimate (best-guess prices, confirm before sending)", "Line 3: Pricebook", "Line 11 contingency: 5% of the estimate subtotal, no qty or unit given", "CO-1: amount from the approved change order"}}
 - **Carried over from:** {{"estimate (12 lines, prices unchanged)", "change order CO-2", "typed lines"}}
 - **Not invoiced:** {{To price lines, unapproved change orders, or omit}}
 - **Flags:** {{earlier invoices still open (number and balance), percentages over 100%, overpayment / negative balance, missing or mixed dates, math that didn't match, contingency line billed, or "none"}}
