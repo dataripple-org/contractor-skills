@@ -33,11 +33,11 @@ Invoice {{invoice number}} for ${{0.00}} was due {{due date}} and is now {{n}} d
 
 ## 3. Final notice
 
-**Subject:** Final reminder: invoice {{invoice number}}, ${{0.00}}, {{n}} days past due
+**Subject:** Final notice: invoice {{invoice number}}, ${{0.00}}, {{n}} days past due
 
 Hi {{customer}},
 
-This is my final reminder about invoice {{invoice number}} for ${{0.00}}, due {{due date}} and now {{n}} days past due. {{Late fee line only if their terms include one.}} Please pay the full balance by {{date or "[date]"}}, or call me at {{phone}} before then to set up a payment plan.
+This is a final notice about invoice {{invoice number}} for ${{0.00}}, due {{due date}} and now {{n}} days past due. {{Only if the contractor told you earlier reminders were sent: "I sent reminders on {{dates they gave}}." Otherwise leave this out.}} {{Late fee line only if their terms include one.}} Please pay the full balance by {{date or "[date]"}}, or call me at {{phone}} before then to set up a payment plan.
 
 {{How to pay}}
 
@@ -45,4 +45,4 @@ This is my final reminder about invoice {{invoice number}} for ${{0.00}}, due {{
 
 ---
 
-No lien, collections, court, attorney or credit-reporting wording, and no marketing lines, in any draft.
+Never say earlier reminders were sent unless the contractor told you so (you only drafted them). No lien, collections, court, attorney or credit-reporting wording, and no marketing lines, in any draft.

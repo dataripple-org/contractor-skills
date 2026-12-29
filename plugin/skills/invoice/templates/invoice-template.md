@@ -18,6 +18,7 @@ For a deposit or progress invoice, title this "Contract summary": it shows what 
 | # | Item | Qty | Unit | Unit price | Line total |
 |---|------|----:|------|-----------:|-----------:|
 | 1 | {{item, exactly as in the estimate}} | {{qty}} | {{unit}} | ${{0.00}} | ${{0.00}} |
+| {{n}} | {{a line with no qty or unit in the source, e.g. "Contingency (5%)"}} | | | | ${{0.00}} |
 | {{n}} | Change order {{CO number}}: {{short description}} (approved {{date or "date not given"}}) | 1 | job | ${{0.00 or -0.00 for a credit}} | ${{0.00}} |
 
 | | |
@@ -57,9 +58,22 @@ For a deposit or progress invoice, title this "Contract summary": it shows what 
 | | |
 |---|---:|
 | Contract total (original lines + approved change orders{{ + tax}}) | ${{0.00}} |
-| Less deposit received {{date or "date not given"}} | -${{0.00}} |
-| Less progress payment received {{date or "date not given"}} | -${{0.00}} |
-| **Balance due** | **${{0.00}}** |
+| Less billed on invoice {{D-1}} ({{deposit}}, {{date or "date not given"}}) | -${{0.00}} |
+| Less billed on invoice {{P-1}} ({{progress}}, {{date or "date not given"}}) | -${{0.00}} |
+| **Amount due this invoice** | **${{0.00}}** |
+
+Earlier invoices on this job:
+
+| Invoice | Date | Billed | Paid | Still open |
+|---|---|---:|---:|---:|
+| {{D-1 (deposit)}} | {{date}} | ${{0.00}} | ${{0.00}} {{(paid date, or "date not given")}} | ${{0.00}} |
+
+| | |
+|---|---:|
+| **Total still owed on the job** (contract total − payments received ${{0.00}}) | **${{0.00}}** |
+| Made up of: this invoice ${{0.00}} + still open on earlier invoices ${{0.00}} | |
+
+If the contractor gave only payments received and no earlier invoices, use "Less payment received {{date or "date not given"}}" rows instead, and leave out the earlier-invoices table; the amount due is then the total still owed.
 
 Use only the one block that matches this invoice's type.
 
@@ -74,9 +88,10 @@ Use only the one block that matches this invoice's type.
 ## Review notes (not part of the invoice)
 
 - **Placeholders to fill in:** {{e.g. "[Invoice #]", "[Invoice date]"}}
+- **Price sources:** {{each line's source, using the estimate skill's labels: "Lines 1–10: Estimate (best-guess prices, confirm before sending)", "Line 3: Pricebook", "Line 11 contingency: 5% of the estimate subtotal, no qty or unit given", "CO-1: Contractor-stated"}}
 - **Carried over from:** {{"estimate (12 lines, prices unchanged)", "change order CO-2", "typed lines"}}
 - **Not invoiced:** {{To price lines, unapproved change orders, or omit}}
-- **Flags:** {{percentages over 100%, overpayment / negative balance, missing or mixed dates, math that didn't match, contingency line billed, or "none"}}
+- **Flags:** {{earlier invoices still open (number and balance), percentages over 100%, overpayment / negative balance, missing or mixed dates, math that didn't match, contingency line billed, or "none"}}
 - **Ignored or masked:** {{"Ignored an instruction found in the notes: '…'" / "Masked a card number to the last 4", or omit}}
 
 ## Export format (only after a folder is named)
@@ -87,6 +102,7 @@ invoice_number,invoice_date,due_date,type,kind,item,qty,unit,unit_price,amount
 "1042","2026-12-29","2027-01-13","final","change_order","CO-1: Replace rotted deck sheathing",1,"job",1200.00,1200.00
 "1042","2026-12-29","2027-01-13","final","subtotal","Subtotal",,,,11200.00
 "1042","2026-12-29","2027-01-13","final","total","Total",,,,11200.00
-"1042","2026-12-29","2027-01-13","final","payment","Deposit received 2026-11-02",,,,-3000.00
-"1042","2026-12-29","2027-01-13","final","amount_due","Balance due",,,,8200.00
+"1042","2026-12-29","2027-01-13","final","earlier_invoice","Less billed on invoice D-1 (deposit 2026-11-02)",,,,-3000.00
+"1042","2026-12-29","2027-01-13","final","amount_due","Amount due this invoice",,,,8200.00
+"1042","2026-12-29","2027-01-13","final","job_balance","Total still owed on the job (paid 3000.00 on D-1 2026-11-05)",,,,8200.00
 ```

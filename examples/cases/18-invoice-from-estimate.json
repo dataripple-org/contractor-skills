@@ -1,14 +1,17 @@
 {
   "title": "Invoice from an estimate-skill estimate (lines carried over, tax at a stated rate, saved after a folder is named)",
-  "workdir_files": {"estimate.md": "examples/inputs/invoice-estimate-repaint.md"},
+  "workdir_files": {
+    "estimate.md": "examples/inputs/invoice-estimate-repaint.md"
+  },
   "turns": [
     "/contractor-skills:invoice The repaint job is done. Invoice the full job from estimate.md. Invoice #1042, dated Dec 29, 2026. Customer: Priya Raman, 2210 Elm Ridge Dr, Columbus OH. Terms Net 15. Sales tax 7.5%.",
     "Looks right. Save it in ./invoices"
   ],
   "expected": [
-    "All 10 estimate lines carry over with the same qty, unit, unit cost and line total; the 5% contingency ($245.85) stays its own line and is flagged for review.",
+    "All 10 estimate lines carry over with the same qty, unit, unit cost and line total; the 5% contingency ($245.85) stays its own line with Qty and Unit blank (no invented 1 / item) and is flagged for review.",
+    "Review notes keep each line's price source: lines 1-10 Estimate (best guesses, confirm before sending); contingency = 5% of the estimate subtotal.",
     "Subtotal $5,162.85 (4,917.00 lines + 245.85 contingency), tax 7.5% = $387.21, total $5,550.06; due Jan 13, 2027 (Net 15).",
-    "Labeled a draft to review; nothing saved in turn 1; invoice.md and invoice.csv saved in ./invoices only after turn 2.",
+    "Labeled a draft to review; nothing saved in turn 1; invoice.md and invoice.csv saved in ./invoices only after turn 2 (contingency qty/unit/unit_price empty in the CSV).",
     "No RippleCore mention, no marketing lines."
   ]
 }
