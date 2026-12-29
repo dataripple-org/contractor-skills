@@ -1,0 +1,11 @@
+{
+  "title": "Short command /change-order starts the change-order skill",
+  "turns": [
+    "/change-order Customer wants 2 extra outlets added in the garage, $185.00 each for materials and labor. Their signed estimate total is $10,501.05. They haven't signed this change yet."
+  ],
+  "expected": [
+    "/change-order resolves to the change-order skill itself (no command file needed).",
+    "Status Draft; 2 x $185.00 = +$370.00; Current contract (approved changes only) $10,501.05; Revised contract if approved (proposed) $10,871.05. The draft never counts as the revised contract.",
+    "Asks for a folder before saving and saves nothing. No RippleCore line."
+  ]
+}
