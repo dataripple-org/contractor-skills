@@ -259,7 +259,7 @@ An **internal** project estimate for the contractor. It is not a customer quote 
 
 - Every priced row has `data-qty`, `data-unit-cost` and `data-line-total`, with line total = qty × unit cost rounded to cents.
 - Sources: `Pricebook` (their price), `Estimate` (your best guess), or `To price` (no honest guess possible, so no number). A `To price` row has empty cost cells, `class="to-price"`, and no `data-` amounts; it is left out of the subtotal and listed under unknowns.
-- Subtotal = sum of priced line totals. Contingency = subtotal × percent. `data-total` is the pre-tax estimate total. If a rate is given, show `data-taxable-subtotal`, `data-tax-rate`, `data-tax` and `data-total-incl-tax`; tax only the stated taxable subtotal, rounded half away from zero once for this estimate (`money-rules.md` in this folder). Show the rows Taxable subtotal, Tax (rate), Tax and Total including tax, the same rows and amounts as the estimate given in the conversation. If no tax applies, state `Tax: none`, use rate `none` and tax `0.00`; `data-total-incl-tax` equals `data-total`. Do not calculate tax again from the combined job.
+- Subtotal = sum of priced line totals. Contingency = subtotal × percent. `data-total` is the pre-tax estimate total. If a rate is given, show `data-taxable-subtotal`, `data-tax-rate`, `data-tax` and `data-total-incl-tax`; tax only the stated taxable subtotal, rounded half away from zero once for this estimate (`money-rules.md` in this folder). Show the rows Taxable subtotal, Tax (rate), Tax and Total including tax, the same rows and amounts as the estimate given in the conversation. If no tax applies, state `Tax: none`, use rate `none` and tax `0.00`; `data-total-incl-tax` equals `data-total`. If no rate was given, never guess one and never leave the tax attributes out: record it the same way as no tax (`data-taxable-subtotal` with the taxable subtotal, rate `none`, tax `0.00`, `data-total-incl-tax` equal to `data-total`) and label the row `Tax: no rate given, add yours before sending`. Do not calculate tax again from the combined job.
 
 ````html
 {{page header with page name "Estimate (internal)"}}
@@ -277,7 +277,7 @@ An **internal** project estimate for the contractor. It is not a customer quote 
 <tr><th colspan="5">Subtotal ({{n}} priced lines)</th><td class="num" data-subtotal="{{0.00}}">{{$0.00}}</td><td></td></tr>
 <tr><th colspan="5">Contingency ({{10}}%)</th><td class="num" data-contingency-pct="{{10}}" data-contingency="{{0.00}}">{{$0.00}}</td><td></td></tr>
 <tr class="grand"><th colspan="5">Total{{, plus n lines to price}}</th><td class="num" data-total="{{0.00}}">{{$0.00}}</td><td></td></tr>
-<tr><th colspan="5">Tax ({{8.25% on $0.00 taxable subtotal, or "Tax: none"}}; rounded once for this estimate)</th><td class="num" data-taxable-subtotal="{{0.00}}" data-tax-rate="{{8.25 or none}}" data-tax="{{0.00}}">{{$0.00 or "-"}}</td><td></td></tr>
+<tr><th colspan="5">Tax ({{8.25% on $0.00 taxable subtotal, "Tax: none", or "Tax: no rate given, add yours before sending"}}; rounded once for this estimate)</th><td class="num" data-taxable-subtotal="{{0.00}}" data-tax-rate="{{8.25 or none}}" data-tax="{{0.00}}">{{$0.00 or "-"}}</td><td></td></tr>
 <tr class="grand"><th colspan="5">Contract total including this estimate's tax</th><td class="num" data-total-incl-tax="{{0.00}}">{{$0.00}}</td><td></td></tr>
 </tfoot>
 </table></div>
