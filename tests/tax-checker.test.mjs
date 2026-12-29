@@ -320,6 +320,16 @@ for (const label of ['Contract total, including each source document&#39;s state
   });
 }
 
+// risk: money — negated wording describes a pre-tax total and must not be read as tax-inclusive.
+test('not-given CO invoice accepts the negated label "Contract total (not including tax)"', () => {
+  withSite((s) => {
+    s.markChangeOrderTaxNotGiven()
+      .swap('invoices.html', '<th colspan="5">Contract total</th>', '<th colspan="5">Contract total (not including tax)</th>');
+    const r = s.check();
+    assert.equal(r.code, 0, r.out);
+  });
+});
+
 test('not-given CO invoice carry accepts alternate wording and data-co-ref, but still requires the marker', () => {
   withSite((s) => {
     s.markChangeOrderTaxNotGiven()

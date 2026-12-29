@@ -388,7 +388,8 @@ export class ContractMoneyCheck {
     // The original estimate's stated-tax total can remain tax-inclusive while a later CO is unknown.
     const withoutOriginalContractLabel = doc.replace(/\bOriginal contract(?:\s*\([^)]*\))?\s*including stated tax\b/gi, '');
     // Catches "including stated tax", the invoice template's "including each source document's stated tax", and "including (sales) tax".
-    return /\bincluding\b[^<]{0,60}?\bstated tax\b|\bincluding (?:sales )?tax\b/i.test(withoutOriginalContractLabel);
+    // Negated wording ("not including tax") describes a pre-tax total, so it never counts.
+    return /(?<!\bnot\s+)\bincluding\b[^<]{0,60}?\bstated tax\b|(?<!\bnot\s+)\bincluding (?:sales )?tax\b/i.test(withoutOriginalContractLabel);
   }
 
   validateNotGivenChangeOrderInvoiceCarry() {
