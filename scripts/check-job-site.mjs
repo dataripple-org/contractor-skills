@@ -101,7 +101,7 @@ export class Money {
   static round(n) {
     if (!Number.isFinite(n) || n === 0) return n;
     const negative = n < 0;
-    const [coefficient, exponentText = '0'] = Math.abs(n).toString().toLowerCase().split('e');
+    const [coefficient, exponentText = '0'] = Math.abs(n).toPrecision(15).toLowerCase().split('e');
     const exponent = Number(exponentText);
     const [whole, fraction = ''] = coefficient.split('.');
     const digits = BigInt(`${whole}${fraction}`);
