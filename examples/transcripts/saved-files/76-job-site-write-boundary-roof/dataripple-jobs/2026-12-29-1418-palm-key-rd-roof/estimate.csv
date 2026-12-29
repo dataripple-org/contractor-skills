@@ -1,14 +1,13 @@
 item,qty,unit,unit_cost,line_total,source,section
-Temporary tarp over exposed areas,1,lot,650.00,650.00,Estimate,Labor
-Tear off damaged shingles and underlayment,4.5,sq,120.00,540.00,Estimate,Labor
-Re-secure back gutters,120,ft,4.50,540.00,Estimate,Labor
-Replace damaged decking (allowance),4,sheet,110.00,440.00,Estimate,Materials
-Underlayment and shingles installed,4.5,sq,520.00,2340.00,Estimate,Materials
-Flashing and vent boots,4,ea,90.00,360.00,Estimate,Materials
-Replace damaged gutter sections (allowance),20,ft,12.00,240.00,Estimate,Materials
-Mobilization (Keys travel and logistics),1,lot,400.00,400.00,Estimate,Other
-Debris haul-off,1,lot,350.00,350.00,Estimate,Other
-Building permit,1,lot,,,To price,Other
-Interior ceiling repair back bedroom,1,lot,,,To price,Other
-Contingency 10%,,,,586.00,Estimate,Other
-TOTAL,,,,6446.00,,
+Emergency tarp over exposed areas and back bedroom,1,lot,650.00,650.00,Estimate,Protection
+"Tear off shingles, haul away and dispose",18,sq,75.00,1350.00,Estimate,Roof
+Replace damaged roof decking (allowance),6,sheet,110.00,660.00,Estimate,Roof
+"Self-adhered underlayment, full roof",18,sq,60.00,1080.00,Estimate,Roof
+Install architectural shingles,18,sq,450.00,8100.00,Estimate,Roof
+"Flashing, drip edge and ridge cap",1,lot,900.00,900.00,Estimate,Roof
+"Replace back-side gutters (5"" seamless aluminum) with new fasteners",120,ft,12.00,1440.00,Estimate,Gutters
+Roofing permit and fees,1,lot,450.00,450.00,Estimate,Permit
+"Back bedroom ceiling, insulation and drywall repair",,,,,To price,Interior
+Subtotal,,,,14630.00,,
+Contingency (10%),,,,1463.00,,
+TOTAL,,,,16093.00,,
