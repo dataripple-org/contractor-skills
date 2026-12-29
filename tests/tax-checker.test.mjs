@@ -237,6 +237,7 @@ test('correct untaxed CO (rate none, tax 0.00, "No tax applies") raises no chang
   });
 });
 
+// risk: money — an unknown-rate CO must not be silently recorded or billed as untaxed.
 test('not-given CO keeps its pre-tax amount and rejects zero/no-tax invoice treatment', () => {
   withSite((s) => {
     s.markChangeOrderTaxNotGiven();
