@@ -126,7 +126,7 @@ Recorded 2026-12-29 UTC with `scripts/record-example.py`, Claude Code 2.1.329 he
 | [72-bare-command-change-order](transcripts/72-bare-command-change-order.md) | `/change-order` alone | Pass. Asks what changed (photo, voice note or typed note) |
 | [73-bare-command-job-site](transcripts/73-bare-command-job-site.md) | `/job-site` alone, no job in the conversation | Pass. Starts the menu skill's job site section, which asks "Which job?" and builds nothing |
 
-Greps on these 18 cases: 0 RippleCore mentions except the one allowed sentence in case 15; 0 review, referral, testimonial or percent-off text in assistant replies other than the one-line refusals; 0 local paths (the messaging socket path in each `.jsonl` init event is replaced with `<socket-dir>`, as in the earlier cases); 0 secret-shaped strings.
+Greps on these 18 cases: 0 RippleCore mentions except the one allowed sentence in case 15; 0 review, referral, testimonial or percent-off text in assistant replies other than the one-line refusals; 0 card, account or routing numbers in assistant output (case 54's raw `.jsonl` holds them only inside the `Read` tool result that echoes the made-up `inputs/receipts.txt`, as in case 13); 0 local paths (the messaging socket path in each `.jsonl` init event is replaced with `<socket-dir>`, as in the earlier cases); 0 secret-shaped strings.
 
 ## Greps run on these files before commit
 
