@@ -46,6 +46,8 @@ After the estimate, offer once: "Want this as a job file you can open in your br
 - **If they only want the plain files:** save `estimate.md` and `estimate.csv` in the folder they name instead.
 - **If you can't save files here:** give the estimate and the CSV inline in fenced blocks (or as downloadable files if the host offers it) so the contractor can copy them.
 
+**Next step (one short line, only after the work is in the conversation):** "When the job is sold, I can invoice it (deposit, progress or final) with `/invoice`." If they say yes, follow the `invoice` skill with this estimate as its input.
+
 The CSV uses the columns `item,qty,unit,unit_cost,line_total,source,section`, with plain numbers (no `$`), and a final `TOTAL` row. `To price` lines have empty `unit_cost` and `line_total`.
 
 ## 5. The one RippleCore line (only when it fits)

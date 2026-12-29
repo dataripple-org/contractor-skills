@@ -3,7 +3,8 @@
 // Developer tool only; no skill runs it. Zero dependencies, zero network calls.
 //
 // Usage (from the repo root): node scripts/check-job-site.mjs <jobs-folder> [--json] [--expect-order=<newest>,<older>,...]
-// It re-adds every estimate from the data- attributes, greps every page for external references
+// It re-adds every estimate, the change orders and invoices pages and the overview's contract and
+// payment numbers from the data- attributes, greps every page for external references
 // and <script src>, checks the labels and footer, and checks that every page lists the same jobs,
 // newest first. Exit code 1 on any failure.
 import { readFileSync, readdirSync, existsSync, lstatSync } from 'node:fs';
@@ -20,7 +21,7 @@ export class CheckLog {
 
 /** Reads the HTML pages of a jobs folder. */
 export class JobSiteFolder {
-  static PAGES = ['index.html', 'inputs.html', 'scope.html', 'inspection.html', 'estimate.html', 'after.html'];
+  static PAGES = ['index.html', 'inputs.html', 'scope.html', 'inspection.html', 'estimate.html', 'change-orders.html', 'invoices.html', 'after.html'];
   static JOB_DIR = /^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/;
 
   constructor(root) { this.root = resolve(root); }
@@ -214,11 +215,122 @@ export class LabelCheck {
   }
 }
 
+/** Reads plain-number data- attributes from one page. */
+export class DataAttrs {
+  constructor(html) { this.html = html || ''; }
+
+  static num(s) { return s === undefined || s === '' ? NaN : Number(String(s).replace(/[$,\s]/g, '')); }
+
+  /** Every opening tag that carries attribute `key`, as a map of its data- attributes. */
+  rows(key) {
+    return [...this.html.matchAll(new RegExp(`<[a-z]+\\b[^>]*\\b${key}="[^"]*"[^>]*>`, 'g'))].map((m) => {
+      const out = {};
+      for (const a of m[0].matchAll(/\b(data-[a-z-]+)="([^"]*)"/g)) out[a[1]] = a[2];
+      return out;
+    });
+  }
+
+  /** The value of one attribute, or null when no tag carries it. */
+  one(name) {
+    const m = new RegExp(`\\b${name}="([^"]*)"`).exec(this.html);
+    return m ? DataAttrs.num(m[1]) : null;
+  }
+}
+
+/**
+ * The pages other skills add (change-orders.html, invoices.html) and the overview's contract and
+ * payment numbers: Original contract, Approved change orders, Revised contract, Invoiced, Paid,
+ * Balance due. Everything is re-added from the pages, the same way job-site.md tells the skills to.
+ */
+export class ContractMoneyCheck {
+  static money(n) { return Math.round(n * 100) / 100; }
+  static close(a, b) { return Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) < 0.005; }
+
+  constructor(folder, log, job) { this.folder = folder; this.log = log; this.job = job; }
+
+  page(name) { return this.folder.has(`${this.job}/${name}`) ? this.folder.read(`${this.job}/${name}`) : ''; }
+
+  changeOrders() {
+    const rel = `${this.job}/change-orders.html`;
+    const html = this.page('change-orders.html');
+    const rows = new DataAttrs(html).rows('data-co');
+    if (rows.length === 0) {
+      this.log.check(/class="empty"/.test(html), `${rel}: empty state when there are no change orders`);
+      return { count: 0, approved: 0 };
+    }
+    let approved = 0;
+    rows.forEach((r) => {
+      const total = DataAttrs.num(r['data-co-total']);
+      const okStatus = r['data-status'] === 'draft' || r['data-status'] === 'approved';
+      this.log.check(okStatus && Number.isFinite(total), `${rel}: ${r['data-co']} has status draft|approved (${r['data-status']}) and a plain-number total (${r['data-co-total']})`);
+      if (r['data-status'] === 'approved' && Number.isFinite(total)) approved += total;
+    });
+    return { count: rows.length, approved: ContractMoneyCheck.money(approved) };
+  }
+
+  invoices() {
+    const rel = `${this.job}/invoices.html`;
+    const html = this.page('invoices.html');
+    const rows = new DataAttrs(html).rows('data-invoice');
+    if (rows.length === 0) {
+      this.log.check(/class="empty"/.test(html), `${rel}: empty state when there are no invoices`);
+      return { count: 0, invoiced: 0, paid: 0 };
+    }
+    let invoiced = 0;
+    let paid = 0;
+    rows.forEach((r) => {
+      const amount = DataAttrs.num(r['data-amount']);
+      const got = DataAttrs.num(r['data-paid']);
+      const balance = DataAttrs.num(r['data-balance']);
+      this.log.check(['full', 'deposit', 'progress', 'final'].includes(r['data-type']), `${rel}: ${r['data-invoice']} type is full|deposit|progress|final (${r['data-type']})`);
+      this.log.check(ContractMoneyCheck.close(ContractMoneyCheck.money(amount - got), balance), `${rel}: ${r['data-invoice']} balance ${amount} - ${got} = ${ContractMoneyCheck.money(amount - got).toFixed(2)} (page says ${r['data-balance']})`);
+      invoiced += Number.isFinite(amount) ? amount : 0;
+      paid += Number.isFinite(got) ? got : 0;
+    });
+    return { count: rows.length, invoiced: ContractMoneyCheck.money(invoiced), paid: ContractMoneyCheck.money(paid) };
+  }
+
+  /** One overview number: absent (Not given) only when allowed, otherwise equal to the re-added value. */
+  expect(attrs, name, value, label) {
+    const page = attrs.one(name);
+    if (value === null) {
+      this.log.check(page === null, `${this.job}/index.html: ${label} is "Not given" (no ${name})${page === null ? '' : ` but page says ${page}`}`);
+      return;
+    }
+    this.log.check(ContractMoneyCheck.close(page, value), `${this.job}/index.html: ${label} re-added = ${value.toFixed(2)} (page says ${page === null ? 'missing' : page})`);
+  }
+
+  run() {
+    const overview = this.page('index.html');
+    const block = (/<!-- money:start -->([\s\S]*?)<!-- money:end -->/.exec(overview) || [])[1];
+    const cos = this.changeOrders();
+    const inv = this.invoices();
+    if (!this.log.check(block !== undefined, `${this.job}/index.html: overview has the contract and payment numbers (money:start / money:end)`)) return null;
+    const attrs = new DataAttrs(block);
+    for (const label of ['Original contract', 'Approved change orders', 'Revised contract', 'Invoiced', 'Paid', 'Balance due']) {
+      this.log.check(block.includes(`<span>${label}</span>`), `${this.job}/index.html: overview shows "${label}"`);
+    }
+    const estimateTotal = new DataAttrs(this.page('estimate.html')).one('data-total');
+    const original = attrs.one('data-original-contract');
+    if (original !== null && estimateTotal !== null && !ContractMoneyCheck.close(original, estimateTotal)) {
+      this.log.info(`${this.job}/index.html: original contract ${original} differs from the estimate total ${estimateTotal} (fine only if the contractor gave a signed contract amount; the note should say so)`);
+    }
+    const revised = original === null ? null : ContractMoneyCheck.money(original + cos.approved);
+    this.expect(attrs, 'data-approved-change-orders', cos.approved, 'Approved change orders');
+    this.expect(attrs, 'data-revised-contract', revised, 'Revised contract');
+    this.expect(attrs, 'data-invoiced', inv.invoiced, 'Invoiced');
+    this.expect(attrs, 'data-paid', inv.paid, 'Paid');
+    this.expect(attrs, 'data-balance-due', revised === null ? null : ContractMoneyCheck.money(revised - inv.paid), 'Balance due');
+    return { job: this.job, original, changeOrders: cos.count, approvedChangeOrders: cos.approved, revised, invoices: inv.count, invoiced: inv.invoiced, paid: inv.paid, balanceDue: revised === null ? null : ContractMoneyCheck.money(revised - inv.paid) };
+  }
+}
+
 export class JobSiteChecker {
   constructor(root, expectOrder = null) {
     this.folder = new JobSiteFolder(root);
     this.log = new CheckLog();
     this.estimates = [];
+    this.contracts = [];
     this.expectOrder = expectOrder;
   }
 
@@ -229,6 +341,8 @@ export class JobSiteChecker {
     for (const job of this.folder.jobDirs()) {
       const rel = `${job}/estimate.html`;
       if (this.folder.has(rel)) this.estimates.push(new EstimateMath(rel, this.folder.read(rel)).run(this.log));
+      const contract = new ContractMoneyCheck(this.folder, this.log, job).run();
+      if (contract) this.contracts.push(contract);
     }
     return this;
   }
@@ -243,7 +357,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const orderArg = process.argv.find((a) => a.startsWith('--expect-order='));
   const expectOrder = orderArg ? orderArg.slice('--expect-order='.length).split(',').filter(Boolean) : null;
   const checker = new JobSiteChecker(dir, expectOrder).run();
-  if (process.argv.includes('--json')) console.log(JSON.stringify({ failures: checker.log.failures, estimates: checker.estimates }, null, 2));
+  if (process.argv.includes('--json')) console.log(JSON.stringify({ failures: checker.log.failures, estimates: checker.estimates, contracts: checker.contracts }, null, 2));
   else checker.log.print();
   process.exit(checker.log.failures === 0 ? 0 : 1);
 }

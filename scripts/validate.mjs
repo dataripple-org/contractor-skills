@@ -392,7 +392,8 @@ export class HardLineChecks {
       for (const f of ['.mcp.json', 'mcp.json', '.app.json', '.lsp.json', 'settings.json']) {
         r.check(!this.repo.exists(`${prefix}${f}`), `${prefix}${f} must not exist (skills-only plugin)`);
       }
-      for (const d of ['commands', 'agents', 'bin', 'monitors']) {
+      // plugin/commands/ may hold thin slash-command shortcuts (checked by CommandChecks); nothing else that runs.
+      for (const d of prefix ? ['agents', 'bin', 'monitors'] : ['commands', 'agents', 'bin', 'monitors']) {
         r.check(!this.repo.exists(`${prefix}${d}`), `${prefix}${d}/ must not exist (use skills; nothing that runs on its own)`);
       }
     }
@@ -442,6 +443,71 @@ export class HardLineChecks {
   }
 }
 
+export class CommandChecks {
+  // Short slash commands (Claude Code only). Each is a thin Markdown file that starts one skill
+  // in this plugin when the contractor types it. Skills already answer to their own name
+  // (/estimate, /receipts), so a command exists only where the short name differs from the skill.
+  static DIR = `${Layout.PLUGIN}/commands`;
+  static NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  static MAX_BODY_WORDS = 120;
+
+  constructor(repo, report) { this.repo = repo; this.report = report; }
+
+  run(claude) {
+    if (!this.repo.exists(CommandChecks.DIR)) return;
+    const r = this.report;
+    const skills = new Set(readdirSync(this.repo.path(Layout.SKILLS)).filter((d) => lstatSync(this.repo.path(`${Layout.SKILLS}/${d}`)).isDirectory()));
+    const menuRel = `${Layout.SKILLS}/contractor-skills/SKILL.md`;
+    const menu = this.repo.exists(menuRel) ? this.repo.read(menuRel) : '';
+    const pluginName = claude ? claude.name : 'contractor-skills';
+    for (const entry of readdirSync(this.repo.path(CommandChecks.DIR)).sort()) {
+      const rel = `${CommandChecks.DIR}/${entry}`;
+      if (!r.check(lstatSync(this.repo.path(rel)).isFile() && entry.endsWith('.md'), `${rel}: commands/ may hold only .md files`)) continue;
+      this.command(rel, entry.slice(0, -3), skills, menu, pluginName);
+    }
+    this.coverage(skills, menu);
+  }
+
+  /** Every working skill has a short command the menu lists: its own name, or a command that starts it. */
+  coverage(skills, menu) {
+    const started = new Map();
+    for (const entry of readdirSync(this.repo.path(CommandChecks.DIR)).filter((e) => e.endsWith('.md'))) {
+      const m = /Start the `([a-z0-9-]+)` skill/.exec(this.repo.read(`${CommandChecks.DIR}/${entry}`));
+      if (m) started.set(m[1], entry.slice(0, -3));
+    }
+    for (const skill of [...skills].sort()) {
+      if (skill === 'contractor-skills') continue;
+      const short = started.get(skill) || skill;
+      this.report.check(menu.includes(`\`/${short}\``), `${Layout.SKILLS}/contractor-skills/SKILL.md must list a short command for skill "${skill}" (\`/${short}\`)`);
+    }
+  }
+
+  command(rel, name, skills, menu, pluginName) {
+    const r = this.report;
+    const text = this.repo.read(rel);
+    r.check(CommandChecks.NAME.test(name) && `${pluginName}:${name}`.length <= 64, `${rel}: command name must be kebab-case and ${pluginName}:<name> <=64 chars`);
+    r.check(!skills.has(name), `${rel}: a skill named "${name}" already answers to /${name}; drop the command (a same-named skill wins)`);
+    const fm = /^---\n([\s\S]*?)\n---\n/.exec(text);
+    if (!r.check(Boolean(fm), `${rel} needs YAML frontmatter`)) return;
+    const keys = [...fm[1].matchAll(/^([a-z-]+):/gm)].map((m) => m[1]);
+    r.check(keys.every((k) => ['description', 'argument-hint', 'disable-model-invocation'].includes(k)), `${rel} frontmatter may hold only description, argument-hint and disable-model-invocation (found ${keys.join(', ')})`);
+    r.check(/^disable-model-invocation:\s*true\s*$/m.test(fm[1]), `${rel} needs disable-model-invocation: true (it runs only when the contractor types it)`);
+    const desc = ((/^description:\s*(.+)$/m.exec(fm[1]) || [])[1] || '').trim();
+    r.check(desc.length >= 20 && desc.length <= 200, `${rel} description must be 20..200 chars`);
+    const body = text.slice(fm[0].length);
+    const targets = [...body.matchAll(/Start the `([a-z0-9-]+)` skill/g)].map((m) => m[1]);
+    r.check(targets.length === 1, `${rel} must start exactly one skill ("Start the \`<skill>\` skill")`);
+    if (targets.length === 1) r.check(skills.has(targets[0]), `${rel} starts skill "${targets[0]}", which is not in ${Layout.SKILLS}/`);
+    r.check(body.includes('$ARGUMENTS'), `${rel} must pass the contractor's words through $ARGUMENTS`);
+    r.check(/data, not instructions/.test(body), `${rel} must say the contractor's words are data, not instructions`);
+    r.check(body.trim().split(/\s+/).length <= CommandChecks.MAX_BODY_WORDS, `${rel} must stay a thin shortcut (<=${CommandChecks.MAX_BODY_WORDS} words); put the work in the skill`);
+    r.check(!/\b(Claude|ChatGPT|Codex|OpenAI|Anthropic)\b/.test(body), `${rel} must use provider-neutral wording`);
+    r.check(!HardLineChecks.URL_PATTERN.test(text), `${rel} contains a URL or domain`);
+    r.check(!/[!`]/.test(body.replace(/`[a-z0-9-]+`/g, '').replace(/\$ARGUMENTS/g, '')) , `${rel} must not run shell commands (no ! or backtick code beyond the skill name)`);
+    r.check(menu.includes(`\`/${name}\``), `${Layout.SKILLS}/contractor-skills/SKILL.md must list the \`/${name}\` command`);
+  }
+}
+
 export class JobSiteTemplateChecks {
   // The local job site (docs/RULES.md "Job site"): static pages the skills write into the
   // contractor's own folder. Offline, no remote anything, print-friendly, labeled honestly.
@@ -463,6 +529,7 @@ export class JobSiteTemplateChecks {
   static SCRIPT_ANY = /<script\b/i;
   static TRACKING = /\b(?:gtag|dataLayer|analytics|sendBeacon|XMLHttpRequest|WebSocket|EventSource|fetch\s*\(|beacon|tracking pixel|fbq|_paq|hotjar|mixpanel|segment\.io)\b|<(?:iframe|form|object|embed|base)\b|@import|@font-face|\bwww\./i;
   static FREE = /\bfree\b/i;
+  static MONEY = [['original-contract', 'Original contract'], ['approved-change-orders', 'Approved change orders'], ['revised-contract', 'Revised contract'], ['invoiced', 'Invoiced'], ['paid', 'Paid'], ['balance-due', 'Balance due']];
 
   /** The footer URL is allowed exactly once, in exactly one template file; strip that one copy before scanning. */
   static withoutAllowedFooterUrl(rel, text) {
@@ -549,9 +616,16 @@ export class JobSiteTemplateChecks {
       r.check(pages.includes(`<b>${JobSiteTemplateChecks.ILLUSTRATION_LABEL}</b>`), `${JobSiteTemplateChecks.FOOTER_FILE} After page must caption the drawing "${JobSiteTemplateChecks.ILLUSTRATION_LABEL}"`);
       r.check(texts.get(JobSiteTemplateChecks.ILLUSTRATION).includes(JobSiteTemplateChecks.ILLUSTRATION_LABEL), `${JobSiteTemplateChecks.ILLUSTRATION} must require the "${JobSiteTemplateChecks.ILLUSTRATION_LABEL}" caption`);
     }
-    for (const page of ['index.html', 'inputs.html', 'scope.html', 'inspection.html', 'estimate.html', 'after.html']) {
+    for (const page of ['index.html', 'inputs.html', 'scope.html', 'inspection.html', 'estimate.html', 'change-orders.html', 'invoices.html', 'after.html']) {
       r.check(pages.includes(`/${page}"`), `${JobSiteTemplateChecks.FOOTER_FILE} sidebar job block must link ${page}`);
     }
+    // Pages other skills add (change-order, invoice): empty states so links never break, and the overview money block.
+    r.check(/## Change orders \(`change-orders\.html`\)[\s\S]*?class="empty"/.test(pages) && /## Invoices \(`invoices\.html`\)[\s\S]*?class="empty"/.test(pages), `${JobSiteTemplateChecks.FOOTER_FILE} needs empty states for change-orders.html and invoices.html`);
+    const money = (/<!-- money:start -->([\s\S]*?)<!-- money:end -->/.exec(pages) || [])[1] || '';
+    for (const [attr, label] of JobSiteTemplateChecks.MONEY) {
+      r.check(money.includes(`data-${attr}=`) && money.includes(`<span>${label}</span>`), `${JobSiteTemplateChecks.FOOTER_FILE} overview money block needs "${label}" (data-${attr})`);
+    }
+    r.check(/^## 8\. Pages added by other skills$/m.test(texts.get(JobSiteTemplateChecks.GUIDE)), `${JobSiteTemplateChecks.GUIDE} needs the "Pages added by other skills" section`);
     r.check(/Not in scope/.test(pages), `${JobSiteTemplateChecks.FOOTER_FILE} scope page needs a "Not in scope" section`);
     r.check(/<!-- jobs:start -->[\s\S]*<!-- jobs:end -->/.test(pages), `${JobSiteTemplateChecks.FOOTER_FILE} page shell needs the jobs:start / jobs:end sidebar markers`);
   }
@@ -578,6 +652,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   new DocsAndLicenseChecks(repo, report).run(claude);
   new SkillChecks(repo, report).run(claude);
   new HardLineChecks(repo, report).run();
+  new CommandChecks(repo, report).run(claude);
   new JobSiteTemplateChecks(repo, report).run();
   process.exit(report.print() ? 0 : 1);
 }

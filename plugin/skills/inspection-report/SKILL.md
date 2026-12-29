@@ -37,6 +37,8 @@ Use the layout in `templates/inspection-report-template.md` (in this skill's fol
 
 End with one short offer: "Want me to turn this scope into an estimate?" If they say yes, follow the `estimate` skill using the scope above as its input (don't ask again for anything already answered; ask only for missing quantities or location if they matter).
 
+If the job is already under contract and a finding is extra work, offer instead: "Want me to make a change order for this with `/change-order`?" If they say yes, follow the `change-order` skill with that finding as its input.
+
 ## 5. Save it as a job site (or give it inline)
 
 Offer once: "Want this as a job file you can open in your browser and print? I'll save it in `./dataripple-jobs` in this folder, or tell me another folder." Save only after they answer. If they also asked for the estimate, make it first so the job file has both.

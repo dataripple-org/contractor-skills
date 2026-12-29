@@ -26,13 +26,15 @@ dataripple-jobs/
     scope.html                    Scope of work
     inspection.html               Inspection report
     estimate.html                 Estimate (internal)
+    change-orders.html            Change orders (empty until the change-order skill adds one)
+    invoices.html                 Invoices (empty until the invoice skill adds one)
     after.html                    After (illustration)
     estimate.csv                  Same lines as estimate.html, when there is an estimate
     media/                        Copies of the files the contractor gave you
 ```
 
 - **Job folder name:** today's date as `yyyy-mm-dd`, a hyphen, then a short slug from the address or job name: lowercase letters, digits and hyphens only, at most 40 characters (for example `2026-12-28-412-oak-st-roof`).
-- **Same job again:** if you already made a folder for this job in this conversation, or the contractor says it is the same job, update that folder. Otherwise make a new one; if the name is taken by a different job, add `-2`.
+- **Same job again:** if you already made a folder for this job in this conversation, or the contractor says it is the same job, update that folder. Otherwise make a new one; if the name is taken by a different job, add `-2`. When you update a job, keep its `change-orders.html` and `invoices.html` exactly as they are (they hold the contractor's change orders and invoices), then recompute the overview's contract and payment numbers as "Pages added by other skills" says.
 - **Never touch other jobs' content.** Don't delete, rename or rewrite other job folders. The only change to their pages is the sidebar list (step 5).
 
 ## 3. Build this job
@@ -41,14 +43,15 @@ dataripple-jobs/
 
 1. **Style:** write `style.css` from `job-site-style.md` if it is missing or differs. Write it exactly.
 2. **Media:** copy every file the contractor gave you for this job into the job's `media/` folder, keeping the file names (copy, never move or edit the originals). Copy only files they gave you. If this host can't copy files, link each one where it already is with a relative path from the job folder, and say on the inputs page that the files are linked, not copied.
-3. **Pages:** write all six pages from `job-site-pages.md`, each one the page shell with its body. Fill them from this conversation:
-   - **Overview:** customer, property, job type, status, key numbers, links to the other pages.
+3. **Pages:** write all eight pages from `job-site-pages.md`, each one the page shell with its body. Fill them from this conversation:
+   - **Overview:** customer, property, job type, status, key numbers, the contract and payment numbers, links to the other pages.
    - **What we're building from:** every file the contractor gave you (photos shown, other files linked, files you couldn't use listed with the reason), their notes word for word, and every question you asked with the answer they gave.
    - **Scope of work:** the scope items, an explicit "Not in scope" list, and assumptions.
    - **Inspection report:** findings from everything they uploaded (conditions, measurements, photo references, risks), observation kept apart from inference, as the `inspection-report` skill already does.
    - **Estimate (internal):** the estimate you wrote, labeled "Internal estimate - not a customer quote". Same lines and numbers as the conversation. Never invent a price: lines you can't honestly guess stay `To price`.
+   - **Change orders** and **Invoices:** the empty state from the template when the job is new (or the page is missing). Never overwrite one that already exists.
    - **After (illustration):** one drawing from `job-site-illustration.md`, captioned "Illustration, not to scale", or the empty state if none fits.
-   Pages that don't apply yet (no inspection, no estimate) use the empty state given in the template, so the sidebar links always work.
+   Pages that don't apply yet (no inspection, no estimate, no change orders, no invoices) use the empty state given in the template, so the sidebar links always work.
 4. **CSV:** when there is an estimate, also save `estimate.csv` in the job folder with the columns `item,qty,unit,unit_cost,line_total,source,section`, plain numbers, and a final `TOTAL` row.
 
 ## 4. The jobs folder index
@@ -71,6 +74,7 @@ Every page (the jobs folder index and every page in every job folder) has the sa
 - No `{{` left anywhere. Contractor text escaped (`&amp;`, `&lt;`, `&gt;`).
 - No web addresses, remote images, fonts, scripts or forms on any page. The footer line is the only web link, exactly as in the shell.
 - Card, bank and routing numbers never appear (mask to the last 4 as the shared rules say).
+- The overview's contract and payment numbers match the estimate, change orders and invoices pages (recompute them as below).
 
 ## 7. Tell the contractor where it is
 
@@ -81,3 +85,33 @@ In the reply, give:
 - One line: it prints on Letter paper from the browser's Print command, and the sidebar doesn't print.
 
 Don't open the browser for them, upload, share or send the site. It stays where they saved it.
+
+## 8. Pages added by other skills
+
+The `change-order` and `invoice` skills add their own page to a job that already has a job site. Each keeps its page body in its own folder and wraps it in the page shell from `job-site-pages.md`, using only the classes in `job-site-style.md`.
+
+**When to offer it.** Only when this job already has a job site: it was made earlier in this conversation, or the contractor points at a `dataripple-jobs` folder or a job folder in it. Offer once ("Want me to add this to the job file for {{job}}?") and write only after they say yes. With no job site, the skill works as usual (inline answer, optional files after the contractor names a folder) and doesn't build one; if they ask for one, build the job site first as above.
+
+**Which page.**
+
+- `change-orders.html`: every change order for this job, newest first. At the top, one summary table with one row per change order: number, short title, status (`Draft` or `Approved`, as the contractor says; Draft unless they say it was signed or approved) and total effect (`+$1,250.00` or `-$300.00` for a credit). Each row carries plain numbers: `<tr data-co="CO-2" data-status="approved" data-co-total="1250.00">` (`data-status` is `draft` or `approved`; credits are negative). Below the table, each change order's full text.
+- `invoices.html`: every invoice for this job. At the top, one summary table with one row per invoice: number, type (full, deposit, progress, final), amount, payments received, balance due. Each row carries plain numbers: `<tr data-invoice="INV-1001" data-type="deposit" data-amount="3000.00" data-paid="3000.00" data-balance="0.00">`, with `data-balance` = `data-amount` − `data-paid`. Record each payment once, under the invoice it paid (a final invoice lists earlier payments as credits, but they stay counted under the invoices they paid). Below the table, each invoice in full, with its payment reminder drafts right under it.
+- **Classes for these pages** (all in `job-site-style.md`): the summary table uses `table-wrap` and `num` like the estimate page; status tags are `<span class="tag draft">Draft</span>`, `tag approved`, `tag paid` and `tag due`; each full change order or invoice sits in its own `<section class="doc">` (each prints on its own page); signature lines are `<div class="sign"><div>Contractor signature and date</div><div>Customer signature and date</div></div>`.
+- Adding or updating one change order or invoice: add its row and full text (or replace only that one's row and text), keep every other one exactly as it is, and keep the summary table in the same order as the full texts below it.
+
+**Then update the overview** (`index.html` in the job folder): replace only what sits between `<!-- money:start -->` and `<!-- money:end -->`, and the change orders and invoices cards under "Job pages". Recompute every number from the pages, never from memory:
+
+| Label (exact) | How to get it |
+|---|---|
+| Original contract | The estimate total on `estimate.html` (`data-total`). If the contractor gives a signed contract amount, use theirs and say so in the note under the numbers. With neither, show `Not given`. |
+| Approved change orders | Sum of `data-co-total` for rows with `data-status="approved"` on `change-orders.html`. Drafts never count. `$0.00` when there are none. |
+| Revised contract | Original contract + approved change orders. `Not given` when the original is not given. |
+| Invoiced | Sum of `data-amount` for every row on `invoices.html`. `$0.00` when there are none. |
+| Paid | Sum of `data-paid` for every row on `invoices.html` (the payments the contractor recorded). |
+| Balance due | Revised contract − paid. `Not given` when the revised contract is not given. A negative balance (paid more than the revised contract) is shown as it is and called out in the note, never hidden. |
+
+Each number goes in its stat as `<b data-original-contract="10000.00">$10,000.00</b>` (attributes `data-original-contract`, `data-approved-change-orders`, `data-revised-contract`, `data-invoiced`, `data-paid`, `data-balance-due`, plain numbers rounded to cents). For a `Not given` number, leave its attribute off. Re-add the numbers before saving, and keep them the same as the documents in the conversation, to the cent.
+
+**Stay inside the job folder.** Write only `change-orders.html` or `invoices.html` and the job's `index.html`, all in this job's folder. Don't touch the jobs folder index, `style.css`, other pages or other jobs: the sidebar already links both pages on every page, so nothing else needs to change. If this job's folder has no `change-orders.html` or `invoices.html` link in its sidebar, or the overview has no `<!-- money:start -->` block, the job site came from an older build: tell the contractor in one line, and update only this job's own pages.
+
+**Tell the contractor** which page you added or updated, the new overview numbers (revised contract and balance due), and the path to the job's `index.html` with its `file://` address.

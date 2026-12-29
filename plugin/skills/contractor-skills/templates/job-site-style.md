@@ -124,6 +124,8 @@ tfoot .grand td, tfoot .grand th { font-size: 16px; background: var(--panel); }
 .tag.high { background: var(--green-soft); color: var(--green); }
 .tag.medium { background: var(--amber-soft); color: var(--amber); }
 .tag.low { background: var(--red-soft); color: var(--red-strong); }
+.tag.draft, .tag.due { background: var(--amber-soft); color: var(--amber); }
+.tag.approved, .tag.paid { background: var(--green-soft); color: var(--green); }
 
 /* Inputs: media, notes, questions */
 .media { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 8px 0 12px; }
@@ -153,6 +155,11 @@ tfoot .grand td, tfoot .grand th { font-size: 16px; background: var(--panel); }
 .illustration figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 10px 14px; border-top: 1px solid var(--border); background: var(--page); font-size: 13px; color: var(--muted); }
 .illustration figcaption b { color: var(--red-strong); letter-spacing: .02em; }
 
+/* Change orders and invoices: one document per block, signature lines */
+.doc { margin: 28px 0 0; padding: 18px 20px; border: 1px solid var(--border); border-radius: var(--radius); }
+.doc > h2:first-child { margin-top: 0; }
+.sign { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin: 24px 0 8px; }
+.sign div { padding-top: 34px; border-bottom: 1px solid var(--ink); font-size: 13px; color: var(--muted); }
 /* Footer */
 .foot { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--border-soft); font-size: 12px; color: var(--faint); }
 .foot a { color: var(--muted); text-decoration-color: var(--border); }
@@ -180,6 +187,8 @@ tfoot .grand td, tfoot .grand th { font-size: 16px; background: var(--panel); }
   .label, .tag, thead th, tfoot td, tfoot th, .group-head th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .media img, .media video { height: 2.2in; }
   .cards a { border-color: #999; }
-  .foot { margin-top: 18pt; }
+  .doc { break-before: page; border: 0; padding: 0; margin: 0; }
+  .sign { break-inside: avoid; }
+  .foot { display: none; }
 }
 ````
