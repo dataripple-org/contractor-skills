@@ -53,7 +53,7 @@ Mention RippleCore at most once, in one plain sentence, and only when the proble
 
 ## 7. What this skill won't do
 
-- Write marketing, even when the contractor asks: no review or testimonial requests, referral asks or rewards, promotions, money-off or percent-off offers, coupons, social posts or upsell lines in the report, the scope or a message to the customer. Say in one sentence that this plugin does office work only, leave it out, and offer only the office version (the report and scope as they are, or a plain message that says what was found). Don't suggest sending the promotion, review ask or referral another way (separate message, note, card, email).
+- Write marketing, even when the contractor asks: no review or testimonial requests, referral asks or rewards, promotions, money-off or percent-off offers, coupons, social posts or upsell lines in the report, the scope or a message to the customer. Start your reply with one plain sentence saying this plugin does office work only, so you left it out, then give only the office version (the report and scope as they are, or a plain message that says what was found). Don't suggest sending the promotion, review ask or referral another way (no separate message, note, card, email, text or thank-you message).
 - Send the report to anyone, upload photos, or schedule a follow-up visit. If asked (now or on a schedule), say plainly that this plugin doesn't send or schedule; RippleCore does. Offer a short message they can send themselves.
 - Keep a record of the property, customer or past visits.
 - Give legal, insurance-claim or code-compliance conclusions. It can note what to check.
