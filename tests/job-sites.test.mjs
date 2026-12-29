@@ -107,12 +107,12 @@ class NoRateFixture {
     writeFileSync(this.path, html.replace(/(<td class="num" data-total="[^"]*">[^<]*<\/td><td><\/td><\/tr>)/, `$1\n${row}`));
   }
   /** Mark the overview the way job-site.md tells the skill to (strict per-document tax mode), with the strict notes. */
-  markStrictOverview() {
+  markStrictOverview(note = 'Estimate tax is not included yet (no rate given). Balance due = revised contract amount − payments received; tax billed is already included and is not added again.') {
     const path = join(this.root, NoRateFixture.JOB, 'index.html');
     const html = readFileSync(path, 'utf8')
       .replace('<!-- money:start -->', '<!-- money:start -->\n<div data-tax-rounding="per-source-document-once"></div>')
       .replace('<span>Invoiced</span></div>', '<span>Invoiced</span> to date</div>')
-      .replace(/<p class="note">Balance due includes tax billed\.[^<]*<\/p>/, '<p class="note">Contract totals include stated tax. Balance due = revised contract total including stated tax − payments received; tax billed is already included and is not added again.</p>');
+      .replace(/<p class="note">Balance due includes tax billed\.[^<]*<\/p>/, `<p class="note">${note}</p>`);
     writeFileSync(path, html);
   }
   dispose() { rmSync(this.dir, { recursive: true, force: true }); }
@@ -133,6 +133,17 @@ test('no tax rate given is recorded as not-given, never as zero tax', () => {
     good.markStrictOverview();
     const strict = runner.run(good.root);
     assert.ok(strict.ok, `a not-given estimate on a strict-tax overview falsely failed:\n${JobSiteRunner.failures(strict.out)}`);
+    const inclusive = new NoRateFixture(source);
+    try {
+      inclusive.addRow();
+      inclusive.markStrictOverview('Contract totals include stated tax. Balance due = revised contract total including stated tax − payments received; tax billed is already included and is not added again.');
+      assert.ok(!runner.run(inclusive.root).ok, 'a not-given estimate whose overview calls the contract tax-inclusive must fail');
+      const stale = new NoRateFixture(source);
+      try {
+        stale.addRow(NoRateFixture.ROW.replace('data-tax-rate="not-given"', 'data-tax-rate="not-given" data-taxable-subtotal="100.00"'));
+        assert.ok(!runner.run(stale.root).ok, 'a not-given rate with a stale taxable subtotal must fail');
+      } finally { stale.dispose(); }
+    } finally { inclusive.dispose(); }
   } finally {
     good.dispose();
     zero.dispose();
