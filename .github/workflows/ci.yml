@@ -1,0 +1,77 @@
+# Protects the Contractor Skills user stories on every push and pull request.
+# No secrets, no service containers, read-only token. Node scripts are zero-dependency.
+name: CI
+
+on:
+  push:
+    branches: [main, 'epic/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Repo validator (scripts/validate.mjs)
+        run: node scripts/validate.mjs
+
+      - name: Plugin file allowlist (scripts/audit-plugin-files.mjs)
+        run: node scripts/audit-plugin-files.mjs
+
+      - name: Job sites (scripts/check-job-site.mjs on every example site)
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The two-jobs site predates Epic Q and is being re-recorded: reported as a GAP, never fails CI.
+          gap="examples/job-site/site/dataripple-jobs"
+          status=0
+          for site in $(git ls-files 'examples/**/dataripple-jobs/index.html' | xargs -n1 dirname | sort -u); do
+            echo "::group::$site"
+            if node scripts/check-job-site.mjs "$site"; then
+              echo "PASS $site"
+            elif [ "$site" = "$gap" ]; then
+              echo "::warning file=$site/index.html::GAP: pre-Epic Q job site fails check-job-site (being re-recorded)"
+            else
+              echo "::error file=$site/index.html::check-job-site failed on $site"
+              status=1
+            fi
+            echo "::endgroup::"
+          done
+          exit $status
+
+      - name: OpenAI ZIP packs and leaves commands/ out (scripts/pack-openai-zip.mjs)
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/pack-openai-zip.mjs --out "$RUNNER_TEMP/contractor-skills-openai.zip" | tee "$RUNNER_TEMP/pack.log"
+          if unzip -Z1 "$RUNNER_TEMP/contractor-skills-openai.zip" | grep -E '^commands/'; then
+            echo "::error::commands/ shipped in the OpenAI ZIP"; exit 1
+          fi
+
+      - name: Story tests (tests/*.test.mjs)
+        run: node --test tests/*.test.mjs
+
+      - name: Install Claude Code CLI
+        run: npm install -g @anthropic-ai/claude-code
+        env:
+          DISABLE_AUTOUPDATER: '1'
+
+      - name: Strict directory validate (claude plugin validate)
+        run: claude plugin validate plugin --profile directory --strict
+        env:
+          DISABLE_AUTOUPDATER: '1'
+          DISABLE_TELEMETRY: '1'

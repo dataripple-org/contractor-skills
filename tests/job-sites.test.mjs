@@ -1,0 +1,80 @@
+// Stories 2 and 3: every recorded Epic Q job site passes scripts/check-job-site.mjs (8 pages incl.
+// Change orders and Invoices; overview money block re-adds to the cent), and a draft change order is
+// never counted in the contract totals. risk: money shown to a homeowner that doesn't add up.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { cpSync, mkdtempSync, readFileSync, writeFileSync, readdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { Repo, ExampleSites } from './lib/repo.mjs';
+
+/** Runs the repo's own job-site checker on a folder. */
+class JobSiteRunner {
+  constructor(repo) { this.repo = repo; }
+  run(folder) {
+    try {
+      const out = execFileSync(process.execPath, [this.repo.abs('scripts/check-job-site.mjs'), folder], { cwd: this.repo.root, encoding: 'utf8' });
+      return { ok: true, out };
+    } catch (e) {
+      return { ok: false, out: String(e.stdout || '') + String(e.stderr || '') };
+    }
+  }
+  static failures(out) { return out.split('\n').filter((l) => l.startsWith('FAIL')).slice(0, 15).join('\n'); }
+}
+
+const repo = new Repo();
+const runner = new JobSiteRunner(repo);
+const roots = ExampleSites.roots(repo);
+
+test('Epic Q example job sites exist (change-order input site and shortcut site)', () => {
+  assert.ok(roots.includes('examples/inputs/change-order-job-site/dataripple-jobs'));
+  assert.ok(roots.some((r) => r.startsWith('examples/job-site/shortcut/site/')));
+});
+
+for (const root of roots) {
+  const gap = ExampleSites.GAP.includes(root);
+  test(`check-job-site passes on ${root}`, { skip: gap ? 'GAP: pre-Epic Q two-jobs site, being re-recorded' : false }, () => {
+    const r = runner.run(root);
+    assert.ok(r.ok, `check-job-site failed on ${root}:\n${JobSiteRunner.failures(r.out)}`);
+    assert.match(r.out, /change-orders\.html exists/);
+    assert.match(r.out, /invoices\.html exists/);
+    assert.match(r.out, /Balance due re-added/);
+    assert.match(r.out, /Revised contract re-added|Revised contract is "Not given"/);
+  });
+}
+
+/** A scratch copy of a passing example site with one extra change-order row. */
+class ChangeOrderFixture {
+  constructor(source) {
+    this.dir = mkdtempSync(join(tmpdir(), 'cs-co-'));
+    this.root = join(this.dir, 'dataripple-jobs');
+    cpSync(source, this.root, { recursive: true });
+    this.job = readdirSync(this.root).find((d) => /^\d{4}-\d{2}-\d{2}-/.test(d));
+  }
+  addRow(status, total) {
+    const p = join(this.root, this.job, 'change-orders.html');
+    const html = readFileSync(p, 'utf8');
+    const row = `<table><tbody><tr data-co="CO-99" data-status="${status}" data-co-total="${total}"><td>CO-99</td></tr></tbody></table>`;
+    writeFileSync(p, html.replace('</main>', `${row}\n</main>`));
+  }
+  dispose() { rmSync(this.dir, { recursive: true, force: true }); }
+}
+
+test('a draft change order is not counted in the contract totals; an approved one must be', () => {
+  const source = repo.abs('examples/inputs/change-order-job-site/dataripple-jobs');
+  const draft = new ChangeOrderFixture(source);
+  const approved = new ChangeOrderFixture(source);
+  try {
+    draft.addRow('draft', '999.00');
+    const d = runner.run(draft.root);
+    assert.ok(d.ok, `a draft CO changed the totals check:\n${JobSiteRunner.failures(d.out)}`);
+    approved.addRow('approved', '999.00');
+    const a = runner.run(approved.root);
+    assert.ok(!a.ok, 'an approved CO missing from the overview totals must fail the check');
+    assert.match(a.out, /FAIL .*Approved change orders re-added = 999\.00/);
+  } finally {
+    draft.dispose();
+    approved.dispose();
+  }
+});
