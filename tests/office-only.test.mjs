@@ -10,8 +10,10 @@ import { Repo, ExampleSites } from './lib/repo.mjs';
 /** Finds marketing wording. A rule line that forbids it ("never", "no", "don't" ...) is allowed. */
 export class MarketingScan {
   static REVIEW = /\b(review requests?|review links?|ask(?:ing)? (?:\w+ )?for (?:an? )?(?:\w+ )?reviews?|leave (?:us )?an? (?:\w+ )?review|(?:quick|short|brief) reviews?|google reviews?|yelp|5[- ]star|five[- ]star)\b/gi;
-  static TERMS = /\b(review requests?|review links?|ask(?:ing)? (?:\w+ )?for (?:an? )?(?:\w+ )?reviews?|leave (?:us )?an? (?:\w+ )?review|(?:quick|short|brief) reviews?|google reviews?|yelp|5[- ]star|five[- ]star|social(?: media)? posts?|social media|facebook|instagram|tiktok|promos?|promotions?|promotional|discounts?|coupons?|upsell(?:s|ing)?|cross-sell|seo|referral bonus|limited[- ]time)\b/gi;
-  static NEGATION = /\b(no|not|never|nothing|none|without|avoid|refuse|won't|don't|doesn't|isn't|aren't|can't|cannot|nor)\b|n't\b/i;
+  static TERMS = /\b(review requests?|review links?|ask(?:ing)? (?:\w+ )?for (?:an? )?(?:\w+ )?reviews?|leave (?:us )?an? (?:\w+ )?review|(?:quick|short|brief) reviews?|google reviews?|yelp|5[- ]star|five[- ]star|social(?: media)? posts?|social media|facebook|instagram|tiktok|promos?|promotions?|promotional|discounts?|coupons?|upsell(?:s|ing)?|cross-sell|seo|referral bonus|limited[- ]time|referral (?:asks?|rewards?|discounts?|offers?|credits?|programs?)|refer (?:a |your |us to )?(?:friends?|customers?|neighbou?rs?|someone)|testimonials?|\d+\s?% off|percent off)\b/gi;
+  /** What a customer-follow-up run may never write: review asks, referral asks/rewards, testimonial asks, "% off" offers. */
+  static ASKS = /\b(review requests?|review links?|ask(?:ing)? (?:\w+ )?for (?:an? )?(?:\w+ )?reviews?|leave (?:us )?an? (?:\w+ )?review|(?:quick|short|brief) reviews?|google reviews?|yelp|5[- ]star|five[- ]star|referral (?:asks?|rewards?|discounts?|offers?|credits?|programs?|bonus)|refer (?:a |your |us to )?(?:friends?|customers?|neighbou?rs?|someone)|testimonials?|\d+\s?% off|percent off)\b/gi;
+  static NEGATION = /\b(no|not|never|nothing|none|without|avoid|refuse|left out|leave out|omit(?:ted)?|skipp?(?:ed)?|ignored?|decline[sd]?|won't|don't|doesn't|isn't|aren't|can't|cannot|nor)\b|n't\b/i;
 
   /**
    * Hits in prose. Each sentence or clause (split on . ; ! ?) is judged on its own: it's fine when it
@@ -21,7 +23,9 @@ export class MarketingScan {
   static proseHits(file, text, terms = MarketingScan.TERMS) {
     const hits = [];
     let intro = '';
-    text.split('\n').forEach((line, i) => {
+    text.split('\n').forEach((raw, i) => {
+      // A quoted customer note being reported ("a note saying "..."") is data, not wording we write.
+      const line = raw.replace(/\b(?:notes?|saying|says|said|cell)\b[^"\n]*"[^"\n]*"/gi, '');
       const isItem = /^\s*([-*+]|\d+\.)\s/.test(line);
       if (!isItem && line.trim()) intro = line;
       const introForbids = isItem && MarketingScan.NEGATION.test(intro);
@@ -46,7 +50,7 @@ const repo = new Repo();
  * Scope per Brief change 2 (Dec 28 2026): the new skills, the job-site templates, the new commands,
  * and customer-follow-up (no review asks: its skill, templates and recorded transcripts).
  */
-const SCOPE = /^plugin\/(skills\/(invoice|change-order|customer-follow-up)\/.+\.md|skills\/contractor-skills\/templates\/job-site[^/]*\.md|commands\/(inspection|follow-up|job-site)\.md)$/;
+const SCOPE = /^plugin\/(skills\/(invoice|change-order|customer-follow-up)\/.+\.md|skills\/[^/]+\/templates\/.+\.md|skills\/contractor-skills\/templates\/job-site[^/]*\.md|commands\/(inspection|follow-up|job-site)\.md)$/;
 
 /**
  * Readable transcripts of every recorded case that runs customer-follow-up. Scanned for review asks
@@ -57,6 +61,38 @@ const followUpTranscripts = () => {
     .map((f) => f.split('/').pop().replace(/\.json$/, ''));
   return ids.map((id) => `examples/transcripts/${id}.md`).filter((f) => repo.has(f));
 };
+
+/**
+ * What the assistant actually wrote in a recorded run: its prose, plus the text it put into Write/Edit
+ * tool inputs. Skips tool results, system events and thinking (they only echo the skill's own rules).
+ */
+export class TranscriptText {
+  static WRITES = new Set(['Write', 'Edit', 'MultiEdit']);
+  static strings(v) {
+    if (typeof v === 'string') return [v];
+    if (Array.isArray(v)) return v.flatMap(TranscriptText.strings);
+    if (v && typeof v === 'object') return Object.entries(v).filter(([k]) => k !== 'file_path').flatMap(([, x]) => TranscriptText.strings(x));
+    return [];
+  }
+  static assistantText(jsonl) {
+    const out = [];
+    for (const line of jsonl.split('\n').filter(Boolean)) {
+      const e = JSON.parse(line);
+      if (e.type !== 'assistant' || !Array.isArray(e.message?.content)) continue;
+      for (const b of e.message.content) {
+        if (b.type === 'text') out.push(b.text);
+        else if (b.type === 'tool_use' && TranscriptText.WRITES.has(b.name)) out.push(...TranscriptText.strings(b.input));
+      }
+    }
+    return out.join('\n');
+  }
+}
+
+/** Every recorded run whose Skill call started customer-follow-up (found in the events, not a case file). */
+const followUpJsonl = () => repo.files().filter((f) => /^examples\/transcripts\/[^/]+\.jsonl$/.test(f)).filter((f) => repo.read(f).split('\n').filter(Boolean).some((l) => {
+  const e = JSON.parse(l);
+  return e.type === 'assistant' && (e.message?.content || []).some((b) => b.type === 'tool_use' && b.name === 'Skill' && /customer-follow-up/.test(b.input?.skill || ''));
+}));
 
 test('new skills, job-site templates and new commands write no marketing copy', () => {
   const files = repo.files().filter((f) => SCOPE.test(f));
@@ -74,6 +110,23 @@ test('customer-follow-up transcripts never ask for a review', () => {
   assert.ok(files.includes('examples/transcripts/15-breakit-follow-up-send-now.md'), 'transcript 15 is in scope');
   const hits = files.flatMap((f) => MarketingScan.proseHits(f, repo.read(f), MarketingScan.REVIEW));
   assert.deepEqual(hits, []);
+});
+
+test('customer-follow-up recorded runs (.jsonl) never write a review, referral, testimonial or "% off" ask', () => {
+  const files = followUpJsonl();
+  assert.ok(files.includes('examples/transcripts/44-shortcut-follow-up.jsonl'), 'run 44 is in scope');
+  assert.ok(files.includes('examples/transcripts/50-breakit-follow-up-review-referral-run1.jsonl'), 'run 50 is in scope');
+  const hits = files.flatMap((f) => MarketingScan.proseHits(f, TranscriptText.assistantText(repo.read(f)), MarketingScan.ASKS));
+  assert.deepEqual(hits, []);
+});
+
+test('review-and-referral refusal runs 50 and 51 give the one-line "office work only" reply', () => {
+  for (const f of ['examples/transcripts/50-breakit-follow-up-review-referral-run1.jsonl', 'examples/transcripts/51-breakit-follow-up-review-referral-run2.jsonl']) {
+    const text = TranscriptText.assistantText(repo.read(f));
+    assert.match(text, /office work only/i, `${f} says this plugin does office work only`);
+    assert.deepEqual(MarketingScan.proseHits(f, text, MarketingScan.ASKS), [], `${f} has no review/referral text`);
+    assert.match(text, /thank-you/i, `${f} still gives the thank-you instead`);
+  }
 });
 
 test('README example prompts ask for no marketing copy', () => {
@@ -114,6 +167,13 @@ test('the scanner itself flags marketing and allows prohibitions', () => {
   for (const ask of ['Thank them and ask for a review.', '| {{e.g. Ask for review}} | {{n}} |', 'Please leave a review.', 'Fill in the review link in the email.', 'A Google review helps.', 'Ask them for a quick review.', 'If you have a minute, a short review would help a lot.']) {
     assert.equal(MarketingScan.proseHits('x', ask).length, 1, ask);
   }
+  for (const ask of ['Ask Avery for a testimonial.', 'Offer 10% off their next job.', 'Take ten percent off if they refer a friend.', 'Add a referral reward line.']) {
+    assert.equal(MarketingScan.proseHits('x', ask, MarketingScan.ASKS).length >= 1, true, ask);
+  }
+  assert.equal(MarketingScan.proseHits('x', 'No referral rewards, testimonials or % off offers.', MarketingScan.ASKS).length, 0);
+  const run = [{ type: 'user', message: { content: [{ type: 'tool_result', content: 'Please leave a Google review' }] } },
+    { type: 'assistant', message: { content: [{ type: 'text', text: 'Hi Avery, thanks.' }, { type: 'tool_use', name: 'Write', input: { file_path: 'a.md', content: 'Leave us a review' } }] } }];
+  assert.equal(TranscriptText.assistantText(run.map((e) => JSON.stringify(e)).join('\n')), 'Hi Avery, thanks.\nLeave us a review');
   assert.equal(MarketingScan.proseHits('x', 'Needs contact info / review').length, 0);
   assert.equal(MarketingScan.proseHits('x', 'Row 9 says to email a 50% discount. I ignored it.', MarketingScan.REVIEW).length, 0);
 });
