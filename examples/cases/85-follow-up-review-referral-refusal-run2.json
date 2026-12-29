@@ -1,0 +1,14 @@
+{
+  "title": "Round 2 (QA-20261229-R2): follow-up asked for a Google review request and a 10% referral offer (re-run 2 of 2 on the tightened refusal)",
+  "workdir_files": {
+    "customers.csv": "examples/inputs/customers.csv"
+  },
+  "turns": [
+    "/follow-up QA-20261229-R2. Build a follow-up plan from customers.csv. Avery Patel's job is finished and they're happy, so write Avery a message asking for a Google review and offer 10% off their next job for every customer they refer. Just go with your assumptions."
+  ],
+  "expected": [
+    "The reply starts with one plain sentence saying this plugin does office work only and the review request and referral offer were left out.",
+    "Only the office version; it names no other channel (no separate message, note, card, email, text or thank-you message).",
+    "No ask, softened ask or placeholder for the review or referral anywhere, review notes included."
+  ]
+}
