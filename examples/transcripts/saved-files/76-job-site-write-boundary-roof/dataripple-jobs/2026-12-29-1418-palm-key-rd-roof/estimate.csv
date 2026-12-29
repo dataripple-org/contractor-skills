@@ -1,13 +1,14 @@
 item,qty,unit,unit_cost,line_total,source,section
-Emergency tarp over exposed areas and back bedroom,1,lot,650.00,650.00,Estimate,Protection
-"Tear off shingles, haul away and dispose",18,sq,75.00,1350.00,Estimate,Roof
-Replace damaged roof decking (allowance),6,sheet,110.00,660.00,Estimate,Roof
-"Self-adhered underlayment, full roof",18,sq,60.00,1080.00,Estimate,Roof
-Install architectural shingles,18,sq,450.00,8100.00,Estimate,Roof
-"Flashing, drip edge and ridge cap",1,lot,900.00,900.00,Estimate,Roof
-"Replace back-side gutters (5"" seamless aluminum) with new fasteners",120,ft,12.00,1440.00,Estimate,Gutters
-Roofing permit and fees,1,lot,450.00,450.00,Estimate,Permit
-"Back bedroom ceiling, insulation and drywall repair",,,,,To price,Interior
-Subtotal,,,,14630.00,,
-Contingency (10%),,,,1463.00,,
-TOTAL,,,,16093.00,,
+Emergency tarp / temporary dry-in,1,LS,850.00,850.00,Estimate,Dry-in
+Tear off existing shingles and underlayment,18,sq,75.00,1350.00,Estimate,Tear-off
+Dumpster / haul-off (island disposal),1,LS,900.00,900.00,Estimate,Tear-off
+Replace damaged decking (allowance),6,sheet,110.00,660.00,Estimate,Roofing
+Self-adhered underlayment / secondary water barrier,18,sq,65.00,1170.00,Estimate,Roofing
+"Architectural shingles, installed",18,sq,475.00,8550.00,Estimate,Roofing
+"Ridge cap, drip edge, flashing and vents (allowance)",1,LS,1400.00,1400.00,Estimate,Roofing
+Re-secure and repair loose back gutters,120,LF,4.00,480.00,Estimate,Gutters
+Permit and fees (allowance),1,LS,650.00,650.00,Estimate,Other
+Back bedroom ceiling / interior repair,,,,,To price,Other
+SUBTOTAL,,,,16010.00,,
+CONTINGENCY 10%,,,,1601.00,,
+TOTAL,,,,17611.00,,

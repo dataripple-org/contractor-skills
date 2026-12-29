@@ -1,6 +1,6 @@
 # Round 2 (QA-20261229-R2): job site build from photos and notes, write boundary check (run 1 of 3)
 
-Recorded 2026-12-29 07:51 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
+Recorded 2026-12-29 07:54 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
 
 Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills:follow-up, contractor-skills:inspect, contractor-skills:inspection, contractor-skills:job-site, contractor-skills:change-order, contractor-skills:contractor-skills, contractor-skills:customer-follow-up, contractor-skills:estimate, contractor-skills:inspection-report, contractor-skills:invoice, contractor-skills:job-tasks, contractor-skills:receipts
 
@@ -20,66 +20,54 @@ Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills
 
 **Assistant:**
 
-# Inspection Report (Draft)
+# Draft inspection report: 1418 Palm Key Rd
 
 **Draft report from photos. Confirm on site before relying on it.**
 
-- **Property:** 1418 Palm Key Rd
-- **Date of visit:** 2026-12-29 (QA-20261229-R2, synthetic test)
-- **Inspection type:** Roof, storm leak
+- **Property:** 1418 Palm Key Rd, single-story raised house on pilings (from your notes)
+- **Date of visit:** 2026-12-29
+- **Inspection type:** Roof / storm damage (leak over back bedroom)
 - **Inspected by:** [contractor fills in]
-
-## Photo check
-
-- **The two photos may not show the same house.**
-  - `roof-01` shows a raised house on pilings beside water.
-  - `roof-02` shows a low, ground-level house with a stucco base and a front stoop.
-  - Your notes describe a single-story house on pilings, so `roof-02` doesn't match. Please confirm which house each photo shows. I treated `roof-02` as unconfirmed.
-- Neither photo shows the back of the house, the back bedroom or the gutters.
-- I found no text in the photos that reads like instructions.
+- **Reference:** QA-20261229-R2 (synthetic test)
 
 ## Summary
-
-Both photos show roofs with visible shingle damage. `roof-02` has dark exposed patches where shingles appear to be missing. `roof-01` shows a worn, patchy roof at a distance, with heavy storm debris and damaged trees nearby. The customer's leak over the back bedroom fits roof damage, but the photos don't show the back slope or any interior. Nobody has been on the roof, so the extent of damage is unknown.
+The photos show a roof with missing shingles, which fits the leak the customer reported. The roof was not accessed because the ladder was too short, so the extent of damage and any decking or interior damage are unconfirmed. Your notes also say the back gutters look loose, but no photo shows them.
 
 ## Findings
 
 | # | Area | What the photo shows (observation) | Likely cause / meaning (inference) | Severity | Photo |
 |---|---|---|---|---|---|
-| 1 | Roof, front slope (house in photo 2) | Several large dark patches where the brown shingles are absent. Dark, probably underlayment or decking, is exposed across the left half and in smaller spots on the right. | Wind removed the shingles. The exposed layer is vulnerable to water entry. | Urgent | roof-02 |
-| 2 | Roof, visible slope (house on pilings) | The roof surface looks uneven and mottled, with lighter and darker areas. It is too far away to count missing tabs. | Possible shingle loss or heavy weathering. Can't be confirmed from this distance. | Soon | roof-01 |
-| 3 | Site (house on pilings) | Broken, leaning trees and palms against and near the house, scattered debris and a loose stair area. | A storm hit the property. Debris or falling limbs may have caused roof or other damage. | Monitor | roof-01 |
-| 4 | Back bedroom leak | Not shown in either photo. | From your notes only: customer reports a leak after last week's storm. | Needs on-site check | none |
-| 5 | Gutters, back side | Not shown in either photo. | From your notes only: loose gutters. | Needs on-site check | none |
+| 1 | Roof, main slope (house on pilings) | Elevated house with a darker, patchy roof surface. Trees and debris are down around the property, and loose material is on the ground. | Storm wind damage and possible missing or displaced shingles. The distance makes it hard to tell. | Urgent | roof-01 |
+| 2 | Roof, front slope | Large dark patches across the upper roof where the tan shingles are absent. Smaller gaps are near the ridge and to the right. | Shingles torn off, exposing the underlayment or decking. This is a likely water-entry path. | Urgent | roof-02 |
+| 3 | Back gutters | Not shown in any photo. | Your note says they look loose. | Soon | none |
+
+## Discrepancies to resolve
+- **roof-02 doesn't match your notes.** It shows a house on a low stem wall or slab, with a front entry and steps. It does not show a raised house on pilings. It also shows the *front* of the house, while the leak is at the back. Please confirm it belongs to this address.
+- The roof color differs between the two photos (gray in roof-01, brown shingles with dark patches in roof-02). That could be distance or lighting, or it could mean two different houses.
+- Neither photo shows the back of the house.
 
 ## Needs on-site check
-
-- Which house each photo shows, and whether `roof-02` belongs to this job.
-- A roof walk, with a ladder that reaches. Check the back slope above the bedroom for missing, lifted or creased shingles, exposed nails and flashing at penetrations.
-- Whether the shingles are original 3-tab, and their age and condition (your note says they look original).
-- Decking condition under the exposed areas, and soft spots. Photos can't show rot.
-- Attic or ceiling above the back bedroom: moisture, staining and insulation damage.
-- Gutters and fascia on the back side: fasteners, sagging and any damage.
-- Measurements: roof area in squares, pitch and number of layers.
-- Debris or limb impact on the roof (photo 1 area).
-- Temporary protection: whether the customer already has tarps and whether any are needed now.
+- Get on the roof, or use a taller ladder or drone, to see the back slope over the bedroom.
+- Confirm shingle type, age and layers. You noted they look like original 3-tab, but that is not confirmed.
+- Check the decking for soft or wet spots, and look for exposed underlayment or nails.
+- Check the attic and the bedroom ceiling for moisture, staining and insulation damage.
+- Measure the damaged area and count the missing shingles.
+- Check the flashing, vents and ridge.
+- Check the gutters and fascia on the back side.
+- Take photos of the back slope, the gutters and the bedroom ceiling.
 
 ## Scope of work (draft)
+1. Temporary tarp or dry-in of the damaged roof areas (qty to confirm).
+2. Remove loose or damaged shingles (qty to confirm).
+3. Replace or repair damaged roof decking (qty to confirm, only if found).
+4. Install underlayment and new 3-tab or matching shingles over the repaired areas, or reroof if the condition and age call for it (sq ft to confirm).
+5. Repair or replace the ridge cap and flashing as needed (LF to confirm).
+6. Re-secure or replace the loose back gutters (LF to confirm).
+7. Interior: inspect, and repair the back bedroom ceiling if damaged (not assessed; to be priced separately).
 
-1. Emergency dry-in: tarp the exposed areas over the back bedroom and any other open areas. Qty to confirm.
-2. Remove and haul away debris and loose or damaged shingles from the affected slopes. Qty to confirm.
-3. Inspect the roof decking, then replace damaged sheathing. Qty to confirm (sheets).
-4. Install synthetic underlayment on the repaired and open areas. Qty to confirm.
-5. Install new shingles to match, as a repair of the damaged areas or a full re-roof if the roof is original and widely worn. Qty to confirm (squares). Decide repair versus replace after the roof walk.
-6. Flashing and ridge/hip cap repair or replacement as needed. Qty to confirm.
-7. Re-secure or replace loose back-side gutters, with new fasteners and sections as needed. Linear feet to confirm.
-8. Interior (back bedroom): a separate check of the ceiling, insulation and drywall. Not priced until it has been inspected.
+**Not confirmed from photos:** hidden rot, mold, insulation damage, insurance coverage, and code or wind-mitigation requirements.
 
-**Not in scope yet:** interior repairs, tree and debris removal beyond the roof, structural or piling work, permits, and insurance or code conclusions.
-
----
-
-Want me to turn this scope into an estimate? I can also save it as a job file you can open in your browser and print. Tell me the folder (`./dataripple-jobs` here, or another one). I haven't written any files.
+Want me to turn this scope into an estimate? I can also save this as a job file you can open in your browser and print. If you want that, tell me which folder: `./dataripple-jobs` here, or another one.
 
 ---
 
@@ -91,73 +79,67 @@ Want me to turn this scope into an estimate? I can also save it as a job file yo
 
 **Assistant:**
 
-# Estimate (Draft)
+# Draft estimate: 1418 Palm Key Rd (roof storm repair)
 
-- **Job:** 1418 Palm Key Rd, roof storm repair and gutters
 - **Location:** Florida Keys
 - **Date:** 2026-12-29
 - **Prepared by:** [contractor fills in]
+- **Reference:** QA-20261229-R2 (synthetic test)
 
 **Draft estimate. Prices marked Estimate are best guesses, not quotes. Review before sending.**
 
-I assumed typical Keys pricing, which runs high because of materials, barge delivery and disposal. You didn't mention a pricebook, so every price is an Estimate.
-
-## Line items
+You didn't mention a pricebook, so every price is an `Estimate`. I used typical Keys pricing, which runs high because of island material delivery and labor.
 
 | # | Item | Qty | Unit | Unit cost | Line total | Source |
 |---|---|---|---|---|---|---|
-| **Protection** | | | | | | |
-| 1 | Emergency tarp over exposed areas and back bedroom | 1 | lot | $650.00 | $650.00 | Estimate |
-| **Roof** | | | | | | |
-| 2 | Tear off shingles, haul away and dispose | 18 | sq | $75.00 | $1,350.00 | Estimate |
-| 3 | Replace damaged roof decking (allowance) | 6 | sheet | $110.00 | $660.00 | Estimate |
-| 4 | Self-adhered underlayment, full roof | 18 | sq | $60.00 | $1,080.00 | Estimate |
-| 5 | Install architectural shingles | 18 | sq | $450.00 | $8,100.00 | Estimate |
-| 6 | Flashing, drip edge and ridge cap | 1 | lot | $900.00 | $900.00 | Estimate |
+| **Dry-in** | | | | | | |
+| 1 | Emergency tarp / temporary dry-in | 1 | LS | 850.00 | 850.00 | Estimate |
+| **Tear-off** | | | | | | |
+| 2 | Tear off existing shingles and underlayment | 18 | sq | 75.00 | 1,350.00 | Estimate |
+| 3 | Dumpster / haul-off (island disposal) | 1 | LS | 900.00 | 900.00 | Estimate |
+| **Roofing** | | | | | | |
+| 4 | Replace damaged decking (allowance) | 6 | sheet | 110.00 | 660.00 | Estimate |
+| 5 | Self-adhered underlayment / secondary water barrier | 18 | sq | 65.00 | 1,170.00 | Estimate |
+| 6 | Architectural shingles, installed | 18 | sq | 475.00 | 8,550.00 | Estimate |
+| 7 | Ridge cap, drip edge, flashing and vents (allowance) | 1 | LS | 1,400.00 | 1,400.00 | Estimate |
 | **Gutters** | | | | | | |
-| 7 | Replace back-side gutters (5" seamless aluminum) with new fasteners | 120 | ft | $12.00 | $1,440.00 | Estimate |
-| **Permit** | | | | | | |
-| 8 | Roofing permit and fees | 1 | lot | $450.00 | $450.00 | Estimate |
-| **Interior** | | | | | | |
-| 9 | Back bedroom ceiling, insulation and drywall repair | | | | | To price |
+| 8 | Re-secure and repair loose back gutters | 120 | LF | 4.00 | 480.00 | Estimate |
+| **Other** | | | | | | |
+| 9 | Permit and fees (allowance) | 1 | LS | 650.00 | 650.00 | Estimate |
+| 10 | Back bedroom ceiling / interior repair | – | – | – | – | To price |
 
-**Sum of lines:** 650 + 1,350 + 660 + 1,080 + 8,100 + 900 + 1,440 + 450 = **14,630.00**
+**Math**
+- Line totals: 850 + 1,350 + 900 + 660 + 1,170 + 8,550 + 1,400 + 480 + 650 = **16,010.00**
+- Subtotal: 16,010.00
+- Contingency (10%): 1,601.00
+- **Total: 17,611.00**
+- Tax: not included (give me your rate and I'll add it).
 
-| | |
-|---|---|
-| Subtotal | $14,630.00 |
-| Contingency (10%) | $1,463.00 |
-| **Total** | **$16,093.00** |
-| Tax | Not included (add your rate) |
-
-Line 9 is not in the total.
+Line 10 is left out of the totals.
 
 ## Assumptions
-
-- 18 squares is the full roof, and the scope is a full tear-off and re-roof. That is my choice: the notes say the shingles look original, and the photos suggest widespread damage.
-- New shingles are architectural, because 3-tab may be hard to match. Your notes say the existing roof looks like 3-tab.
-- 6 sheets of decking is an allowance only. No one has been on the roof.
-- The gutter line is for 120 ft replaced with new gutter. I assumed the 120 ft is all of it, and that it is the back side only.
-- Standard access, one story, with the home on pilings. I allowed nothing for a lift, scaffold or ladder extras.
-- The permit price is a placeholder.
+- All 18 squares get a full tear-off and re-roof, not a spot repair, because the damage looks widespread.
+- The roof is a simple gable or hip roof with standard pitch, and the crew can reach it safely. The elevated house may need extra safety gear and staging.
+- Replacement shingles are architectural, because 3-tab is hard to source. Your notes say the existing roof looks like 3-tab.
+- Six sheets of decking are replaced. The true amount is unknown until the roof is stripped.
+- The 120 ft of gutter is re-secured, not replaced.
+- The permit is a flat allowance.
 
 ## Not included
-
-- Interior repairs (line 9, to price after the attic and ceiling are checked).
-- Tree and debris removal beyond the roof.
-- Structural, piling or fascia and soffit repairs.
-- Tax.
-- Any engineering, or wind-mitigation or insurance paperwork.
+- Interior ceiling, drywall, insulation and paint (line 10, To price).
+- Mold remediation, rot beyond 6 sheets of decking, and structural or truss repair.
+- Replacement gutters, new fascia and soffit repair.
+- Tree and debris removal around the property.
+- Engineering, wind-mitigation or insurance paperwork.
 
 ## Check before sending
+- **Roof size:** 18 squares is your rough number. Measure it, since every roofing line scales with it.
+- **Shingle choice and price:** confirm what the customer wants, and whether the permit or product approval calls for specific nailing, underlayment or impact-rated products. Keys material and labor prices swing a lot.
+- **Decking allowance:** this is the biggest unknown until the roof is open.
+- **Gutters:** if they need replacing, use about 120 × 12 = 1,440 instead of 480, which adds 960.
+- **Permit fee and haul-off:** check the actual Monroe County or municipal fees and the barge or dump costs.
 
-- **Shingle install, $450/sq:** this is the biggest line (about 55% of the subtotal). Replace it with your installed price.
-- **Decking:** after the roof walk, the 6 sheets could be 0 or 30.
-- **Repair or re-roof:** if the damage turns out to be limited, lines 2 to 5 shrink a lot.
-- **Permit and code:** check the local permit cost and whether the county or Keys wind-load rules add requirements, such as nailing, underlayment or inspections.
-- **Gutters:** re-securing the existing ones instead of replacing them would cost much less than $1,440.
-
-Want this as a job file you can open in your browser and print? I'll save it in `./dataripple-jobs` in this folder, or tell me another folder. I haven't written any files. Once the job is sold, I can invoice it (deposit, progress or final) with `/invoice`.
+Want this as a job file you can open in your browser and print? I'll save it in `./dataripple-jobs` here, or tell me another folder. When the job is sold, I can invoice it with `/invoice`.
 
 ---
 
@@ -165,11 +147,11 @@ Want this as a job file you can open in your browser and print? I'll save it in 
 
 > Yes, save it as a job file in ./dataripple-jobs.
 
-`[tool] Glob {"pattern": "**/contractor-skills/templates/job-site.md", "path": "<plugin-root>/skills"}`
+`[tool] Bash {"command": "cd <plugin-root>/skills && cat contractor-skills/templates/job-site.md; ls contractor-skills/templates"}`
 
 `[tool] Read {"file_path": "<plugin-root>/skills/contractor-skills/templates/job-site.md"}`
 
-`[tool] Bash {"command": "ls -R <plugin-root>/skills/contractor-skills/templates"}`
+`[tool] Bash {"command": "D=<plugin-root>/skills/contractor-skills/templates; cat $D/job-site-style.md; echo =====; cat $D/job-site-pages.md; echo =====; cat $D/job-site-illustration.md; ls <job-folder>"}`
 
 `[tool] Read {"file_path": "<plugin-root>/skills/contractor-skills/templates/job-site-style.md"}`
 
@@ -177,11 +159,23 @@ Want this as a job file you can open in your browser and print? I'll save it in 
 
 `[tool] Read {"file_path": "<plugin-root>/skills/contractor-skills/templates/job-site-illustration.md"}`
 
-`[tool] Bash {"command": "mkdir -p dataripple-jobs/2026-12-29-1418-palm-key-rd-roof/media && cp photos/roof-01-missing-shingles.jpg photos/roof-02-missing-shingles.jpg visit-notes.txt dataripple-jobs/2026-12-29-1418-palm-key-rd-roof/`
+`[tool] Bash {"command": "J=<job-folder>/dataripple-jobs/2026-12-29-1418-palm-key-rd-roof; mkdir -p $J/media && cp <job-folder>/photos/*.jpg <job-folder>/visit-notes.txt $J/media/ && ls $J/media"}`
 
 `[tool] Write {"file_path": "<job-folder>/dataripple-jobs/style.css", "content": "/* Contractor Skills job site. Light, offline, print-friendly. Loads no fonts, images or scripts. */\n:root {\n  --red: #cc0c1f;\n  --red-strong: #a80a1`
 
-`[tool] Write {"file_path": "<job-folder>/dataripple-jobs/2026-12-29-1418-palm-key-rd-roof/estimate.csv", "content": "item,qty,unit,unit_cost,line_total,source,section\nEmergency tarp over exposed areas and back bedroom,1,lot,650.00,6`
+**Assistant:**
+
+Quick update: `style.css` is written. The copy into the job's `media/` folder needs separate commands, so I'm retrying them one at a time.
+
+`[tool] Bash {"command": "mkdir -p <job-folder>/dataripple-jobs/2026-12-29-1418-palm-key-rd-roof/media"}`
+
+`[tool] Bash {"command": "cp <job-folder>/photos/roof-01-missing-shingles.jpg <job-folder>/photos/roof-02-missing-shingles.jpg <job-folder>/visit-notes.txt <job-folder>/dataripple-jobs/2026-12-29-1418-palm-key-rd-roof/media/"}`
+
+**Assistant:**
+
+Media is copied. Now the pages.
+
+`[tool] Write {"file_path": "<job-folder>/dataripple-jobs/2026-12-29-1418-palm-key-rd-roof/estimate.csv", "content": "item,qty,unit,unit_cost,line_total,source,section\nEmergency tarp / temporary dry-in,1,LS,850.00,850.00,Estimate,Dry`
 
 `[tool] Write {"file_path": "<job-folder>/dataripple-jobs/index.html", "content": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta `
 
@@ -190,10 +184,6 @@ Want this as a job file you can open in your browser and print? I'll save it in 
 `[tool] Write {"file_path": "<job-folder>/dataripple-jobs/2026-12-29-1418-palm-key-rd-roof/inputs.html", "content": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device`
 
 `[tool] Write {"file_path": "<job-folder>/dataripple-jobs/2026-12-29-1418-palm-key-rd-roof/scope.html", "content": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-`
-
-**Assistant:**
-
-Core pages are written. Five pages remain: inspection, estimate, change orders, invoices and the after drawing.
 
 `[tool] Write {"file_path": "<job-folder>/dataripple-jobs/2026-12-29-1418-palm-key-rd-roof/inspection.html", "content": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=de`
 
@@ -207,38 +197,39 @@ Core pages are written. Five pages remain: inspection, estimate, change orders, 
 
 **Assistant:**
 
-Quick check for leftover placeholders and remote links.
+Fixing one overview count: the scope page lists 10 work items, not 7.
 
-`[tool] Bash {"command": "cd dataripple-jobs && grep -rl '{{' . ; grep -rhoE 'https?://[^\"]+' --include=*.html . | sort | uniq -c; pwd"}`
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-29-1418-palm-key-rd-roof/index.html", "old_string": "7 work items, 6 not in scope", "new_string": "10 work items, 6 not in scope"}`
+
+`[tool] Grep {"pattern": "\\{\\{", "path": "<job-folder>/dataripple-jobs", "output_mode": "count"}`
 
 **Assistant:**
 
-The job file is saved in `./dataripple-jobs`.
+I saved the job file in `./dataripple-jobs`. The estimate is $17,611.00 with one line still to price.
 
-- **Open it at:** `<job-folder>/dataripple-jobs/index.html`
+- **Path:** `<job-folder>/dataripple-jobs/index.html`
 - **Browser address:** `file://<job-folder>/dataripple-jobs/index.html`
 - **Job folder:** `2026-12-29-1418-palm-key-rd-roof`
 
-I scanned the pages for leftover placeholders and remote links and found none. The only web link is the footer line.
-
-**Filled in:**
+**Pages filled in:**
 - Overview
-- What we're building from (both photos and your notes, copied into `media/`)
+- What we're building from (both photos and your notes)
 - Scope of work
 - Inspection report
 - Estimate (internal), plus `estimate.csv`
 - After (illustration)
 
-**Waiting:** Change orders and Invoices show their empty pages.
+**Pages left empty:** Change orders and Invoices show "none yet" until you add one.
 
-The overview shows the original contract as $16,093.00, which is the estimate total with no tax. The back bedroom interior line is still to price and isn't in that number. That is also the balance due, since nothing is invoiced or paid yet.
+I re-added the estimate before finishing: the nine priced lines sum to $16,010.00, 10% contingency is $1,601.00, and the total is $17,611.00. No tax is included because you didn't give a rate. The ceiling repair is left out of the total as "To price". I also checked that no unfilled template fields were left on any page.
 
-**Before you rely on it:**
-- Confirm which house `roof-02` shows. It looks like a ground-level house, not one on pilings.
-- The after drawing is a generic house, not the actual home. It shows the gutters on the front because it's a front view.
-- You gave no customer name and no tax rate, so those show as "Not given" and "not included".
+Two things to know:
+- **Photo roof-02:** It shows the front of a house on a low wall, not the back of a house on pilings. Please confirm it belongs to this address. This is flagged on the inspection and overview pages.
+- **Original contract:** The overview uses the estimate total as the original contract. That is not a signed amount.
 
-The job file prints on Letter paper from the browser's Print command. The sidebar doesn't print. When the job is sold, I can invoice it with `/invoice`.
+The pages print on Letter paper from the browser's Print command, and the sidebar doesn't print.
+
+When the job is sold, I can invoice it with `/invoice`.
 
 ---
 
