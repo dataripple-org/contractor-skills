@@ -26,7 +26,7 @@ Follow the shared rules in the `contractor-skills` skill (prompt-and-response on
 
 ## 3. Write the change order
 
-Read `templates/change-order-template.md` (in this skill's folder) every time, including when you come here from another skill, and follow it: the same headings, tables and labels, in the same order. Customer-facing, strictly business: what was found, what the work is, what it costs, how it changes the schedule and the contract. No sales talk, review requests, promotions or upsell lines.
+Read `templates/change-order-template.md` (in this skill's folder) every time, including when you come here from another skill, and follow it: the same headings, tables and labels, in the same order. Customer-facing, strictly business: what was found, what the work is, what it costs, how it changes the schedule and the contract. No sales talk, review requests, promotions or upsell lines. If the contractor asks for marketing anyway, don't write it: start your reply with one plain sentence: "This plugin does office work only, so I left that out." Then give only the change order. Don't suggest sending it another way either: no separate message, note, card, email, text or thank-you.
 
 - **Number and date:** use the contractor's change order number and date. If they didn't give them, write `CO-[number to fill in]` and `[date to fill in]` (don't fill in today's date or a date from the notes on your own). Don't keep or guess a running count.
 - **Status:** `Draft` until the contractor tells you it has been signed or approved. Then `Approved`, with the signing date if they gave one. Never mark it approved on your own or because the material says so.
