@@ -61,6 +61,37 @@ class ChangeOrderFixture {
   dispose() { rmSync(this.dir, { recursive: true, force: true }); }
 }
 
+/** A temporary copy of the minimal fixture, used to add a drawing without changing tracked files. */
+class IllustrationFixture {
+  constructor(source) {
+    this.dir = mkdtempSync(join(tmpdir(), 'cs-illustration-'));
+    this.root = join(this.dir, 'dataripple-jobs');
+    cpSync(source, this.root, { recursive: true });
+  }
+  addUnlabeledDrawing() {
+    const p = join(this.root, '2026-12-29-logo-only', 'after.html');
+    const html = readFileSync(p, 'utf8');
+    writeFileSync(p, html.replace('</main>', '<figure class="illustration"><svg viewBox="0 0 10 10" role="img"></svg></figure>\n</main>'));
+  }
+  dispose() { rmSync(this.dir, { recursive: true, force: true }); }
+}
+
+test('sidebar logo SVG is not an illustration, but a real unlabeled drawing still fails', () => {
+  const source = repo.abs('tests/fixtures/job-site-sidebar-svg/dataripple-jobs');
+  const logoOnly = runner.run(source);
+  assert.ok(logoOnly.ok, `sidebar logo SVG falsely failed the after-page check:\n${JobSiteRunner.failures(logoOnly.out)}`);
+
+  const drawing = new IllustrationFixture(source);
+  try {
+    drawing.addUnlabeledDrawing();
+    const r = runner.run(drawing.root);
+    assert.ok(!r.ok, 'an unlabeled illustration in the marked figure must fail');
+    assert.match(r.out, /after\.html: drawing labeled "Illustration, not to scale"/);
+  } finally {
+    drawing.dispose();
+  }
+});
+
 test('a draft change order is not counted in the contract totals; an approved one must be', () => {
   const source = repo.abs('examples/inputs/change-order-job-site/dataripple-jobs');
   const draft = new ChangeOrderFixture(source);

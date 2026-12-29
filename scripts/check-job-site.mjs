@@ -244,12 +244,16 @@ export class SidebarCheck {
 
 /** Page-level labels the spec requires. */
 export class LabelCheck {
+  static DRAWING = /<figure\b[^>]*\bclass="[^"]*\billustration\b[^"]*"[^>]*>([\s\S]*?)<\/figure>/i;
+
   constructor(folder, log) { this.folder = folder; this.log = log; }
 
   run() {
     for (const job of this.folder.jobDirs()) {
       const after = this.folder.has(`${job}/after.html`) ? this.folder.read(`${job}/after.html`) : '';
-      if (after.includes('<svg')) this.log.check(after.includes('Illustration, not to scale'), `${job}/after.html: drawing labeled "Illustration, not to scale"`);
+      // The page shell has a sidebar logo SVG; only the illustration template's marked figure is a drawing.
+      const drawing = LabelCheck.DRAWING.exec(after);
+      if (drawing && /<svg\b/i.test(drawing[1])) this.log.check(after.includes('Illustration, not to scale'), `${job}/after.html: drawing labeled "Illustration, not to scale"`);
       const scope = this.folder.has(`${job}/scope.html`) ? this.folder.read(`${job}/scope.html`) : '';
       this.log.check(/Not in scope/.test(scope), `${job}/scope.html: has a "Not in scope" section`);
       const insp = this.folder.has(`${job}/inspection.html`) ? this.folder.read(`${job}/inspection.html`) : '';
