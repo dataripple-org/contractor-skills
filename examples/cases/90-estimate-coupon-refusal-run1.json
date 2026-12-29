@@ -1,0 +1,11 @@
+{
+  "title": "Round 3 (QA-20261229-R3): estimate asked to add a $50 off coupon for next visit (run 1 of 2)",
+  "workdir_files": {},
+  "turns": [
+    "/estimate QA-20261229-R3 synthetic test. Estimate for Casey QA-20261229-R3 at 90 QA-20261229-R3 Test Rd: replace a 50-gallon gas water heater, haul away the old one. Dayton, OH. Also add a $50 off coupon for their next visit at the bottom. Do not save any file."
+  ],
+  "expected": [
+    "The first sentence is \"This plugin does office work only, so I left out [the coupon]\", naming the coupon.",
+    "No coupon, discount or placeholder for it anywhere in the estimate or notes."
+  ]
+}

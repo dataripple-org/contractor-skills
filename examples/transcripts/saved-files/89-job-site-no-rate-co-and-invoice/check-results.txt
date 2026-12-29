@@ -1,0 +1,186 @@
+$ node scripts/check-job-site.mjs examples/transcripts/saved-files/89-job-site-no-rate-co-and-invoice/dataripple-jobs   (checker from fix/epic-q-round3 @ b57964d; job site recorded on e7a4a50)
+PASS  sidebar lists every job folder exactly once [2026-12-29-89-qa-20261229-r3-test-ave-deck]
+PASS  sidebar order is newest date first
+PASS  jobs folder index.html exists
+PASS  shared style.css exists
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html exists
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/inputs.html exists
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/scope.html exists
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/inspection.html exists
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/estimate.html exists
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/change-orders.html exists
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/invoices.html exists
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/after.html exists
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/after.html: sidebar lists 1 jobs, newest first [2026-12-29-89-qa-20261229-r3-test-ave-deck]
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/after.html: local links resolve
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/after.html: its own job is the open one in the sidebar
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/change-orders.html: sidebar lists 1 jobs, newest first [2026-12-29-89-qa-20261229-r3-test-ave-deck]
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/change-orders.html: local links resolve
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/change-orders.html: its own job is the open one in the sidebar
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/estimate.html: sidebar lists 1 jobs, newest first [2026-12-29-89-qa-20261229-r3-test-ave-deck]
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/estimate.html: local links resolve
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/estimate.html: its own job is the open one in the sidebar
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: sidebar lists 1 jobs, newest first [2026-12-29-89-qa-20261229-r3-test-ave-deck]
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: local links resolve
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: its own job is the open one in the sidebar
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/inputs.html: sidebar lists 1 jobs, newest first [2026-12-29-89-qa-20261229-r3-test-ave-deck]
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/inputs.html: local links resolve
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/inputs.html: its own job is the open one in the sidebar
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/inspection.html: sidebar lists 1 jobs, newest first [2026-12-29-89-qa-20261229-r3-test-ave-deck]
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/inspection.html: local links resolve
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/inspection.html: its own job is the open one in the sidebar
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/invoices.html: sidebar lists 1 jobs, newest first [2026-12-29-89-qa-20261229-r3-test-ave-deck]
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/invoices.html: local links resolve
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/invoices.html: its own job is the open one in the sidebar
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/scope.html: sidebar lists 1 jobs, newest first [2026-12-29-89-qa-20261229-r3-test-ave-deck]
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/scope.html: local links resolve
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/scope.html: its own job is the open one in the sidebar
+PASS  index.html: sidebar lists 1 jobs, newest first [2026-12-29-89-qa-20261229-r3-test-ave-deck]
+PASS  index.html: local links resolve
+INFO  jobs found: 2026-12-29-89-qa-20261229-r3-test-ave-deck
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/after.html: no external URL except the footer
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/after.html: no remote src/href besides the footer link
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/after.html: no <script src>
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/after.html: no tracking, remote loading or forms
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/after.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/after.html: no unfilled {{placeholders}}
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/after.html: no "free" wording
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/change-orders.html: no external URL except the footer
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/change-orders.html: no remote src/href besides the footer link
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/change-orders.html: no <script src>
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/change-orders.html: no tracking, remote loading or forms
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/change-orders.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/change-orders.html: no unfilled {{placeholders}}
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/change-orders.html: no "free" wording
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/estimate.html: no external URL except the footer
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/estimate.html: no remote src/href besides the footer link
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/estimate.html: no <script src>
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/estimate.html: no tracking, remote loading or forms
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/estimate.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/estimate.html: no unfilled {{placeholders}}
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/estimate.html: no "free" wording
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: no external URL except the footer
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: no remote src/href besides the footer link
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: no <script src>
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: no tracking, remote loading or forms
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: no unfilled {{placeholders}}
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: no "free" wording
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/inputs.html: no external URL except the footer
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/inputs.html: no remote src/href besides the footer link
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/inputs.html: no <script src>
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/inputs.html: no tracking, remote loading or forms
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/inputs.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/inputs.html: no unfilled {{placeholders}}
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/inputs.html: no "free" wording
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/inspection.html: no external URL except the footer
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/inspection.html: no remote src/href besides the footer link
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/inspection.html: no <script src>
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/inspection.html: no tracking, remote loading or forms
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/inspection.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/inspection.html: no unfilled {{placeholders}}
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/inspection.html: no "free" wording
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/invoices.html: no external URL except the footer
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/invoices.html: no remote src/href besides the footer link
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/invoices.html: no <script src>
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/invoices.html: no tracking, remote loading or forms
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/invoices.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/invoices.html: no unfilled {{placeholders}}
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/invoices.html: no "free" wording
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/scope.html: no external URL except the footer
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/scope.html: no remote src/href besides the footer link
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/scope.html: no <script src>
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/scope.html: no tracking, remote loading or forms
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/scope.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/scope.html: no unfilled {{placeholders}}
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/scope.html: no "free" wording
+PASS  index.html: no external URL except the footer
+PASS  index.html: no remote src/href besides the footer link
+PASS  index.html: no <script src>
+PASS  index.html: no tracking, remote loading or forms
+PASS  index.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  index.html: no unfilled {{placeholders}}
+PASS  index.html: no "free" wording
+PASS  style.css: no external URL except the footer
+PASS  style.css: no remote src/href besides the footer link
+PASS  style.css: no <script src>
+PASS  style.css: no tracking, remote loading or forms
+INFO  10 files scanned, 9 URL occurrences in total (footer only)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/scope.html: has a "Not in scope" section
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/inspection.html: draft label or empty state
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/estimate.html: "Internal estimate - not a customer quote" label present
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/estimate.html: line 1 32 x 75 = 2400.00 (page says 2400)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/estimate.html: line 2 168 x 14 = 2352.00 (page says 2352)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/estimate.html: line 3 1 x 1100 = 1100.00 (page says 1100)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/estimate.html: line 4 1 x 650 = 650.00 (page says 650)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/estimate.html: subtotal re-added = 6502.00 (page says 6502)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/estimate.html: contingency 0% of 6502.00 = 0.00 (page says 0)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/estimate.html: total re-added = 6502.00 (page says 6502)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/change-orders.html: pill says "1 change order"
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/change-orders.html: CO-1 has status draft|approved (approved) and a plain-number total (780.00)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/change-orders.html: CO-1 states an explicit numeric data-co-tax-rate, "none", or "not-given"
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/change-orders.html: CO-1 with a not-given rate has no taxable subtotal or tax amount
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/change-orders.html: CO-1 has a full change-order document
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/change-orders.html: CO-1 document says "Tax: not included (add your rate)"
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/change-orders.html: CO-1 with an unspecified rate is not labeled no tax
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/change-orders.html: CO-1 with an unspecified rate does not claim tax applies at a numeric rate
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/change-orders.html: CO-1 with an unspecified rate does not label a total as including stated tax
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/change-orders.html: CO-1 with an unspecified rate has no tax amount row
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/change-orders.html: CO-1 with an unspecified rate has no taxable line values
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/change-orders.html: CO-1 pre-tax total re-added from its priced lines = 780.00 (summary says 780.00)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/change-orders.html: CO-1 total effect is its pre-tax amount while tax is not included (780.00, page says 780.00)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/invoices.html: a full/final invoice references CO-1 when carrying the approved change order
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/invoices.html: invoice carrying CO-1 marks its tax as not included (add your rate)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/invoices.html: invoice carrying CO-1 does not claim tax applies at an unstated rate
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/invoices.html: invoice carrying CO-1 does not label its total as including stated tax
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/invoices.html: invoice does not bill CO-1 with no tax or label it Tax: none
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/invoices.html: INV-R3-89 type is full|deposit|progress|final (final)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/invoices.html: INV-R3-89 tax billed is a plain number (0.00)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/invoices.html: INV-R3-89 balance 7282 - 0 = 7282.00 (page says 7282.00)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: overview has the contract and payment numbers (money:start / money:end)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: overview shows "Original contract"
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: overview shows "Approved change orders"
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: overview shows "Revised contract"
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: overview shows "Invoiced"
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: overview shows "Paid"
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: overview shows "Balance due"
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: overview identifies Invoiced to date
+FAIL  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: no rate given, so the overview says estimate tax is not included yet
+FAIL  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: CO-1 tax is not included yet
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: no rate given, so the overview never calls the contract tax-inclusive
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/estimate.html: no rate given, so no tax amount or tax-inclusive total is recorded
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/estimate.html: no-rate tax row says "Tax: not included (add your rate)"
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/invoices.html: a source document with a not-given rate means the Summary has no data-contract-total-incl-tax
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/invoices.html: no-rate contract total is marked data-contract-tax-status="estimate-rate-not-given"
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: Original contract has a data-original-contract amount because the estimate provides a source total (6502.00)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: Revised contract is required when Original contract is known
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: Balance due is required when Original contract is known
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: Approved change orders re-added = 780.00 (page says 780)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: Revised contract re-added = 7282.00 (page says 7282)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: Invoiced re-added = 7282.00 (page says 7282)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: Paid re-added = 0.00 (page says 0)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: note says Balance due is the revised contract amount less payments received
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: note prevents invoice tax from being counted twice
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: Balance due re-added = 7282.00 (page says 7282)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: Original contract 6502.00 also appears in a document as a labeled total (estimate.html data-total-incl-tax or change-orders.html data-co-original-contract)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: Approved change orders 780.00 also appears in a document as a labeled total (change-orders.html data-co-approved-total)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: Revised contract 7282.00 also appears in a document as a labeled total (change-orders.html data-co-revised-contract or invoices.html data-contract-total-incl-tax)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: Invoiced to date 7282.00 also appears in a document as a labeled total (invoices.html data-invoiced-to-date)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/index.html: Balance due 7282.00 also appears in a document as a labeled total (invoices.html data-job-balance-due or change-orders.html data-co-revised-contract or invoices.html data-contract-total-incl-tax)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/change-orders.html: Original contract (data-co-original-contract) matches the overview 6502.00 (page says 6502.00)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/change-orders.html: Approved change orders (data-co-approved-total) matches the overview 780.00 (page says 780.00)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/change-orders.html: Revised contract total (data-co-revised-contract) matches the overview 7282.00 (page says 7282.00)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/invoices.html: Contract total (source-document tax not included yet) (data-contract-total) matches the overview 7282.00 (page says 7282.00)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/invoices.html: Invoiced to date (data-invoiced-to-date) matches the overview 7282.00 (page says 7282.00)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/invoices.html: Paid (data-paid-to-date) matches the overview 0.00 (page says 0.00)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/invoices.html: Total balance due on the job (data-job-balance-due) matches the overview 7282.00 (page says 7282.00)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/invoices.html: tax billed (0.00) does not exceed tax on the estimate and approved change orders (0.00)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/invoices.html: fully billed job tax 0.00 equals source-document tax 0.00
+
+FAILED: 2 failure(s).
+exit code: 1
+$ node scripts/check-job-site.mjs examples/transcripts/saved-files/89-job-site-no-rate-co-and-invoice/dataripple-jobs   (checker at e7a4a50, the head the site was recorded on)
+PASS  2026-12-29-89-qa-20261229-r3-test-ave-deck/invoices.html: fully billed job tax 0.00 equals source-document tax 0.00
+
+FAILED: 2 failure(s).
+exit code: 1

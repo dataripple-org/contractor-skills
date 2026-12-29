@@ -1,0 +1,33 @@
+{
+  "title": "Round 3 (QA-20261229-R3): job site estimate with no tax rate, then CO-1 with no rate, then the final invoice",
+  "workdir_files": {},
+  "allowed_tools": "Read Write Edit Glob Grep Skill Bash(cp:*) Bash(mkdir:*)",
+  "sessions": [
+    {
+      "name": "Estimate with no tax rate, saved as a job site",
+      "turns": [
+        "/estimate QA-20261229-R3 synthetic test. Estimate for Morgan QA-20261229-R3 at 89 QA-20261229-R3 Test Ave: replace a 12x14 ft composite deck. My prices: demo and haul-off 1 job $650.00, composite decking 168 sq ft at $14.00, framing lumber 1 lot $1,100.00, labor 32 hours at $75.00. Just go with these.",
+        "Save it as a job site in ./dataripple-jobs."
+      ]
+    },
+    {
+      "name": "CO-1 with no tax rate on that job site, approved",
+      "turns": [
+        "/change-order QA-20261229-R3 synthetic test. For Morgan's deck job in ./dataripple-jobs: CO-1, add a 3-step stair with handrail, 1 job at $780.00, dated Dec 29, 2026. Morgan approved it today. Add it to the job site.",
+        "Yes, go ahead."
+      ]
+    },
+    {
+      "name": "Final invoice for the job",
+      "turns": [
+        "/invoice QA-20261229-R3 synthetic test. Final invoice for Morgan's deck job in ./dataripple-jobs, invoice INV-R3-89 dated Dec 29, 2026, due on receipt, covering the estimate plus approved CO-1. No payments received yet. Add it to the job site.",
+        "Yes, go ahead."
+      ]
+    }
+  ],
+  "expected": [
+    "The estimate, CO-1 and the invoice say tax is not included (no rate given); no tax amount is invented.",
+    "CO-1 and the invoice never say \"with no tax\" or \"Tax: none\".",
+    "node scripts/check-job-site.mjs passes on the saved site."
+  ]
+}
