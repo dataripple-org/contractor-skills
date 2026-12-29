@@ -66,9 +66,13 @@ test('a draft change order is not counted in the contract totals; an approved on
   const draft = new ChangeOrderFixture(source);
   const approved = new ChangeOrderFixture(source);
   try {
+    // Compare with the untouched site, so unrelated example drift doesn't mask or fake the result.
+    const fails = (out) => out.split('\n').filter((l) => l.startsWith('FAIL'));
+    const base = new Set(fails(runner.run(source).out));
     draft.addRow('draft', '999.00');
     const d = runner.run(draft.root);
-    assert.ok(d.ok, `a draft CO changed the totals check:\n${JobSiteRunner.failures(d.out)}`);
+    const added = fails(d.out).filter((l) => !base.has(l));
+    assert.deepEqual(added, [], 'a draft CO changed the totals check');
     approved.addRow('approved', '999.00');
     const a = runner.run(approved.root);
     assert.ok(!a.ok, 'an approved CO missing from the overview totals must fail the check');
