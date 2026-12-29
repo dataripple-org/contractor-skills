@@ -93,9 +93,18 @@ export class OfflineCheck {
   }
 }
 
+/**
+ * The one rounding rule for every amount (plugin/skills/contractor-skills/templates/money-rules.md):
+ * to cents, half away from zero, so a credit rounds by its size exactly like a charge (-0.125 -> -0.13).
+ */
+export class Money {
+  static round(n) { return Math.sign(n) * Math.floor(Math.abs(n) * 100 + 0.500000001) / 100; }
+  static close(a, b) { return Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) < 0.005; }
+}
+
 /** Re-adds one estimate page from its data- attributes. */
 export class EstimateMath {
-  static money(n) { return Math.sign(n) * Math.floor(Math.abs(n) * 100 + 0.500000001) / 100; }
+  static money(n) { return Money.round(n); }
   static num(s) { return s === undefined || s === '' ? NaN : Number(String(s).replace(/[$,\s]/g, '')); }
 
   constructor(rel, html) { this.rel = rel; this.html = html; }
@@ -258,29 +267,58 @@ export class DataAttrs {
  * Balance due. Everything is re-added from the pages, the same way job-site.md tells the skills to.
  */
 export class ContractMoneyCheck {
-  static money(n) { return Math.sign(n) * Math.floor(Math.abs(n) * 100 + 0.500000001) / 100; }
-  static close(a, b) { return Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) < 0.005; }
+  static money(n) { return Money.round(n); }
+  static close(a, b) { return Money.close(a, b); }
+
+  /**
+   * Labeled total attributes that may carry each overview amount in a document. Only these count:
+   * a pre-tax subtotal row or any other $ text never satisfies the "appears in a document" check.
+   */
+  static LABELED = {
+    'Original contract': [['estimate.html', 'data-total-incl-tax'], ['change-orders.html', 'data-co-original-contract']],
+    'Approved change orders': [['change-orders.html', 'data-co-approved-total']],
+    'Revised contract': [['change-orders.html', 'data-co-revised-contract'], ['invoices.html', 'data-contract-total-incl-tax']],
+    'Invoiced to date': [['invoices.html', 'data-invoiced-to-date']],
+    'Paid': [['invoices.html', 'data-paid-to-date']],
+    'Balance due': [['invoices.html', 'data-job-balance-due']],
+  };
 
   constructor(folder, log, job) { this.folder = folder; this.log = log; this.job = job; }
 
   page(name) { return this.folder.has(`${this.job}/${name}`) ? this.folder.read(`${this.job}/${name}`) : ''; }
 
+  hasTaxMarker() {
+    return /data-tax-rounding="per-source-document-once"/.test(this.page('index.html'));
+  }
+
+  /** Any source document carries tax data: estimate tax or a rate other than none, any CO tax rate, or invoice tax billed. */
+  hasTaxData() {
+    const estimate = this.page('estimate.html');
+    const estimateRates = [...estimate.matchAll(/\bdata-tax-rate="([^"]*)"/g)].map((m) => m[1].trim().toLowerCase());
+    const estimateTax = [...estimate.matchAll(/\bdata-tax="([^"]*)"/g)].map((m) => DataAttrs.num(m[1]));
+    const coRates = /\bdata-co-tax-rate="[^"]*"/.test(this.page('change-orders.html'));
+    const billed = new DataAttrs(this.page('invoices.html')).rows('data-invoice').map((r) => DataAttrs.num(r['data-tax-billed']));
+    return estimateRates.some((r) => r !== '' && r !== 'none') || estimateTax.some((t) => Number.isFinite(t) && t !== 0)
+      || coRates || billed.some((t) => Number.isFinite(t) && t > 0);
+  }
+
+  /** Strict tax mode: on whenever the overview is marked or any source document has tax data. Computed once per job. */
   taxPolicy() {
-    const html = this.page('index.html');
-    return /data-tax-rounding="per-source-document-once"/.test(html);
+    if (this.strict === undefined) this.strict = this.hasTaxMarker() || this.hasTaxData();
+    return this.strict;
   }
 
-  documentAmounts() {
-    const amounts = [];
-    for (const name of ['estimate.html', 'change-orders.html', 'invoices.html']) {
-      const body = this.page(name).replace(/<[^>]*>/g, ' ');
-      for (const match of body.matchAll(/-?\$[\d,]+\.\d{2}/g)) amounts.push(DataAttrs.num(match[0]));
+  /** Every value of the labeled total attributes for one overview label. */
+  labeledAmounts(label) {
+    const out = [];
+    for (const [page, attr] of ContractMoneyCheck.LABELED[label] || []) {
+      for (const m of this.page(page).matchAll(new RegExp(`\\b${attr}="([^"]*)"`, 'g'))) out.push(DataAttrs.num(m[1]));
     }
-    return amounts;
+    return out;
   }
 
-  documentHasAmount(value) {
-    return this.documentAmounts().some((amount) => ContractMoneyCheck.close(amount, value));
+  documentHasAmount(label, value) {
+    return this.labeledAmounts(label).some((amount) => ContractMoneyCheck.close(amount, value));
   }
 
   changeOrders() {
@@ -366,10 +404,31 @@ export class ContractMoneyCheck {
     this.log.check(ContractMoneyCheck.close(page, value), `${this.job}/index.html: ${label} re-added = ${value.toFixed(2)} (page says ${page === null ? 'missing' : page})`);
   }
 
+  /** Job-level totals repeated on the change orders and invoices pages must match the overview (no stale page). */
+  stalePages(t) {
+    const pairs = [
+      ['change-orders.html', 'data-co-original-contract', t.original, 'Original contract'],
+      ['change-orders.html', 'data-co-approved-total', t.approved, 'Approved change orders'],
+      ['change-orders.html', 'data-co-revised-contract', t.revised, 'Revised contract total'],
+      ['invoices.html', 'data-contract-total-incl-tax', t.revised, 'Contract total including stated tax'],
+      ['invoices.html', 'data-invoiced-to-date', t.invoiced, 'Invoiced to date'],
+      ['invoices.html', 'data-paid-to-date', t.paid, 'Paid'],
+      ['invoices.html', 'data-job-balance-due', t.balanceDue, 'Total balance due on the job'],
+    ];
+    for (const [page, attr, value, label] of pairs) {
+      const found = new DataAttrs(this.page(page)).one(attr);
+      if (found === null || value === null) continue;
+      this.log.check(ContractMoneyCheck.close(found, value), `${this.job}/${page}: ${label} (${attr}) matches the overview ${value.toFixed(2)} (page says ${found.toFixed(2)})`);
+    }
+  }
+
   run() {
     const overview = this.page('index.html');
     const block = (/<!-- money:start -->([\s\S]*?)<!-- money:end -->/.exec(overview) || [])[1];
     const strictTax = this.taxPolicy();
+    if (this.hasTaxData()) {
+      this.log.check(this.hasTaxMarker(), `${this.job}/index.html: taxed job is marked data-tax-rounding="per-source-document-once" (a source document has tax data)`);
+    }
     const cos = this.changeOrders();
     const inv = this.invoices();
     if (!this.log.check(block !== undefined, `${this.job}/index.html: overview has the contract and payment numbers (money:start / money:end)`)) return null;
@@ -391,8 +450,11 @@ export class ContractMoneyCheck {
       this.log.check(estimateData.one('data-tax') !== null && estimateData.one('data-taxable-subtotal') !== null, `${this.job}/estimate.html: source-document tax and taxable subtotal are recorded`);
     }
     const sourceOriginal = estimateInclusive === null ? estimateTotal : estimateInclusive;
+    const signed = /\bdata-original-source="signed"/.test(block);
     if (original !== null && sourceOriginal !== null && !ContractMoneyCheck.close(original, sourceOriginal)) {
-      this.log.info(`${this.job}/index.html: original contract ${original} differs from the estimate's tax-inclusive total ${sourceOriginal} (fine only if the contractor gave a signed contract amount; the note should say so)`);
+      const msg = `${this.job}/index.html: original contract ${original} differs from the estimate's tax-inclusive total ${sourceOriginal}`;
+      if (strictTax && !signed) this.log.check(false, `${msg} and the overview has no data-original-source="signed" marker`);
+      else this.log.info(`${msg} (${signed ? 'marked as the signed contract amount' : 'fine only if the contractor gave a signed contract amount; the note should say so'})`);
     }
     const revised = original === null ? null : ContractMoneyCheck.money(original + cos.approved);
     this.expect(attrs, 'data-approved-change-orders', cos.approved, 'Approved change orders');
@@ -413,15 +475,22 @@ export class ContractMoneyCheck {
         ['Invoiced to date', inv.invoiced], ['Paid', inv.paid], ['Balance due', balanceDue],
       ];
       moneyValues.forEach(([label, value]) => {
-        this.log.check(this.documentHasAmount(value), `${this.job}/index.html: ${label} ${value.toFixed(2)} also appears in a document`);
+        if (ContractMoneyCheck.close(value, 0)) return; // every nonzero overview amount must appear in a document
+        // Same number, same meaning: with no approved change orders original = revised; with nothing paid balance = revised.
+        const labels = [label];
+        if (label === 'Balance due' && ContractMoneyCheck.close(inv.paid, 0)) labels.push('Revised contract');
+        if (ContractMoneyCheck.close(cos.approved, 0) && label === 'Original contract') labels.push('Revised contract');
+        if (ContractMoneyCheck.close(cos.approved, 0) && label === 'Revised contract') labels.push('Original contract');
+        this.log.check(labels.some((l) => this.documentHasAmount(l, value)), `${this.job}/index.html: ${label} ${value.toFixed(2)} also appears in a document as a labeled total (${labels.map((l) => ContractMoneyCheck.LABELED[l].map(([p, a]) => `${p} ${a}`).join(' or ')).join(' or ')})`);
       });
+      this.stalePages({ original, approved: cos.approved, revised, invoiced: inv.invoiced, paid: inv.paid, balanceDue });
       const totalTax = ContractMoneyCheck.money((estimateData.one('data-tax') || 0) + cos.tax);
       this.log.check(inv.taxBilled <= totalTax + 0.005, `${this.job}/invoices.html: tax billed (${inv.taxBilled.toFixed(2)}) does not exceed tax on the estimate and approved change orders (${totalTax.toFixed(2)})`);
       if (inv.invoiced !== 0 && inv.invoiced >= revised - 0.005) {
         this.log.check(ContractMoneyCheck.close(inv.taxBilled, totalTax), `${this.job}/invoices.html: fully billed job tax ${inv.taxBilled.toFixed(2)} equals source-document tax ${totalTax.toFixed(2)}`);
       }
     }
-    return { job: this.job, original, changeOrders: cos.count, approvedChangeOrders: cos.approved, revised, invoices: inv.count, invoiced: inv.invoiced, taxBilled: inv.taxBilled, paid: inv.paid, balanceDue };
+    return { job: this.job, strictTax, original, changeOrders: cos.count, approvedChangeOrders: cos.approved, revised, invoices: inv.count, invoiced: inv.invoiced, taxBilled: inv.taxBilled, paid: inv.paid, balanceDue };
   }
 }
 
