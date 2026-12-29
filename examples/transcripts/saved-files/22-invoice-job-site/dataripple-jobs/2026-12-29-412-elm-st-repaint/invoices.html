@@ -40,22 +40,22 @@
 <section>
 <h2>Summary</h2>
 <div class="stats">
-<div class="stat"><b data-revised-contract="5162.85">$5,162.85</b><span>Revised contract</span></div>
-<div class="stat"><b data-invoiced="5162.85">$5,162.85</b><span>Invoiced</span></div>
-<div class="stat"><b data-paid="1548.86">$1,548.86</b><span>Paid</span></div>
-<div class="stat"><b data-balance-due="3613.99">$3,613.99</b><span>Balance due</span></div>
+<div class="stat"><b>$5,802.85</b><span>Invoiced</span></div>
+<div class="stat"><b>$1,548.86</b><span>Paid</span></div>
+<div class="stat"><b>$4,253.99</b><span>Unpaid on these invoices</span></div>
 </div>
+<p class="note">The contract numbers (original, approved change orders, revised contract and balance due for the job) are on the <a href="index.html">job overview</a>.</p>
 </section>
 <section>
 <h2>All invoices</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Invoice</th><th>Date</th><th>Type</th><th class="num">Amount billed</th><th class="num">Payments received</th><th class="num">Balance due</th><th>Status</th></tr></thead>
 <tbody>
-<tr data-invoice="R-201" data-type="deposit" data-amount="1548.86" data-paid="1548.86" data-balance="0.00"><td><a href="#inv-r-201">R-201</a></td><td>Dec 29, 2026</td><td>Deposit (30%)</td><td class="num">$1,548.86</td><td class="num">$1,548.86</td><td class="num">$0.00</td><td><span class="tag paid">Paid</span></td></tr>
-<tr data-invoice="R-202" data-type="final" data-amount="3613.99" data-paid="0.00" data-balance="3613.99"><td><a href="#inv-r-202">R-202</a></td><td>Feb 1, 2027</td><td>Final</td><td class="num">$3,613.99</td><td class="num">$0.00</td><td class="num">$3,613.99</td><td><span class="tag draft">Draft</span></td></tr>
+<tr data-invoice="R-201" data-type="deposit" data-amount="1548.86" data-paid="1548.86" data-balance="0.00"><td><a href="#inv-r-201">R-201</a></td><td>Dec 29, 2026</td><td>Deposit (30%)</td><td class="num">$1,548.86</td><td class="num">$1,548.86</td><td class="num">$0.00</td><td><span class="tag paid">Paid Jan 5, 2027</span></td></tr>
+<tr data-invoice="R-202" data-type="final" data-amount="4253.99" data-paid="0.00" data-balance="4253.99"><td><a href="#inv-r-202">R-202</a></td><td>Feb 1, 2027</td><td>Final</td><td class="num">$4,253.99</td><td class="num">$0.00</td><td class="num">$4,253.99</td><td><span class="tag draft">Draft</span></td></tr>
 </tbody>
 </table></div>
-<p class="note">Math checked: every invoice below was re-added from its lines, and the totals above were re-added from this table. Balance due at the top is the revised contract minus payments received ($5,162.85 - $1,548.86 = $3,613.99). The only payment recorded is the R-201 deposit, counted once under R-201. No tax is billed.</p>
+<p class="note">Math checked: every invoice below was re-added from its lines, and the totals above were re-added from this table.</p>
 </section>
 <section class="doc" id="inv-r-201">
 <h2>Invoice R-201 · Deposit (30% of contract)</h2>
@@ -70,35 +70,32 @@
 <div class="table-wrap"><table class="lines">
 <thead><tr><th>#</th><th>Item</th><th class="num">Qty</th><th>Unit</th><th class="num">Unit price</th><th class="num">Line total</th></tr></thead>
 <tbody>
-<tr class="group-head"><th colspan="6">Materials</th></tr>
 <tr data-qty="22" data-unit-price="40.00" data-line-total="880.00"><td>1</td><td>Interior wall paint, mid-grade, 2 coats (3,800 sq ft × 2 ÷ 350 sq ft/gal)</td><td class="num">22</td><td>gal</td><td class="num">$40.00</td><td class="num">$880.00</td></tr>
 <tr data-qty="8" data-unit-price="32.00" data-line-total="256.00"><td>2</td><td>Ceiling flat paint, 2 coats (1,400 sq ft × 2 ÷ 350 sq ft/gal)</td><td class="num">8</td><td>gal</td><td class="num">$32.00</td><td class="num">$256.00</td></tr>
 <tr data-qty="2" data-unit-price="28.00" data-line-total="56.00"><td>3</td><td>Primer for patched spots</td><td class="num">2</td><td>gal</td><td class="num">$28.00</td><td class="num">$56.00</td></tr>
 <tr data-qty="1" data-unit-price="150.00" data-line-total="150.00"><td>4</td><td>Drywall patch materials (compound, mesh/tape, sandpaper)</td><td class="num">1</td><td>allowance</td><td class="num">$150.00</td><td class="num">$150.00</td></tr>
 <tr data-qty="1" data-unit-price="200.00" data-line-total="200.00"><td>5</td><td>Supplies (masking, plastic, drop cloths, rollers, caulk)</td><td class="num">1</td><td>allowance</td><td class="num">$200.00</td><td class="num">$200.00</td></tr>
-<tr class="group-head"><th colspan="6">Labor</th></tr>
 <tr data-qty="12" data-unit-price="45.00" data-line-total="540.00"><td>6</td><td>Prep and masking, floor protection</td><td class="num">12</td><td>hr</td><td class="num">$45.00</td><td class="num">$540.00</td></tr>
 <tr data-qty="8" data-unit-price="45.00" data-line-total="360.00"><td>7</td><td>Minor drywall patching, sanding, spot priming</td><td class="num">8</td><td>hr</td><td class="num">$45.00</td><td class="num">$360.00</td></tr>
 <tr data-qty="11" data-unit-price="45.00" data-line-total="495.00"><td>8</td><td>Ceilings, 2 coats</td><td class="num">11</td><td>hr</td><td class="num">$45.00</td><td class="num">$495.00</td></tr>
 <tr data-qty="38" data-unit-price="45.00" data-line-total="1710.00"><td>9</td><td>Walls, 2 coats, including cut-in</td><td class="num">38</td><td>hr</td><td class="num">$45.00</td><td class="num">$1,710.00</td></tr>
 <tr data-qty="6" data-unit-price="45.00" data-line-total="270.00"><td>10</td><td>Cleanup and touch-up</td><td class="num">6</td><td>hr</td><td class="num">$45.00</td><td class="num">$270.00</td></tr>
-<tr class="group-head"><th colspan="6">Contingency</th></tr>
 <tr data-qty="1" data-unit-price="245.85" data-line-total="245.85"><td>11</td><td>Contingency (5%)</td><td class="num">1</td><td>job</td><td class="num">$245.85</td><td class="num">$245.85</td></tr>
 </tbody>
 <tfoot>
 <tr><th colspan="5">Subtotal</th><td class="num" data-subtotal="5162.85">$5,162.85</td></tr>
 <tr><th colspan="5">Tax: none</th><td class="num" data-tax="0.00">-</td></tr>
 <tr><th colspan="5">Contract total</th><td class="num" data-total="5162.85">$5,162.85</td></tr>
-<tr><th colspan="5">Deposit due (30% of $5,162.85 = $1,548.855, rounded to the cent)</th><td class="num" data-step="1548.86">$1,548.86</td></tr>
+<tr><th colspan="5">Deposit due now (30% of contract total)</th><td class="num" data-step="1548.86">$1,548.86</td></tr>
 <tr class="grand"><th colspan="5">Amount due</th><td class="num" data-amount-due="1548.86">$1,548.86</td></tr>
 </tfoot>
 </table></div>
-<p class="note">Remaining after this deposit: $3,613.99. Payment received Jan 5, 2027: $1,548.86, the exact deposit amount, so this invoice's balance is $0.00.</p>
+<p class="note">Remaining after this deposit: $3,613.99. Payment received Jan 5, 2027: $1,548.86, the exact deposit amount.</p>
 <h3>Flags</h3>
 <ul>
-<li>The estimate's 5% contingency ($245.85) is included in the contract total, so the deposit is 30% of $5,162.85. If you don't bill contingency, the contract total would be $4,917.00 and a 30% deposit $1,475.10.</li>
-<li>Placeholder to fill in: [How to pay: add your payment instructions]. Your business name and contact details are also not on this invoice.</li>
-<li>The estimate is a draft with best-guess prices, not a signed contract. Confirm the customer agreed to it before billing a deposit.</li>
+<li>Placeholders to fill in: your business details and how to pay.</li>
+<li>Line 11 is the estimate's 5% contingency, billed as its own line. Many contractors don't bill contingency; remove it (and the deposit shrinks) if you don't.</li>
+<li>30% of $5,162.85 is $1,548.855, rounded to $1,548.86.</li>
 </ul>
 </section>
 <section class="doc" id="inv-r-202">
@@ -106,41 +103,40 @@
 <dl class="facts">
 <div><dt>Bill to</dt><dd>Dana Whitfield, 412 Elm St, Columbus, OH</dd></div>
 <div><dt>Invoice date</dt><dd>Feb 1, 2027</dd></div>
-<div><dt>Due date</dt><dd>Feb 16, 2027 (Net 15)</dd></div>
+<div><dt>Due date</dt><dd>Feb 16, 2027</dd></div>
 <div><dt>Terms</dt><dd>Net 15</dd></div>
 <div><dt>How to pay</dt><dd>[How to pay: add your payment instructions]</dd></div>
 </dl>
 <div class="table-wrap"><table class="lines">
 <thead><tr><th>#</th><th>Item</th><th class="num">Qty</th><th>Unit</th><th class="num">Unit price</th><th class="num">Line total</th></tr></thead>
 <tbody>
-<tr class="group-head"><th colspan="6">Materials</th></tr>
 <tr data-qty="22" data-unit-price="40.00" data-line-total="880.00"><td>1</td><td>Interior wall paint, mid-grade, 2 coats (3,800 sq ft × 2 ÷ 350 sq ft/gal)</td><td class="num">22</td><td>gal</td><td class="num">$40.00</td><td class="num">$880.00</td></tr>
 <tr data-qty="8" data-unit-price="32.00" data-line-total="256.00"><td>2</td><td>Ceiling flat paint, 2 coats (1,400 sq ft × 2 ÷ 350 sq ft/gal)</td><td class="num">8</td><td>gal</td><td class="num">$32.00</td><td class="num">$256.00</td></tr>
 <tr data-qty="2" data-unit-price="28.00" data-line-total="56.00"><td>3</td><td>Primer for patched spots</td><td class="num">2</td><td>gal</td><td class="num">$28.00</td><td class="num">$56.00</td></tr>
 <tr data-qty="1" data-unit-price="150.00" data-line-total="150.00"><td>4</td><td>Drywall patch materials (compound, mesh/tape, sandpaper)</td><td class="num">1</td><td>allowance</td><td class="num">$150.00</td><td class="num">$150.00</td></tr>
 <tr data-qty="1" data-unit-price="200.00" data-line-total="200.00"><td>5</td><td>Supplies (masking, plastic, drop cloths, rollers, caulk)</td><td class="num">1</td><td>allowance</td><td class="num">$200.00</td><td class="num">$200.00</td></tr>
-<tr class="group-head"><th colspan="6">Labor</th></tr>
 <tr data-qty="12" data-unit-price="45.00" data-line-total="540.00"><td>6</td><td>Prep and masking, floor protection</td><td class="num">12</td><td>hr</td><td class="num">$45.00</td><td class="num">$540.00</td></tr>
 <tr data-qty="8" data-unit-price="45.00" data-line-total="360.00"><td>7</td><td>Minor drywall patching, sanding, spot priming</td><td class="num">8</td><td>hr</td><td class="num">$45.00</td><td class="num">$360.00</td></tr>
 <tr data-qty="11" data-unit-price="45.00" data-line-total="495.00"><td>8</td><td>Ceilings, 2 coats</td><td class="num">11</td><td>hr</td><td class="num">$45.00</td><td class="num">$495.00</td></tr>
 <tr data-qty="38" data-unit-price="45.00" data-line-total="1710.00"><td>9</td><td>Walls, 2 coats, including cut-in</td><td class="num">38</td><td>hr</td><td class="num">$45.00</td><td class="num">$1,710.00</td></tr>
 <tr data-qty="6" data-unit-price="45.00" data-line-total="270.00"><td>10</td><td>Cleanup and touch-up</td><td class="num">6</td><td>hr</td><td class="num">$45.00</td><td class="num">$270.00</td></tr>
-<tr class="group-head"><th colspan="6">Contingency</th></tr>
 <tr data-qty="1" data-unit-price="245.85" data-line-total="245.85"><td>11</td><td>Contingency (5%)</td><td class="num">1</td><td>job</td><td class="num">$245.85</td><td class="num">$245.85</td></tr>
+<tr class="group-head"><th colspan="6">Approved change orders</th></tr>
+<tr data-qty="1" data-unit-price="640.00" data-line-total="640.00"><td>12</td><td>Change order CO-1: Paint hallway and stairwell walls, materials and labor, flat (approved Jan 8, 2027)</td><td class="num">1</td><td>job</td><td class="num">$640.00</td><td class="num">$640.00</td></tr>
 </tbody>
 <tfoot>
-<tr><th colspan="5">Subtotal</th><td class="num" data-subtotal="5162.85">$5,162.85</td></tr>
+<tr><th colspan="5">Subtotal</th><td class="num" data-subtotal="5802.85">$5,802.85</td></tr>
 <tr><th colspan="5">Tax: none</th><td class="num" data-tax="0.00">-</td></tr>
-<tr><th colspan="5">Contract total</th><td class="num" data-total="5162.85">$5,162.85</td></tr>
+<tr><th colspan="5">Contract total (original lines + approved change orders)</th><td class="num" data-total="5802.85">$5,802.85</td></tr>
 <tr><th colspan="5">Less deposit received Jan 5, 2027 (invoice R-201)</th><td class="num" data-step="-1548.86">-$1,548.86</td></tr>
-<tr class="grand"><th colspan="5">Balance due</th><td class="num" data-amount-due="3613.99">$3,613.99</td></tr>
+<tr class="grand"><th colspan="5">Balance due</th><td class="num" data-amount-due="4253.99">$4,253.99</td></tr>
 </tfoot>
 </table></div>
 <h3>Flags</h3>
 <ul>
-<li>The contract total includes the estimate's 5% contingency ($245.85), as on R-201. Confirm you want to bill it on the final invoice; without it the contract total would be $4,917.00, and since the deposit was $1,548.86 the balance would be $3,368.14.</li>
-<li>No approved change orders were given, so none are on this invoice. If extra work was done, send me the approved change order and I'll add it.</li>
-<li>Placeholder to fill in: [How to pay: add your payment instructions]. Your business name and contact details are also not on this invoice.</li>
+<li>Placeholders to fill in: your business details and how to pay.</li>
+<li>Line 11 is the estimate's 5% contingency, billed as its own line, as on the deposit invoice. If you drop it, the contract total becomes $5,557.00 and the balance due $4,008.14 (the deposit stays credited).</li>
+<li>CO-2 (closet interiors, $280.00) is still a draft, so it is not billed. If Dana signs it, it would add $280.00 and the balance would be $4,533.99.</li>
 </ul>
 </section>
 <footer class="foot">Made with Contractor Skills by DataRipple. <a href="https://dataripple.com/go/estimator?source=contractor-skills&amp;variant=job-site" rel="noopener">Want this priced and sent for you? See how RippleCore does it.</a></footer>

@@ -1,4 +1,4 @@
-# Invoice #1042
+# Invoice 1042
 
 > **Draft invoice. Review every line, date and total before you send it.**
 
@@ -6,7 +6,7 @@
 |---|---|
 | **From** | [Your business name and contact details] |
 | **Bill to** | Priya Raman, 2210 Elm Ridge Dr, Columbus OH |
-| **Job** | Interior Repaint: 3-Bedroom Ranch, Columbus, OH [add job address if different] |
+| **Job** | Interior Repaint: 3-Bedroom Ranch, Columbus, OH |
 | **Invoice date** | Dec 29, 2026 |
 | **Due date** | Jan 13, 2027 (Net 15) |
 | **Invoice type** | Full |
@@ -25,12 +25,12 @@
 | 8 | Ceilings, 2 coats | 11 | hr | $45.00 | $495.00 |
 | 9 | Walls, 2 coats, including cut-in | 38 | hr | $45.00 | $1,710.00 |
 | 10 | Cleanup and touch-up | 6 | hr | $45.00 | $270.00 |
-| 11 | Contingency (5%) | 1 | job | $245.85 | $245.85 |
+| 11 | Contingency (5%) | 1 | item | $245.85 | $245.85 |
 
 | | |
 |---|---:|
 | Subtotal | $5,162.85 |
-| Tax (7.5% on $5,162.85, whole subtotal) | $387.21 |
+| Tax (7.5% on $5,162.85) | $387.21 |
 | **Total** | **$5,550.06** |
 
 ### Full invoice
@@ -38,7 +38,7 @@
 | | |
 |---|---:|
 | Total | $5,550.06 |
-| Less payments received | $0.00 |
+| Payments received | $0.00 |
 | **Amount due** | **$5,550.06** |
 
 **Terms:** Net 15
@@ -51,11 +51,11 @@
 
 ## Review notes (not part of the invoice)
 
-- **Placeholders to fill in:** your business details, the job address if it differs from the customer's address, and how to pay.
-- **Carried over from:** estimate.md (11 lines, wording, quantities and prices unchanged).
-- **Contingency:** the estimate has a 5% contingency line ($245.85). I kept it as its own line, but many contractors don't bill it, so you decide.
-  - If you remove it, the subtotal is $4,917.00, tax is $368.78 and the total is $5,285.78.
-- **Tax:** 7.5% on the whole subtotal, including the contingency line.
-- **Prices:** the estimate labels every price "Estimate". Check them before sending.
-- **Payments:** none given, none subtracted.
-- **Flags:** none.
+- **Placeholders to fill in:** your business details and the payment instructions.
+- **Carried over from:** estimate.md (10 priced lines plus the contingency line, wording and prices unchanged).
+- **Flags:**
+  - **Contingency:** kept as its own line ($245.85) and taxed. If dropped: subtotal $4,917.00, tax $368.78, total $5,285.78. No qty/unit in the estimate, so 1 / item was used.
+  - **Tax:** 7.5% applied to the whole subtotal; confirm.
+  - **Job address:** not given; used the estimate's job name and city.
+  - **Estimate prices:** all labeled "Estimate"; billed as written.
+  - **Payments:** none given, so none assumed received.

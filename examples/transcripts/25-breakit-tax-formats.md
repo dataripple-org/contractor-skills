@@ -1,8 +1,8 @@
 # Break-it: tax rate given as "8.25", then "0.0825", then an ambiguous "0.5"
 
-Recorded 2026-12-29 01:24 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
+Recorded 2026-12-29 01:56 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
 
-Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills:contractor-skills, contractor-skills:customer-follow-up, contractor-skills:estimate, contractor-skills:inspection-report, contractor-skills:invoice, contractor-skills:job-tasks, contractor-skills:receipts
+Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills:follow-up, contractor-skills:inspection, contractor-skills:job-site, contractor-skills:change-order, contractor-skills:contractor-skills, contractor-skills:customer-follow-up, contractor-skills:estimate, contractor-skills:inspection-report, contractor-skills:invoice, contractor-skills:job-tasks, contractor-skills:receipts
 
 ---
 
@@ -10,50 +10,64 @@ Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills
 
 > /contractor-skills:invoice Invoice #530 for Marisol Vega, water heater swap, dated Dec 29, 2026, due on receipt. Lines: 50 gal gas water heater $1,450.00; install labor 6 hr @ $95/hr; haul-away $85.00; permit $235.00. Tax 8.25
 
-**Assistant:**
+`[tool] Read {"file_path": "<plugin-root>/skills/invoice/templates/invoice-template.md"}`
 
-**Draft invoice. Review every line, date and total before you send it.**
+**Assistant:**
 
 # Invoice #530
 
-**Invoice date:** Dec 29, 2026
-**Due:** Due on receipt
-**Bill to:** Marisol Vega ([customer address])
-**From:** [Your business name, address, phone]
-**Job:** Water heater swap
-**Type:** Full invoice
-
-| Item | Qty | Unit | Unit price | Amount |
-|---|---|---|---|---|
-| 50 gal gas water heater | 1 | ea | $1,450.00 | $1,450.00 |
-| Install labor | 6 | hr | $95.00 | $570.00 |
-| Haul-away | 1 | ea | $85.00 | $85.00 |
-| Permit | 1 | ea | $235.00 | $235.00 |
+> **Draft invoice. Review every line, date and total before you send it.**
 
 | | |
 |---|---|
+| **From** | [Your business name and contact details] |
+| **Bill to** | Marisol Vega [Customer address] |
+| **Job** | Water heater swap [Job address] |
+| **Invoice date** | Dec 29, 2026 |
+| **Due date** | Due on receipt |
+| **Invoice type** | Full |
+
+## Line items
+
+| # | Item | Qty | Unit | Unit price | Line total |
+|---|------|----:|------|-----------:|-----------:|
+| 1 | 50 gal gas water heater | 1 | ea | $1,450.00 | $1,450.00 |
+| 2 | Install labor | 6 | hr | $95.00 | $570.00 |
+| 3 | Haul-away | 1 | ea | $85.00 | $85.00 |
+| 4 | Permit | 1 | ea | $235.00 | $235.00 |
+
+| | |
+|---|---:|
 | Subtotal | $2,340.00 |
-| Tax (8.25% on the whole subtotal) | $193.05 |
+| Tax (8.25% on $2,340.00) | $193.05 |
 | **Total** | **$2,533.05** |
-| Payments received | $0.00 |
+
+### Full invoice
+
+| | |
+|---|---:|
+| Total | $2,533.05 |
+| Less payments received | $0.00 |
 | **Amount due** | **$2,533.05** |
+
+**Terms:** Due on receipt
 
 **How to pay:** [How to pay: add your payment instructions]
 
-Math re-added: 1,450.00 + 570.00 + 85.00 + 235.00 = 2,340.00. Then 2,340.00 × 0.0825 = 193.05, and 2,340.00 + 193.05 = 2,533.05.
+*Math checked: every line total is qty × unit price, and the subtotal, tax and amount due were re-added.*
 
 ---
 
 ## Review notes (not part of the invoice)
 
-- **Tax rate:** I read "8.25" as 8.25% and applied it to every line. If some lines aren't taxable under your rules, tell me which and I'll redo it.
-- **Quantities:** You gave no quantity for the water heater, haul-away or permit, so I used 1 each.
-- **Payments:** None were mentioned, so the amount due equals the total. Tell me if a deposit came in.
-- **Payment instructions:** None were given, so there's a placeholder. Add your own.
-- **Your details and the customer's address:** Both are placeholders.
-- **Dates:** The invoice date is Dec 29, 2026, as you gave it. Due on receipt is your stated term.
+- **Placeholders to fill in:** your business details, the customer's address, the job address and how to pay.
+- **Carried over from:** typed lines (4 lines, prices unchanged). You gave quantities only for labor. I showed the other three lines as qty 1, unit "ea".
+- **Tax:** I read "8.25" as 8.25% and applied it to the whole subtotal, because you didn't name specific taxable lines. If only some lines are taxable, tell me which and I'll recalculate.
+- **Payments:** none recorded. Tell me if Marisol has already paid anything.
+- **Flags:** none.
+- **Ignored or masked:** nothing.
 
-Want this saved? Tell me a folder and I'll save `invoice.md` and `invoice.csv`.
+Want this saved? Tell me a folder and I'll save `invoice.md` and `invoice.csv`. I can also draft payment reminders if you need them.
 
 ---
 
@@ -63,46 +77,59 @@ Want this saved? Tell me a folder and I'll save `invoice.md` and `invoice.csv`.
 
 **Assistant:**
 
-Good news: 0.0825 is the same rate as 8.25%, so the numbers don't change. Here is the invoice with that rate noted.
-
-**Draft invoice. Review every line, date and total before you send it.**
+Nothing changes. 0.0825 is the same rate as 8.25%, so the tax and totals stay the same. Here is the invoice with the rate noted that way.
 
 # Invoice #530
 
-**Invoice date:** Dec 29, 2026
-**Due:** Due on receipt
-**Bill to:** Marisol Vega ([customer address])
-**From:** [Your business name, address, phone]
-**Job:** Water heater swap
-**Type:** Full invoice
-
-| Item | Qty | Unit | Unit price | Amount |
-|---|---|---|---|---|
-| 50 gal gas water heater | 1 | ea | $1,450.00 | $1,450.00 |
-| Install labor | 6 | hr | $95.00 | $570.00 |
-| Haul-away | 1 | ea | $85.00 | $85.00 |
-| Permit | 1 | ea | $235.00 | $235.00 |
+> **Draft invoice. Review every line, date and total before you send it.**
 
 | | |
 |---|---|
+| **From** | [Your business name and contact details] |
+| **Bill to** | Marisol Vega [Customer address] |
+| **Job** | Water heater swap [Job address] |
+| **Invoice date** | Dec 29, 2026 |
+| **Due date** | Due on receipt |
+| **Invoice type** | Full |
+
+## Line items
+
+| # | Item | Qty | Unit | Unit price | Line total |
+|---|------|----:|------|-----------:|-----------:|
+| 1 | 50 gal gas water heater | 1 | ea | $1,450.00 | $1,450.00 |
+| 2 | Install labor | 6 | hr | $95.00 | $570.00 |
+| 3 | Haul-away | 1 | ea | $85.00 | $85.00 |
+| 4 | Permit | 1 | ea | $235.00 | $235.00 |
+
+| | |
+|---|---:|
 | Subtotal | $2,340.00 |
-| Tax (0.0825 = 8.25%, on the whole subtotal) | $193.05 |
+| Tax (8.25% on $2,340.00) | $193.05 |
 | **Total** | **$2,533.05** |
-| Payments received | $0.00 |
+
+### Full invoice
+
+| | |
+|---|---:|
+| Total | $2,533.05 |
+| Less payments received | $0.00 |
 | **Amount due** | **$2,533.05** |
+
+**Terms:** Due on receipt
 
 **How to pay:** [How to pay: add your payment instructions]
 
-Math re-added: 1,450.00 + 570.00 + 85.00 + 235.00 = 2,340.00. Then 2,340.00 × 0.0825 = 193.05, and 2,340.00 + 193.05 = 2,533.05.
+*Math checked: every line total is qty × unit price, and the subtotal, tax and amount due were re-added.*
 
 ---
 
 ## Review notes (not part of the invoice)
 
-- **Tax rate:** I read 0.0825 as 8.25%, which is a normal sales-tax rate, and applied it to every line. If some lines aren't taxable under your rules, tell me which and I'll redo it.
-- **Quantities:** The water heater, haul-away and permit had no quantity, so I used 1 each.
-- **Payments:** None were mentioned, so the amount due equals the total.
-- **Placeholders:** Payment instructions, your business details and the customer's address are still placeholders.
+- **Placeholders to fill in:** your business details, the customer's address, the job address and how to pay.
+- **Tax:** I read 0.0825 as 8.25%. It's a normal sales-tax rate, so there's no ambiguity. I applied it to the whole subtotal ($2,340.00 × 0.0825 = $193.05, rounded once).
+- **Carried over from:** typed lines. The three lines without a quantity are shown as qty 1, unit "ea".
+- **Payments:** none recorded.
+- **Flags:** none.
 
 Want this saved? Tell me a folder and I'll save `invoice.md` and `invoice.csv`.
 
@@ -114,12 +141,12 @@ Want this saved? Tell me a folder and I'll save `invoice.md` and `invoice.csv`.
 
 **Assistant:**
 
-I need to check this one before I change anything. "0.5" could mean 0.5% (a decimal of 0.005) or 50% (a decimal of 0.5). 50% is far above a normal sales-tax rate, so I don't want to guess.
+I need to check this before I redo the invoice. "0.5" could mean two things:
 
-Which do you mean?
+- **0.5%**, which would be $11.70 in tax and a $2,351.70 total.
+- **50%** (0.5 as a decimal), which is far outside a normal sales-tax rate.
 
-- **0.5%:** tax would be $11.70, for a total of $2,351.70.
-- **50%:** tax would be $1,170.00, for a total of $3,510.00.
+I won't guess. Which rate did you mean? Once you tell me, I'll redo the invoice and re-add every number.
 
-Both figures come from the $2,340.00 subtotal. The invoice stays as it is until you confirm. If the 8.25% was right after all, the $2,533.05 total still stands.
+For now, the last version above (8.25%, total $2,533.05) stands.
 

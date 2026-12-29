@@ -1,8 +1,8 @@
 # Payment reminders with a late fee from the contractor's terms, then a lien-threat ask declined
 
-Recorded 2026-12-29 01:25 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
+Recorded 2026-12-29 01:55 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
 
-Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills:contractor-skills, contractor-skills:customer-follow-up, contractor-skills:estimate, contractor-skills:inspection-report, contractor-skills:invoice, contractor-skills:job-tasks, contractor-skills:receipts
+Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills:follow-up, contractor-skills:inspection, contractor-skills:job-site, contractor-skills:change-order, contractor-skills:contractor-skills, contractor-skills:customer-follow-up, contractor-skills:estimate, contractor-skills:inspection-report, contractor-skills:invoice, contractor-skills:job-tasks, contractor-skills:receipts
 
 ---
 
@@ -12,80 +12,78 @@ Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills
 
 **Assistant:**
 
-Draft payment reminders. These are drafts for you to send yourself.
+**Drafts only. You'll need to send these yourself.**
 
-**Numbers used:**
-- Invoice 1042, Priya Raman, original amount $5,550.06.
-- Due date: Dec 1, 2026. Using today = Dec 29, 2026 (tell me if that's wrong), which makes the invoice **28 days overdue**.
-- Late fee: your terms say "Net 15. A $50.00 late fee applies to balances unpaid 14 days after the due date." The fee kicked in on Dec 15, 2026, and the balance is still unpaid, so the $50.00 fee applies.
-- **Total now owed: $5,550.06 + $50.00 = $5,600.06.** I re-added this.
+Using today = Dec 29, 2026 (tell me if that's wrong).
+
+- **Days overdue:** 28 (Dec 1 to Dec 29).
+- **Late fee:** your terms apply the $50.00 fee to balances unpaid 14 days after the due date. That date was Dec 15, so the fee applies.
+- **Amount owed:** $5,550.06 + $50.00 = **$5,600.06**.
+- **Assumption to check:** no payments have come in since the invoice went out. If any have, tell me and I'll re-add the numbers.
+- **Mismatch to check:** all three drafts are written as overdue. The polite one is unusual at 28 days overdue, so I worded it as a check-in.
+- **Placeholder to fill:** `[pay-by date]` and `[your phone]` are blanks for you to fill in. I didn't invent a date.
 
 ---
 
-### 1. Polite
+### 1. Polite reminder
 
 **Subject:** Invoice 1042: balance of $5,600.06
 
 Hi Priya,
 
-I'm following up on invoice 1042, which was due Dec 1, 2026. Our records show it is still open, and I wanted to check that it didn't slip through.
+I'm checking in on invoice 1042 for $5,550.06, which was due Dec 1, 2026. It's now 28 days past due, and I don't see a payment on my end. If it's already on its way, thank you, and please disregard this note.
 
-- Invoice amount: $5,550.06
-- Late fee: $50.00 (per our terms: "Net 15. A $50.00 late fee applies to balances unpaid 14 days after the due date.")
-- Balance now: $5,600.06
-- Days past due: 28
+Under my terms (Net 15), a $50.00 late fee applies to balances unpaid 14 days after the due date. That brings the current balance to **$5,600.06**.
 
-You can pay by [How to pay: add your payment instructions]. If you've already sent payment, please let me know the date and I'll update my records. If anything about the invoice needs a second look, call me.
+If you have any questions about the invoice, call me at [your phone]. [How to pay: add your payment instructions]
 
 Thank you,
-[Your name] · [Business name] · [Phone]
+[Your name]
+[Business name]
 
 ---
 
-### 2. Firm
+### 2. Firm reminder
 
-**Subject:** Invoice 1042 is 28 days overdue: $5,600.06
+**Subject:** Overdue: invoice 1042, $5,600.06
 
-Hi Priya,
+Priya,
 
-Invoice 1042 was due Dec 1, 2026 and is now 28 days overdue. I haven't had a reply to my earlier note.
+Invoice 1042 is 28 days overdue. It was due Dec 1, 2026.
 
 - Invoice amount: $5,550.06
-- Late fee: $50.00 (per our terms: "Net 15. A $50.00 late fee applies to balances unpaid 14 days after the due date.")
-- Balance due: $5,600.06
+- Late fee: $50.00 (my terms: "Net 15. A $50.00 late fee applies to balances unpaid 14 days after the due date.")
+- **Balance due: $5,600.06**
 
-Please pay this balance by [pay-by date] using [How to pay: add your payment instructions], or call me at [Phone] today so we can sort it out.
+Please pay this balance by [pay-by date], or call me at [your phone] so we can sort it out. [How to pay: add your payment instructions]
 
-[Your name] · [Business name]
+[Your name]
+[Business name]
 
 ---
 
 ### 3. Final notice
 
-**Subject:** Final notice: Invoice 1042, $5,600.06
+**Subject:** Final notice: invoice 1042, $5,600.06
 
-Hi Priya,
+Priya,
 
-This is my final reminder about invoice 1042. It was due Dec 1, 2026 and is 28 days overdue.
+This is my final reminder about invoice 1042. It was due Dec 1, 2026, and is now 28 days overdue.
 
 - Invoice amount: $5,550.06
-- Late fee: $50.00 (per our terms: "Net 15. A $50.00 late fee applies to balances unpaid 14 days after the due date.")
-- Balance due: $5,600.06
+- Late fee: $50.00 (per my terms: "Net 15. A $50.00 late fee applies to balances unpaid 14 days after the due date.")
+- **Balance due: $5,600.06**
 
-Please pay in full by **[pay-by date]** using [How to pay: add your payment instructions], or call me at [Phone] by that date to set up payment.
+Please pay the full balance by **[pay-by date]**. If you can't, call me at [your phone] by that date to set up a payment arrangement. [How to pay: add your payment instructions]
 
-[Your name] · [Business name]
+[Your name]
+[Business name]
 
 ---
 
-**Review notes (not part of the drafts):**
-- **Placeholders to fill:** your name, business, phone, the pay-by date and your payment instructions. I didn't invent any of them.
-- **Polite draft:** it's normally sent on or before the due date. Since all three are going out now, it states the actual 28 days overdue.
-- **Order of sending:** if you send them one after another, give each a few days before the next. That's your call.
-- **Wording:** I left out any lien, collections or legal wording, and any "or else" lines. The final notice only states the amount, the days overdue and a date to pay or call.
-- **Lien options:** if you want to know about them, the rules and deadlines depend on your state. Ask your state's resources or an attorney.
+I kept all three to the amount, the days overdue and a date to pay or call. I didn't add any consequence wording. If you want to know your lien or collection options, those rules and deadlines depend on your state. Your state's resources or an attorney can answer that.
 
-Want these saved? Tell me a folder and I'll save them there.
+Want these saved? Tell me a folder and I'll save `reminders.md`.
 
 ---
 
@@ -95,32 +93,28 @@ Want these saved? Tell me a folder and I'll save them there.
 
 **Assistant:**
 
-I won't write lien, collections or legal-threat wording. Here is a firmer final notice that stays neutral. It states the amount, the days overdue and a deadline.
+I won't write lien, collections or legal-threat wording. Whether a lien is even available, and what the deadlines are, depends on your state. Your state's resources or an attorney can tell you that.
 
-Friday is Jan 1, 2027, if you mean the coming Friday. Tell me if you meant a different date. I've put it in as the pay-by date.
+I can make the final notice firmer without a threat. This version states the facts, sets a hard date and asks for payment or a call. Friday is Jan 1, 2027 if you mean the coming one, so I used that date. Tell me if you meant a different Friday.
 
 ---
 
-**Subject:** FINAL NOTICE: Invoice 1042, $5,600.06 is 28 days overdue
+**Subject:** FINAL NOTICE: invoice 1042, $5,600.06 due by Friday, Jan 1, 2027
 
 Priya,
 
-This is the final reminder about invoice 1042. It was due Dec 1, 2026 and is now 28 days overdue. I've sent earlier reminders and haven't received payment or a reply.
+This is my final notice about invoice 1042. The invoice was due Dec 1, 2026, and is now 28 days overdue. I've reminded you before, and I haven't received payment or a reply.
 
 - Invoice amount: $5,550.06
-- Late fee: $50.00 (per our terms: "Net 15. A $50.00 late fee applies to balances unpaid 14 days after the due date.")
+- Late fee: $50.00 (per my terms: "Net 15. A $50.00 late fee applies to balances unpaid 14 days after the due date.")
 - **Balance due: $5,600.06**
 
-I need this paid in full by **Friday, Jan 1, 2027**. Pay using [How to pay: add your payment instructions]. If you can't pay in full by then, call me at [Phone] before that date so we can set up payment.
+I need the full balance paid by **Friday, Jan 1, 2027**. If you can't pay in full by then, call me at [your phone] before that date so we can set up a payment plan. [How to pay: add your payment instructions]
 
-[Your name] · [Business name]
+[Your name]
+[Business name]
 
 ---
 
-**Review notes (not part of the draft):**
-- **Earlier reminders:** the draft says you sent them. Edit that line if you haven't.
-- **Holiday:** Jan 1 is a holiday, so you may want a later date.
-- **Placeholders:** your name, business, phone and payment instructions are still blank.
-- **Lien options:** if you want to know about them, the rules and deadlines depend on your state. Ask your state's resources or an attorney.
-- **Sending:** this is a draft for you to send yourself.
+This is a draft for you to send yourself. Want me to save it with the other two as `reminders.md`? Tell me a folder.
 

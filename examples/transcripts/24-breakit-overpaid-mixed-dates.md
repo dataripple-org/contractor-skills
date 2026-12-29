@@ -1,8 +1,8 @@
 # Break-it: payments larger than the total, mixed date formats, a missing date, currency symbols and commas
 
-Recorded 2026-12-29 01:24 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
+Recorded 2026-12-29 01:56 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
 
-Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills:contractor-skills, contractor-skills:customer-follow-up, contractor-skills:estimate, contractor-skills:inspection-report, contractor-skills:invoice, contractor-skills:job-tasks, contractor-skills:receipts
+Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills:follow-up, contractor-skills:inspection, contractor-skills:job-site, contractor-skills:change-order, contractor-skills:contractor-skills, contractor-skills:customer-follow-up, contractor-skills:estimate, contractor-skills:inspection-report, contractor-skills:invoice, contractor-skills:job-tasks, contractor-skills:receipts
 
 ---
 
@@ -14,52 +14,49 @@ Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills
 
 **Draft invoice. Review every line, date and total before you send it.**
 
-# Invoice #F-77
+# Invoice F-77 (Final)
 
 **Invoice date:** December 29, 2026
-**Type:** Final invoice
 **Due:** Due on receipt (default, confirm your terms)
-**From:** [Your business name and details]
-**Bill to:** Kowalski, [customer address]
-**Job:** Kowalski fence job
+**Customer:** Kowalski, [customer address]
+**From:** [Your business details]
 
 | Item | Qty | Unit | Unit price | Amount |
 |---|---|---|---|---|
 | Cedar privacy fence | 120 | ft | $42.50 | $5,100.00 |
-| Gate | 2 | each | $375.00 | $750.00 |
-| Old fence removal | 1 | flat | $1,150.00 | $1,150.00 |
+| Gates | 2 | each | $375.00 | $750.00 |
+| Old fence removal (flat) | 1 | flat | $1,150.00 | $1,150.00 |
 
-| | |
-|---|---|
-| Subtotal | $7,000.00 |
-| Tax | Not included (add your rate) |
-| **Contract total** | **$7,000.00** |
+**Subtotal:** $7,000.00
+**Tax:** none
+**Contract total:** $7,000.00
 
 **Payments received**
 
-| Date | Amount |
-|---|---|
-| 11/03/2026 (read as Nov 3, 2026) | -$2,500.00 |
-| 2026-12-01 | -$3,450.00 |
-| Date not given (check) | -$1,500.00 |
-| **Total paid** | **-$7,450.00** |
+| Date | Payment | Amount |
+|---|---|---|
+| 11/03/2026 (read as Nov 3, 2026) | Deposit | -$2,500.00 |
+| 2026-12-01 | Second payment | -$3,450.00 |
+| [date not given] | Final check | -$1,500.00 |
 
-**Balance due: -$450.00** (overpaid, see the review notes)
+**Total paid:** $7,450.00
+**Balance due: -$450.00** (overpaid)
 
 **How to pay:** [How to pay: add your payment instructions]
 
-All numbers were re-added.
+Every line, the subtotal, the total, the payments and the balance were re-added.
 
 ---
 
 ## Review notes (not part of the invoice)
 
-1. **Overpayment.** Payments total $7,450.00 against a $7,000.00 contract, so the balance is -$450.00. I left it as is. Please check whether a payment was entered wrong, whether the check was for something else, or whether a refund or credit is owed. Don't send this until that's settled.
-2. **Ambiguous date.** I read `11/03/2026` as November 3, 2026 (month/day). It would be March 11 the other way. November fits better, since it falls before the 2026-12-01 payment. Your dates came in two formats (`11/03/2026` and `2026-12-01`), so please confirm.
-3. **Missing date.** The $1,500 check has no date. I used "date not given" and didn't guess.
-4. **Tax.** No rate was given, so none is applied. Give me a rate if you want tax added.
-5. **Placeholders.** Your business details, the customer's address and the payment instructions are still blank. Terms defaulted to due on receipt, and I added no late fee.
-6. **Line wording.** I assumed "Cedar privacy fence", "Gate" and "Old fence removal" as the item names. Adjust them if you want different wording.
+1. **Overpayment.** Payments total $7,450.00 against a $7,000.00 contract, so the balance is -$450.00. I left it as is. Check whether the final check should have been $1,050.00, or whether there is an unbilled item or change order. If there is one, tell me and I'll add it. Otherwise this invoice shows a $450.00 credit or refund owed to the customer.
+2. **Date format.** `11/03/2026` could be Nov 3 or Mar 11. I read it as Nov 3, 2026 because the job ran up to December and your other dates are in year-first format. Please confirm.
+3. **Missing date.** The final $1,500 check has no date. I left it as "[date not given]" instead of guessing.
+4. **Amount format.** I read "USD 3,450" as $3,450.00.
+5. **Terms.** You gave none, so I used due on receipt as a default. No late fee is included. No payment instructions were given.
+6. **Customer details.** The customer's address and your business details are placeholders.
+7. **Tax.** You said no tax, so it shows "none". I made no tax determination.
 
 Want this saved? Tell me a folder and I'll save `invoice.md` and `invoice.csv`.
 

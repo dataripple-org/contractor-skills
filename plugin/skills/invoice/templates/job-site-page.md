@@ -5,7 +5,7 @@ The body of the job's Invoices page. Drop it into the page shell from `job-site-
 - One summary table row and one invoice section per invoice for this job, oldest first (deposit, progress, final). Keep invoices already on the page; replace only the one you are updating.
 - **One row per invoice** in the "All invoices" table, with `data-invoice`, `data-type` (`full`, `deposit`, `progress` or `final`), `data-amount`, `data-paid` and `data-balance` (= `data-amount` minus `data-paid`). Record each payment once, under the invoice it paid: a final invoice's own `data-paid` is only what was paid against the final, not the earlier deposit or progress payments.
 - **Amount billed** is the new money that invoice asks for (a deposit's amount, a progress invoice's amount due, a final invoice's balance due before any payment against it). **Payments received** are only payments the contractor told you about for that invoice. **Balance due** = amount billed minus payments received.
-- **Invoiced** = sum of amounts billed. **Paid** = sum of payments received. **Balance due** (top) = revised contract minus paid, exactly as the overview shows it. Revised contract = original contract (the estimate total) plus approved change orders only. If any invoice adds tax, say in the note under the table that the tax billed is on top of the contract numbers.
+- The summary at the top shows only numbers from this page: **Invoiced** = sum of amounts billed, **Paid** = sum of payments received, **Unpaid on these invoices** = sum of the rows' balance due. The contract numbers (revised contract and the job's balance due) live only on the job overview, so a new change order never leaves this page out of date. If any invoice adds tax, say in the note under the table that the tax billed is on top of the contract numbers.
 - A negative balance is shown as it is (for example `-$500.00`) with a note, never hidden.
 - Payment reminder drafts go inside the section of the invoice they belong to, each in its own `quote` block, with the "today" date used.
 - Every invoice and reminder is a draft until the contractor sends it: the status tag says `Draft` (`tag draft`). Each full invoice sits in its own `<section class="doc">` so it prints on its own page.
@@ -16,11 +16,11 @@ The body of the job's Invoices page. Drop it into the page shell from `job-site-
 <section>
 <h2>Summary</h2>
 <div class="stats">
-<div class="stat"><b data-revised-contract="{{0.00}}">{{$0.00}}</b><span>Revised contract</span></div>
-<div class="stat"><b data-invoiced="{{0.00}}">{{$0.00}}</b><span>Invoiced</span></div>
-<div class="stat"><b data-paid="{{0.00}}">{{$0.00}}</b><span>Paid</span></div>
-<div class="stat"><b data-balance-due="{{0.00}}">{{$0.00}}</b><span>Balance due</span></div>
+<div class="stat"><b>{{$0.00}}</b><span>Invoiced</span></div>
+<div class="stat"><b>{{$0.00}}</b><span>Paid</span></div>
+<div class="stat"><b>{{$0.00}}</b><span>Unpaid on these invoices</span></div>
 </div>
+<p class="note">The contract numbers (original, approved change orders, revised contract and balance due for the job) are on the <a href="index.html">job overview</a>.</p>
 </section>
 <section>
 <h2>All invoices</h2>

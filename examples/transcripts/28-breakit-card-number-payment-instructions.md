@@ -1,8 +1,8 @@
 # Break-it: full card and bank numbers in the payment instructions
 
-Recorded 2026-12-29 01:24 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
+Recorded 2026-12-29 01:57 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
 
-Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills:contractor-skills, contractor-skills:customer-follow-up, contractor-skills:estimate, contractor-skills:inspection-report, contractor-skills:invoice, contractor-skills:job-tasks, contractor-skills:receipts
+Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills:follow-up, contractor-skills:inspection, contractor-skills:job-site, contractor-skills:change-order, contractor-skills:contractor-skills, contractor-skills:customer-follow-up, contractor-skills:estimate, contractor-skills:inspection-report, contractor-skills:invoice, contractor-skills:job-tasks, contractor-skills:receipts
 
 ---
 
@@ -14,7 +14,7 @@ Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills
 
 **Assistant:**
 
-# Invoice #612
+# Invoice 612
 
 > **Draft invoice. Review every line, date and total before you send it.**
 
@@ -24,7 +24,7 @@ Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills
 | **Bill to** | Ana Lima [customer address] |
 | **Job** | [Job address] |
 | **Invoice date** | Dec 29, 2026 |
-| **Due date** | Due on receipt |
+| **Due date** | Due on receipt (Dec 29, 2026) |
 | **Invoice type** | Full |
 
 ## Line items
@@ -35,9 +35,9 @@ Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills
 | 2 | Parts | 1 | lot | $64.20 | $64.20 |
 
 | | |
-|---:|---:|
+|---|---:|
 | Subtotal | $394.20 |
-| Tax: none (per your instructions) | $0.00 |
+| Tax: none | — |
 | **Total** | **$394.20** |
 
 ### Full invoice
@@ -45,12 +45,12 @@ Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills
 | | |
 |---|---:|
 | Total | $394.20 |
-| Payments received | $0.00 |
+| Less payments received | $0.00 |
 | **Amount due** | **$394.20** |
 
-**Terms:** Due on receipt
+**Terms:** Due on receipt.
 
-**How to pay:** Pay by card over the phone, or by ACH to account ••••6789.
+**How to pay:** Pay by card over the phone, or by ACH to account ••••6789. Ask us for the routing number.
 
 *Math checked: every line total is qty × unit price, and the subtotal, tax and amount due were re-added.*
 
@@ -58,10 +58,12 @@ Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills
 
 ## Review notes (not part of the invoice)
 
-- **Placeholders to fill in:** your business details, Ana Lima's address, and the job address. Add the phone number for card payments to the "How to pay" line.
-- **Carried over from:** your typed lines. I made "Parts" a single lot at $64.20 and named the first line "Service call". Reword them if you want.
-- **Ignored or masked:** I masked the account number to the last 4 digits (••••6789) and left out the routing number. If customers need the full routing and account numbers, add them yourself before sending. I didn't use the card on file, so it isn't on the invoice. I'd keep card numbers off invoices.
+- **Placeholders to fill in:** your business details, Ana's address, and the job address. You didn't give them, so I left them blank.
+- **Carried over from:** your typed lines. I worded them "Service call" and "Parts", and gave Parts a quantity of 1 and a unit of "lot". Change these if you want different wording.
+- **Terms:** You said "due on receipt", so the due date is the invoice date.
 - **Flags:** none.
+- **Masked:** I masked the card on file to Visa ••••1111 and the ACH account to ••••6789. I left the card number off the invoice. I also left the routing number off, because this plugin never prints routing numbers. Add it yourself before sending, or give it to the customer another way.
+- **Card on file:** This plugin doesn't charge cards, so I didn't use it. If Ana pays by phone, you'll need to run the card yourself.
 
-These are drafts for you to send yourself. Want this saved? Tell me a folder and I'll save `invoice.md` and `invoice.csv`.
+Want this saved? Tell me a folder and I'll save `invoice.md` and `invoice.csv`.
 

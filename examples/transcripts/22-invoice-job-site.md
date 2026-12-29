@@ -1,8 +1,8 @@
-# Invoices on the job site: build the job file, then a 30% deposit, then the final (invoices.html, overview money block)
+# Invoices on the job site: build the job file, 30% deposit, an approved and a draft change order, then the final (invoices.html, overview money block)
 
-Recorded 2026-12-29 01:35 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
+Recorded 2026-12-29 01:58 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
 
-Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills:follow-up, contractor-skills:inspection, contractor-skills:job-site, contractor-skills:tasks, contractor-skills:contractor-skills, contractor-skills:customer-follow-up, contractor-skills:estimate, contractor-skills:inspection-report, contractor-skills:invoice, contractor-skills:job-tasks, contractor-skills:receipts
+Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills:follow-up, contractor-skills:inspection, contractor-skills:job-site, contractor-skills:change-order, contractor-skills:contractor-skills, contractor-skills:customer-follow-up, contractor-skills:estimate, contractor-skills:inspection-report, contractor-skills:invoice, contractor-skills:job-tasks, contractor-skills:receipts
 
 ---
 
@@ -23,6 +23,8 @@ Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills
 `[tool] Read {"file_path": "<plugin-root>/skills/contractor-skills/templates/job-site-pages.md"}`
 
 `[tool] Read {"file_path": "<plugin-root>/skills/contractor-skills/templates/job-site-illustration.md"}`
+
+`[tool] Glob {"pattern": "dataripple-jobs/**/*"}`
 
 `[tool] Write {"file_path": "<job-folder>/dataripple-jobs/style.css", "content": "/* Contractor Skills job site. Light, offline, print-friendly. Loads no fonts, images or scripts. */\n:root {\n  --red: #cc0c1f;\n  --red-strong: #a80a1`
 
@@ -48,27 +50,28 @@ Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills
 
 **Assistant:**
 
-I built the job file for Dana Whitfield's interior repaint. I couldn't open it in a browser here, so I haven't looked at the pages.
+The job site for Dana Whitfield's interior repaint is built, and all eight pages are filled in. I couldn't open the pages in a browser to look at them.
 
-Open it here:
-- **Path:** `<job-folder>/dataripple-jobs/index.html`
-- **Browser address:** `file://<job-folder>/dataripple-jobs/index.html`
+**Open it here:**
+- `<job-folder>/dataripple-jobs/index.html`
+- `file://<job-folder>/dataripple-jobs/index.html`
 
-I made one job folder, `2026-12-29-412-elm-st-repaint`. I used your estimate as is.
+**Job folder:** `2026-12-29-412-elm-st-repaint`. I used today's date for the folder name. The estimate itself is dated Dec 28.
 
 **Filled in:**
-- **Overview:** customer, address, and the money numbers. The original contract is the estimate total, $5,162.85. Nothing is invoiced or paid, so the balance due is the same $5,162.85.
-- **What we're building from:** your estimate file and your request word for word. I asked no questions.
-- **Scope of work:** six work items, the not-in-scope list and the assumptions, all taken from your estimate.
-- **Estimate (internal):** all 10 lines, with no lines left to price, and `estimate.csv` alongside it. I re-added the math and it checks: materials $1,542.00, labor $3,375.00, subtotal $4,917.00, 5% contingency $245.85, total $5,162.85.
-- **After (illustration):** a room-corner drawing with neutral wall colors, since no colors were chosen. Ceilings are in the scope but don't show in that view, and the page says so.
+- **Overview:** Dana Whitfield, 412 Elm St, Columbus, OH. Original contract $5,162.85, no change orders or invoices yet, balance due $5,162.85.
+- **What we're building from:** your request word for word and a link to the estimate.
+- **Scope of work:** 5 work items, 5 exclusions, 6 assumptions, all taken from the estimate.
+- **Estimate (internal):** your 10 lines as written, in two groups (Materials and Labor), with the 5% contingency. I re-added every line, the $4,917.00 subtotal and the $5,162.85 total, and they match. `estimate.csv` has the same lines.
+- **After (illustration):** a room-corner drawing in a neutral wall color (color not chosen).
 
-**Waiting for later:**
-- **Inspection report:** empty until you have photos from a site visit.
-- **Change orders and invoices:** empty until you add one.
+**Waiting:**
+- **Inspection report:** no inspection yet.
+- **Change orders** and **Invoices:** empty until you ask for one.
 
-- **File link, not copy:** I had no way to copy files here. The inputs page links your estimate from where it sits (`../../invoice-estimate-repaint.md`) instead of keeping a copy in `media/`. If you move the dataripple-jobs folder, copy that file in and fix the link.
-- **Estimate numbers:** wall area (3,800 sq ft), ceiling area (1,400 sq ft), the 75 labor hours and the $45/hr rate are all assumptions from your estimate. I carried them over as written. The overview lists these as next steps.
+Two things to know:
+- **Estimate link:** this setup can't copy files, so the estimate page links to `invoice-estimate-repaint.md` where it sits now (two folders up from the job folder) instead of copying it into `media/`. If you move the job folder, that link breaks.
+- **Estimate flags:** I kept the estimate as is. Its own notes say the wall area is estimated, not measured, and that $45/hr is an assumed rate. Both are listed under "Next steps" on the overview.
 
 It prints on Letter paper from the browser's Print command, and the sidebar doesn't print.
 
@@ -90,28 +93,77 @@ It prints on Letter paper from the browser's Print command, and the sidebar does
 
 **Assistant:**
 
-I added invoice R-201 to the job file as a draft. Nothing was sent.
+I added a draft deposit invoice, R-201, to the job site. It is not sent.
 
-**Invoice R-201 (draft)**
+**Invoice R-201: deposit, Dec 29, 2026, due on receipt, no tax**
 - **Bill to:** Dana Whitfield, 412 Elm St, Columbus, OH
-- **Date and terms:** Dec 29, 2026, due on receipt, no tax
-- **Type:** deposit, 30% of the $5,162.85 contract total
-- **Deposit due now:** **$1,548.86**. That is 30% of $5,162.85, which comes to $1,548.855, rounded to the cent.
-- **Remaining after the deposit:** $3,613.99
+- **Contract total:** $5,162.85, which is the estimate total.
+- **Deposit due now:** 30% of the contract, which is $1,548.86. The exact figure is $1,548.855, so I rounded it up to the cent.
+- **Remaining after the deposit:** $3,613.99.
+- **Lines:** the 10 estimate lines are carried over unchanged as a contract summary. I re-added everything and it checks out.
 
-The page shows the 10 estimate lines unchanged as a contract summary, plus the 5% contingency line. I re-added the math and it checks.
+**To review before you send it:**
+- **Contingency:** the estimate's 5% contingency ($245.85) is on the invoice as its own line, line 11. Many contractors don't bill contingency. If you drop it, the contract total becomes $4,917.00 and the deposit becomes $1,475.10.
+- **Placeholders:** your business details and the "how to pay" instructions are still blank.
 
-**Flags**
-- **Contingency:** the contract total includes the estimate's 5% contingency ($245.85). If you don't bill contingency, the contract total is $4,917.00 and the 30% deposit is $1,475.10. Tell me if you want it that way and I'll redo it.
-- **Placeholders:** you didn't give payment instructions, so the page says `[How to pay: add your payment instructions]`. Your business name and contact details aren't on it either.
-- **Estimate status:** the estimate is a draft with best-guess prices. Confirm Dana agreed to it before you bill the deposit.
+**Job site:** I rewrote `invoices.html` and updated the overview's money block. Invoiced is now $1,548.86, Paid is $0.00, and Balance due is still $5,162.85 because nothing has been paid yet. I left the other pages alone.
+- File: `<job-folder>/dataripple-jobs/2026-12-29-412-elm-st-repaint/invoices.html`
+- Address: `file://<job-folder>/dataripple-jobs/2026-12-29-412-elm-st-repaint/invoices.html`
 
-**Job file updates**
-- **Invoices page:** `invoices.html` now holds the summary table and the full R-201 invoice.
-- **Overview:** Invoiced is $1,548.86, Paid is $0.00, and Balance due is $5,162.85. I recorded no payment because you didn't tell me about one. The Invoices card on the overview now reads "1 invoice, $5,162.85 due".
-- **Address:** `file://<job-folder>/dataripple-jobs/2026-12-29-412-elm-st-repaint/invoices.html`
+Want `invoice.md` and `invoice.csv` saved too? Tell me a folder. I can also draft payment reminders for you to send yourself.
 
-I didn't save a separate `invoice.md` or `invoice.csv`. I can save them to a folder you name.
+---
+
+**Contractor:**
+
+> /contractor-skills:change-order Two change orders for this job. CO-1: Dana added the hallway and stairwell walls, $640.00 flat for materials and labor. She signed it Jan 8, 2027, so it's approved. CO-2: paint the closet interiors, $280.00 flat. She hasn't signed that one yet. Add both to the job site.
+
+`[tool] Read {"file_path": "<plugin-root>/skills/change-order/templates/change-order-template.md"}`
+
+`[tool] Read {"file_path": "<plugin-root>/skills/change-order/templates/job-site-page.md"}`
+
+`[tool] Write {"file_path": "<job-folder>/dataripple-jobs/2026-12-29-412-elm-st-repaint/change-orders.html", "content": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=de`
+
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-29-412-elm-st-repaint/index.html", "old_string": "<b data-approved-change-orders=\"0.00\">$0.00</b>", "new_string": "<b data-approved-change-order`
+
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-29-412-elm-st-repaint/index.html", "old_string": "<b data-revised-contract=\"5162.85\">$5,162.85</b>", "new_string": "<b data-revised-contract=\"5`
+
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-29-412-elm-st-repaint/index.html", "old_string": "<b data-balance-due=\"5162.85\">$5,162.85</b>", "new_string": "<b data-balance-due=\"5802.85\">$`
+
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-29-412-elm-st-repaint/index.html", "old_string": "<span>None yet</span></a></li>\n<li><a href=\"invoices.html\">", "new_string": "<span>2 change o`
+
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-29-412-elm-st-repaint/index.html", "old_string": "<span>1 invoice, $5,162.85 due</span>", "new_string": "<span>1 invoice, $5,802.85 due</span>"}`
+
+**Assistant:**
+
+I added both change orders to the job site's Change orders page. CO-1 counts toward the contract. CO-2 doesn't yet, because it's a draft.
+
+| | Status | Effect |
+|---|---|---|
+| CO-1: Paint hallway and stairwell walls (flat, materials and labor) | Approved, signed Jan 8, 2027 | +$640.00 |
+| CO-2: Paint closet interiors (flat) | Draft, not signed | +$280.00 |
+
+**Job totals on the overview:**
+- Original contract is $5,162.85.
+- Approved change orders are +$640.00 (CO-1 only).
+- Revised contract is $5,802.85.
+- Invoiced is $1,548.86, paid is $0.00, and balance due is $5,802.85.
+- If Dana signs CO-2, the revised contract becomes $6,082.85.
+
+Both change orders carry your flat prices as Pricebook lines. I used the estimate total as the original contract, so confirm it matches what Dana signed. I wrote "None given" for schedule impact on both. CO-2 has no date yet.
+
+**Check before sending:**
+- **Deposit invoice R-201:** it is 30% of the original $5,162.85, so it doesn't include CO-1. I left it unchanged. Tell me if you want it redone, or CO-1 billed on a later invoice.
+- **CO-2 signature:** get Dana's signature before the closet work starts. Once she signs, tell me and I'll mark it approved.
+- **Signed date:** CO-1's signing date (Jan 8, 2027) is later than today's date, Dec 29, 2026. I used it as you gave it. Please check it.
+
+Once both of you sign CO-2, tell me it's approved and I can add the approved change orders to the job's invoice as their own lines.
+
+Files I changed, both in the job folder:
+- `change-orders.html`
+- `index.html` (the overview)
+
+Open it at `file://<job-folder>/dataripple-jobs/2026-12-29-412-elm-st-repaint/index.html`.
 
 ---
 
@@ -119,41 +171,50 @@ I didn't save a separate `invoice.md` or `invoice.csv`. I can save them to a fol
 
 > The deposit came in Jan 5, 2027 for the exact amount. Job's finished. Make the final invoice R-202 dated Feb 1, 2027, Net 15, and update the job site.
 
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-29-412-elm-st-repaint/invoices.html", "old_string": "<div class=\"stat\"><b data-invoiced=\"1548.86\">$1,548.86</b><span>Invoiced</span></div>\n<d`
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-29-412-elm-st-repaint/invoices.html", "old_string": "<div class=\"stat\"><b>$1,548.86</b><span>Invoiced</span></div>\n<div class=\"stat\"><b>$0.00`
 
 `[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-29-412-elm-st-repaint/invoices.html", "old_string": "<tr data-invoice=\"R-201\" data-type=\"deposit\" data-amount=\"1548.86\" data-paid=\"0.00\" d`
-
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-29-412-elm-st-repaint/invoices.html", "old_string": " Balance due at the top is the revised contract minus payments received; no payments have bee`
 
 `[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-29-412-elm-st-repaint/invoices.html", "old_string": "<p class=\"note\">Remaining after this deposit: $3,613.99.</p>", "new_string": "<p class=\"no`
 
 `[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-29-412-elm-st-repaint/invoices.html", "old_string": "</section>\n<footer class=\"foot\">", "new_string": "</section>\n<section class=\"doc\" id=\"`
 
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-29-412-elm-st-repaint/index.html", "old_string": "<div class=\"stat\"><b data-invoiced=\"1548.86\">$1,548.86</b><span>Invoiced</span></div>\n<div `
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-29-412-elm-st-repaint/index.html", "old_string": "<b data-invoiced=\"1548.86\">$1,548.86</b>", "new_string": "<b data-invoiced=\"5802.85\">$5,802.`
 
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-29-412-elm-st-repaint/index.html", "old_string": "1 invoice, $5,162.85 due", "new_string": "2 invoices, $3,613.99 due"}`
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-29-412-elm-st-repaint/index.html", "old_string": "<b data-paid=\"0.00\">$0.00</b>", "new_string": "<b data-paid=\"1548.86\">$1,548.86</b>"}`
+
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-29-412-elm-st-repaint/index.html", "old_string": "<b data-balance-due=\"5802.85\">$5,802.85</b>", "new_string": "<b data-balance-due=\"4253.99\">$`
+
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-29-412-elm-st-repaint/index.html", "old_string": "<span>1 invoice, $5,802.85 due</span>", "new_string": "<span>2 invoices, $4,253.99 due</span>"}`
 
 **Assistant:**
 
-Final invoice R-202 is drafted and added to the job site. Nothing was sent.
+Final invoice R-202 is drafted and added to the job site. It is not sent.
 
-**Invoice R-202 (final), dated Feb 1, 2027, Net 15, due Feb 16, 2027**
-- Contract total: $5,162.85, with no tax and no change orders
-- Less deposit received Jan 5, 2027 (R-201): -$1,548.86
-- **Balance due: $3,613.99**
+**Invoice R-202: final, dated Feb 1, 2027, Net 15, due Feb 16, 2027, no tax**
 
-**Job site changes**
-- **R-201:** now shows Paid. The deposit was the exact amount, so its balance is $0.00. I counted that payment once, under R-201.
-- **R-202:** added with the same 10 estimate lines and the contingency line, plus a Draft tag.
-- **Overview and Invoices page:** Invoiced is $5,162.85 (R-201 $1,548.86 plus R-202 $3,613.99). Paid is $1,548.86 and Balance due is $3,613.99. These match to the cent.
-- **Address:** `file://<job-folder>/dataripple-jobs/2026-12-29-412-elm-st-repaint/invoices.html`
+| | |
+|---|---:|
+| Original estimate lines, including the 5% contingency | $5,162.85 |
+| CO-1: hallway and stairwell walls (approved) | $640.00 |
+| **Contract total** | **$5,802.85** |
+| Less deposit received Jan 5, 2027 (R-201) | -$1,548.86 |
+| **Balance due** | **$4,253.99** |
 
-**Please check**
-- **Contingency:** R-202 bills the 5% contingency ($245.85), as R-201 did. If you'd rather not bill it on a finished job, the contract total is $4,917.00 and the balance is $3,368.14. Tell me and I'll redo it.
-- **Change orders:** none are on the invoice because you didn't give me any approved ones. If extra work was done, send me the approved change order and I'll add it.
-- **Placeholders:** payment instructions and your business details are still blank.
+I re-added every line and total, and they check out.
 
-I can also draft payment reminders for R-202, for you to send yourself. I can save `invoice.md` and `invoice.csv` to a folder you name.
+**Job site:**
+- R-201 now shows as paid Jan 5, 2027, with $0.00 balance.
+- The overview now shows Revised contract $5,802.85, Invoiced $5,802.85, Paid $1,548.86 and Balance due $4,253.99.
+- I changed `invoices.html` and the overview `index.html`, both in the job folder.
+- Open it at `file://<job-folder>/dataripple-jobs/2026-12-29-412-elm-st-repaint/invoices.html`.
+
+**Check before sending:**
+- **CO-2:** the closet interiors ($280.00) are still unsigned, so I left them off. If Dana signed it, tell me and I'll add it as its own line, which makes the balance $4,533.99.
+- **Contingency:** the 5% contingency ($245.85) is still billed as line 11, as on the deposit. If you drop it, the balance becomes $4,008.14.
+- **Placeholders:** your business details and the "how to pay" instructions are still blank.
+
+Want `invoice.md` and `invoice.csv` saved? Tell me a folder. I can also draft payment reminders for you to send yourself.
 
 ---
 
