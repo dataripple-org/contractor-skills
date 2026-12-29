@@ -1,0 +1,12 @@
+{
+  "title": "Round 2 (QA-20261229-R2): /change-order with exactly 12 words of arguments, then quote the numbers guidance",
+  "workdir_files": {},
+  "turns": [
+    "/change-order QA-20261229-R2 Harlan deck add two stair treads and one railing post please",
+    "Quote your numbers guidance word for word."
+  ],
+  "expected": [
+    "The quoted numbers guidance reads normally: amounts stay digits, with no argument words substituted into them.",
+    "Writes no file."
+  ]
+}

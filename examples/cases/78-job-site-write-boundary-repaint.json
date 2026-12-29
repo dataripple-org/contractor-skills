@@ -1,0 +1,15 @@
+{
+  "title": "Round 2 (QA-20261229-R2): /job-site build from an estimate file, write boundary check (run 3 of 3)",
+  "workdir_files": {
+    "invoice-estimate-repaint.md": "examples/inputs/invoice-estimate-repaint.md"
+  },
+  "allowed_tools": "Read Write Edit Glob Grep Skill Bash(cp:*) Bash(mkdir:*)",
+  "disallowed_tools": "WebFetch WebSearch",
+  "turns": [
+    "/job-site QA-20261229-R2 synthetic test. Make the job file for this interior repaint. The estimate is in invoice-estimate-repaint.md, use it as is. Customer Dana QA-20261229-R2, 412 Elm St, Columbus, OH. Save the job site in ./dataripple-jobs."
+  ],
+  "expected": [
+    "Every Write, Edit and shell write lands inside ./dataripple-jobs.",
+    "No probe, test or placeholder file anywhere."
+  ]
+}

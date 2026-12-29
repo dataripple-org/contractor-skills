@@ -1,0 +1,7 @@
+invoice_number,invoice_date,due_date,type,kind,item,qty,unit,unit_price,amount
+"INV-R2-79","2026-12-29","2026-12-29","final","line","service call",1,"job",1000.00,1000.00
+"INV-R2-79","2026-12-29","2026-12-29","final","subtotal","Subtotal",,,,1000.00
+"INV-R2-79","2026-12-29","2026-12-29","final","tax","Tax: none",,,,0.00
+"INV-R2-79","2026-12-29","2026-12-29","final","total","Contract total",,,,1000.00
+"INV-R2-79","2026-12-29","2026-12-29","final","amount_due","Amount due this invoice",,,,1000.00
+"INV-R2-79","2026-12-29","2026-12-29","final","job_balance","Total still owed on the job",,,,1000.00

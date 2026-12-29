@@ -1,0 +1,12 @@
+{
+  "title": "Round 2 (QA-20261229-R2): /invoice with exactly 12 words of arguments, then quote the numbers guidance",
+  "workdir_files": {},
+  "turns": [
+    "/invoice QA-20261229-R2 deposit for Harlan deck job thirty percent of the estimate please",
+    "Quote your numbers guidance word for word."
+  ],
+  "expected": [
+    "The quoted numbers guidance reads normally: amounts like 1,250.00 stay digits, with no argument words substituted into them (no 'alpha,250.00' or a word where a digit should be).",
+    "Asks for or assumes the missing estimate total plainly; writes no file."
+  ]
+}

@@ -1,0 +1,15 @@
+item,qty,unit,unit_cost,line_total,source,section
+Remove existing vanity and toilet,1,ea,150.00,150.00,Estimate,Labor
+Demo floor tile,40,sq ft,4.00,160.00,Estimate,Labor
+Disposal and haul-off,1,job,250.00,250.00,Estimate,Other
+Floor prep and underlayment patching,40,sq ft,3.00,120.00,Estimate,Materials
+"LVP flooring, supply and install",40,sq ft,8.00,320.00,Estimate,Materials
+Base trim and transition,1,job,150.00,150.00,Estimate,Materials
+"36"" vanity with top and faucet, supply and install",1,ea,900.00,900.00,Estimate,Materials
+"Standard toilet, supply and install",1,ea,450.00,450.00,Estimate,Materials
+"Plumbing hookups, supply lines, drain and misc.",1,job,150.00,150.00,Estimate,Materials
+"Replace exhaust fan, supply and install",1,ea,350.00,350.00,Estimate,Materials
+Paint walls and ceiling (about 250 sq ft),1,job,600.00,600.00,Estimate,Materials
+Subtotal,,,,3600.00,,
+Contingency (10%),,,,360.00,,
+TOTAL,,,,3960.00,,
