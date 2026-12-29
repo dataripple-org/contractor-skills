@@ -116,7 +116,7 @@ Uses the shell with `{{root}}` empty and `aria-current="page"` on "All jobs". On
 <section>
 <h2>Contract and payments</h2>
 <!-- money:start -->
-<div class="stats" data-tax-rounding="per-source-document-once">
+<div class="stats" data-tax-rounding="per-source-document-once"{{ data-original-source="signed" only when the contractor gave a signed contract amount}}>
 <div class="stat"><b data-original-contract="{{10000.00}}">{{$10,000.00}}</b><span>Original contract</span></div>
 <div class="stat"><b data-approved-change-orders="{{0.00}}">{{$0.00}}</b><span>Approved change orders</span></div>
 <div class="stat"><b data-revised-contract="{{10000.00}}">{{$10,000.00}}</b><span>Revised contract</span></div>
@@ -124,7 +124,7 @@ Uses the shell with `{{root}}` empty and `aria-current="page"` on "All jobs". On
 <div class="stat"><b data-paid="{{0.00}}">{{$0.00}}</b><span>Paid</span></div>
 <div class="stat"><b data-balance-due="{{10000.00}}">{{$10,000.00}}</b><span>Balance due</span></div>
 </div>
-<p class="note">Contract totals include stated tax; approved change orders include each CO's stated tax only when the CO shows it. Tax rounding: tax each source document once at its stated rate, half up to cents; never recompute tax from the combined job. Balance due = revised contract total including stated tax − payments received; invoice tax billed is already included and is not added again. {{one line: where the original contract came from, for example "Original contract is the estimate's total including its stated tax; confirm it matches what the customer signed."}}</p>
+<p class="note">Contract totals include stated tax; approved change orders include each CO's stated tax only when the CO shows it. Tax rounding: tax each source document once at its stated rate, rounded half away from zero to cents; never recompute tax from the combined job. Balance due = revised contract total including stated tax − payments received; invoice tax billed is already included and is not added again. {{one line: where the original contract came from, for example "Original contract is the estimate's total including its stated tax; confirm it matches what the customer signed."}}</p>
 <!-- money:end -->
 </section>
 <section>
@@ -259,7 +259,7 @@ An **internal** project estimate for the contractor. It is not a customer quote 
 
 - Every priced row has `data-qty`, `data-unit-cost` and `data-line-total`, with line total = qty × unit cost rounded to cents.
 - Sources: `Pricebook` (their price), `Estimate` (your best guess), or `To price` (no honest guess possible, so no number). A `To price` row has empty cost cells, `class="to-price"`, and no `data-` amounts; it is left out of the subtotal and listed under unknowns.
-- Subtotal = sum of priced line totals. Contingency = subtotal × percent. `data-total` is the pre-tax estimate total. If a rate is given, show `data-taxable-subtotal`, `data-tax-rate`, `data-tax` and `data-total-incl-tax`; tax only the stated taxable subtotal, rounded half up once for this estimate. If no tax applies, state `Tax: none`, use rate `none` and tax `0.00`; `data-total-incl-tax` equals `data-total`. Do not calculate tax again from the combined job.
+- Subtotal = sum of priced line totals. Contingency = subtotal × percent. `data-total` is the pre-tax estimate total. If a rate is given, show `data-taxable-subtotal`, `data-tax-rate`, `data-tax` and `data-total-incl-tax`; tax only the stated taxable subtotal, rounded half away from zero once for this estimate (`money-rules.md` in this folder). Show the rows Taxable subtotal, Tax (rate), Tax and Total including tax, the same rows and amounts as the estimate given in the conversation. If no tax applies, state `Tax: none`, use rate `none` and tax `0.00`; `data-total-incl-tax` equals `data-total`. Do not calculate tax again from the combined job.
 
 ````html
 {{page header with page name "Estimate (internal)"}}

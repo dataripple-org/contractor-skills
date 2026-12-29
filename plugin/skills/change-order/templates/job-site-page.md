@@ -7,9 +7,10 @@ This is the body of the job's **Change orders** page. Put it inside the page she
 The page lists **every** change order for this job, newest first, in the summary table and in the full texts below it (same order in both). When you add a change order, keep every one already on the page exactly as it is and add the new one at the top of both. When you update one (for example it was signed), replace only that one's row and full text. The same number never appears twice.
 
 - The summary table has exactly one row per change order: `<tr data-co="CO-2" data-status="draft|approved" data-co-subtotal="1250.00" data-co-taxable-subtotal="1250.00" data-co-tax-rate="8.25" data-co-tax="103.13" data-co-total="1353.13">`. `data-co-subtotal` is priced added lines minus credits before tax; `data-co-taxable-subtotal` is the net of only lines the contractor says are taxable. `data-co-tax-rate` is the stated rate or `none`; `data-co-tax` is the one rounded tax amount; and `data-co-total` is subtotal plus its tax, so credits stay negative. With no tax, use taxable subtotal `0.00`, rate `none`, tax `0.00`, and total equal to subtotal. Keep `data-co`, `data-status` and `data-co-total` only in the summary row.
-- Every full change-order document visibly says either `Tax applies at [rate]% to [taxable lines]` or `No tax applies to this change order`. Never infer tax from an invoice's rate. Tax is calculated once per change-order document, half up to cents, never from the whole job total.
+- Every full change-order document visibly says either `Tax applies at [rate]% to [taxable lines]` or `No tax applies to this change order`. Never infer tax from an invoice's rate. Tax is calculated once per change-order document, half away from zero to cents, never from the whole job total.
 - `data-status` is `approved` only when the contractor said it was signed or approved; otherwise `draft`. Drafts are listed but never added to the contract.
 - Re-add every line and total before saving, and say on the page that you did.
+- The Contract amounts block under the summary table carries plain numbers in `data-co-original-contract`, `data-co-approved-total` and `data-co-revised-contract` (leave an attribute off when its amount is `Not given`). They must equal the overview. Only this block carries them; the full change-order texts below do not.
 
 ````html
 <header class="page-head">
@@ -27,9 +28,9 @@ The page lists **every** change order for this job, newest first, in the summary
 </tbody>
 </table></div>
 <dl class="facts">
-<div><dt>Original contract (including stated tax)</dt><dd>{{$ amount, or "Not given"}}</dd></div>
-<div><dt>Approved change orders (including each CO's stated tax)</dt><dd>{{+/-$ amount, or "$0.00"}}</dd></div>
-<div><dt>Revised contract total (including stated tax)</dt><dd>{{$ amount, or "Not given"}}</dd></div>
+<div><dt>Original contract (including stated tax)</dt><dd data-co-original-contract="{{10000.00, or leave the attribute off when not given}}">{{$ amount, or "Not given"}}</dd></div>
+<div><dt>Approved change orders (including each CO's stated tax)</dt><dd data-co-approved-total="{{0.00}}">{{+/-$ amount, or "$0.00"}}</dd></div>
+<div><dt>Revised contract total (including stated tax)</dt><dd data-co-revised-contract="{{10000.00, or leave the attribute off when not given}}">{{$ amount, or "Not given"}}</dd></div>
 </dl>
 <p class="note">Math checked: every line total is qty × unit cost, each change order's total is its added lines minus its credits, and only approved change orders are added to the contract.</p>
 </section>

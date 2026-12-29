@@ -7,7 +7,7 @@ The body of the job's Invoices page. Drop it into the page shell from `job-site-
 - One summary table row and one invoice section per invoice for this job, oldest first (deposit, progress, final). Keep invoices already on the page; replace only the one you are updating.
 - **One row per invoice** in the "All invoices" table, with `data-invoice`, `data-type` (`full`, `deposit`, `progress` or `final`), `data-amount`, `data-tax-billed` (source-document tax inside that invoice's amount), `data-paid` and `data-balance` (= `data-amount` minus `data-paid`). Record each payment once, under the invoice it paid: a final invoice's own `data-paid` is only what was paid against the final, not the earlier deposit or progress payments. The overview balance is tax-inclusive contract total minus payments received; never add invoice tax billed a second time.
 - **Amount billed** is the new money that invoice asks for (a deposit's amount, a progress invoice's amount due, a final invoice's amount due: the contract total minus what earlier invoices already billed, never the full contract total when earlier invoices exist, so the rows never double count). **Payments received** are only payments the contractor told you about for that invoice. **Balance due** = amount billed minus payments received.
-- The summary at the top shows **Invoiced to date** = sum of amounts billed, **Paid** = sum of payments received and **Unpaid on these invoices** = sum of row balances. It also repeats **Contract total including stated tax** and **Total balance due on the job** (contract total minus all payments received), so every overview amount appears in a document. Contract tax is computed once per source estimate/change-order document; invoice rows only report the portion billed so far. Do not recalculate tax per installment or add `data-tax-billed` to the contract again.
+- The summary at the top shows **Invoiced to date** = sum of amounts billed, **Paid** = sum of payments received and **Unpaid on these invoices** = sum of row balances. It also repeats **Contract total including stated tax** and **Total balance due on the job** (contract total minus all payments received), so every overview amount appears in a document. Each Summary number also goes in its plain-number attribute (`data-invoiced-to-date`, `data-paid-to-date`, `data-unpaid-on-invoices`, `data-contract-total-incl-tax`, `data-job-balance-due`), equal to the overview to the cent. When a change order is added or approved later, the change-order skill refreshes this Summary block. Contract tax is computed once per source estimate/change-order document; invoice rows only report the portion billed so far. Do not recalculate tax per installment or add `data-tax-billed` to the contract again.
 - A negative balance is shown as it is (for example `-$500.00`) with a note, never hidden.
 - Payment reminder drafts go inside the section of the invoice they belong to, each in its own `quote` block, with the "today" date used.
 - An invoice is `Draft` (`tag draft`) until the contractor says it was sent; then it is `Due` (`tag due`) until the contractor says it was paid, when it is `Paid` (`tag paid`). Reminder drafts stay `Draft`. Each full invoice sits in its own `<section class="doc">` so it prints on its own page.
@@ -18,13 +18,13 @@ The body of the job's Invoices page. Drop it into the page shell from `job-site-
 <section>
 <h2>Summary</h2>
 <div class="stats">
-<div class="stat"><b>{{$0.00}}</b><span>Invoiced to date</span></div>
-<div class="stat"><b>{{$0.00}}</b><span>Paid</span></div>
-<div class="stat"><b>{{$0.00}}</b><span>Unpaid on these invoices</span></div>
-<div class="stat"><b>{{$10,000.00}}</b><span>Contract total including stated tax</span></div>
-<div class="stat"><b>{{$10,000.00}}</b><span>Total balance due on the job</span></div>
+<div class="stat"><b data-invoiced-to-date="{{0.00}}">{{$0.00}}</b><span>Invoiced to date</span></div>
+<div class="stat"><b data-paid-to-date="{{0.00}}">{{$0.00}}</b><span>Paid</span></div>
+<div class="stat"><b data-unpaid-on-invoices="{{0.00}}">{{$0.00}}</b><span>Unpaid on these invoices</span></div>
+<div class="stat"><b data-contract-total-incl-tax="{{10000.00}}">{{$10,000.00}}</b><span>Contract total including stated tax</span></div>
+<div class="stat"><b data-job-balance-due="{{10000.00}}">{{$10,000.00}}</b><span>Total balance due on the job</span></div>
 </div>
-<p class="note">Tax rounding: tax each source document once, half up to cents. Contract total includes only tax stated on the estimate and each change order; this page's balance due is contract total minus payments received. The overview repeats these amounts.</p>
+<p class="note">Tax rounding: tax each source document once, rounded half away from zero to cents. Contract total includes only tax stated on the estimate and each change order; this page's balance due is contract total minus payments received. The overview repeats these amounts.</p>
 </section>
 <section>
 <h2>All invoices</h2>

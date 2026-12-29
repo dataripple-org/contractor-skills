@@ -13,7 +13,7 @@
 
 ## Line items
 
-For a deposit or progress invoice, title this "Contract summary": it shows what the contract is, not what's due now. **Tax rounding:** tax each source document's taxable net subtotal once, half up to cents; never recalculate from the combined job. Carry the estimate's tax-inclusive total and each approved change order's own tax-inclusive total; do not tax those lines twice. A change order is taxed only when that CO itself states a rate. During deposits/progress, allocate already-computed source tax cumulatively over billed pre-tax amounts so the final invoice catches any rounding cents; do not recalculate tax per installment.
+For a deposit or progress invoice, title this "Contract summary": it shows what the contract is, not what's due now. **Tax rounding:** tax each source document's taxable net subtotal once, half away from zero to cents; never recalculate from the combined job. Carry the estimate's tax-inclusive total and each approved change order's own tax-inclusive total; do not tax those lines twice. A change order is taxed only when that CO itself states a rate. During deposits/progress, allocate already-computed source tax cumulatively over billed pre-tax amounts so the final invoice catches any rounding cents; do not recalculate tax per installment.
 
 | # | Item | Qty | Unit | Unit price | Line total |
 |---|------|----:|------|-----------:|-----------:|

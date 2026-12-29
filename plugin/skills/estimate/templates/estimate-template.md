@@ -15,6 +15,11 @@
 | Subtotal | ${{0.00}} |
 | Contingency ({{10}}%) | ${{0.00}} |
 | **Total** | **${{0.00}}** |
+| Taxable subtotal | ${{0.00}} |
+| Tax ({{8.25}}%, rounded once for this estimate) | ${{0.00}} |
+| **Total including tax** | **${{0.00}}** |
+
+Tax rows only when the contractor gave a rate (money rules: one tax per estimate, rounded half away from zero to cents). "No tax": one row `Tax: none` and Total including tax = Total. No rate given: one line `Tax: not included (add your rate)` instead of the tax rows.
 
 ## Assumptions
 - {{assumption}}

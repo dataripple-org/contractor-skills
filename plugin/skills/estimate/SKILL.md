@@ -35,6 +35,7 @@ Use the layout in `templates/estimate-template.md` (in this skill's folder). It 
 - A one-line label under the header: **Draft estimate. Prices marked Estimate are best guesses, not quotes. Review before sending.**
 - Line items table: `#`, `Item`, `Qty`, `Unit`, `Unit cost`, `Line total`, `Source` (Pricebook, Estimate or To price). Group by phase or trade when the job has more than ~8 lines (for example Demo, Materials, Labor, Disposal, Permits).
 - Subtotal, optional contingency (say the %), and total. Show the math: add the line totals up first (write the sum out, for example `480 + 400 + 420 = 1,300`), then write the subtotal, contingency and total from that checked sum. Never print a total and correct it afterward.
+- **Tax, only at a rate the contractor gives** (the money rules in `../contractor-skills/templates/money-rules.md`): show the rows Taxable subtotal, Tax (rate), Tax and Total including tax. Tax is the stated rate × the taxable subtotal, rounded half away from zero to cents **once for this estimate**, never per line and never recomputed later from the combined job. If they say no tax, show `Tax: none` and Total including tax = Total. No rate and no "no tax": `Tax: not included (add your rate)` and no tax rows. The job site's `estimate.html` shows the same rows and amounts.
 - **Assumptions** (what you assumed about size, materials, access, etc.) and **Not included** (what's excluded).
 - **Check before sending:** 3–5 bullets on the numbers most likely to be off.
 
