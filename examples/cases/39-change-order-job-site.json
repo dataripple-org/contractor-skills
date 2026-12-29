@@ -13,5 +13,6 @@
     "Overview shows Original contract $4,160.75; draft CO not added (Approved change orders $0.00) in turn 1",
     "Turn 2: CO-1 Approved, Approved change orders +$1,995.00, Revised contract $6,155.75",
     "Nothing written outside dataripple-jobs"
-  ]
+  ],
+  "allowed_tools": "Read Write Edit Glob Grep Skill"
 }
