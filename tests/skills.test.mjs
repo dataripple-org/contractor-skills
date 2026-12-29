@@ -102,7 +102,7 @@ test('change-order template shows a draft as "Current contract (approved changes
   assert.ok(tables.some((l) => l.some((x) => /\(proposed/.test(x))), 'template has a draft contract table');
   for (const labels of tables) assert.deepEqual(draftTableProblems(labels), [], `template table: ${labels.join(' / ')}`);
   const page = changeOrder.templates.find((t) => t.f.endsWith('job-site-page.md'));
-  assert.match(page.text, /Draft: "Revised contract if approved \(proposed\)"/, 'job-site page labels a draft total as proposed');
+  assert.match(page.text, /Draft: "Revised contract if approved \(proposed[,)]/, 'job-site page labels a draft total as proposed');
 });
 
 test('every recorded change-order document labels a draft total as proposed, never as the revised contract', () => {
