@@ -285,6 +285,7 @@ An **internal** project estimate for the contractor. It is not a customer quote 
 </tfoot>
 </table></div>
 <p class="note">Math checked: every line total is qty × unit cost, and the subtotal, contingency, tax on this estimate's taxable subtotal, and contract total including tax were re-added. Tax is rounded once on this estimate only; no combined-job tax calculation is used.</p>
+<!-- No rate given: use this note instead of the one above: <p class="note">Math checked: every line total is qty × unit cost, and the subtotal and contingency were re-added. Estimate tax is not included yet (no rate was given); no tax-inclusive contract total was calculated.</p> -->
 </section>
 <section>
 <h2>Assumptions</h2>
