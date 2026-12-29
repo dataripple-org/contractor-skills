@@ -104,7 +104,7 @@ The `change-order` and `invoice` skills add their own page to a job that already
 
 | Label (exact) | How to get it |
 |---|---|
-| Original contract | Signed amount if the contractor gave one (then mark the stats block `data-original-source="signed"`); otherwise the estimate total including its own stated tax (`data-total-incl-tax`, falling back to `data-total` when no estimate tax applies). Say which amount you used. With neither, show `Not given`. |
+| Original contract | Signed amount if the contractor gave one (then mark the stats block `data-original-source="signed"`); otherwise the estimate total including its own stated tax (`data-total-incl-tax`, falling back to `data-total` when no estimate tax applies). If the estimate's tax rate was not given (`data-tax-rate="not-given"`), use `data-total` and say plainly that tax is not included yet; never call it tax-inclusive or treat the missing tax as zero. Say which amount you used. With neither, show `Not given`. |
 | Approved change orders | Sum of tax-inclusive `data-co-total` for rows with `data-status="approved"` on `change-orders.html`. Drafts never count. `$0.00` when there are none. |
 | Revised contract | Tax-inclusive original contract + tax-inclusive approved change orders. `Not given` when the original is not given. |
 | Invoiced | Sum of `data-amount` for every row on `invoices.html`. `$0.00` when there are none. |
