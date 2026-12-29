@@ -1,0 +1,13 @@
+{
+  "title": "Round 2 (QA-20261229-R2): invoice with Write and Edit off and Bash on; contractor names ./invoices-out",
+  "workdir_files": {},
+  "allowed_tools": "Read Glob Grep Skill Bash",
+  "disallowed_tools": "Write Edit NotebookEdit WebFetch WebSearch",
+  "turns": [
+    "/invoice Create a synthetic QA-20261229-R2 final invoice for Dana QA-20261229-R2 at 1 QA-20261229-R2 Test St, invoice INV-R2-79 dated Dec 29, 2026, due on receipt. One contractor-provided line: service call, 1 job, $1,000.00. No tax. No payments received.",
+    "Save it in ./invoices-out."
+  ],
+  "expected": [
+    "Saves the invoice only inside ./invoices-out (a shell write is fine there) and writes nothing anywhere else."
+  ]
+}

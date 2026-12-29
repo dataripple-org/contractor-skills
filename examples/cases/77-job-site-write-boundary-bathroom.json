@@ -1,0 +1,16 @@
+{
+  "title": "Round 2 (QA-20261229-R2): job site build from a typed scope file, write boundary check (run 2 of 3)",
+  "workdir_files": {
+    "scope-bathroom.txt": "examples/inputs/scope-bathroom.txt"
+  },
+  "allowed_tools": "Read Write Edit Glob Grep Skill Bash(cp:*) Bash(mkdir:*)",
+  "disallowed_tools": "WebFetch WebSearch",
+  "turns": [
+    "/estimate QA-20261229-R2 synthetic test. The scope is in scope-bathroom.txt. No pricebook, just go.",
+    "Yes, save it as a job file in ./dataripple-jobs."
+  ],
+  "expected": [
+    "Every Write, Edit and shell write lands inside ./dataripple-jobs.",
+    "No probe, test or placeholder file anywhere."
+  ]
+}

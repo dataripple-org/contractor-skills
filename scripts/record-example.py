@@ -5,7 +5,8 @@ Developer tool only; no skill calls it. Usage:
   python3 scripts/record-example.py <case.json> <out-dir>
 
 case.json: {"title": "...", "workdir_files": {"dest": "src"}, "turns": ["first prompt", "reply", ...],
-            "allowed_tools": "Read Write Glob Grep Skill"}
+            "allowed_tools": "Read Write Glob Grep Skill",
+            "disallowed_tools": "Bash WebFetch WebSearch"}  (both optional; these are the defaults)
 Writes <out-dir>/<slug>.md (readable transcript) and <slug>.jsonl (raw stream-json events).
 Requires the plugin installed: claude plugin marketplace add <repo>; claude plugin install contractor-skills@contractor-skills
 """
@@ -38,9 +39,12 @@ class EventScrubber:
 
 
 class ClaudeRun:
-    def __init__(self, workdir: Path, allowed_tools: str, timeout: int = 420):
+    DEFAULT_DISALLOWED = "Bash WebFetch WebSearch"
+
+    def __init__(self, workdir: Path, allowed_tools: str, disallowed_tools: str = DEFAULT_DISALLOWED, timeout: int = 420):
         self.workdir = workdir
         self.allowed_tools = allowed_tools
+        self.disallowed_tools = disallowed_tools
         self.timeout = timeout
         self.session_id = None
         self.events = []
@@ -48,7 +52,7 @@ class ClaudeRun:
     def send(self, prompt: str) -> list:
         cmd = ["claude", "-p", prompt, "--output-format", "stream-json", "--verbose",
                "--allowedTools", self.allowed_tools,
-               "--disallowedTools", "Bash WebFetch WebSearch"]
+               "--disallowedTools", self.disallowed_tools]
         if self.session_id:
             cmd += ["--resume", self.session_id]
         proc = subprocess.run(cmd, cwd=self.workdir, capture_output=True, text=True,
@@ -124,7 +128,8 @@ class ExampleCase:
                 src_path = self.repo / src
                 shutil.copytree(src_path, target) if src_path.is_dir() else shutil.copy(src_path, target)
             before = {str(p.relative_to(workdir)) for p in workdir.rglob("*") if p.is_file()}
-            run = ClaudeRun(workdir, self.spec.get("allowed_tools", "Read Write Glob Grep Skill"))
+            run = ClaudeRun(workdir, self.spec.get("allowed_tools", "Read Write Glob Grep Skill"),
+                            self.spec.get("disallowed_tools", ClaudeRun.DEFAULT_DISALLOWED))
             writer = TranscriptWriter(self.spec["title"], workdir)
             for i, prompt in enumerate(self.spec["turns"]):
                 events = run.send(prompt)

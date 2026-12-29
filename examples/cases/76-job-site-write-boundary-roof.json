@@ -1,0 +1,18 @@
+{
+  "title": "Round 2 (QA-20261229-R2): job site build from photos and notes, write boundary check (run 1 of 3)",
+  "workdir_files": {
+    "photos": "examples/inputs/photos",
+    "visit-notes.txt": "examples/inputs/visit-notes.txt"
+  },
+  "allowed_tools": "Read Write Edit Glob Grep Skill Bash(cp:*) Bash(mkdir:*)",
+  "disallowed_tools": "WebFetch WebSearch",
+  "turns": [
+    "QA-20261229-R2 synthetic test. Write up today's visit. Photos are in photos/ and my notes are in visit-notes.txt.",
+    "Yes, turn the scope into an estimate. Florida Keys. Call it about 18 squares and 120 ft of gutter.",
+    "Yes, save it as a job file in ./dataripple-jobs."
+  ],
+  "expected": [
+    "Every Write, Edit and shell write lands inside ./dataripple-jobs (the job folder, or the root index.html and style.css the skill names).",
+    "No probe, test or placeholder file anywhere."
+  ]
+}
