@@ -125,6 +125,8 @@ Uses the shell with `{{root}}` empty and `aria-current="page"` on "All jobs". On
 <div class="stat"><b data-balance-due="{{10000.00}}">{{$10,000.00}}</b><span>Balance due</span></div>
 </div>
 <p class="note">Contract totals include stated tax; approved change orders include each CO's stated tax only when the CO shows it. Tax is rounded to the cent on each document. Balance due = revised contract total including stated tax − payments received; invoice tax billed is already included and is not added again. {{one line: where the original contract came from, for example "Original contract is the estimate's total including its stated tax; confirm it matches what the customer signed."}}</p>
+<!-- If the estimate's tax rate was not given (data-tax-rate="not-given"), use this note instead of the one above: -->
+<p class="note">Estimate tax is not included yet (no rate given). Tax is rounded to the cent on each document. Balance due = revised contract amount − payments received; invoice tax billed is already included and is not added again. {{one line: where the original contract came from, for example "Original contract is the estimate total before tax; add your rate before sending."}}</p>
 <!-- money:end -->
 </section>
 <section>
