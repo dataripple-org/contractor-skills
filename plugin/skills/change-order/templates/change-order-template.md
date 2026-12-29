@@ -29,9 +29,11 @@ Not visible yet: {{anything only opening up or measuring will confirm, or "nothi
 |---|---:|
 | Added work | ${{0.00}} |
 | Credits | -${{0.00}} |
-| Tax treatment | {{"Tax applies at 8.25% to [specific lines]" / "No tax applies to this change order"}} |
-| Tax ({{rate or "none"}}; rounded once on this change order's taxable net lines) | ${{0.00}} |
-| **This change order, including its stated tax** | **{{+ or -}}${{0.00}}**{{, plus n lines to price}} |
+| {{"Tax treatment" when a rate or explicit no-tax instruction is given; otherwise "Tax: not included (add your rate)"}} | {{"Tax applies at 8.25% to [specific lines]" / "No tax applies to this change order" / "-"}} |
+| {{"Tax" only when a rate or explicit no-tax instruction was given}} | ${{0.00}} |
+| **{{"This change order, including its stated tax" / "This change order before any tax not yet included"}}** | **{{+ or -}}${{0.00}}**{{, plus n lines to price}} |
+
+When no rate and no explicit no-tax instruction were given, show only one tax row: `Tax: not included (add your rate)` with `-`; omit the Tax treatment row and the numeric Tax row. Total effect is the priced pre-tax lines, with no $0.00 tax row. `No tax applies to this change order` is only for an explicit no-tax instruction.
 
 ## Schedule impact
 {{"Adds n working days" / "Saves n days" as the contractor said, or "None given"}}
@@ -75,3 +77,5 @@ Not legal advice. Check your state's requirements for written change orders.
 ## Assistant-only save instruction (never include in the change-order document)
 
 Write no file until the contractor names a folder in this conversation. A job-site path explicitly pointed to earlier in this conversation counts as named; an earlier job name or address does not. If they say only "save it" or "save the change order", ask which folder and write nothing, including no file in the current working folder.
+
+If the contractor asks for marketing, omit every requested item and begin the reply (before the change order) with one plain sentence naming each item: `This plugin does office work only, so I left out [the exact item or items they asked for].` Don't offer another route.

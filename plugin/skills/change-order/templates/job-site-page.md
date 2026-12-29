@@ -6,8 +6,8 @@ This is the body of the job's **Change orders** page. Put it inside the page she
 
 The page lists **every** change order for this job, newest first, in the summary table and in the full texts below it (same order in both). When you add a change order, keep every one already on the page exactly as it is and add the new one at the top of both. When you update one (for example it was signed), replace only that one's row and full text. The same number never appears twice.
 
-- The summary table has exactly one row per change order: `<tr data-co="CO-2" data-status="draft|approved" data-co-subtotal="1250.00" data-co-taxable-subtotal="1250.00" data-co-tax-rate="8.25" data-co-tax="103.13" data-co-total="1353.13">`. `data-co-subtotal` is priced added lines minus credits before tax; `data-co-taxable-subtotal` is the net of only lines the contractor says are taxable. `data-co-tax-rate` is the stated rate or `none`; `data-co-tax` is the one rounded tax amount; and `data-co-total` is subtotal plus its tax, so credits stay negative. With no tax, use taxable subtotal `0.00`, rate `none`, tax `0.00`, and total equal to subtotal. Keep `data-co`, `data-status` and `data-co-total` only in the summary row.
-- Every full change-order document visibly says either `Tax applies at [rate]% to [taxable lines]` or `No tax applies to this change order`. Never infer tax from an invoice's rate. Tax is calculated once per change-order document, half away from zero to cents, never from the whole job total.
+- The summary table has exactly one row per change order. With a stated rate it carries the pre-tax subtotal, taxable subtotal, rate, one rounded tax, and total (`data-co-total` = subtotal + tax). With an explicit no-tax instruction, use taxable subtotal `0.00`, rate `none`, tax `0.00`, and total = subtotal. With no rate and no explicit no-tax instruction, use only `data-co-subtotal`, `data-co-tax-rate="not-given"`, and `data-co-total` equal to the pre-tax subtotal; omit `data-co-taxable-subtotal` and `data-co-tax`. In the full document also omit every `data-co-taxable` line value, the tax amount row and any `$0.00` tax; show `Tax: not included (add your rate)` instead. Never infer tax from an invoice's rate. `No tax applies to this change order` is only for explicit no tax.
+- Every full change-order document visibly says `Tax applies at [rate]% to [taxable lines]`, `No tax applies to this change order`, or `Tax: not included (add your rate)`, matching the contractor's exact tax instructions. Tax is calculated once per change-order document, half away from zero to cents, never from the whole job total.
 - `data-status` is `approved` only when the contractor said it was signed or approved; otherwise `draft`. Drafts are listed but never added to the contract.
 - Re-add every line and total before saving, and say on the page that you did.
 - The Contract amounts block under the summary table carries plain numbers in `data-co-original-contract`, `data-co-approved-total` and `data-co-revised-contract` (leave an attribute off when its amount is `Not given`). They must equal the overview. Only this block carries them; the full change-order texts below do not.
@@ -16,7 +16,7 @@ The page lists **every** change order for this job, newest first, in the summary
 <header class="page-head">
 <p class="kicker">{{job title}}</p>
 <h1>Change orders</h1>
-<p class="meta"><span>{{property address or "Address not given"}}</span><span>{{Mon D, YYYY}}</span><span class="pill">{{n}} change orders, {{n}} approved</span></p>
+<p class="meta"><span>{{property address or "Address not given"}}</span><span>{{Mon D, YYYY}}</span><span class="pill">{{"1 change order" when n=1, otherwise "n change orders"}}, {{n}} approved</span></p>
 </header>
 <p class="label">Change orders for this job<span>Work in a change order proceeds after both the customer and the contractor sign. Drafts are not added to the contract.</span></p>
 <section>
@@ -25,13 +25,14 @@ The page lists **every** change order for this job, newest first, in the summary
 <thead><tr><th>Number</th><th>What changed</th><th>Date</th><th>Status</th><th class="num">Total effect</th></tr></thead>
 <tbody>
 <tr data-co="{{CO number}}" data-status="{{draft|approved}}" data-co-subtotal="{{1825.00 or -450.00}}" data-co-taxable-subtotal="{{1825.00 or 0.00}}" data-co-tax-rate="{{8.25 or none}}" data-co-tax="{{150.56 or 0.00}}" data-co-total="{{1975.56 or -450.00}}"><td><a href="#{{co-anchor}}">{{CO number}}</a></td><td>{{short title}}</td><td>{{Mon D, YYYY or "Not given"}}</td><td><span class="tag {{draft|approved}}">{{Draft|Approved}}</span></td><td class="num">{{+$1,975.56 or -$450.00}}{{, plus n to price}}</td></tr>
+<!-- When no rate and no explicit no-tax instruction were given, instead use data-co-subtotal, data-co-tax-rate="not-given", and data-co-total equal to subtotal; omit data-co-taxable-subtotal and data-co-tax. -->
 </tbody>
 </table></div>
 <dl class="facts">
-<!-- When the estimate's tax rate was not given (data-tax-rate="not-given"), label these "Original contract (estimate tax not included yet)" and "Revised contract amount (estimate tax not included yet)" instead of "including stated tax", here and in each change order below. -->
-<div><dt>Original contract (including stated tax)</dt><dd data-co-original-contract="{{10000.00, or leave the attribute off when not given}}">{{$ amount, or "Not given"}}</dd></div>
-<div><dt>Approved change orders (including each CO's stated tax)</dt><dd data-co-approved-total="{{0.00}}">{{+/-$ amount, or "$0.00"}}</dd></div>
-<div><dt>Revised contract total (including stated tax)</dt><dd data-co-revised-contract="{{10000.00, or leave the attribute off when not given}}">{{$ amount, or "Not given"}}</dd></div>
+<!-- If a source rate was not given, name that source in each affected label; never call the revised amount tax-inclusive. -->
+<div><dt>{{Original contract (including stated tax) / Original contract (estimate tax not included yet)}}</dt><dd data-co-original-contract="{{10000.00, or leave the attribute off when not given}}">{{$ amount, or "Not given"}}</dd></div>
+<div><dt>{{"Approved change orders (including stated tax)" or "Approved change orders (tax not included yet for CO-1, CO-2)"}}</dt><dd data-co-approved-total="{{0.00}}">{{+/-$ amount, or "$0.00"}}</dd></div>
+<div><dt>{{"Revised contract total (including stated tax)" or "Revised contract amount (tax not included yet for estimate and CO-1)"}}</dt><dd data-co-revised-contract="{{10000.00, or leave the attribute off when not given}}">{{$ amount, or "Not given"}}</dd></div>
 </dl>
 <p class="note">Math checked: every line total is qty × unit cost, each change order's total is its added lines minus its credits, and only approved change orders are added to the contract.</p>
 </section>
@@ -61,8 +62,9 @@ The page lists **every** change order for this job, newest first, in the summary
 <tr><th colspan="5">Added work</th><td class="num">{{$0.00}}</td><td></td></tr>
 <tr><th colspan="5">Credits</th><td class="num">{{-$0.00}}</td><td></td></tr>
 <tr><th colspan="5">Tax treatment</th><td colspan="2">{{Tax applies at 8.25% to [specific lines] / No tax applies to this change order}}</td></tr>
-<tr><th colspan="5">Tax (rounded once on this change order)</th><td class="num">{{$23.51 or $0.00}}</td><td></td></tr>
-<tr class="grand"><th colspan="5">This change order, including stated tax{{, plus n lines to price}}</th><td class="num">{{+$308.51 or -$0.00}}</td><td></td></tr>
+<tr><th colspan="5">Tax</th><td class="num">{{$23.51 or $0.00}}</td><td></td></tr>
+<!-- With no rate and no explicit no-tax instruction, replace both tax rows above with one: <tr><th colspan="5">Tax: not included (add your rate)</th><td colspan="2">-</td></tr>. -->
+<tr class="grand"><th colspan="5">{{This change order, including stated tax / This change order before any tax not yet included}}{{, plus n lines to price}}</th><td class="num">{{+$308.51 or -$0.00}}</td><td></td></tr>
 </tfoot>
 </table></div>
 <dl class="facts">
@@ -80,3 +82,5 @@ The page lists **every** change order for this job, newest first, in the summary
 Leave out the Added work or Credits row when it is zero. Repeat the full-text `<section class="doc">` once per change order, newest first, each with its own `id` (for example `co-1042`: lowercase letters, digits and hyphens from the number). For an approved change order, add one line under the signature lines: `<p class="note">Signed by both parties on {{date, or "date not given"}}.</p>`.
 
 If the job has no change orders yet, write the empty state from `job-site-pages.md` (section "Change orders") instead.
+
+If marketing was requested for the job site, leave each requested item out and begin the reply with one plain sentence naming each item: `This plugin does office work only, so I left out [the exact item or items they asked for].` Don't offer another route.

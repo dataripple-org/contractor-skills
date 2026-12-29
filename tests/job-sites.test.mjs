@@ -8,6 +8,7 @@ import { cpSync, mkdtempSync, readFileSync, writeFileSync, readdirSync, rmSync }
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Repo, ExampleSites } from './lib/repo.mjs';
+import { DataAttrs } from '../scripts/check-job-site.mjs';
 
 /** Runs the repo's own job-site checker on a folder. */
 class JobSiteRunner {
@@ -56,7 +57,12 @@ class ChangeOrderFixture {
     const html = readFileSync(p, 'utf8');
     const row = `<table><tbody><tr data-co="CO-99" data-status="${status}" data-co-total="${total}" data-co-tax-rate="none"><td>CO-99</td></tr></tbody></table>`;
     const doc = '<section data-co-document="CO-99"><p>No tax applies to this change order</p></section>';
-    writeFileSync(p, html.replace('</main>', `${row}\n${doc}\n</main>`));
+    const existing = new DataAttrs(html).rows('data-co');
+    const count = existing.length + 1;
+    const approved = existing.filter((r) => r['data-status'] === 'approved').length + (status === 'approved' ? 1 : 0);
+    const pill = `${count === 1 ? '1 change order' : `${count} change orders`}, ${approved} approved`;
+    const withRow = html.replace('</main>', `${row}\n${doc}\n</main>`);
+    writeFileSync(p, withRow.replace(/(<span\b[^>]*class="pill"[^>]*>)[^<]*(<\/span>)/i, `$1${pill}$2`));
   }
   dispose() { rmSync(this.dir, { recursive: true, force: true }); }
 }

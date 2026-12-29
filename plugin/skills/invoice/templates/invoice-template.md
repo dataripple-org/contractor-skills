@@ -13,7 +13,7 @@
 
 ## Line items
 
-For a deposit or progress invoice, title this "Contract summary": it shows what the contract is, not what's due now. **Tax rounding:** tax each source document's taxable net subtotal once, half away from zero to cents; never recalculate from the combined job. Carry the estimate's tax-inclusive total only when its rate is stated or it explicitly says no tax; when its rate was not given, carry its pre-tax total and say the estimate tax is not included yet. Carry each approved change order's own stated-tax total. Do not tax those lines twice. A change order is taxed only when that CO itself states a rate. During deposits/progress, allocate already-computed source tax cumulatively over billed pre-tax amounts so the final invoice catches any rounding cents; do not recalculate tax per installment.
+For a deposit or progress invoice, title this "Contract summary": it shows what the contract is, not what's due now. **Tax rounding:** tax each source document's taxable net subtotal once, half away from zero to cents; never recalculate from the combined job. Carry the estimate's tax-inclusive total only when its rate is stated or it explicitly says no tax; when its rate was not given, carry its pre-tax total and name the missing tax. Carry each approved change order's own stated-tax total. A CO with no rate and no explicit no-tax instruction carries its pre-tax amount with `Tax: not included (add your rate)`; never say `No tax applies`, `with no tax` or `Tax: none` for that CO, and don't apply the invoice rate to it. Do not tax source lines twice. During deposits/progress, allocate already-computed source tax cumulatively over billed pre-tax amounts so the final invoice catches any rounding cents; do not recalculate tax per installment.
 
 | # | Item | Qty | Unit | Unit price | Line total |
 |---|------|----:|------|-----------:|-----------:|
@@ -39,7 +39,7 @@ For a deposit or progress invoice, title this "Contract summary": it shows what 
 
 | | |
 |---|---:|
-| Contract total, including each source document's stated tax | ${{0.00}} |
+| {{'Contract total, including each source document's stated tax' / 'Contract amount (CO-n tax not included yet)'}} | ${{0.00}} |
 | **Deposit due now ({{30}}% of contract total, or the amount given)** | **${{0.00}}** |
 | Remaining after this deposit | ${{0.00}} |
 
@@ -47,7 +47,7 @@ For a deposit or progress invoice, title this "Contract summary": it shows what 
 
 | | |
 |---|---:|
-| Contract total, including each source document's stated tax | ${{0.00}} |
+| {{'Contract total, including each source document's stated tax' / 'Contract amount (CO-n tax not included yet)'}} | ${{0.00}} |
 | Billed to date ({{60}}% complete) | ${{0.00}} |
 | Less earlier invoices: {{deposit, invoice # / date}} | -${{0.00}} |
 | **Amount due this invoice** | **${{0.00}}** |
@@ -57,7 +57,7 @@ For a deposit or progress invoice, title this "Contract summary": it shows what 
 
 | | |
 |---|---:|
-| Contract total, including each source document's stated tax | ${{0.00}} |
+| {{'Contract total, including each source document's stated tax' / 'Contract amount (CO-n tax not included yet)'}} | ${{0.00}} |
 | Less billed on invoice {{D-1}} ({{deposit}}, {{date or "date not given"}}) | -${{0.00}} |
 | Less billed on invoice {{P-1}} ({{progress}}, {{date or "date not given"}}) | -${{0.00}} |
 | **Amount due this invoice** | **${{0.00}}** |
@@ -88,7 +88,7 @@ Use only the one block that matches this invoice's type.
 ## Review notes (not part of the invoice)
 
 - **Placeholders to fill in:** {{e.g. "[Invoice #]", "[Invoice date]"}}
-- **Price sources:** {{each line's source, using the estimate skill's labels: "Lines 1–10: Estimate (best-guess prices, confirm before sending)", "Line 3: Pricebook", "Line 11 contingency: 5% of the estimate subtotal, no qty or unit given", "CO-1: amount from the approved change order"}}
+- **Price sources:** {{each line's source, using the estimate skill's labels: "Lines 1–10: Estimate (best-guess prices, confirm before sending)", "Line 3: Pricebook (from your pricebook or a price you gave me)", "Line 11 contingency: 5% of the estimate subtotal, no qty or unit given", "CO-1: carried from the approved change order"}}
 - **Carried over from:** {{"estimate (12 lines, prices unchanged)", "change order CO-2", "typed lines"}}
 - **Not invoiced:** {{To price lines, unapproved change orders, or omit}}
 - **Flags:** {{earlier invoices still open (number and balance), percentages over 100%, overpayment / negative balance, missing or mixed dates, math that didn't match, contingency line billed, or "none"}}
@@ -108,3 +108,5 @@ invoice_number,invoice_date,due_date,type,kind,item,qty,unit,unit_price,amount
 ```
 
 **Assistant instruction (not part of the invoice):** save no file until the contractor names a folder in this conversation. A job-site path explicitly pointed to earlier in this conversation counts as named. If they say only "save the invoice" or "save it", ask which folder and write nothing, including no file in the current working folder.
+
+**Office-only refusal (not part of the invoice):** if asked for marketing, leave each requested item out and begin the reply with one plain sentence naming every item: "This plugin does office work only, so I left out [the exact item or items they asked for]." Then provide only the invoice; don't offer another route.

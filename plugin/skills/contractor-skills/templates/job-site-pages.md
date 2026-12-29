@@ -124,9 +124,9 @@ Uses the shell with `{{root}}` empty and `aria-current="page"` on "All jobs". On
 <div class="stat"><b data-paid="{{0.00}}">{{$0.00}}</b><span>Paid</span></div>
 <div class="stat"><b data-balance-due="{{10000.00}}">{{$10,000.00}}</b><span>Balance due</span></div>
 </div>
-<p class="note">Contract totals include stated tax; approved change orders include each CO's stated tax only when the CO shows it. Tax is rounded to the cent on each document. Balance due = revised contract total including stated tax − payments received; invoice tax billed is already included and is not added again. {{one line: where the original contract came from, for example "Original contract is the estimate's total including its stated tax; confirm it matches what the customer signed."}}</p>
+<p class="note">Contract totals include stated tax; approved change orders include each CO's stated tax only when the CO shows it. Balance due = revised contract total including stated tax − payments received; invoice tax billed is already included and is not added again. {{one line: where the original contract came from, for example "Original contract is the estimate's total including its stated tax; confirm it matches what the customer signed."}}</p>
 <!-- If the estimate's tax rate was not given (data-tax-rate="not-given"), use this note instead of the one above: -->
-<p class="note">Estimate tax is not included yet (no rate given). Tax is rounded to the cent on each document. Balance due = revised contract amount − payments received; invoice tax billed is already included and is not added again. {{one line: where the original contract came from, for example "Original contract is the estimate total before tax; add your rate before sending."}}</p>
+<p class="note">{{Name each source whose tax is not included yet, for example "Estimate tax is not included yet (no rate given)." or "CO-1 tax is not included yet (no rate given)."}} Balance due = revised contract amount − payments received; invoice tax billed is already included and is not added again. {{one line: where the original contract came from, for example "Original contract is the estimate total before tax; add your rate before sending."}}</p>
 <!-- money:end -->
 </section>
 <section>
@@ -136,7 +136,7 @@ Uses the shell with `{{root}}` empty and `aria-current="page"` on "All jobs". On
 <li><a href="scope.html"><b>Scope of work</b><span>{{n}} work items, {{n}} not in scope</span></a></li>
 <li><a href="inspection.html"><b>Inspection report</b><span>{{n}} findings, {{n}} to check on site</span></a></li>
 <li><a href="estimate.html"><b>Estimate (internal)</b><span>{{$ total}}, {{n}} assumptions</span></a></li>
-<li><a href="change-orders.html"><b>Change orders</b><span>{{n}} change orders ({{n}} approved), or "None yet"</span></a></li>
+<li><a href="change-orders.html"><b>Change orders</b><span>{{"1 change order" when n=1, otherwise "n change orders"}}, {{n}} approved, or "None yet"</span></a></li>
 <li><a href="invoices.html"><b>Invoices</b><span>{{n}} invoices, {{$ balance due}} due, or "None yet"</span></a></li>
 <li><a href="after.html"><b>After (illustration)</b><span>What the finished job could look like</span></a></li>
 </ul>
@@ -260,12 +260,12 @@ Built from everything the contractor uploaded. Keep **observation** (what is vis
 An **internal** project estimate for the contractor. It is not a customer quote and must keep the label below. Use the line items from the estimate you wrote in the conversation; group them under Labor, Materials, Equipment, Subcontractors and Other (permits, disposal, fees), and skip empty groups. Number lines straight through.
 
 - Every priced row has `data-qty`, `data-unit-cost` and `data-line-total`, with line total = qty × unit cost rounded to cents.
-- Sources: `Pricebook` (their price), `Estimate` (your best guess), or `To price` (no honest guess possible, so no number). A `To price` row has empty cost cells, `class="to-price"`, and no `data-` amounts; it is left out of the subtotal and listed under unknowns.
+- Sources: `Pricebook` (from the contractor's pricebook or a price they gave directly), `Estimate` (only your best guess), or `To price` (no honest guess possible, so no number). Never label a contractor-given price `Estimate`. A `To price` row has empty cost cells, `class="to-price"`, and no `data-` amounts; it is left out of the subtotal and listed under unknowns.
 - Subtotal = sum of priced line totals. Contingency = subtotal × percent. `data-total` is the pre-tax estimate total. If a rate is given, show `data-taxable-subtotal`, `data-tax-rate`, `data-tax` and `data-total-incl-tax`; tax only the stated taxable subtotal, rounded half away from zero once for this estimate (`money-rules.md` in this folder). Show the rows Taxable subtotal, Tax (rate), Tax and Total including tax, the same rows and amounts as the estimate given in the conversation. If no tax applies, state `Tax: none`, use rate `none` and tax `0.00`; `data-total-incl-tax` equals `data-total`. If no rate was given and the contractor did not say no tax applies, never guess a rate and never treat it as no tax: show one row `Tax: not included (add your rate)` whose cell carries only `data-tax-rate="not-given"` (no `data-tax`, `data-taxable-subtotal` or `data-total-incl-tax`), leave out the Contract total including tax row, and use the pre-tax `data-total` as the original contract on the overview, with the no-rate overview note from `job-site.md` (estimate tax is not included yet; never say contract totals include stated tax). Rate `none` and tax `0.00` are only for an explicit no-tax instruction. Do not calculate tax again from the combined job.
 
 ````html
 {{page header with page name "Estimate (internal)"}}
-<p class="label">Internal estimate - not a customer quote<span>Prices marked Estimate are best guesses, Pricebook prices come from your pricebook, and To price lines still need a number. Review before using any of it.</span></p>
+<p class="label">Internal estimate - not a customer quote<span>Estimate means my best guess; Pricebook means from your pricebook or a price you gave me; To price lines still need a number. Review before using any of it.</span></p>
 <section>
 <h2>Line items</h2>
 <div class="table-wrap"><table class="lines">
@@ -358,8 +358,8 @@ The `invoice` skill writes this page's body from its own job site template and k
 <section>
 <h2>Job totals</h2>
 <p>Invoiced to date: $0.00. Paid: $0.00. Contract total including stated tax: {{$0.00}}. Total balance due on the job: {{$0.00}}.</p>
-<!-- If the estimate's tax rate was not given (data-tax-rate="not-given"), use this line instead: -->
-<p>Invoiced to date: $0.00. Paid: $0.00. Contract total (estimate tax not included yet): {{$0.00}}. Total balance due on the job (estimate tax not included yet): {{$0.00}}.</p>
+<!-- If any source tax was not given, use data-contract-total and name the source(s) in both labels, instead of a tax-inclusive contract total. -->
+<p>Invoiced to date: $0.00. Paid: $0.00. Contract total ({{CO-1 tax not included yet}}): {{$0.00}}. Total balance due on the job ({{CO-1 tax not included yet}}): {{$0.00}}.</p>
 </section>
 <p class="empty">No invoices for this job yet. Ask for an invoice (full, deposit, progress or final) and it will be listed here.</p>
 ````
