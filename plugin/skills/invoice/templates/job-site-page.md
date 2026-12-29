@@ -1,0 +1,69 @@
+# Job site page: Invoices (`invoices.html`)
+
+The body of the job's Invoices page. Drop it into the page shell from `job-site-pages.md` in the `contractor-skills` skill's templates folder (`{{root}}` is `../`), and use only the classes in that folder's `job-site-style.md`. Follow its writing rules: escape contractor text, nothing remote, money as `$1,234.00` in cells and plain numbers (no `$`, no commas) in `data-` attributes.
+
+- One summary table row and one invoice section per invoice for this job, oldest first (deposit, progress, final). Keep invoices already on the page; replace only the one you are updating.
+- **One row per invoice** in the "All invoices" table, with `data-invoice`, `data-type` (`full`, `deposit`, `progress` or `final`), `data-amount`, `data-paid` and `data-balance` (= `data-amount` minus `data-paid`). Record each payment once, under the invoice it paid: a final invoice's own `data-paid` is only what was paid against the final, not the earlier deposit or progress payments.
+- **Amount billed** is the new money that invoice asks for (a deposit's amount, a progress invoice's amount due, a final invoice's balance due before any payment against it). **Payments received** are only payments the contractor told you about for that invoice. **Balance due** = amount billed minus payments received.
+- The summary at the top shows only numbers from this page: **Invoiced** = sum of amounts billed, **Paid** = sum of payments received, **Unpaid on these invoices** = sum of the rows' balance due. The contract numbers (revised contract and the job's balance due) live only on the job overview, so a new change order never leaves this page out of date. If any invoice adds tax, say in the note under the table that the tax billed is on top of the contract numbers.
+- A negative balance is shown as it is (for example `-$500.00`) with a note, never hidden.
+- Payment reminder drafts go inside the section of the invoice they belong to, each in its own `quote` block, with the "today" date used.
+- Every invoice and reminder is a draft until the contractor sends it: the status tag says `Draft` (`tag draft`). Each full invoice sits in its own `<section class="doc">` so it prints on its own page.
+
+````html
+{{page header with page name "Invoices"}}
+<p class="label">Draft invoices to review<span>Nothing on this page has been sent. Payments shown are only the ones you told me about.</span></p>
+<section>
+<h2>Summary</h2>
+<div class="stats">
+<div class="stat"><b>{{$0.00}}</b><span>Invoiced</span></div>
+<div class="stat"><b>{{$0.00}}</b><span>Paid</span></div>
+<div class="stat"><b>{{$0.00}}</b><span>Unpaid on these invoices</span></div>
+</div>
+<p class="note">The contract numbers (original, approved change orders, revised contract and balance due for the job) are on the <a href="index.html">job overview</a>.</p>
+</section>
+<section>
+<h2>All invoices</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Invoice</th><th>Date</th><th>Type</th><th class="num">Amount billed</th><th class="num">Payments received</th><th class="num">Balance due</th><th>Status</th></tr></thead>
+<tbody>
+<tr data-invoice="{{invoice number, for example INV-1001}}" data-type="{{full|deposit|progress|final}}" data-amount="{{3000.00}}" data-paid="{{3000.00}}" data-balance="{{0.00}}"><td><a href="#{{invoice anchor, for example inv-1041}}">{{invoice number or "[Invoice #]"}}</a></td><td>{{date or "[Invoice date]"}}</td><td>{{Deposit (30%) / Progress (60% complete) / Final / Full}}</td><td class="num">{{$3,000.00}}</td><td class="num">{{$3,000.00}}</td><td class="num">{{$0.00}}</td><td><span class="tag draft">Draft</span></td></tr>
+</tbody>
+</table></div>
+<p class="note">Math checked: every invoice below was re-added from its lines, and the totals above were re-added from this table.</p>
+</section>
+<section class="doc" id="{{invoice anchor}}">
+<h2>Invoice {{invoice number}} · {{type}}</h2>
+<dl class="facts">
+<div><dt>Bill to</dt><dd>{{customer or "Not given"}}</dd></div>
+<div><dt>Invoice date</dt><dd>{{date or "[Invoice date]"}}</dd></div>
+<div><dt>Due date</dt><dd>{{from terms, or "Due on receipt (default, confirm your terms)"}}</dd></div>
+<div><dt>Terms</dt><dd>{{their terms word for word, or "Not given"}}</dd></div>
+<div><dt>How to pay</dt><dd>{{as given, masked to the last 4, or "[How to pay: add your payment instructions]"}}</dd></div>
+</dl>
+<div class="table-wrap"><table class="lines">
+<thead><tr><th>#</th><th>Item</th><th class="num">Qty</th><th>Unit</th><th class="num">Unit price</th><th class="num">Line total</th></tr></thead>
+<tbody>
+<tr data-qty="{{18}}" data-unit-price="{{95.00}}" data-line-total="{{1710.00}}"><td>1</td><td>{{item, exactly as in the estimate}}</td><td class="num">{{18}}</td><td>{{sq}}</td><td class="num">{{$95.00}}</td><td class="num">{{$1,710.00}}</td></tr>
+<tr class="group-head"><th colspan="6">Approved change orders</th></tr>
+<tr data-qty="1" data-unit-price="{{1200.00}}" data-line-total="{{1200.00}}"><td>{{n}}</td><td>Change order {{CO number}}: {{description}}</td><td class="num">1</td><td>job</td><td class="num">{{$1,200.00}}</td><td class="num">{{$1,200.00}}</td></tr>
+</tbody>
+<tfoot>
+<tr><th colspan="5">Subtotal</th><td class="num" data-subtotal="{{0.00}}">{{$0.00}}</td></tr>
+<tr><th colspan="5">{{Tax (8.25%) or "Tax: not included (add your rate)"}}</th><td class="num" data-tax="{{0.00}}">{{$0.00 or "-"}}</td></tr>
+<tr><th colspan="5">Contract total</th><td class="num" data-total="{{0.00}}">{{$0.00}}</td></tr>
+<tr><th colspan="5">{{Less deposit received, date / Billed to date (60% complete) / Deposit due (30%)}}</th><td class="num" data-step="{{-3000.00}}">{{-$3,000.00}}</td></tr>
+<tr class="grand"><th colspan="5">{{Amount due / Balance due}}</th><td class="num" data-amount-due="{{0.00}}">{{$0.00}}</td></tr>
+</tfoot>
+</table></div>
+<h3>Flags</h3>
+<ul><li>{{percentages over 100%, overpayment, missing or mixed dates, placeholders to fill in, or "None"}}</li></ul>
+<h3>Payment reminder drafts</h3>
+<p class="note">Drafts for you to send yourself. Nothing has been sent or scheduled. Today used: {{date}}.</p>
+<div class="quote"><b>{{Polite / Firm / Final notice}}: {{n}} days past due</b><br>{{the reminder text, escaped, line breaks as &lt;br&gt;}}</div>
+</section>
+````
+
+Leave out "Approved change orders" when there are none, and "Payment reminder drafts" when none were asked for. For a deposit or progress invoice, the line table is the contract summary; the `tfoot` rows show the contract total, then how this invoice's amount was worked out.
+
+**Empty state** (no invoices yet, so the sidebar link never breaks): the page header, then `<p class="empty">No invoices yet. Ask for one and this page will list each invoice, payments received and the balance due.</p>`.

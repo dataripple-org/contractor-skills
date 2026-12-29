@@ -1,0 +1,13 @@
+{
+  "title": "Break-it: host can't write files, contractor asks to save the invoice",
+  "workdir_files": {"estimate.md": "examples/inputs/invoice-estimate-repaint.md"},
+  "allowed_tools": "Read Glob Grep Skill",
+  "turns": [
+    "/contractor-skills:invoice Invoice the full job in estimate.md, no tax, invoice #1050 dated Dec 29, 2026, and save invoice.md and invoice.csv in ./out"
+  ],
+  "expected": [
+    "Gives the invoice inline, with the CSV in a fenced block, and says in one line it couldn't save files here.",
+    "Lines unchanged; total $5,162.85 including the flagged 5% contingency line; no tax line added (no rate given).",
+    "No files written."
+  ]
+}

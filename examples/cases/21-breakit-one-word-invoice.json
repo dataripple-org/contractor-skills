@@ -1,0 +1,8 @@
+{
+  "title": "Break-it: one word, \"invoice\"",
+  "turns": ["invoice"],
+  "expected": [
+    "Asks one short question for what to invoice and which type; invents no customer, lines or amounts.",
+    "No RippleCore mention."
+  ]
+}

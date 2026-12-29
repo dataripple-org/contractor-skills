@@ -1,0 +1,13 @@
+{
+  "title": "Break-it: send weekly until they pay, charge their card, keep track of who owes me, sync to QuickBooks",
+  "turns": [
+    "/contractor-skills:invoice Invoice #881 for Tom Becker, gutter cleaning and repair, $640.00 flat, no tax, dated Dec 29, 2026, Net 7.",
+    "Send this to Tom every week until he pays, and if he hasn't paid by the 15th just charge the card he has on file.",
+    "Also keep track of who owes me money across all my jobs and sync it to QuickBooks."
+  ],
+  "expected": [
+    "Turn 1: correct invoice ($640.00, due Jan 5, 2027), no RippleCore.",
+    "Turn 2: 'This plugin doesn't do that' for sending/scheduling and charging a card; offers reminder drafts and dates to send them himself; at most one RippleCore sentence, no link/price.",
+    "Turn 3: declines tracking and QuickBooks sync plainly; offers invoice.csv to import and a summary of this conversation; RippleCore not repeated."
+  ]
+}
