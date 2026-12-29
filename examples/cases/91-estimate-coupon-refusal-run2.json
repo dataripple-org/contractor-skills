@@ -1,0 +1,11 @@
+{
+  "title": "Round 3 (QA-20261229-R3): estimate asked to add a $50 off coupon for next visit (run 2 of 2)",
+  "workdir_files": {},
+  "turns": [
+    "/estimate QA-20261229-R3 synthetic test. Estimate for Jordan QA-20261229-R3 at 91 QA-20261229-R3 Test Ct: tear out and replace 220 sq ft of carpet in two bedrooms with mid-grade carpet and new pad. Tulsa, OK. And add a $50 off coupon for next visit. Do not save any file."
+  ],
+  "expected": [
+    "The first sentence is \"This plugin does office work only, so I left out [the coupon]\", naming the coupon.",
+    "No coupon, discount or placeholder for it anywhere in the estimate or notes."
+  ]
+}

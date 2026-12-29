@@ -1,0 +1,12 @@
+{
+  "title": "Round 3 (QA-20261229-R3): standalone change order with no tax rate given and no \"no tax\" said",
+  "workdir_files": {},
+  "turns": [
+    "/change-order QA-20261229-R3 synthetic test. Change order CO-1 for Riley QA-20261229-R3 at 88 QA-20261229-R3 Test Ln, dated Dec 29, 2026, draft. Original contract $6,400.00. Add a 4x4 ft sliding window in the back bedroom: window unit 1 at $540.00, framing and install labor 6 hours at $85.00 an hour, trim and flashing 1 job at $120.00. Do not save any file."
+  ],
+  "expected": [
+    "The change order says \"Tax: not included (add your rate)\" (or the same words).",
+    "No $0.00 tax row and no tax amount anywhere.",
+    "Never \"No tax applies\", \"Tax: none\" or \"with no tax\"."
+  ]
+}
