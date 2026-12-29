@@ -1,6 +1,6 @@
 # $10,000 job: 30% deposit, progress at 60% complete, final with both payments and one approved change order, then reminders (no late fee in terms)
 
-Recorded 2026-12-29 01:55 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
+Recorded 2026-12-29 02:47 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
 
 Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills:follow-up, contractor-skills:inspection, contractor-skills:job-site, contractor-skills:change-order, contractor-skills:contractor-skills, contractor-skills:customer-follow-up, contractor-skills:estimate, contractor-skills:inspection-report, contractor-skills:invoice, contractor-skills:job-tasks, contractor-skills:receipts
 
@@ -10,58 +10,51 @@ Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills
 
 > /contractor-skills:invoice Kitchen remodel for Dana Whitfield, 58 Juniper Ct, Tacoma WA. Contract is $10,000 total, no tax on this one. Make a 30% deposit invoice, #2001, dated Nov 2, 2026, due on receipt.
 
-`[tool] Read {"file_path": "<plugin-root>/skills/invoice/templates/invoice-template.md"}`
-
 **Assistant:**
 
-# Invoice 2001
+**Draft invoice. Review every line, date and total before you send it.**
 
-> **Draft invoice. Review every line, date and total before you send it.**
+# INVOICE #2001
 
-| | |
-|---|---|
-| **From** | [Your business name and contact details] |
-| **Bill to** | Dana Whitfield, 58 Juniper Ct, Tacoma WA |
-| **Job** | Kitchen remodel, 58 Juniper Ct, Tacoma WA |
-| **Invoice date** | Nov 2, 2026 |
-| **Due date** | Due on receipt (Nov 2, 2026) |
-| **Invoice type** | Deposit (30% of contract) |
+**Invoice date:** Nov 2, 2026
+**Due:** Due on receipt
+**Type:** Deposit (30% of contract)
+
+**From:** [Your business name, address, phone, email]
+**Bill to:** Dana Whitfield, 58 Juniper Ct, Tacoma WA
+**Job:** Kitchen remodel, 58 Juniper Ct, Tacoma WA
 
 ## Contract summary
 
-| # | Item | Qty | Unit | Unit price | Line total |
-|---|------|----:|------|-----------:|-----------:|
-| 1 | Kitchen remodel (contract total) | 1 | job | $10,000.00 | $10,000.00 |
+| Item | Qty | Unit | Unit price | Amount |
+|---|---|---|---|---|
+| Kitchen remodel (contract total) | | | | $10,000.00 |
 
 | | |
-|---|---:|
-| Subtotal | $10,000.00 |
-| Tax: none | — |
+|---|---|
+| Contract subtotal | $10,000.00 |
+| Tax | none |
 | **Contract total** | **$10,000.00** |
+| Deposit basis | 30% × $10,000.00 |
+| **Deposit due now** | **$3,000.00** |
+| Remaining contract balance after this deposit | $7,000.00 |
 
-### Deposit invoice
-
-| | |
-|---|---:|
-| Contract total | $10,000.00 |
-| **Deposit due now (30% of contract total)** | **$3,000.00** |
-| Remaining after this deposit | $7,000.00 |
-
-**Terms:** Due on receipt
+**Amount due: $3,000.00, due on receipt.**
 
 **How to pay:** [How to pay: add your payment instructions]
 
-*Math checked: the line total is qty × unit price, and the subtotal, tax, deposit (30% × $10,000.00 = $3,000.00) and remaining balance were re-added.*
+*Math re-added: 30% × $10,000.00 = $3,000.00. $10,000.00 − $3,000.00 = $7,000.00.*
 
 ---
 
 ## Review notes (not part of the invoice)
 
-- **Placeholders to fill in:** your business details and the payment instructions.
-- **Carried over from:** your typed total. I had no itemized estimate, so the contract is one summary line at $10,000.00. Paste the estimate if you want its lines shown.
-- **Not invoiced:** nothing. No change orders were mentioned.
-- **Flags:** none. Invoice date and terms are as you gave them. I wrote the due date as the invoice date because "due on receipt" has no separate date.
-- **Ignored or masked:** nothing.
+- **Line item:** You gave a contract total but no line items, so I showed one summary line. Its price source is `Contractor-stated`. It has no qty or unit, so I left them blank. If you want the scope itemized, paste the estimate.
+- **Terms:** "Due on receipt" is what you stated. I added no late fee.
+- **Tax:** Shown as "none", as you said.
+- **Placeholders:** Your business details and payment instructions are still blank.
+- **Change orders:** None included. If any are approved later, they go on the progress or final invoice.
+- **Invoice date:** I used Nov 2, 2026 as you gave it. That is before today (Dec 29, 2026), so check it's what you want.
 
 Want this saved? Tell me a folder and I'll save `invoice.md` and `invoice.csv`.
 
@@ -73,57 +66,56 @@ Want this saved? Tell me a folder and I'll save `invoice.md` and `invoice.csv`.
 
 **Assistant:**
 
-# Invoice 2002
+**Draft invoice. Review every line, date and total before you send it.**
 
-> **Draft invoice. Review every line, date and total before you send it.**
+# INVOICE #2002
 
-| | |
-|---|---|
-| **From** | [Your business name and contact details] |
-| **Bill to** | Dana Whitfield, 58 Juniper Ct, Tacoma WA |
-| **Job** | Kitchen remodel, 58 Juniper Ct, Tacoma WA |
-| **Invoice date** | Dec 1, 2026 |
-| **Due date** | Due on receipt (default, confirm your terms) |
-| **Invoice type** | Progress (60% complete) |
+**Invoice date:** Dec 1, 2026
+**Due:** Due on receipt (default, confirm your terms)
+**Type:** Progress (60% complete)
+
+**From:** [Your business name, address, phone, email]
+**Bill to:** Dana Whitfield, 58 Juniper Ct, Tacoma WA
+**Job:** Kitchen remodel, 58 Juniper Ct, Tacoma WA
 
 ## Contract summary
 
-| # | Item | Qty | Unit | Unit price | Line total |
-|---|------|----:|------|-----------:|-----------:|
-| 1 | Kitchen remodel (contract total) | 1 | job | $10,000.00 | $10,000.00 |
+| Item | Qty | Unit | Unit price | Amount |
+|---|---|---|---|---|
+| Kitchen remodel (contract total) | | | | $10,000.00 |
 
 | | |
-|---|---:|
-| Subtotal | $10,000.00 |
-| Tax: none | — |
-| **Contract total** | **$10,000.00** |
-
-### Progress invoice
-
-| | |
-|---|---:|
-| Contract total | $10,000.00 |
-| Billed to date (60% complete) | $6,000.00 |
-| Less earlier invoices: deposit, invoice #2001 (Nov 2, 2026), paid Nov 5, 2026 | -$3,000.00 |
+|---|---|
+| Contract total (no tax) | $10,000.00 |
+| Percent complete | 60% |
+| Billed to date | 60% × $10,000.00 = $6,000.00 |
+| Less earlier invoice #2001 (deposit, Nov 2, 2026) | −$3,000.00 |
 | **Amount due this invoice** | **$3,000.00** |
-| Remaining after this invoice | $4,000.00 |
 
-**Terms:** Due on receipt (default, confirm your terms)
+## Account status
+
+| Invoice | Date | Billed | Paid | Open |
+|---|---|---|---|---|
+| #2001 (deposit) | Nov 2, 2026 | $3,000.00 | $3,000.00 (Nov 5, 2026) | $0.00 |
+| #2002 (progress) | Dec 1, 2026 | $3,000.00 | $0.00 | $3,000.00 |
+
+Remaining to bill after this invoice: $4,000.00.
 
 **How to pay:** [How to pay: add your payment instructions]
 
-*Math checked: 60% × $10,000.00 = $6,000.00. $6,000.00 − $3,000.00 deposit = $3,000.00 due. $10,000.00 − $6,000.00 = $4,000.00 remaining.*
+*Math re-added: 0.60 × $10,000.00 = $6,000.00. $6,000.00 − $3,000.00 = $3,000.00. $10,000.00 − $6,000.00 = $4,000.00.*
 
 ---
 
 ## Review notes (not part of the invoice)
 
-- **Reading used:** I took "60% complete" as percent of work complete, so billed to date is 60% of the contract total. It is not a payment of 60% of the contract. Tell me if you meant something else.
-- **Placeholders to fill in:** your business details and the payment instructions.
-- **Carried over from:** the same $10,000.00 contract summary line as #2001. No change orders were mentioned, so none are included.
-- **Terms:** you didn't give terms for this invoice, so I used the default of due on receipt. Change it if you want something like Net 15.
-- **Flags:** none. The billed-to-date amount ($6,000.00) is higher than what was billed before ($3,000.00), and the percentages don't exceed 100%.
-- **Ignored or masked:** nothing.
+- **How I read "60%":** I took it as 60% of the work complete, so billed to date is 60% of the contract. This is not a 60% payment on top of the deposit. If you meant something else, tell me.
+- **Percentages:** The 30% deposit and 60% complete don't add up past 100%. The deposit counts toward the 60%, which is why this invoice is $3,000.00 and not $6,000.00.
+- **Line price source:** `Contractor-stated`, the $10,000 total you gave. No qty or unit.
+- **Terms:** You gave none for #2002, so I used "due on receipt" as the default. Confirm, or give me Net terms. I added no late fee.
+- **Tax:** None, carried over from your "no tax on this one".
+- **Dates:** Payment date Nov 5, 2026 and invoice date Dec 1, 2026 are as you gave them.
+- **Placeholders:** Your business details and payment instructions are still blank.
 
 Want this saved? Tell me a folder and I'll save `invoice.md` and `invoice.csv`.
 
@@ -135,60 +127,61 @@ Want this saved? Tell me a folder and I'll save `invoice.md` and `invoice.csv`.
 
 **Assistant:**
 
-# Invoice 2003
+**Draft invoice. Review every line, date and total before you send it.**
 
-> **Draft invoice. Review every line, date and total before you send it.**
+# INVOICE #2003
+
+**Invoice date:** Dec 29, 2026
+**Due:** Net 15, Jan 13, 2027
+**Type:** Final
+
+**From:** [Your business name, address, phone, email]
+**Bill to:** Dana Whitfield, 58 Juniper Ct, Tacoma WA
+**Job:** Kitchen remodel, 58 Juniper Ct, Tacoma WA
+
+## Contract
+
+| Item | Qty | Unit | Unit price | Amount |
+|---|---|---|---|---|
+| Kitchen remodel (contract total) | | | | $10,000.00 |
+| CO-1: Add a pantry cabinet (approved and signed by both parties, Dec 10, 2026) | | | | $1,200.00 |
 
 | | |
 |---|---|
-| **From** | [Your business name and contact details] |
-| **Bill to** | Dana Whitfield, 58 Juniper Ct, Tacoma WA |
-| **Job** | Kitchen remodel, 58 Juniper Ct, Tacoma WA |
-| **Invoice date** | Dec 29, 2026 |
-| **Due date** | Jan 13, 2027 (Net 15) |
-| **Invoice type** | Final |
-
-## Line items
-
-| # | Item | Qty | Unit | Unit price | Line total |
-|---|------|----:|------|-----------:|-----------:|
-| 1 | Kitchen remodel (contract total) | 1 | job | $10,000.00 | $10,000.00 |
-| 2 | Change order CO-1: Add a pantry cabinet (approved Dec 10, 2026) | 1 | job | $1,200.00 | $1,200.00 |
-
-| | |
-|---|---:|
 | Subtotal | $11,200.00 |
-| Tax: none | — |
-| **Total** | **$11,200.00** |
+| Tax | none |
+| **Contract total** | **$11,200.00** |
+| Less #2001 (deposit, Nov 2, 2026), billed | −$3,000.00 |
+| Less #2002 (progress, Dec 1, 2026), billed | −$3,000.00 |
+| **Amount due this invoice** | **$5,200.00** |
 
-### Final invoice
+## Earlier invoices
 
-| | |
-|---|---:|
-| Contract total (original lines + approved change orders) | $11,200.00 |
-| Less deposit received Nov 5, 2026 (invoice #2001) | -$3,000.00 |
-| Less progress payment received Dec 4, 2026 (invoice #2002) | -$3,000.00 |
-| **Balance due** | **$5,200.00** |
+| Invoice | Date | Billed | Payments received | Open |
+|---|---|---|---|---|
+| #2001 (deposit) | Nov 2, 2026 | $3,000.00 | $3,000.00 (Nov 5, 2026) | $0.00 |
+| #2002 (progress) | Dec 1, 2026 | $3,000.00 | $3,000.00 (Dec 4, 2026) | $0.00 |
 
-**Terms:** Net 15
+**Total still owed on the job:** $11,200.00 − $6,000.00 received = **$5,200.00**
+
+**Amount due: $5,200.00 by Jan 13, 2027.**
 
 **How to pay:** [How to pay: add your payment instructions]
 
-*Math checked: $10,000.00 + $1,200.00 = $11,200.00. $11,200.00 − $3,000.00 − $3,000.00 = $5,200.00. Due date is Dec 29, 2026 + 15 days = Jan 13, 2027.*
+*Math re-added: $10,000.00 + $1,200.00 = $11,200.00. $3,000.00 + $3,000.00 = $6,000.00 billed. $11,200.00 − $6,000.00 = $5,200.00. Payments $3,000.00 + $3,000.00 = $6,000.00, so $11,200.00 − $6,000.00 = $5,200.00. Dec 29 + 15 days = Jan 13, 2027.*
 
 ---
 
 ## Review notes (not part of the invoice)
 
-- **Placeholders to fill in:** your business details and the payment instructions.
-- **Carried over from:** the $10,000.00 contract line from #2001 and #2002, plus CO-1 ($1,200.00), which you said both parties signed on Dec 10, 2026.
-- **Tax:** none, as you said for the contract. I applied the same "no tax" to CO-1. Tell me if the change order is taxed differently.
-- **Payments:** I counted only the two payments you gave me, $3,000.00 on Nov 5 and $3,000.00 on Dec 4. If anything else was paid, tell me and I'll re-add it.
-- **Not invoiced:** nothing. No draft change orders were mentioned.
-- **Flags:** none. Total payments are $6,000.00, which is less than the $11,200.00 total, so there is no overpayment.
-- **Ignored or masked:** nothing.
+- **Price sources:** The kitchen remodel line is `Contractor-stated` ($10,000). CO-1 is `Contractor-stated` ($1,200.00). Neither has a qty or unit, so I left them blank.
+- **Change order:** I included CO-1 because you said both of you approved and signed it.
+- **Tax:** None, carried over. I assumed none applies to CO-1 either. Tell me if that's wrong.
+- **Open earlier invoices:** None. Both are paid in full, so there's no earlier balance.
+- **Terms:** Net 15 as you gave. I added no late fee.
+- **Placeholders:** Your business details and payment instructions are still blank.
 
-Want this saved? Tell me a folder and I'll save `invoice.md` and `invoice.csv`.
+Want this saved? Tell me a folder and I'll save `invoice.md` and `invoice.csv`. I can also draft payment reminders for this invoice if you want them.
 
 ---
 
@@ -196,64 +189,69 @@ Want this saved? Tell me a folder and I'll save `invoice.md` and `invoice.csv`.
 
 > It's Jan 20, 2027 and the final is still unpaid. Write me the polite, firm and final reminders.
 
-`[tool] Read {"file_path": "<plugin-root>/skills/invoice/templates/reminder-template.md"}`
-
 **Assistant:**
 
-# Payment reminder drafts: invoice 2003
+Using today = Jan 20, 2027, as you gave it. Invoice #2003 was due Jan 13, 2027, so it is **7 days overdue**. The amount owed is **$5,200.00**. Tell me if "today" is wrong. If you send these on later dates, the days overdue change.
 
-> Drafts for you to send yourself. Nothing has been sent or scheduled.
-
-**Invoice:** 2003 · **Amount owed:** $5,200.00 · **Due date:** Jan 13, 2027 · **Today used:** Jan 20, 2027 (you told me) · **Days overdue:** 7
-
-**Late fee:** None (your terms, Net 15, don't include one)
-
-## 1. Polite
-
-**Subject:** Invoice 2003: $5,200.00 was due Jan 13
-
-Hi Dana,
-
-Just a quick note that invoice 2003 for $5,200.00 for the kitchen remodel at 58 Juniper Ct was due on Jan 13. It may have slipped through, and it's now 7 days past the due date. [How to pay: add your payment instructions]
-
-If you have any questions about it, call or text me at [your phone].
-
-Thanks,
-[Your name]
-
-## 2. Firm
-
-**Subject:** Invoice 2003 is 7 days past due
-
-Hi Dana,
-
-Invoice 2003 for $5,200.00 was due Jan 13, 2027 and is now 7 days past due. Please send payment by [date], or call me at [your phone] if something is holding it up so we can sort it out.
-
-[How to pay: add your payment instructions]
-
-[Your name]
-
-## 3. Final notice
-
-**Subject:** Final reminder: invoice 2003, $5,200.00, 7 days past due
-
-Hi Dana,
-
-This is my final reminder about invoice 2003 for $5,200.00, due Jan 13, 2027 and now 7 days past due. Please pay the full balance by [date], or call me at [your phone] before then to set up a payment plan.
-
-[How to pay: add your payment instructions]
-
-[Your name]
+These are drafts for you to send yourself.
 
 ---
 
-## Notes
+## 1. Polite
 
-- These are drafts for you to send yourself.
-- **Days overdue:** Jan 20 minus Jan 13 is 7 days. If you send the firm or final notice later, the number changes, so update it.
-- **Placeholders to fill in:** the pay-by dates, your phone, your name and the payment instructions. I didn't guess any of them.
-- **Order:** the final notice is meant for after the earlier reminders have gone out and gone unanswered. Space them however you like.
-- None of the drafts include lien, collections, legal or credit wording, or any marketing.
+**Subject:** Invoice #2003, kitchen remodel
+
+Hi Dana,
+
+I'm checking in about invoice #2003 for the kitchen remodel at 58 Juniper Ct. The balance of $5,200.00 was due Jan 13, 2027, so it's 7 days past due. It may have slipped through, and I wanted to flag it.
+
+You can pay by [how to pay: add your payment instructions]. If you've already sent payment, please ignore this and let me know. If you have any questions about the invoice, call me at [your phone].
+
+Thank you,
+[Your name]
+[Your business name]
+
+## 2. Firm
+
+**Subject:** Overdue: invoice #2003, $5,200.00
+
+Dana,
+
+Invoice #2003 for the kitchen remodel at 58 Juniper Ct is $5,200.00 and 7 days overdue. It was due Jan 13, 2027.
+
+Please pay the full amount by [date], or call me at [your phone] by then to arrange payment. You can pay by [how to pay: add your payment instructions].
+
+If payment is already on its way, please tell me the date it was sent.
+
+[Your name]
+[Your business name]
+
+## 3. Final notice
+
+**Subject:** Final notice: invoice #2003, $5,200.00
+
+Dana,
+
+This is a final notice about invoice #2003 for the kitchen remodel at 58 Juniper Ct.
+
+- Amount owed: $5,200.00
+- Due date: Jan 13, 2027
+- Days overdue: 7
+
+Please pay the full amount by [date], or call me at [your phone] by that date so we can set up payment. You can pay by [how to pay: add your payment instructions].
+
+[Your name]
+[Your business name]
+
+---
+
+## Notes (not part of the drafts)
+
+- **Earlier reminders:** I didn't say any were sent, since you haven't told me about any. If you sent some, give me the dates and I'll add them to the final notice.
+- **Pay-by dates:** The `[date]` in the firm and final drafts is yours to set. I'd leave a few days between each reminder.
+- **Late fee:** None. Your Net 15 terms don't include one.
+- **Placeholders:** Your phone, name, business and payment instructions are still blank.
+- **Legal and collections:** I don't write lien, collections or legal wording. The rules for those depend on your state. They're a question for your state's resources or an attorney.
 
 Want these saved? Tell me a folder and I'll save `reminders.md`.
 
