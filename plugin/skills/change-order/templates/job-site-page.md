@@ -4,7 +4,7 @@ This is the body of the job's **Change orders** page. Put it inside the page she
 
 The page lists **every** change order for this job, newest first. When you add a change order, keep every change order already on the page exactly as it is and add the new one at the top of the list and of the full-text sections. When you update one (for example it was signed), replace only that change order's row and section. The same number never appears twice.
 
-- `data-co-total` is the change order's total effect: added lines minus credits, priced lines only. Credits are negative.
+- The summary table has exactly one row per change order: `<tr data-co="CO-2" data-status="draft|approved" data-co-total="1250.00">`, plain numbers with no `$` or commas, credits negative (for example `-300.00`). `data-co-total` is the change order's total effect: added lines minus credits, priced lines only. Put `data-co-total` and `data-status` nowhere else on the page.
 - A change order counts toward the job's contract only when its status is `Approved`. Drafts are listed but never added in.
 - Re-add every line and total before saving, and say on the page that you did.
 
@@ -20,7 +20,7 @@ The page lists **every** change order for this job, newest first. When you add a
 <div class="table-wrap"><table>
 <thead><tr><th>Number</th><th>Date</th><th>What changed</th><th>Status</th><th class="num">Total effect</th></tr></thead>
 <tbody>
-<tr data-co="{{CO number}}" data-co-status="{{draft|approved}}" data-co-total="{{-450.00 or 1825.00}}"><td><a href="#{{co-anchor}}">{{CO number}}</a></td><td>{{Mon D, YYYY or "Not given"}}</td><td>{{one short line}}</td><td><span class="pill">{{Draft|Approved}}</span></td><td class="num">{{+$1,825.00 or -$450.00}}{{, plus n to price}}</td></tr>
+<tr data-co="{{CO number}}" data-status="{{draft|approved}}" data-co-total="{{-450.00 or 1825.00}}"><td><a href="#{{co-anchor}}">{{CO number}}</a></td><td>{{Mon D, YYYY or "Not given"}}</td><td>{{one short line}}</td><td><span class="pill">{{Draft|Approved}}</span></td><td class="num">{{+$1,825.00 or -$450.00}}{{, plus n to price}}</td></tr>
 </tbody>
 <tfoot>
 <tr class="grand"><th colspan="4">Approved change orders ({{n}})</th><td class="num" data-approved-total="{{0.00}}">{{+$0.00}}</td></tr>
@@ -57,7 +57,7 @@ The page lists **every** change order for this job, newest first. When you add a
 <tfoot>
 <tr><th colspan="5">Added work</th><td class="num">{{$0.00}}</td><td></td></tr>
 <tr><th colspan="5">Credits</th><td class="num">{{-$0.00}}</td><td></td></tr>
-<tr class="grand"><th colspan="5">This change order{{, plus n lines to price}}</th><td class="num" data-co-total="{{0.00}}">{{+$0.00}}</td><td></td></tr>
+<tr class="grand"><th colspan="5">This change order{{, plus n lines to price}}</th><td class="num">{{+$0.00}}</td><td></td></tr>
 </tfoot>
 </table></div>
 <dl class="facts">
