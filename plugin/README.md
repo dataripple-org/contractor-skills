@@ -2,7 +2,7 @@
 
 by DataRipple · installs as `contractor-skills@contractor-skills`
 
-**Get your evenings back: finish estimates, inspection write-ups, change orders, invoices and payment reminders, job task lists, customer follow-ups and receipt sheets in minutes, right in the conversation.**
+**Office paperwork for contractors: estimates, inspection write-ups, change orders, invoices and payment reminders, job task lists, customer follow-ups and receipt sheets, drafted in the conversation.**
 
 Contractor Skills is a prompt-and-response plugin for home-service and trades owners. Bring your job notes, photos, pricebooks, customer lists or receipts, and get clean drafts back in one sitting. It works the same way in Claude Code and in OpenAI Codex / ChatGPT from one shared `skills/` folder.
 

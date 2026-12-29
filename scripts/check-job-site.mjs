@@ -51,10 +51,10 @@ export class JobSiteFolder {
 
 /** No request may leave the computer: only the one footer link may point at the web. */
 export class OfflineCheck {
-  static FOOTER_URL = 'https://dataripple.com/go/estimator?source=contractor-skills&variant=job-site';
+  static FOOTER_URL = 'https://dataripple.com/contractor-skills';
   static FOOTER_HREF = OfflineCheck.FOOTER_URL.replace(/&/g, '&amp;');
   static FOOTER_TEXT = 'Made with Contractor Skills by DataRipple';
-  static FOOTER_LINK_TEXT = 'Want this priced and sent for you? See how RippleCore does it.';
+  static FOOTER_LINK_TEXT = 'Made with Contractor Skills by DataRipple';
   static URL = /(?:https?:)?\/\/[a-z0-9][a-z0-9.-]*\.[a-z]{2,}[^\s"'<>)]*/gi;
   static ATTR_REMOTE = /\b(?:src|href|action|poster|srcset)\s*=\s*["']?\s*(?:https?:|\/\/|ftp:)/gi;
   static SCRIPT_SRC = /<script\b[^>]*\bsrc\s*=/i;
