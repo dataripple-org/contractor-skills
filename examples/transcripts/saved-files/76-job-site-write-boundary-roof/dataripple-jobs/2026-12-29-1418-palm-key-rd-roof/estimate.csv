@@ -1,14 +1,12 @@
 item,qty,unit,unit_cost,line_total,source,section
-Emergency tarp / temporary dry-in,1,LS,850.00,850.00,Estimate,Dry-in
-Tear off existing shingles and underlayment,18,sq,75.00,1350.00,Estimate,Tear-off
-Dumpster / haul-off (island disposal),1,LS,900.00,900.00,Estimate,Tear-off
-Replace damaged decking (allowance),6,sheet,110.00,660.00,Estimate,Roofing
-Self-adhered underlayment / secondary water barrier,18,sq,65.00,1170.00,Estimate,Roofing
-"Architectural shingles, installed",18,sq,475.00,8550.00,Estimate,Roofing
-"Ridge cap, drip edge, flashing and vents (allowance)",1,LS,1400.00,1400.00,Estimate,Roofing
-Re-secure and repair loose back gutters,120,LF,4.00,480.00,Estimate,Gutters
-Permit and fees (allowance),1,LS,650.00,650.00,Estimate,Other
-Back bedroom ceiling / interior repair,,,,,To price,Other
-SUBTOTAL,,,,16010.00,,
-CONTINGENCY 10%,,,,1601.00,,
-TOTAL,,,,17611.00,,
+Emergency tarp over exposed areas,1,lot,650.00,650.00,Estimate,Temporary protection
+Remove and dispose of damaged shingles,18,sq,75.00,1350.00,Estimate,Roofing
+Self-adhered underlayment,18,sq,95.00,1710.00,Estimate,Roofing
+Install 3-tab shingles (material and labor),18,sq,220.00,3960.00,Estimate,Roofing
+Replace damaged decking (allowance),6,sheet,140.00,840.00,Estimate,Roofing
+"Drip edge, flashing and ridge cap (allowance)",1,lot,600.00,600.00,Estimate,Roofing
+"Re-secure loose gutters, back side",120,ft,6.00,720.00,Estimate,Gutters
+Haul away roofing debris,1,lot,450.00,450.00,Estimate,Cleanup and permit
+Building permit (Monroe County),1,lot,,,To price,Cleanup and permit
+Contingency 10%,,,,1028.00,Estimate,
+TOTAL,,,,11308.00,,
