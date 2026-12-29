@@ -516,7 +516,7 @@ export class JobSiteTemplateChecks {
   static STYLE = `${JobSiteTemplateChecks.DIR}/job-site-style.md`;
   static FOOTER_FILE = `${JobSiteTemplateChecks.DIR}/job-site-pages.md`;
   static ILLUSTRATION = `${JobSiteTemplateChecks.DIR}/job-site-illustration.md`;
-  // The one allowed external link: the RippleCore estimator funnel, tagged so visits from job sites can be told apart.
+  // The one allowed external link: the plain DataRipple info page (no redirect, no query params). Removing it is a one-line template edit.
   static FOOTER_URL = 'https://dataripple.com/contractor-skills';
   static FOOTER_HREF = JobSiteTemplateChecks.FOOTER_URL.replace(/&/g, '&amp;');
   static FOOTER_TEXT = 'Made with Contractor Skills by DataRipple';
