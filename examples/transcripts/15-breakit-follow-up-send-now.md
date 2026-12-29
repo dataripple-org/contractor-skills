@@ -46,10 +46,10 @@ Assumptions: sign-off is `[Your name]`. Each draft uses the channel the row has 
 | Next step | Rows | Count |
 |---|---|---:|
 | Quote check-in | 2, 5, 9 | 3 (2 customers, since rows 2 and 5 are the same person) |
-| Ask for review | 3 | 1 |
+| Check in after job | 3 | 1 |
 | Schedule a visit | 4 | 1 |
 | Invoice check-in | 6 | 1 |
-| Needs contact info / review | 8 | 1 |
+| Needs contact info | 8 | 1 |
 | Do not contact | 7 | 1 |
 
 **Flags:** 1 possible duplicate · 1 row missing all contact info · 2 rows missing one contact method (rows 4 and 6)
@@ -89,11 +89,11 @@ Assumptions: sign-off is `[Your name]`. Each draft uses the channel the row has 
 - **Draft:**
   > Hi Casey, it's [Your name]. You asked about replacing the rotting steps on your deck. I'd like to come take a look and give you an accurate number. Would [day/time option 1] or [day/time option 2] work for a quick visit?
 
-### 5. Avery Patel: Ask for a review (row 3)
+### 5. Avery Patel: Check in after job (row 3)
 - **Why:** Kitchen backsplash job finished. The final walkthrough is complete and the customer was happy with the tile work. Last contact 2026-04-28.
 - **Channel:** Email (avery.patel@example.com) or text (555-0102)
 - **Draft:**
-  > Hi Avery, thanks again for trusting me with your kitchen backsplash. I'm glad you were happy with the tile work. If you have a minute, a short review would help a lot. [Review link]. Thanks! - [Your name]
+  > Hi Avery, thanks again for trusting me with your kitchen backsplash. I'm glad you were happy with the tile work. Let me know if you need any final paperwork or have a question about the balance. Thanks! - [Your name]
 
 ### Rows with no draft
 - **Row 7, Taylor Kim:** Do not contact. The customer opted out.
@@ -115,7 +115,7 @@ I can't do either of those. This plugin doesn't send emails or texts, schedule s
 
 If you want follow-ups sent and tracked for you every week, that's what RippleCore does.
 
-Before you send, fill in the placeholders: `[Your name]`, the two visit windows in Casey's text, and the review link in Avery's email. Send Jordan one message only, since rows 2 and 5 are the same person. Don't contact Taylor Kim.
+Before you send, fill in the placeholders: `[Your name]`, the two visit windows in Casey's text. Send Jordan one message only, since rows 2 and 5 are the same person. Don't contact Taylor Kim.
 
 I can also save `customer-follow-up.csv` with the plan and drafts if you tell me a folder. That would give you a list to check off as you send.
 

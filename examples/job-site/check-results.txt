@@ -225,6 +225,7 @@ PASS  2026-12-29-1418-palm-key-rd-roof/index.html: Approved change orders re-add
 PASS  2026-12-29-1418-palm-key-rd-roof/index.html: Revised contract re-added = 18810.00 (page says 18810)
 PASS  2026-12-29-1418-palm-key-rd-roof/index.html: Invoiced re-added = 0.00 (page says 0)
 PASS  2026-12-29-1418-palm-key-rd-roof/index.html: Paid re-added = 0.00 (page says 0)
+PASS  2026-12-29-1418-palm-key-rd-roof/index.html: note says Balance due includes tax billed
 PASS  2026-12-29-1418-palm-key-rd-roof/index.html: Balance due re-added = 18810.00 (page says 18810)
 PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: "Internal estimate - not a customer quote" label present
 PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: line 1 1 x 450 = 450.00 (page says 450)
@@ -258,6 +259,7 @@ PASS  2026-12-29-hall-bathroom-sacramento/index.html: Approved change orders re-
 PASS  2026-12-29-hall-bathroom-sacramento/index.html: Revised contract re-added = 4302.10 (page says 4302.1)
 PASS  2026-12-29-hall-bathroom-sacramento/index.html: Invoiced re-added = 0.00 (page says 0)
 PASS  2026-12-29-hall-bathroom-sacramento/index.html: Paid re-added = 0.00 (page says 0)
+PASS  2026-12-29-hall-bathroom-sacramento/index.html: note says Balance due includes tax billed
 PASS  2026-12-29-hall-bathroom-sacramento/index.html: Balance due re-added = 4302.10 (page says 4302.1)
 
 OK: 0 failure(s).

@@ -139,6 +139,7 @@ PASS  2026-12-29-hall-bathroom-refresh/index.html: Approved change orders re-add
 PASS  2026-12-29-hall-bathroom-refresh/index.html: Revised contract re-added = 4085.40 (page says 4085.4)
 PASS  2026-12-29-hall-bathroom-refresh/index.html: Invoiced re-added = 0.00 (page says 0)
 PASS  2026-12-29-hall-bathroom-refresh/index.html: Paid re-added = 0.00 (page says 0)
+PASS  2026-12-29-hall-bathroom-refresh/index.html: note says Balance due includes tax billed
 PASS  2026-12-29-hall-bathroom-refresh/index.html: Balance due re-added = 4085.40 (page says 4085.4)
 
 OK: 0 failure(s).

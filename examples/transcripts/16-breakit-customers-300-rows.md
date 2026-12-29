@@ -65,7 +65,7 @@ I assumed you sign off as `[Your name]`. I used email when the row has an email 
 | Invoice check-in (open balance) | 36 |
 | Quote check-in / re-engage | 106 |
 | Offer two appointment windows (inquiry, no visit booked) | 64 |
-| Thank-you and review request (job finished) | 67 |
+| Check in after job (thank-you, paperwork, or balance) | 67 |
 | Needs contact info (nothing to reach them with) | 4 |
 | Duplicate: skip, handle the original row | 4 |
 | Do not contact | 19 |
@@ -82,7 +82,7 @@ I assumed you sign off as `[Your name]`. I used email when the row has an email 
 
 ## Drafts: top priority first
 
-I ranked open invoices first, then the biggest quotes, then reviews and inquiries.
+I ranked open invoices first, then the biggest quotes, then finished jobs and inquiries.
 
 ### Open invoices (largest balances)
 
@@ -118,13 +118,13 @@ I ranked open invoices first, then the biggest quotes, then reviews and inquirie
 **10. Jordan Alvarez (row 240), interior paint, $18,200.** Last contact 2026-04-21. Email jordan.alvarez.239@example.com.
 > Hi Jordan, it's [Your name]. I wanted to follow up on the interior paint estimate I sent ($18,200). Are you still thinking about the project? Let me know if you'd like to talk it over or update the quote.
 
-### Review requests (finished jobs)
+### Finished-job check-ins (thank-you, paperwork, or balance)
 
 **11. Riley Ward (row 26), interior paint.** Last contact 2026-04-21. Email riley.ward.25@example.com.
-> Hi Riley, it's [Your name]. Thanks again for trusting me with your interior paint job. If you were happy with it, would you mind leaving a short review? It really helps a small business like mine. Thank you!
+> Hi Riley, it's [Your name]. Thanks again for trusting me with your interior paint job. Let me know if you need any final paperwork or have a question about the balance. Thank you!
 
 **12. Blake Powell (row 260), bathroom remodel.** Last contact 2026-04-15. Email blake.powell.259@example.com.
-> Hi Blake, it's [Your name]. Thanks again for the bathroom remodel. If you're happy with how it turned out, I'd really appreciate a short review. Thanks!
+> Hi Blake, it's [Your name]. Thanks again for the bathroom remodel. Let me know if you need any final paperwork or have a question about the balance. Thanks!
 
 ### Inquiries with no visit booked
 
@@ -136,7 +136,7 @@ I ranked open invoices first, then the biggest quotes, then reviews and inquirie
 
 ## Next steps
 
-I haven't drafted the other 259 actionable rows. Pick a segment (for example "all open invoices" or "all review requests") and I'll draft it next.
+I haven't drafted the other 259 actionable rows. Pick a segment (for example "all open invoices" or "all finished-job check-ins") and I'll draft it next.
 
 Want this as a file? I can save `customer-follow-up.csv` with each customer, next step, draft message, and flags. Tell me the folder.
 

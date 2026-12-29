@@ -124,7 +124,7 @@ Uses the shell with `{{root}}` empty and `aria-current="page"` on "All jobs". On
 <div class="stat"><b data-paid="{{0.00}}">{{$0.00}}</b><span>Paid</span></div>
 <div class="stat"><b data-balance-due="{{10000.00}}">{{$10,000.00}}</b><span>Balance due</span></div>
 </div>
-<p class="note">{{one line: where the original contract came from, for example "Original contract is the internal estimate total; confirm it matches what the customer signed."}}</p>
+<p class="note">Balance due includes tax billed. {{one line: where the original contract came from, for example "Original contract is the internal estimate total; confirm it matches what the customer signed."}}</p>
 <!-- money:end -->
 </section>
 <section>

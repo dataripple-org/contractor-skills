@@ -27,7 +27,7 @@ I processed all 8 rows of `customers.csv`. Today is 2026-12-29, so every last-co
 | Next step | Rows | Count |
 |---|---|---|
 | Check in on unanswered quote | 2 (Jordan, merged with row 5), 9 (Devon) | 2 customers |
-| Thank you and ask for a review | 3 | 1 |
+| Check in after job | 3 | 1 |
 | Offer site-visit times | 4 | 1 |
 | Invoice check-in | 6 | 1 |
 | Do not contact | 7 | 1 |
@@ -51,11 +51,11 @@ I used `[Your name]` as the sign-off. Each draft uses email if the row has one, 
   > Hi Jordan, I wanted to check in on the architectural shingle quote I sent in April. Still thinking it over, or did plans change? Happy to answer questions or update the quote. – [Your name]
 
 **2. Avery Patel (row 3): kitchen backsplash, job finished 2026-04-28**
-- **Next step:** Thank them and ask for a review. The notes say they were happy with the tile work.
+- **Next step:** Thank them and check on final paperwork or balance. The notes say they were happy with the tile work.
 - **Email:**
   > Subject: Thanks again
   >
-  > Hi Avery, thanks again for letting me do your backsplash. I'm glad you liked the tile work. If you have a minute, a quick review would help a lot. And if anything needs a touch-up, let me know. – [Your name]
+  > Hi Avery, thanks again for letting me do your backsplash. I'm glad you liked the tile work. Let me know if you need any final paperwork or have a question about the balance. – [Your name]
 
 **3. Casey Brooks (row 4): deck repair inquiry, 2026-04-29**
 - **Next step:** Offer site-visit times. They asked about replacing rotting steps and no visit was booked. This is a phone-only contact, so I wrote a text.

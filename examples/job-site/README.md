@@ -19,7 +19,7 @@ Both jobs ran in **one working folder** but in **two separate conversations**, s
 
 Allowed tools: Read, Write, Edit, Glob, Grep, Skill, and Bash limited to `cp` and `mkdir`. WebFetch and WebSearch were disabled. The assistant tried a few other shell commands (`sed -i` edits and compound `cd ... && ...` lines). The allowlist denied every one, so nothing was written outside the jobs folder, and each page was written directly with Write or Edit.
 
-## Checks (all pass, 259 PASS / 0 FAIL)
+## Checks (all pass, 261 PASS / 0 FAIL)
 
 - **Estimates re-added independently.** The checker reads every line's qty and unit cost and re-adds each total.
   - Roof: 9 priced lines add up to $17,100.00. Contingency at 10% is $1,710.00, for a total of $18,810.00. One line (back bedroom ceiling drywall and paint) stays `To price`.
@@ -34,7 +34,7 @@ Allowed tools: Read, Write, Edit, Glob, Grep, Skill, and Bash limited to `cp` an
 
 Since Epic Q every job has eight pages: the six core pages (overview, inputs, inspection, scope, estimate, after) plus **Change orders** (`change-orders.html`) and **Invoices** (`invoices.html`). The build writes both as empty states, so the sidebar links to them on every page from the start and never break. The overview gains the contract and payment numbers: Original contract, Approved change orders, Revised contract, Invoiced, Paid and Balance due. The `change-order` and `invoice` skills fill in their pages later and recompute those numbers, writing only inside that job's folder (`plugin/skills/contractor-skills/templates/job-site.md`, section 8 "Pages added by other skills").
 
-`node scripts/check-job-site.mjs` now also checks the two new pages (empty state, or every row's plain-number `data-` attributes), re-adds each invoice's balance, sums the approved change orders (drafts never count) and re-adds the overview numbers: Revised = Original + approved change orders, Balance due = Revised - Paid.
+`node scripts/check-job-site.mjs` now also checks the two new pages (empty state, or every row's plain-number `data-` attributes), re-adds each invoice's balance, sums the approved change orders (drafts never count) and re-adds the overview numbers: Revised = Original + approved change orders, Balance due = Revised + tax billed - Paid (tax billed is the sum of `data-tax-billed` on invoice rows).
 
 | Folder | What it is |
 |------|------------|

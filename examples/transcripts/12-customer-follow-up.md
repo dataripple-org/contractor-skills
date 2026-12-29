@@ -45,10 +45,10 @@ I assumed the sign-off is `[Your name]`. I used email when an email is listed an
 | Next step | Rows | Count |
 |---|---|--:|
 | Quote check-in | 2, 5 (duplicate), 9 | 3 |
-| Ask for review | 3 | 1 |
+| Check in after job | 3 | 1 |
 | Schedule visit | 4 | 1 |
 | Invoice check-in | 6 | 1 |
-| Needs contact info / review | 8 | 1 |
+| Needs contact info | 8 | 1 |
 | Do not contact | 7 | 1 |
 
 **Flags:** 1 duplicate pair (rows 2 and 5). 3 rows are missing contact info: row 4 has no email, row 6 has no phone, and row 8 has neither.
@@ -67,11 +67,11 @@ I assumed the sign-off is `[Your name]`. I used email when an email is listed an
 - **Draft:**
   > Hi Jordan, it's [Your name]. I sent you a quote for the roof replacement back in April and wanted to check in. If you're still thinking about it, I'm happy to answer questions or go over the shingle options. Just let me know either way.
 
-### 2. Avery Patel (row 3) — Thank them and ask for a review
+### 2. Avery Patel (row 3) — Thank them and check on final paperwork or balance
 - **Why:** The backsplash job is finished. The final walkthrough was done 2026-04-28 and the customer was happy with the tile work.
 - **Channel:** Email (avery.patel@example.com) or text (555-0102)
 - **Draft:**
-  > Hi Avery, it's [Your name]. Thanks again for having us do your kitchen backsplash. I'm glad you were happy with the tile work. If you have a minute, a short review would help a lot. Thanks!
+  > Hi Avery, it's [Your name]. Thanks again for having us do your kitchen backsplash. I'm glad you were happy with the tile work. Let me know if you need any final paperwork or have a question about the balance. Thanks!
 
 ### 3. Casey Brooks (row 4) — Schedule a visit
 - **Why:** Casey asked about replacing rotting deck steps on 2026-04-29, and no site visit was booked.
