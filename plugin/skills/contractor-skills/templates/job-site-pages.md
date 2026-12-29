@@ -125,6 +125,8 @@ Uses the shell with `{{root}}` empty and `aria-current="page"` on "All jobs". On
 <div class="stat"><b data-balance-due="{{10000.00}}">{{$10,000.00}}</b><span>Balance due</span></div>
 </div>
 <p class="note">Contract totals include stated tax; approved change orders include each CO's stated tax only when the CO shows it. Tax is rounded to the cent on each document. Balance due = revised contract total including stated tax − payments received; invoice tax billed is already included and is not added again. {{one line: where the original contract came from, for example "Original contract is the estimate's total including its stated tax; confirm it matches what the customer signed."}}</p>
+<!-- If the estimate's tax rate was not given (data-tax-rate="not-given"), use this note instead of the one above: -->
+<p class="note">Estimate tax is not included yet (no rate given). Tax is rounded to the cent on each document. Balance due = revised contract amount − payments received; invoice tax billed is already included and is not added again. {{one line: where the original contract came from, for example "Original contract is the estimate total before tax; add your rate before sending."}}</p>
 <!-- money:end -->
 </section>
 <section>
@@ -259,7 +261,7 @@ An **internal** project estimate for the contractor. It is not a customer quote 
 
 - Every priced row has `data-qty`, `data-unit-cost` and `data-line-total`, with line total = qty × unit cost rounded to cents.
 - Sources: `Pricebook` (their price), `Estimate` (your best guess), or `To price` (no honest guess possible, so no number). A `To price` row has empty cost cells, `class="to-price"`, and no `data-` amounts; it is left out of the subtotal and listed under unknowns.
-- Subtotal = sum of priced line totals. Contingency = subtotal × percent. `data-total` is the pre-tax estimate total. If a rate is given, show `data-taxable-subtotal`, `data-tax-rate`, `data-tax` and `data-total-incl-tax`; tax only the stated taxable subtotal, rounded half away from zero once for this estimate (`money-rules.md` in this folder). Show the rows Taxable subtotal, Tax (rate), Tax and Total including tax, the same rows and amounts as the estimate given in the conversation. If no tax applies, state `Tax: none`, use rate `none` and tax `0.00`; `data-total-incl-tax` equals `data-total`. If no rate was given, never guess one and never leave the tax attributes out: record it the same way as no tax (`data-taxable-subtotal` with the taxable subtotal, rate `none`, tax `0.00`, `data-total-incl-tax` equal to `data-total`) and label the row `Tax: no rate given, add yours before sending`. Do not calculate tax again from the combined job.
+- Subtotal = sum of priced line totals. Contingency = subtotal × percent. `data-total` is the pre-tax estimate total. If a rate is given, show `data-taxable-subtotal`, `data-tax-rate`, `data-tax` and `data-total-incl-tax`; tax only the stated taxable subtotal, rounded half away from zero once for this estimate (`money-rules.md` in this folder). Show the rows Taxable subtotal, Tax (rate), Tax and Total including tax, the same rows and amounts as the estimate given in the conversation. If no tax applies, state `Tax: none`, use rate `none` and tax `0.00`; `data-total-incl-tax` equals `data-total`. If no rate was given and the contractor did not say no tax applies, never guess a rate and never treat it as no tax: show one row `Tax: not included (add your rate)` whose cell carries only `data-tax-rate="not-given"` (no `data-tax`, `data-taxable-subtotal` or `data-total-incl-tax`), leave out the Contract total including tax row, and use the pre-tax `data-total` as the original contract on the overview, with the no-rate overview note from `job-site.md` (estimate tax is not included yet; never say contract totals include stated tax). Rate `none` and tax `0.00` are only for an explicit no-tax instruction. Do not calculate tax again from the combined job.
 
 ````html
 {{page header with page name "Estimate (internal)"}}
@@ -277,11 +279,13 @@ An **internal** project estimate for the contractor. It is not a customer quote 
 <tr><th colspan="5">Subtotal ({{n}} priced lines)</th><td class="num" data-subtotal="{{0.00}}">{{$0.00}}</td><td></td></tr>
 <tr><th colspan="5">Contingency ({{10}}%)</th><td class="num" data-contingency-pct="{{10}}" data-contingency="{{0.00}}">{{$0.00}}</td><td></td></tr>
 <tr class="grand"><th colspan="5">Total{{, plus n lines to price}}</th><td class="num" data-total="{{0.00}}">{{$0.00}}</td><td></td></tr>
-<tr><th colspan="5">Tax ({{8.25% on $0.00 taxable subtotal, "Tax: none", or "Tax: no rate given, add yours before sending"}}; rounded once for this estimate)</th><td class="num" data-taxable-subtotal="{{0.00}}" data-tax-rate="{{8.25 or none}}" data-tax="{{0.00}}">{{$0.00 or "-"}}</td><td></td></tr>
+<tr><th colspan="5">Tax ({{8.25% on $0.00 taxable subtotal, or "Tax: none"}}; rounded once for this estimate)</th><td class="num" data-taxable-subtotal="{{0.00}}" data-tax-rate="{{8.25 or none}}" data-tax="{{0.00}}">{{$0.00}}</td><td></td></tr>
+<!-- No rate given and no "no tax": replace the two rows above and below with only: <tr><th colspan="5">Tax: not included (add your rate)</th><td class="num" data-tax-rate="not-given">-</td><td></td></tr> -->
 <tr class="grand"><th colspan="5">Contract total including this estimate's tax</th><td class="num" data-total-incl-tax="{{0.00}}">{{$0.00}}</td><td></td></tr>
 </tfoot>
 </table></div>
 <p class="note">Math checked: every line total is qty × unit cost, and the subtotal, contingency, tax on this estimate's taxable subtotal, and contract total including tax were re-added. Tax is rounded once on this estimate only; no combined-job tax calculation is used.</p>
+<!-- No rate given: use this note instead of the one above: <p class="note">Math checked: every line total is qty × unit cost, and the subtotal and contingency were re-added. Estimate tax is not included yet (no rate was given); no tax-inclusive contract total was calculated.</p> -->
 </section>
 <section>
 <h2>Assumptions</h2>
@@ -339,6 +343,8 @@ The `change-order` skill writes this page's body from its own job site template 
 <section>
 <h2>Contract amounts</h2>
 <p>Original contract including stated tax: {{$0.00}}. Approved change orders: $0.00. Revised contract total including stated tax: {{$0.00}}.</p>
+<!-- If the estimate's tax rate was not given (data-tax-rate="not-given"), use this line instead: -->
+<p>Original contract (estimate tax not included yet): {{$0.00}}. Approved change orders: $0.00. Revised contract amount (estimate tax not included yet): {{$0.00}}.</p>
 </section>
 <p class="empty">No change orders for this job yet. Describe the extra work or change (a photo, a voice note or a few typed lines) and ask for a change order; it will be listed here.</p>
 ````
@@ -352,6 +358,8 @@ The `invoice` skill writes this page's body from its own job site template and k
 <section>
 <h2>Job totals</h2>
 <p>Invoiced to date: $0.00. Paid: $0.00. Contract total including stated tax: {{$0.00}}. Total balance due on the job: {{$0.00}}.</p>
+<!-- If the estimate's tax rate was not given (data-tax-rate="not-given"), use this line instead: -->
+<p>Invoiced to date: $0.00. Paid: $0.00. Contract total (estimate tax not included yet): {{$0.00}}. Total balance due on the job (estimate tax not included yet): {{$0.00}}.</p>
 </section>
 <p class="empty">No invoices for this job yet. Ask for an invoice (full, deposit, progress or final) and it will be listed here.</p>
 ````

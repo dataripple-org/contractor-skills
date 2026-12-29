@@ -28,6 +28,7 @@ The page lists **every** change order for this job, newest first, in the summary
 </tbody>
 </table></div>
 <dl class="facts">
+<!-- When the estimate's tax rate was not given (data-tax-rate="not-given"), label these "Original contract (estimate tax not included yet)" and "Revised contract amount (estimate tax not included yet)" instead of "including stated tax", here and in each change order below. -->
 <div><dt>Original contract (including stated tax)</dt><dd data-co-original-contract="{{10000.00, or leave the attribute off when not given}}">{{$ amount, or "Not given"}}</dd></div>
 <div><dt>Approved change orders (including each CO's stated tax)</dt><dd data-co-approved-total="{{0.00}}">{{+/-$ amount, or "$0.00"}}</dd></div>
 <div><dt>Revised contract total (including stated tax)</dt><dd data-co-revised-contract="{{10000.00, or leave the attribute off when not given}}">{{$ amount, or "Not given"}}</dd></div>

@@ -92,6 +92,70 @@ test('sidebar logo SVG is not an illustration, but a real unlabeled drawing stil
   }
 });
 
+/** A copy of the recorded roof site whose estimate has the "no rate given" tax row. */
+class NoRateFixture {
+  static JOB = '2026-12-29-1418-palm-key-rd-roof';
+  static ROW = '<tr><th colspan="5">Tax: not included (add your rate)</th><td class="num" data-tax-rate="not-given">-</td><td></td></tr>';
+  constructor(source) {
+    this.dir = mkdtempSync(join(tmpdir(), 'cs-norate-'));
+    this.root = join(this.dir, 'dataripple-jobs');
+    cpSync(source, this.root, { recursive: true });
+    this.path = join(this.root, NoRateFixture.JOB, 'estimate.html');
+  }
+  addRow(row = NoRateFixture.ROW) {
+    const html = readFileSync(this.path, 'utf8');
+    writeFileSync(this.path, html.replace(/(<td class="num" data-total="[^"]*">[^<]*<\/td><td><\/td><\/tr>)/, `$1\n${row}`));
+  }
+  /** Mark the overview the way job-site.md tells the skill to (strict per-document tax mode), with the strict notes. */
+  markStrictOverview(note = 'Estimate tax is not included yet (no rate given). Balance due = revised contract amount − payments received; tax billed is already included and is not added again.') {
+    const path = join(this.root, NoRateFixture.JOB, 'index.html');
+    const html = readFileSync(path, 'utf8')
+      .replace('<!-- money:start -->', '<!-- money:start -->\n<div data-tax-rounding="per-source-document-once"></div>')
+      .replace('<span>Invoiced</span></div>', '<span>Invoiced</span> to date</div>')
+      .replace(/<p class="note">Balance due includes tax billed\.[^<]*<\/p>/, `<p class="note">${note}</p>`);
+    writeFileSync(path, html);
+  }
+  dispose() { rmSync(this.dir, { recursive: true, force: true }); }
+}
+
+test('no tax rate given is recorded as not-given, never as zero tax', () => {
+  const source = repo.abs('examples/job-site/site/dataripple-jobs');
+  const good = new NoRateFixture(source);
+  const zero = new NoRateFixture(source);
+  try {
+    good.addRow();
+    const unmarked = runner.run(good.root);
+    assert.ok(!unmarked.ok, 'a not-given estimate turns on strict tax checks, so an overview without the no-rate caveat must fail');
+    assert.match(unmarked.out, /no rate given, so the overview says estimate tax is not included yet/);
+    zero.addRow(NoRateFixture.ROW.replace('data-tax-rate="not-given"', 'data-tax-rate="not-given" data-tax="0.00"'));
+    const bad = runner.run(zero.root);
+    assert.ok(!bad.ok, 'a not-given rate recorded with a zero tax amount must fail');
+    good.markStrictOverview();
+    const strict = runner.run(good.root);
+    assert.ok(strict.ok, `a not-given estimate on a strict-tax overview falsely failed:\n${JobSiteRunner.failures(strict.out)}`);
+    assert.match(strict.out, /no rate given, so no tax amount/);
+    const invoicesPath = join(good.root, NoRateFixture.JOB, 'invoices.html');
+    const invoicesHtml = readFileSync(invoicesPath, 'utf8');
+    writeFileSync(invoicesPath, invoicesHtml.replace('</main>', '<span data-contract-total-incl-tax="1.00"></span></main>'));
+    assert.ok(!runner.run(good.root).ok, 'a not-given estimate with a stale tax-inclusive invoice contract total must fail');
+    writeFileSync(invoicesPath, invoicesHtml);
+    const inclusive = new NoRateFixture(source);
+    try {
+      inclusive.addRow();
+      inclusive.markStrictOverview('Contract totals include stated tax. Balance due = revised contract total including stated tax − payments received; tax billed is already included and is not added again.');
+      assert.ok(!runner.run(inclusive.root).ok, 'a not-given estimate whose overview calls the contract tax-inclusive must fail');
+      const stale = new NoRateFixture(source);
+      try {
+        stale.addRow(NoRateFixture.ROW.replace('data-tax-rate="not-given"', 'data-tax-rate="not-given" data-taxable-subtotal="100.00"'));
+        assert.ok(!runner.run(stale.root).ok, 'a not-given rate with a stale taxable subtotal must fail');
+      } finally { stale.dispose(); }
+    } finally { inclusive.dispose(); }
+  } finally {
+    good.dispose();
+    zero.dispose();
+  }
+});
+
 test('a draft change order is not counted in the contract totals; an approved one must be', () => {
   const source = repo.abs('examples/inputs/change-order-job-site/dataripple-jobs');
   const draft = new ChangeOrderFixture(source);
