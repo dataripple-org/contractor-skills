@@ -1,12 +1,14 @@
 item,qty,unit,unit_cost,line_total,source,section
-Emergency tarp over exposed areas,1,lot,650.00,650.00,Estimate,Temporary protection
-Remove and dispose of damaged shingles,18,sq,75.00,1350.00,Estimate,Roofing
-Self-adhered underlayment,18,sq,95.00,1710.00,Estimate,Roofing
-Install 3-tab shingles (material and labor),18,sq,220.00,3960.00,Estimate,Roofing
-Replace damaged decking (allowance),6,sheet,140.00,840.00,Estimate,Roofing
-"Drip edge, flashing and ridge cap (allowance)",1,lot,600.00,600.00,Estimate,Roofing
-"Re-secure loose gutters, back side",120,ft,6.00,720.00,Estimate,Gutters
-Haul away roofing debris,1,lot,450.00,450.00,Estimate,Cleanup and permit
-Building permit (Monroe County),1,lot,,,To price,Cleanup and permit
-Contingency 10%,,,,1028.00,Estimate,
-TOTAL,,,,11308.00,,
+Tear off and dispose of existing shingles,18,sq,110.00,1980.00,Estimate,Labor
+Replace damaged roof sheathing (allowance),8,sheet,135.00,1080.00,Estimate,Materials
+Self-adhered underlayment,18,sq,95.00,1710.00,Estimate,Materials
+Drip edge (perimeter assumed),160,lf,4.50,720.00,Estimate,Materials
+3-tab shingles installed (includes waste),18,sq,420.00,7560.00,Estimate,Materials
+Ridge cap,60,lf,9.00,540.00,Estimate,Materials
+"Flashing, vents and pipe boots (allowance)",1,LS,850.00,850.00,Estimate,Materials
+Remove and replace seamless aluminum gutters with downspouts,120,lf,12.00,1440.00,Estimate,Materials
+Emergency tarp / dry-in over exposed areas,1,LS,650.00,650.00,Estimate,Other
+Permit and fees (allowance),1,LS,450.00,450.00,Estimate,Other
+Site cleanup and debris haul-off,1,LS,350.00,350.00,Estimate,Other
+Contingency 10%,,,,1733.00,Estimate,Contingency
+TOTAL,,,,19063.00,,
