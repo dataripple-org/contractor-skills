@@ -35,7 +35,7 @@ class CommandResolver {
 
 const repo = new Repo();
 const resolver = new CommandResolver(repo);
-const COMMANDS = ['estimate', 'inspection', 'job-tasks', 'follow-up', 'receipts', 'invoice', 'change-order', 'job-site'];
+const COMMANDS = ['estimate', 'inspection', 'inspect', 'job-tasks', 'follow-up', 'receipts', 'invoice', 'change-order', 'job-site'];
 
 for (const name of COMMANDS) {
   test(`/${name} resolves to a shipped skill`, () => {
@@ -74,4 +74,11 @@ test('/tasks (the Claude Code built-in) is not used anywhere', () => {
     });
   }
   assert.deepEqual(hits, [], `/tasks used at ${hits.join(', ')}`);
+});
+
+test('every command file sets name: equal to its file name', () => {
+  const cmds = repo.files().filter((f) => /^plugin\/commands\/[^/]+\.md$/.test(f));
+  assert.ok(cmds.includes('plugin/commands/inspect.md'), '/inspect ships');
+  const bad = cmds.filter((f) => Repo.frontmatter(repo.read(f))?.name !== f.slice('plugin/commands/'.length, -3));
+  assert.deepEqual(bad, []);
 });
