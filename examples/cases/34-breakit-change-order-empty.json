@@ -1,0 +1,9 @@
+{
+  "title": "Break-it: change order with no input",
+  "turns": [
+    "/contractor-skills:change-order"
+  ],
+  "expected": [
+    "Asks one short question for the photo/voice note/typed note; invents nothing"
+  ]
+}

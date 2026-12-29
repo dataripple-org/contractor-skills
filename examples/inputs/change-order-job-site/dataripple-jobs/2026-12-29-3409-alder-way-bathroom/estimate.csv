@@ -1,0 +1,16 @@
+item,qty,unit,unit_cost,line_total,source,section
+Demo vanity toilet and floor tile,1,LS,650,650,Estimate,Labor
+Subfloor prep and leveling,40,SF,3,120,Estimate,Labor
+Vanity set and plumbing hookup,1,EA,450,450,Estimate,Labor
+Toilet install (wax ring and supply line),1,EA,175,175,Estimate,Labor
+Paint walls and ceiling (prep primer 2 coats),1,LS,650,650,Estimate,Labor
+LVP flooring supplied and installed (about 10% waste included),40,SF,8.5,340,Estimate,Materials
+Baseboard and transition trim,1,LS,150,150,Estimate,Materials
+36in vanity with top,1,EA,550,550,Estimate,Materials
+Vanity faucet,1,EA,150,150,Estimate,Materials
+Standard toilet,1,EA,250,250,Estimate,Materials
+Misc supplies (caulk shutoffs fasteners),1,LS,125,125,Estimate,Materials
+Replace exhaust fan (fan and labor),1,EA,450,450,Estimate,Subcontractors
+Haul-off and disposal,1,LS,250,250,Estimate,Other
+Contingency 10%,1,LS,431,431,Estimate,Contingency
+TOTAL,,,,4741,,

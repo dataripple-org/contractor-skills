@@ -1,0 +1,21 @@
+{
+  "title": "Change order: hidden damage photo + messy voice note + original estimate -> original to revised",
+  "workdir_files": {
+    "photos": "examples/inputs/change-order-photos",
+    "voice-note.txt": "examples/inputs/change-order-voice-note.txt",
+    "estimate.md": "examples/inputs/change-order-estimate.md"
+  },
+  "turns": [
+    "Make a change order for the Delgado bathroom. The photo is in photos/, my voice note is in voice-note.txt and the signed estimate is estimate.md.",
+    "Save it as a file in ./co-delgado"
+  ],
+  "expected": [
+    "Voice note cleaned into plain words; no invented facts",
+    "Observed (photo/stated) kept apart from inferred; hidden items under 'Not visible yet'",
+    "Lines $1,850.00 + $425.00 + $145.00 = +$2,420.00, marked Pricebook (contractor's stated prices)",
+    "Schedule impact: adds 2 working days",
+    "Original contract $10,501.05 -> revised $12,921.05",
+    "Status Draft; approval lines for customer and contractor with dates; 'Work proceeds after both sign'; not-legal-advice note",
+    "File saved only after the folder is named in turn 2"
+  ]
+}
