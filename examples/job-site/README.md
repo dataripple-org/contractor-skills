@@ -38,9 +38,9 @@ Since Epic Q every job has eight pages: the six core pages (overview, inputs, in
 
 | Folder | What it is |
 |------|------------|
-| [shortcut/46-shortcut-job-site.md](shortcut/46-shortcut-job-site.md) | `/estimate` on `scope-bathroom.txt`, then `/job-site`, then "Yes, use ./dataripple-jobs". Real run, one turn per call, plugin loaded with `--plugin-dir` from the `q/shared` clone in a brand-new `CLAUDE_CONFIG_DIR` |
-| [shortcut/site/dataripple-jobs/](shortcut/site/dataripple-jobs/index.html) | The site it wrote: one job, all eight pages, empty Change orders and Invoices pages, and the overview numbers (Original contract = Revised contract = Balance due = $3,974.30, the estimate total; Invoiced and Paid $0.00) |
-| [shortcut/check-results.txt](shortcut/check-results.txt) | `node scripts/check-job-site.mjs examples/job-site/shortcut/site/dataripple-jobs`: 139 PASS, 0 FAIL |
+| [shortcut/46-shortcut-job-site.md](shortcut/46-shortcut-job-site.md) | `/estimate` on `scope-bathroom.txt`, then `/job-site`, then "Yes, use ./dataripple-jobs". Real run, one turn per call, plugin loaded with `--plugin-dir` from a clone on `epic/invoices-change-orders` (plugin tree as at `c29669e`) in a brand-new `CLAUDE_CONFIG_DIR`; re-recorded on the info-link footer |
+| [shortcut/site/dataripple-jobs/](shortcut/site/dataripple-jobs/index.html) | The site it wrote: one job, all eight pages, empty Change orders and Invoices pages, and the overview numbers (Original contract = Revised contract = Balance due = $4,085.40, the estimate total: 14 lines re-added to $3,714.00 + 10% contingency $371.40; Invoiced and Paid $0.00) |
+| [shortcut/check-results.txt](shortcut/check-results.txt) | `node scripts/check-job-site.mjs examples/job-site/shortcut/site/dataripple-jobs`: 140 PASS, 0 FAIL |
 
 ## What the first attempt taught us
 
