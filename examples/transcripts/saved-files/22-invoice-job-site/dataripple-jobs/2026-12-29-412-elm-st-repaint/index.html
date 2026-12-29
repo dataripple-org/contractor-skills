@@ -59,22 +59,22 @@
 <section>
 <h2>Contract and payments</h2>
 <!-- money:start -->
-<div class="stats">
+<div class="stats" data-tax-rounding="per-source-document-once">
 <div class="stat"><b data-original-contract="5162.85">$5,162.85</b><span>Original contract</span></div>
 <div class="stat"><b data-approved-change-orders="640.00">$640.00</b><span>Approved change orders</span></div>
 <div class="stat"><b data-revised-contract="5802.85">$5,802.85</b><span>Revised contract</span></div>
-<div class="stat"><b data-invoiced="5802.85">$5,802.85</b><span>Invoiced</span></div>
+<div class="stat"><b data-invoiced="5802.85">$5,802.85</b><span>Invoiced</span> to date</div>
 <div class="stat"><b data-paid="1548.86">$1,548.86</b><span>Paid</span></div>
 <div class="stat"><b data-balance-due="4253.99">$4,253.99</b><span>Balance due</span></div>
 </div>
-<p class="note">Balance due includes tax billed. Original contract is the internal estimate total; confirm it matches what the customer signed.</p>
+<p class="note">Contract totals include stated tax; approved change orders include each CO's stated tax only when the CO shows it. Tax rounding: tax each source document once at its stated rate, rounded half away from zero to cents; never recompute tax from the combined job. Balance due = revised contract total including stated tax − payments received; invoice tax billed is already included and is not added again. Original contract is the estimate's total (the estimate states no tax); confirm it matches what the customer signed.</p>
 <!-- money:end -->
 </section>
 <section>
 <h2>Job pages</h2>
 <ul class="cards">
 <li><a href="inputs.html"><b>What we're building from</b><span>1 file, 0 questions and answers</span></a></li>
-<li><a href="scope.html"><b>Scope of work</b><span>5 work items, 8 not in scope</span></a></li>
+<li><a href="scope.html"><b>Scope of work</b><span>5 work items, 5 not in scope</span></a></li>
 <li><a href="inspection.html"><b>Inspection report</b><span>No inspection yet</span></a></li>
 <li><a href="estimate.html"><b>Estimate (internal)</b><span>$5,162.85, 6 assumptions</span></a></li>
 <li><a href="change-orders.html"><b>Change orders</b><span>2 change orders (1 approved)</span></a></li>
@@ -85,10 +85,10 @@
 <section>
 <h2>Next steps</h2>
 <ul>
-<li>Measure the actual wall and ceiling areas; the estimate used figures worked out from floor area.</li>
-<li>Set your real hourly rate and any markup in place of the assumed $45/hr.</li>
-<li>Confirm the customer doesn't expect trim, doors or baseboards, which are not included.</li>
-<li>Check the age of the house; before 1978 means lead-safe prep must be added.</li>
+<li>Measure the actual wall and ceiling area. It was estimated from floor area and drives both paint and labor.</li>
+<li>Adjust the $45/hr labor rate to your real billing rate, and add a markup if you want one.</li>
+<li>Confirm with Dana Whitfield that trim, doors and closet interiors are not expected; they are not included.</li>
+<li>Check the age of the house. If it was built before 1978, add lead-safe prep.</li>
 </ul>
 </section>
 <footer class="foot"><a href="https://dataripple.com/contractor-skills" rel="noopener">Made with Contractor Skills by DataRipple</a></footer>
