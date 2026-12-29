@@ -1,0 +1,17 @@
+item,qty,unit,unit_cost,line_total,source,section
+Remove existing vanity and toilet,1,job,150.00,150.00,Estimate,Labor
+Demo floor tile and prep subfloor,40,sf,6.00,240.00,Estimate,Labor
+Vanity set plumb and hook up,1,ea,350.00,350.00,Estimate,Labor
+Toilet set with new wax ring and supply line,1,ea,150.00,150.00,Estimate,Labor
+LVP install labor,40,sf,5.50,220.00,Estimate,Labor
+Fan swap-out labor (existing duct and wiring),1,ea,250.00,250.00,Estimate,Labor
+Paint walls and ceiling (prep and 2 coats; labor and paint),1,job,650.00,650.00,Estimate,Labor
+36 in vanity with top and faucet (material),1,ea,650.00,650.00,Estimate,Materials
+Standard toilet (material),1,ea,280.00,280.00,Estimate,Materials
+LVP flooring (40 sf + 10% waste = 44 sf),44,sf,3.50,154.00,Estimate,Materials
+Exhaust fan 80-110 CFM (material),1,ea,120.00,120.00,Estimate,Materials
+Caulk and transitions and fasteners and consumables,1,allow,100.00,100.00,Estimate,Materials
+Debris haul-off and dump fees,1,load,250.00,250.00,Estimate,Other
+Subfloor patch and leveling allowance,1,allow,150.00,150.00,Estimate,Other
+Contingency (10%),1,lot,371.40,371.40,Estimate,Contingency
+TOTAL,,,,4085.40,,
