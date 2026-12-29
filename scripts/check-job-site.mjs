@@ -338,7 +338,16 @@ export class ContractMoneyCheck {
     for (const [page, attr] of ContractMoneyCheck.LABELED[label] || []) {
       for (const m of this.page(page).matchAll(new RegExp(`\\b${attr}="([^"]*)"`, 'g'))) out.push(DataAttrs.num(m[1]));
     }
+    // No rate given: the estimate records no tax-inclusive total, so its pre-tax total is the labeled original contract.
+    if (label === 'Original contract' && this.rateNotGiven()) {
+      const total = new DataAttrs(this.page('estimate.html')).one('data-total');
+      if (total !== null) out.push(total);
+    }
     return out;
+  }
+
+  rateNotGiven() {
+    return /\bdata-tax-rate="not-given"/.test(this.page('estimate.html'));
   }
 
   documentHasAmount(label, value) {
@@ -485,7 +494,7 @@ export class ContractMoneyCheck {
     const estimateTotal = estimateData.one('data-total');
     const estimateInclusive = estimateData.one('data-total-incl-tax');
     const original = attrs.one('data-original-contract');
-    const rateNotGiven = /\bdata-tax-rate="not-given"/.test(this.page('estimate.html'));
+    const rateNotGiven = this.rateNotGiven();
     if (rateNotGiven) {
       this.log.check(estimateData.one('data-tax') === null && estimateInclusive === null, `${this.job}/estimate.html: no rate given, so no tax amount or tax-inclusive total is recorded`);
       this.log.check(/Tax: not included \(add your rate\)/.test(this.page('estimate.html')), `${this.job}/estimate.html: no-rate tax row says "Tax: not included (add your rate)"`);
@@ -532,6 +541,7 @@ export class ContractMoneyCheck {
         // Same number, same meaning: with no approved change orders original = revised; with nothing paid balance = revised.
         const labels = [label];
         if (label === 'Balance due' && ContractMoneyCheck.close(inv.paid, 0)) labels.push('Revised contract');
+        if (label === 'Balance due' && ContractMoneyCheck.close(inv.paid, 0) && ContractMoneyCheck.close(cos.approved, 0)) labels.push('Original contract');
         if (ContractMoneyCheck.close(cos.approved, 0) && label === 'Original contract') labels.push('Revised contract');
         if (ContractMoneyCheck.close(cos.approved, 0) && label === 'Revised contract') labels.push('Original contract');
         this.log.check(labels.some((l) => this.documentHasAmount(l, value)), `${this.job}/index.html: ${label} ${value.toFixed(2)} also appears in a document as a labeled total (${labels.map((l) => ContractMoneyCheck.LABELED[l].map(([p, a]) => `${p} ${a}`).join(' or ')).join(' or ')})`);
