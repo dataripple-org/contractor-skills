@@ -374,11 +374,13 @@ export class ContractMoneyCheck {
     const inv = this.invoices();
     if (!this.log.check(block !== undefined, `${this.job}/index.html: overview has the contract and payment numbers (money:start / money:end)`)) return null;
     const attrs = new DataAttrs(block);
-    const labels = strictTax
-      ? ['Original contract (including stated tax)', "Approved change orders (including each CO's stated tax)", 'Revised contract total (including stated tax)', 'Invoiced to date', 'Paid', 'Balance due']
-      : ['Original contract', 'Approved change orders', 'Revised contract', 'Invoiced', 'Paid', 'Balance due'];
+    const labels = ['Original contract', 'Approved change orders', 'Revised contract', 'Invoiced', 'Paid', 'Balance due'];
     for (const label of labels) {
       this.log.check(block.includes(`<span>${label}</span>`), `${this.job}/index.html: overview shows "${label}"`);
+    }
+    if (strictTax) {
+      this.log.check(block.includes('<span>Invoiced</span> to date'), `${this.job}/index.html: overview identifies Invoiced to date`);
+      this.log.check(/Contract totals include stated tax/i.test(block), `${this.job}/index.html: overview says contract totals include stated tax`);
     }
     const estimateData = new DataAttrs(this.page('estimate.html'));
     const estimateTotal = estimateData.one('data-total');

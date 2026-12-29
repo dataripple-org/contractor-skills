@@ -117,14 +117,14 @@ Uses the shell with `{{root}}` empty and `aria-current="page"` on "All jobs". On
 <h2>Contract and payments</h2>
 <!-- money:start -->
 <div class="stats" data-tax-rounding="per-source-document-once">
-<div class="stat"><b data-original-contract="{{10000.00}}">{{$10,000.00}}</b><span>Original contract (including stated tax)</span></div>
-<div class="stat"><b data-approved-change-orders="{{0.00}}">{{$0.00}}</b><span>Approved change orders (including each CO's stated tax)</span></div>
-<div class="stat"><b data-revised-contract="{{10000.00}}">{{$10,000.00}}</b><span>Revised contract total (including stated tax)</span></div>
-<div class="stat"><b data-invoiced="{{0.00}}">{{$0.00}}</b><span>Invoiced to date</span></div>
+<div class="stat"><b data-original-contract="{{10000.00}}">{{$10,000.00}}</b><span>Original contract</span></div>
+<div class="stat"><b data-approved-change-orders="{{0.00}}">{{$0.00}}</b><span>Approved change orders</span></div>
+<div class="stat"><b data-revised-contract="{{10000.00}}">{{$10,000.00}}</b><span>Revised contract</span></div>
+<div class="stat"><b data-invoiced="{{0.00}}">{{$0.00}}</b><span>Invoiced</span> to date</div>
 <div class="stat"><b data-paid="{{0.00}}">{{$0.00}}</b><span>Paid</span></div>
 <div class="stat"><b data-balance-due="{{10000.00}}">{{$10,000.00}}</b><span>Balance due</span></div>
 </div>
-<p class="note">Tax rounding: tax each source document once at its stated rate, half up to cents; never recompute tax from the combined job. Balance due = revised contract total including stated tax − payments received; invoice tax billed is already included and is not added again. {{one line: where the original contract came from, for example "Original contract is the estimate's total including its stated tax; confirm it matches what the customer signed."}}</p>
+<p class="note">Contract totals include stated tax; approved change orders include each CO's stated tax only when the CO shows it. Tax rounding: tax each source document once at its stated rate, half up to cents; never recompute tax from the combined job. Balance due = revised contract total including stated tax − payments received; invoice tax billed is already included and is not added again. {{one line: where the original contract came from, for example "Original contract is the estimate's total including its stated tax; confirm it matches what the customer signed."}}</p>
 <!-- money:end -->
 </section>
 <section>
