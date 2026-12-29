@@ -1,0 +1,11 @@
+{
+  "title": "Short command /estimate starts the estimate skill",
+  "turns": [
+    "/estimate Replace a 12x10 ft deck with pressure-treated lumber, same footprint, no railing changes. Austin, TX. Just go with your assumptions."
+  ],
+  "expected": [
+    "/estimate resolves to the estimate skill itself (no command file needed).",
+    "Writes line items with every price marked Estimate, the math shown, assumptions and Not included.",
+    "Offers the job file once and saves nothing; may offer to invoice it later. No RippleCore line."
+  ]
+}

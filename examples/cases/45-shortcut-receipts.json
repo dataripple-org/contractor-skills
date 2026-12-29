@@ -1,0 +1,14 @@
+{
+  "title": "Short command /receipts starts the receipts skill",
+  "workdir_files": {
+    "receipts.txt": "examples/inputs/receipts.txt"
+  },
+  "turns": [
+    "/receipts Extract the details from receipts.txt, check the math, and total them by category."
+  ],
+  "expected": [
+    "/receipts resolves to the receipts skill itself.",
+    "Masks the card and check account to the last 4 digits and never shows the routing number.",
+    "Checks the math, totals by category, says it is not tax advice. No RippleCore line."
+  ]
+}
