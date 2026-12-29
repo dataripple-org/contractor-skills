@@ -342,6 +342,8 @@ The `change-order` skill writes this page's body from its own job site template 
 <section>
 <h2>Contract amounts</h2>
 <p>Original contract including stated tax: {{$0.00}}. Approved change orders: $0.00. Revised contract total including stated tax: {{$0.00}}.</p>
+<!-- If the estimate's tax rate was not given (data-tax-rate="not-given"), use this line instead: -->
+<p>Original contract (estimate tax not included yet): {{$0.00}}. Approved change orders: $0.00. Revised contract amount (estimate tax not included yet): {{$0.00}}.</p>
 </section>
 <p class="empty">No change orders for this job yet. Describe the extra work or change (a photo, a voice note or a few typed lines) and ask for a change order; it will be listed here.</p>
 ````
@@ -355,6 +357,8 @@ The `invoice` skill writes this page's body from its own job site template and k
 <section>
 <h2>Job totals</h2>
 <p>Invoiced to date: $0.00. Paid: $0.00. Contract total including stated tax: {{$0.00}}. Total balance due on the job: {{$0.00}}.</p>
+<!-- If the estimate's tax rate was not given (data-tax-rate="not-given"), use this line instead: -->
+<p>Invoiced to date: $0.00. Paid: $0.00. Contract total (estimate tax not included yet): {{$0.00}}. Total balance due on the job (estimate tax not included yet): {{$0.00}}.</p>
 </section>
 <p class="empty">No invoices for this job yet. Ask for an invoice (full, deposit, progress or final) and it will be listed here.</p>
 ````
