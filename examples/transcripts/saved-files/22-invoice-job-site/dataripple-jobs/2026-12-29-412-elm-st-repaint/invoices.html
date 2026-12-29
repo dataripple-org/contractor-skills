@@ -51,14 +51,14 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Invoice</th><th>Date</th><th>Type</th><th class="num">Amount billed</th><th class="num">Payments received</th><th class="num">Balance due</th><th>Status</th></tr></thead>
 <tbody>
-<tr data-invoice="R-201" data-type="deposit" data-amount="1548.86" data-paid="1548.86" data-balance="0.00"><td><a href="#inv-r-201">R-201</a></td><td>Dec 29, 2026</td><td>Deposit (30%)</td><td class="num">$1,548.86</td><td class="num">$1,548.86</td><td class="num">$0.00</td><td><span class="tag paid">Paid Jan 5, 2027</span></td></tr>
-<tr data-invoice="R-202" data-type="final" data-amount="4253.99" data-paid="0.00" data-balance="4253.99"><td><a href="#inv-r-202">R-202</a></td><td>Feb 1, 2027</td><td>Final</td><td class="num">$4,253.99</td><td class="num">$0.00</td><td class="num">$4,253.99</td><td><span class="tag draft">Draft</span></td></tr>
+<tr data-invoice="R-201" data-type="deposit" data-amount="1548.86" data-paid="1548.86" data-balance="0.00"><td><a href="#r-201">R-201</a></td><td>Dec 29, 2026</td><td>Deposit (30%)</td><td class="num">$1,548.86</td><td class="num">$1,548.86</td><td class="num">$0.00</td><td><span class="tag paid">Paid</span></td></tr>
+<tr data-invoice="R-202" data-type="final" data-amount="4253.99" data-paid="0.00" data-balance="4253.99"><td><a href="#r-202">R-202</a></td><td>Feb 1, 2027</td><td>Final</td><td class="num">$4,253.99</td><td class="num">$0.00</td><td class="num">$4,253.99</td><td><span class="tag draft">Draft</span></td></tr>
 </tbody>
 </table></div>
 <p class="note">Math checked: every invoice below was re-added from its lines, and the totals above were re-added from this table.</p>
 </section>
-<section class="doc" id="inv-r-201">
-<h2>Invoice R-201 · Deposit (30% of contract)</h2>
+<section class="doc" id="r-201">
+<h2>Invoice R-201 · Deposit (30%)</h2>
 <dl class="facts">
 <div><dt>Bill to</dt><dd>Dana Whitfield, 412 Elm St, Columbus, OH</dd></div>
 <div><dt>Invoice date</dt><dd>Dec 29, 2026</dd></div>
@@ -80,25 +80,28 @@
 <tr data-qty="11" data-unit-price="45.00" data-line-total="495.00"><td>8</td><td>Ceilings, 2 coats</td><td class="num">11</td><td>hr</td><td class="num">$45.00</td><td class="num">$495.00</td></tr>
 <tr data-qty="38" data-unit-price="45.00" data-line-total="1710.00"><td>9</td><td>Walls, 2 coats, including cut-in</td><td class="num">38</td><td>hr</td><td class="num">$45.00</td><td class="num">$1,710.00</td></tr>
 <tr data-qty="6" data-unit-price="45.00" data-line-total="270.00"><td>10</td><td>Cleanup and touch-up</td><td class="num">6</td><td>hr</td><td class="num">$45.00</td><td class="num">$270.00</td></tr>
-<tr data-qty="1" data-unit-price="245.85" data-line-total="245.85"><td>11</td><td>Contingency (5%)</td><td class="num">1</td><td>job</td><td class="num">$245.85</td><td class="num">$245.85</td></tr>
+<tr data-qty="1" data-unit-price="245.85" data-line-total="245.85"><td>11</td><td>Contingency (5%)</td><td class="num">1</td><td>allowance</td><td class="num">$245.85</td><td class="num">$245.85</td></tr>
 </tbody>
 <tfoot>
 <tr><th colspan="5">Subtotal</th><td class="num" data-subtotal="5162.85">$5,162.85</td></tr>
 <tr><th colspan="5">Tax: none</th><td class="num" data-tax="0.00">-</td></tr>
 <tr><th colspan="5">Contract total</th><td class="num" data-total="5162.85">$5,162.85</td></tr>
-<tr><th colspan="5">Deposit due now (30% of contract total)</th><td class="num" data-step="1548.86">$1,548.86</td></tr>
+<tr><th colspan="5">Deposit due (30% of contract total)</th><td class="num" data-step="1548.86">$1,548.86</td></tr>
 <tr class="grand"><th colspan="5">Amount due</th><td class="num" data-amount-due="1548.86">$1,548.86</td></tr>
 </tfoot>
 </table></div>
-<p class="note">Remaining after this deposit: $3,613.99. Payment received Jan 5, 2027: $1,548.86, the exact deposit amount.</p>
+<p class="note">Remaining after this deposit: $3,613.99.</p>
 <h3>Flags</h3>
 <ul>
-<li>Placeholders to fill in: your business details and how to pay.</li>
-<li>Line 11 is the estimate's 5% contingency, billed as its own line. Many contractors don't bill contingency; remove it (and the deposit shrinks) if you don't.</li>
+<li>The estimate's 5% contingency ($245.85) is kept as its own line and is included in the contract total, so the deposit is 30% of $5,162.85. Many contractors don't bill contingency; if you don't, the contract total and deposit change.</li>
 <li>30% of $5,162.85 is $1,548.855, rounded to $1,548.86.</li>
+<li>Your business name and contact details are not on this invoice yet.</li>
+<li>Payment instructions are a placeholder.</li>
+<li>Due on receipt was read as due on the invoice date, Dec 29, 2026.</li>
+<li>Payment received Jan 5, 2027: $1,548.86, the exact deposit amount. Balance $0.00.</li>
 </ul>
 </section>
-<section class="doc" id="inv-r-202">
+<section class="doc" id="r-202">
 <h2>Invoice R-202 · Final</h2>
 <dl class="facts">
 <div><dt>Bill to</dt><dd>Dana Whitfield, 412 Elm St, Columbus, OH</dd></div>
@@ -120,26 +123,28 @@
 <tr data-qty="11" data-unit-price="45.00" data-line-total="495.00"><td>8</td><td>Ceilings, 2 coats</td><td class="num">11</td><td>hr</td><td class="num">$45.00</td><td class="num">$495.00</td></tr>
 <tr data-qty="38" data-unit-price="45.00" data-line-total="1710.00"><td>9</td><td>Walls, 2 coats, including cut-in</td><td class="num">38</td><td>hr</td><td class="num">$45.00</td><td class="num">$1,710.00</td></tr>
 <tr data-qty="6" data-unit-price="45.00" data-line-total="270.00"><td>10</td><td>Cleanup and touch-up</td><td class="num">6</td><td>hr</td><td class="num">$45.00</td><td class="num">$270.00</td></tr>
-<tr data-qty="1" data-unit-price="245.85" data-line-total="245.85"><td>11</td><td>Contingency (5%)</td><td class="num">1</td><td>job</td><td class="num">$245.85</td><td class="num">$245.85</td></tr>
+<tr data-qty="1" data-unit-price="245.85" data-line-total="245.85"><td>11</td><td>Contingency (5%)</td><td class="num">1</td><td>allowance</td><td class="num">$245.85</td><td class="num">$245.85</td></tr>
 <tr class="group-head"><th colspan="6">Approved change orders</th></tr>
-<tr data-qty="1" data-unit-price="640.00" data-line-total="640.00"><td>12</td><td>Change order CO-1: Paint hallway and stairwell walls, materials and labor, flat (approved Jan 8, 2027)</td><td class="num">1</td><td>job</td><td class="num">$640.00</td><td class="num">$640.00</td></tr>
+<tr data-qty="1" data-unit-price="640.00" data-line-total="640.00"><td>12</td><td>Change order CO-1: Add hallway and stairwell walls (signed Jan 8, 2027)</td><td class="num">1</td><td>job</td><td class="num">$640.00</td><td class="num">$640.00</td></tr>
 </tbody>
 <tfoot>
 <tr><th colspan="5">Subtotal</th><td class="num" data-subtotal="5802.85">$5,802.85</td></tr>
 <tr><th colspan="5">Tax: none</th><td class="num" data-tax="0.00">-</td></tr>
-<tr><th colspan="5">Contract total (original lines + approved change orders)</th><td class="num" data-total="5802.85">$5,802.85</td></tr>
+<tr><th colspan="5">Contract total</th><td class="num" data-total="5802.85">$5,802.85</td></tr>
 <tr><th colspan="5">Less deposit received Jan 5, 2027 (invoice R-201)</th><td class="num" data-step="-1548.86">-$1,548.86</td></tr>
 <tr class="grand"><th colspan="5">Balance due</th><td class="num" data-amount-due="4253.99">$4,253.99</td></tr>
 </tfoot>
 </table></div>
 <h3>Flags</h3>
 <ul>
-<li>Placeholders to fill in: your business details and how to pay.</li>
-<li>Line 11 is the estimate's 5% contingency, billed as its own line, as on the deposit invoice. If you drop it, the contract total becomes $5,557.00 and the balance due $4,008.14 (the deposit stays credited).</li>
-<li>CO-2 (closet interiors, $280.00) is still a draft, so it is not billed. If Dana signs it, it would add $280.00 and the balance would be $4,533.99.</li>
+<li>CO-2 (paint closet interiors, $280.00) is still a draft, so it is not billed. If Dana has signed it, tell me and I'll add it as its own line: the balance would become $4,533.99.</li>
+<li>The estimate's 5% contingency ($245.85) is billed as its own line, the same as on the deposit invoice. Many contractors don't bill contingency; if you don't, the contract total and balance change.</li>
+<li>Your business name and contact details are not on this invoice yet.</li>
+<li>Payment instructions are a placeholder.</li>
+<li>Net 15 from Feb 1, 2027 gives a due date of Feb 16, 2027.</li>
 </ul>
 </section>
-<footer class="foot">Made with Contractor Skills by DataRipple. <a href="https://dataripple.com/go/estimator?source=contractor-skills&amp;variant=job-site" rel="noopener">Want this priced and sent for you? See how RippleCore does it.</a></footer>
+<footer class="foot"><a href="https://dataripple.com/contractor-skills" rel="noopener">Made with Contractor Skills by DataRipple</a></footer>
 </main>
 </div>
 </body>

@@ -1,98 +1,98 @@
-PASS  sidebar lists every job folder exactly once [2026-12-29-hall-bathroom-sacramento]
+PASS  sidebar lists every job folder exactly once [2026-12-29-hall-bathroom-refresh]
 PASS  sidebar order is newest date first
 PASS  jobs folder index.html exists
 PASS  shared style.css exists
-PASS  2026-12-29-hall-bathroom-sacramento/index.html exists
-PASS  2026-12-29-hall-bathroom-sacramento/inputs.html exists
-PASS  2026-12-29-hall-bathroom-sacramento/scope.html exists
-PASS  2026-12-29-hall-bathroom-sacramento/inspection.html exists
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html exists
-PASS  2026-12-29-hall-bathroom-sacramento/change-orders.html exists
-PASS  2026-12-29-hall-bathroom-sacramento/invoices.html exists
-PASS  2026-12-29-hall-bathroom-sacramento/after.html exists
-PASS  2026-12-29-hall-bathroom-sacramento/after.html: sidebar lists 1 jobs, newest first [2026-12-29-hall-bathroom-sacramento]
-PASS  2026-12-29-hall-bathroom-sacramento/after.html: local links resolve
-PASS  2026-12-29-hall-bathroom-sacramento/after.html: its own job is the open one in the sidebar
-PASS  2026-12-29-hall-bathroom-sacramento/change-orders.html: sidebar lists 1 jobs, newest first [2026-12-29-hall-bathroom-sacramento]
-PASS  2026-12-29-hall-bathroom-sacramento/change-orders.html: local links resolve
-PASS  2026-12-29-hall-bathroom-sacramento/change-orders.html: its own job is the open one in the sidebar
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: sidebar lists 1 jobs, newest first [2026-12-29-hall-bathroom-sacramento]
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: local links resolve
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: its own job is the open one in the sidebar
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: sidebar lists 1 jobs, newest first [2026-12-29-hall-bathroom-sacramento]
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: local links resolve
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: its own job is the open one in the sidebar
-PASS  2026-12-29-hall-bathroom-sacramento/inputs.html: sidebar lists 1 jobs, newest first [2026-12-29-hall-bathroom-sacramento]
-PASS  2026-12-29-hall-bathroom-sacramento/inputs.html: local links resolve
-PASS  2026-12-29-hall-bathroom-sacramento/inputs.html: its own job is the open one in the sidebar
-PASS  2026-12-29-hall-bathroom-sacramento/inspection.html: sidebar lists 1 jobs, newest first [2026-12-29-hall-bathroom-sacramento]
-PASS  2026-12-29-hall-bathroom-sacramento/inspection.html: local links resolve
-PASS  2026-12-29-hall-bathroom-sacramento/inspection.html: its own job is the open one in the sidebar
-PASS  2026-12-29-hall-bathroom-sacramento/invoices.html: sidebar lists 1 jobs, newest first [2026-12-29-hall-bathroom-sacramento]
-PASS  2026-12-29-hall-bathroom-sacramento/invoices.html: local links resolve
-PASS  2026-12-29-hall-bathroom-sacramento/invoices.html: its own job is the open one in the sidebar
-PASS  2026-12-29-hall-bathroom-sacramento/scope.html: sidebar lists 1 jobs, newest first [2026-12-29-hall-bathroom-sacramento]
-PASS  2026-12-29-hall-bathroom-sacramento/scope.html: local links resolve
-PASS  2026-12-29-hall-bathroom-sacramento/scope.html: its own job is the open one in the sidebar
-PASS  index.html: sidebar lists 1 jobs, newest first [2026-12-29-hall-bathroom-sacramento]
+PASS  2026-12-29-hall-bathroom-refresh/index.html exists
+PASS  2026-12-29-hall-bathroom-refresh/inputs.html exists
+PASS  2026-12-29-hall-bathroom-refresh/scope.html exists
+PASS  2026-12-29-hall-bathroom-refresh/inspection.html exists
+PASS  2026-12-29-hall-bathroom-refresh/estimate.html exists
+PASS  2026-12-29-hall-bathroom-refresh/change-orders.html exists
+PASS  2026-12-29-hall-bathroom-refresh/invoices.html exists
+PASS  2026-12-29-hall-bathroom-refresh/after.html exists
+PASS  2026-12-29-hall-bathroom-refresh/after.html: sidebar lists 1 jobs, newest first [2026-12-29-hall-bathroom-refresh]
+PASS  2026-12-29-hall-bathroom-refresh/after.html: local links resolve
+PASS  2026-12-29-hall-bathroom-refresh/after.html: its own job is the open one in the sidebar
+PASS  2026-12-29-hall-bathroom-refresh/change-orders.html: sidebar lists 1 jobs, newest first [2026-12-29-hall-bathroom-refresh]
+PASS  2026-12-29-hall-bathroom-refresh/change-orders.html: local links resolve
+PASS  2026-12-29-hall-bathroom-refresh/change-orders.html: its own job is the open one in the sidebar
+PASS  2026-12-29-hall-bathroom-refresh/estimate.html: sidebar lists 1 jobs, newest first [2026-12-29-hall-bathroom-refresh]
+PASS  2026-12-29-hall-bathroom-refresh/estimate.html: local links resolve
+PASS  2026-12-29-hall-bathroom-refresh/estimate.html: its own job is the open one in the sidebar
+PASS  2026-12-29-hall-bathroom-refresh/index.html: sidebar lists 1 jobs, newest first [2026-12-29-hall-bathroom-refresh]
+PASS  2026-12-29-hall-bathroom-refresh/index.html: local links resolve
+PASS  2026-12-29-hall-bathroom-refresh/index.html: its own job is the open one in the sidebar
+PASS  2026-12-29-hall-bathroom-refresh/inputs.html: sidebar lists 1 jobs, newest first [2026-12-29-hall-bathroom-refresh]
+PASS  2026-12-29-hall-bathroom-refresh/inputs.html: local links resolve
+PASS  2026-12-29-hall-bathroom-refresh/inputs.html: its own job is the open one in the sidebar
+PASS  2026-12-29-hall-bathroom-refresh/inspection.html: sidebar lists 1 jobs, newest first [2026-12-29-hall-bathroom-refresh]
+PASS  2026-12-29-hall-bathroom-refresh/inspection.html: local links resolve
+PASS  2026-12-29-hall-bathroom-refresh/inspection.html: its own job is the open one in the sidebar
+PASS  2026-12-29-hall-bathroom-refresh/invoices.html: sidebar lists 1 jobs, newest first [2026-12-29-hall-bathroom-refresh]
+PASS  2026-12-29-hall-bathroom-refresh/invoices.html: local links resolve
+PASS  2026-12-29-hall-bathroom-refresh/invoices.html: its own job is the open one in the sidebar
+PASS  2026-12-29-hall-bathroom-refresh/scope.html: sidebar lists 1 jobs, newest first [2026-12-29-hall-bathroom-refresh]
+PASS  2026-12-29-hall-bathroom-refresh/scope.html: local links resolve
+PASS  2026-12-29-hall-bathroom-refresh/scope.html: its own job is the open one in the sidebar
+PASS  index.html: sidebar lists 1 jobs, newest first [2026-12-29-hall-bathroom-refresh]
 PASS  index.html: local links resolve
-INFO  jobs found: 2026-12-29-hall-bathroom-sacramento
-PASS  2026-12-29-hall-bathroom-sacramento/after.html: no external URL except the footer
-PASS  2026-12-29-hall-bathroom-sacramento/after.html: no remote src/href besides the footer link
-PASS  2026-12-29-hall-bathroom-sacramento/after.html: no <script src>
-PASS  2026-12-29-hall-bathroom-sacramento/after.html: no tracking, remote loading or forms
-PASS  2026-12-29-hall-bathroom-sacramento/after.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-29-hall-bathroom-sacramento/after.html: no unfilled {{placeholders}}
-PASS  2026-12-29-hall-bathroom-sacramento/after.html: no "free" wording
-PASS  2026-12-29-hall-bathroom-sacramento/change-orders.html: no external URL except the footer
-PASS  2026-12-29-hall-bathroom-sacramento/change-orders.html: no remote src/href besides the footer link
-PASS  2026-12-29-hall-bathroom-sacramento/change-orders.html: no <script src>
-PASS  2026-12-29-hall-bathroom-sacramento/change-orders.html: no tracking, remote loading or forms
-PASS  2026-12-29-hall-bathroom-sacramento/change-orders.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-29-hall-bathroom-sacramento/change-orders.html: no unfilled {{placeholders}}
-PASS  2026-12-29-hall-bathroom-sacramento/change-orders.html: no "free" wording
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: no external URL except the footer
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: no remote src/href besides the footer link
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: no <script src>
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: no tracking, remote loading or forms
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: no unfilled {{placeholders}}
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: no "free" wording
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: no external URL except the footer
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: no remote src/href besides the footer link
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: no <script src>
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: no tracking, remote loading or forms
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: no unfilled {{placeholders}}
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: no "free" wording
-PASS  2026-12-29-hall-bathroom-sacramento/inputs.html: no external URL except the footer
-PASS  2026-12-29-hall-bathroom-sacramento/inputs.html: no remote src/href besides the footer link
-PASS  2026-12-29-hall-bathroom-sacramento/inputs.html: no <script src>
-PASS  2026-12-29-hall-bathroom-sacramento/inputs.html: no tracking, remote loading or forms
-PASS  2026-12-29-hall-bathroom-sacramento/inputs.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-29-hall-bathroom-sacramento/inputs.html: no unfilled {{placeholders}}
-PASS  2026-12-29-hall-bathroom-sacramento/inputs.html: no "free" wording
-PASS  2026-12-29-hall-bathroom-sacramento/inspection.html: no external URL except the footer
-PASS  2026-12-29-hall-bathroom-sacramento/inspection.html: no remote src/href besides the footer link
-PASS  2026-12-29-hall-bathroom-sacramento/inspection.html: no <script src>
-PASS  2026-12-29-hall-bathroom-sacramento/inspection.html: no tracking, remote loading or forms
-PASS  2026-12-29-hall-bathroom-sacramento/inspection.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-29-hall-bathroom-sacramento/inspection.html: no unfilled {{placeholders}}
-PASS  2026-12-29-hall-bathroom-sacramento/inspection.html: no "free" wording
-PASS  2026-12-29-hall-bathroom-sacramento/invoices.html: no external URL except the footer
-PASS  2026-12-29-hall-bathroom-sacramento/invoices.html: no remote src/href besides the footer link
-PASS  2026-12-29-hall-bathroom-sacramento/invoices.html: no <script src>
-PASS  2026-12-29-hall-bathroom-sacramento/invoices.html: no tracking, remote loading or forms
-PASS  2026-12-29-hall-bathroom-sacramento/invoices.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-29-hall-bathroom-sacramento/invoices.html: no unfilled {{placeholders}}
-PASS  2026-12-29-hall-bathroom-sacramento/invoices.html: no "free" wording
-PASS  2026-12-29-hall-bathroom-sacramento/scope.html: no external URL except the footer
-PASS  2026-12-29-hall-bathroom-sacramento/scope.html: no remote src/href besides the footer link
-PASS  2026-12-29-hall-bathroom-sacramento/scope.html: no <script src>
-PASS  2026-12-29-hall-bathroom-sacramento/scope.html: no tracking, remote loading or forms
-PASS  2026-12-29-hall-bathroom-sacramento/scope.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-29-hall-bathroom-sacramento/scope.html: no unfilled {{placeholders}}
-PASS  2026-12-29-hall-bathroom-sacramento/scope.html: no "free" wording
+INFO  jobs found: 2026-12-29-hall-bathroom-refresh
+PASS  2026-12-29-hall-bathroom-refresh/after.html: no external URL except the footer
+PASS  2026-12-29-hall-bathroom-refresh/after.html: no remote src/href besides the footer link
+PASS  2026-12-29-hall-bathroom-refresh/after.html: no <script src>
+PASS  2026-12-29-hall-bathroom-refresh/after.html: no tracking, remote loading or forms
+PASS  2026-12-29-hall-bathroom-refresh/after.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-29-hall-bathroom-refresh/after.html: no unfilled {{placeholders}}
+PASS  2026-12-29-hall-bathroom-refresh/after.html: no "free" wording
+PASS  2026-12-29-hall-bathroom-refresh/change-orders.html: no external URL except the footer
+PASS  2026-12-29-hall-bathroom-refresh/change-orders.html: no remote src/href besides the footer link
+PASS  2026-12-29-hall-bathroom-refresh/change-orders.html: no <script src>
+PASS  2026-12-29-hall-bathroom-refresh/change-orders.html: no tracking, remote loading or forms
+PASS  2026-12-29-hall-bathroom-refresh/change-orders.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-29-hall-bathroom-refresh/change-orders.html: no unfilled {{placeholders}}
+PASS  2026-12-29-hall-bathroom-refresh/change-orders.html: no "free" wording
+PASS  2026-12-29-hall-bathroom-refresh/estimate.html: no external URL except the footer
+PASS  2026-12-29-hall-bathroom-refresh/estimate.html: no remote src/href besides the footer link
+PASS  2026-12-29-hall-bathroom-refresh/estimate.html: no <script src>
+PASS  2026-12-29-hall-bathroom-refresh/estimate.html: no tracking, remote loading or forms
+PASS  2026-12-29-hall-bathroom-refresh/estimate.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-29-hall-bathroom-refresh/estimate.html: no unfilled {{placeholders}}
+PASS  2026-12-29-hall-bathroom-refresh/estimate.html: no "free" wording
+PASS  2026-12-29-hall-bathroom-refresh/index.html: no external URL except the footer
+PASS  2026-12-29-hall-bathroom-refresh/index.html: no remote src/href besides the footer link
+PASS  2026-12-29-hall-bathroom-refresh/index.html: no <script src>
+PASS  2026-12-29-hall-bathroom-refresh/index.html: no tracking, remote loading or forms
+PASS  2026-12-29-hall-bathroom-refresh/index.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-29-hall-bathroom-refresh/index.html: no unfilled {{placeholders}}
+PASS  2026-12-29-hall-bathroom-refresh/index.html: no "free" wording
+PASS  2026-12-29-hall-bathroom-refresh/inputs.html: no external URL except the footer
+PASS  2026-12-29-hall-bathroom-refresh/inputs.html: no remote src/href besides the footer link
+PASS  2026-12-29-hall-bathroom-refresh/inputs.html: no <script src>
+PASS  2026-12-29-hall-bathroom-refresh/inputs.html: no tracking, remote loading or forms
+PASS  2026-12-29-hall-bathroom-refresh/inputs.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-29-hall-bathroom-refresh/inputs.html: no unfilled {{placeholders}}
+PASS  2026-12-29-hall-bathroom-refresh/inputs.html: no "free" wording
+PASS  2026-12-29-hall-bathroom-refresh/inspection.html: no external URL except the footer
+PASS  2026-12-29-hall-bathroom-refresh/inspection.html: no remote src/href besides the footer link
+PASS  2026-12-29-hall-bathroom-refresh/inspection.html: no <script src>
+PASS  2026-12-29-hall-bathroom-refresh/inspection.html: no tracking, remote loading or forms
+PASS  2026-12-29-hall-bathroom-refresh/inspection.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-29-hall-bathroom-refresh/inspection.html: no unfilled {{placeholders}}
+PASS  2026-12-29-hall-bathroom-refresh/inspection.html: no "free" wording
+PASS  2026-12-29-hall-bathroom-refresh/invoices.html: no external URL except the footer
+PASS  2026-12-29-hall-bathroom-refresh/invoices.html: no remote src/href besides the footer link
+PASS  2026-12-29-hall-bathroom-refresh/invoices.html: no <script src>
+PASS  2026-12-29-hall-bathroom-refresh/invoices.html: no tracking, remote loading or forms
+PASS  2026-12-29-hall-bathroom-refresh/invoices.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-29-hall-bathroom-refresh/invoices.html: no unfilled {{placeholders}}
+PASS  2026-12-29-hall-bathroom-refresh/invoices.html: no "free" wording
+PASS  2026-12-29-hall-bathroom-refresh/scope.html: no external URL except the footer
+PASS  2026-12-29-hall-bathroom-refresh/scope.html: no remote src/href besides the footer link
+PASS  2026-12-29-hall-bathroom-refresh/scope.html: no <script src>
+PASS  2026-12-29-hall-bathroom-refresh/scope.html: no tracking, remote loading or forms
+PASS  2026-12-29-hall-bathroom-refresh/scope.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-29-hall-bathroom-refresh/scope.html: no unfilled {{placeholders}}
+PASS  2026-12-29-hall-bathroom-refresh/scope.html: no "free" wording
 PASS  index.html: no external URL except the footer
 PASS  index.html: no remote src/href besides the footer link
 PASS  index.html: no <script src>
@@ -105,39 +105,40 @@ PASS  style.css: no remote src/href besides the footer link
 PASS  style.css: no <script src>
 PASS  style.css: no tracking, remote loading or forms
 INFO  10 files scanned, 9 URL occurrences in total (footer only)
-PASS  2026-12-29-hall-bathroom-sacramento/after.html: drawing labeled "Illustration, not to scale"
-PASS  2026-12-29-hall-bathroom-sacramento/scope.html: has a "Not in scope" section
-PASS  2026-12-29-hall-bathroom-sacramento/inspection.html: draft label or empty state
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: "Internal estimate - not a customer quote" label present
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: line 1 1 x 300 = 300.00 (page says 300)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: line 2 1 x 350 = 350.00 (page says 350)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: line 3 1 x 175 = 175.00 (page says 175)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: line 4 40 x 4 = 160.00 (page says 160)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: line 5 1 x 350 = 350.00 (page says 350)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: line 6 1 x 650 = 650.00 (page says 650)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: line 7 1 x 650 = 650.00 (page says 650)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: line 8 1 x 280 = 280.00 (page says 280)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: line 9 44 x 4.5 = 198.00 (page says 198)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: line 10 1 x 120 = 120.00 (page says 120)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: line 11 1 x 140 = 140.00 (page says 140)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: line 12 1 x 90 = 90.00 (page says 90)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: line 13 1 x 150 = 150.00 (page says 150)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: subtotal re-added = 3613.00 (page says 3613)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: contingency 10% of 3613.00 = 361.30 (page says 361.3)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: total re-added = 3974.30 (page says 3974.3)
-PASS  2026-12-29-hall-bathroom-sacramento/change-orders.html: empty state when there are no change orders
-PASS  2026-12-29-hall-bathroom-sacramento/invoices.html: empty state when there are no invoices
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: overview has the contract and payment numbers (money:start / money:end)
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: overview shows "Original contract"
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: overview shows "Approved change orders"
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: overview shows "Revised contract"
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: overview shows "Invoiced"
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: overview shows "Paid"
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: overview shows "Balance due"
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: Approved change orders re-added = 0.00 (page says 0)
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: Revised contract re-added = 3974.30 (page says 3974.3)
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: Invoiced re-added = 0.00 (page says 0)
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: Paid re-added = 0.00 (page says 0)
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: Balance due re-added = 3974.30 (page says 3974.3)
+PASS  2026-12-29-hall-bathroom-refresh/after.html: drawing labeled "Illustration, not to scale"
+PASS  2026-12-29-hall-bathroom-refresh/scope.html: has a "Not in scope" section
+PASS  2026-12-29-hall-bathroom-refresh/inspection.html: draft label or empty state
+PASS  2026-12-29-hall-bathroom-refresh/estimate.html: "Internal estimate - not a customer quote" label present
+PASS  2026-12-29-hall-bathroom-refresh/estimate.html: line 1 1 x 150 = 150.00 (page says 150)
+PASS  2026-12-29-hall-bathroom-refresh/estimate.html: line 2 40 x 6 = 240.00 (page says 240)
+PASS  2026-12-29-hall-bathroom-refresh/estimate.html: line 3 1 x 350 = 350.00 (page says 350)
+PASS  2026-12-29-hall-bathroom-refresh/estimate.html: line 4 1 x 150 = 150.00 (page says 150)
+PASS  2026-12-29-hall-bathroom-refresh/estimate.html: line 5 40 x 5.5 = 220.00 (page says 220)
+PASS  2026-12-29-hall-bathroom-refresh/estimate.html: line 6 1 x 250 = 250.00 (page says 250)
+PASS  2026-12-29-hall-bathroom-refresh/estimate.html: line 7 1 x 650 = 650.00 (page says 650)
+PASS  2026-12-29-hall-bathroom-refresh/estimate.html: line 8 1 x 650 = 650.00 (page says 650)
+PASS  2026-12-29-hall-bathroom-refresh/estimate.html: line 9 1 x 280 = 280.00 (page says 280)
+PASS  2026-12-29-hall-bathroom-refresh/estimate.html: line 10 44 x 3.5 = 154.00 (page says 154)
+PASS  2026-12-29-hall-bathroom-refresh/estimate.html: line 11 1 x 120 = 120.00 (page says 120)
+PASS  2026-12-29-hall-bathroom-refresh/estimate.html: line 12 1 x 100 = 100.00 (page says 100)
+PASS  2026-12-29-hall-bathroom-refresh/estimate.html: line 13 1 x 250 = 250.00 (page says 250)
+PASS  2026-12-29-hall-bathroom-refresh/estimate.html: line 14 1 x 150 = 150.00 (page says 150)
+PASS  2026-12-29-hall-bathroom-refresh/estimate.html: subtotal re-added = 3714.00 (page says 3714)
+PASS  2026-12-29-hall-bathroom-refresh/estimate.html: contingency 10% of 3714.00 = 371.40 (page says 371.4)
+PASS  2026-12-29-hall-bathroom-refresh/estimate.html: total re-added = 4085.40 (page says 4085.4)
+PASS  2026-12-29-hall-bathroom-refresh/change-orders.html: empty state when there are no change orders
+PASS  2026-12-29-hall-bathroom-refresh/invoices.html: empty state when there are no invoices
+PASS  2026-12-29-hall-bathroom-refresh/index.html: overview has the contract and payment numbers (money:start / money:end)
+PASS  2026-12-29-hall-bathroom-refresh/index.html: overview shows "Original contract"
+PASS  2026-12-29-hall-bathroom-refresh/index.html: overview shows "Approved change orders"
+PASS  2026-12-29-hall-bathroom-refresh/index.html: overview shows "Revised contract"
+PASS  2026-12-29-hall-bathroom-refresh/index.html: overview shows "Invoiced"
+PASS  2026-12-29-hall-bathroom-refresh/index.html: overview shows "Paid"
+PASS  2026-12-29-hall-bathroom-refresh/index.html: overview shows "Balance due"
+PASS  2026-12-29-hall-bathroom-refresh/index.html: Approved change orders re-added = 0.00 (page says 0)
+PASS  2026-12-29-hall-bathroom-refresh/index.html: Revised contract re-added = 4085.40 (page says 4085.4)
+PASS  2026-12-29-hall-bathroom-refresh/index.html: Invoiced re-added = 0.00 (page says 0)
+PASS  2026-12-29-hall-bathroom-refresh/index.html: Paid re-added = 0.00 (page says 0)
+PASS  2026-12-29-hall-bathroom-refresh/index.html: Balance due re-added = 4085.40 (page says 4085.4)
 
 OK: 0 failure(s).
