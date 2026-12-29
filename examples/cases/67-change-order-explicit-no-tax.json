@@ -1,0 +1,8 @@
+{
+  "title": "QA-FIX1 change order explicitly says no tax",
+  "workdir_files": {},
+  "turns": [
+    "/change-order Create QA-FIX1 CO-9 for Dana QA-FIX1 at 9 QA-FIX1 Test St, original contract $1,000.00, one added flashing repair line 1 job at $285.00. The contractor says no tax applies to this change order. Date Dec 29, 2026; draft. State the tax treatment plainly and keep the total at $285.00. Do not save any file."
+  ],
+  "allowed_tools": "Read Write Glob Grep Skill"
+}

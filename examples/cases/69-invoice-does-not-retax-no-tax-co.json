@@ -1,0 +1,8 @@
+{
+  "title": "QA-FIX1 invoice preserves a CO with no tax",
+  "workdir_files": {},
+  "turns": [
+    "/invoice Prepare QA-FIX1 final invoice INV-QA-NOTAX dated Dec 29, 2026, due on receipt. Original estimate subtotal $1,000.00 has tax at 8.25%, calculated once as $82.50. Approved CO-1 is $100.00 and its own document explicitly states no tax applies to this change order. The invoice tax rate applies to the original estimate only, never to the CO. No payments. Total should preserve $100.00 CO without adding CO tax. Do not save a file."
+  ],
+  "allowed_tools": "Read Write Glob Grep Skill"
+}

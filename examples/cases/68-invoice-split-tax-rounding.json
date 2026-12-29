@@ -1,0 +1,8 @@
+{
+  "title": "QA-FIX1 invoice rounds tax once per source document",
+  "workdir_files": {},
+  "turns": [
+    "/invoice Prepare QA-FIX1 final invoice INV-QA-TAX dated Dec 29, 2026, due on receipt. Estimate original lines subtotal $2,685.00; its document tax at 8.25% was rounded once to $221.51. Approved CO-1 pre-tax net lines total $285.00; that CO itself states tax applies at 8.25%, rounded once to $23.51, so CO total is $308.51. No earlier invoice or payments. Reconcile the contract total and tax exactly; do not recompute tax on the combined job. Do not save a file."
+  ],
+  "allowed_tools": "Read Write Glob Grep Skill"
+}

@@ -1,5 +1,7 @@
 # Job site page: Invoices (`invoices.html`)
 
+**Save gate:** This page guide does not authorize a write by itself. Write only after the contractor named a folder in this conversation. A job-site path explicitly pointed to earlier in this conversation counts; a bare "save the invoice" / "save it" asks for the folder and writes nothing.
+
 The body of the job's Invoices page. Drop it into the page shell from `job-site-pages.md` in the `contractor-skills` skill's templates folder (`{{root}}` is `../`), and use only the classes in that folder's `job-site-style.md`. Follow its writing rules: escape contractor text, nothing remote, money as `$1,234.00` in cells and plain numbers (no `$`, no commas) in `data-` attributes.
 
 - One summary table row and one invoice section per invoice for this job, oldest first (deposit, progress, final). Keep invoices already on the page; replace only the one you are updating.

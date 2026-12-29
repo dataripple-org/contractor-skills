@@ -1,5 +1,7 @@
 # Job site: Change orders page body (`change-orders.html`)
 
+**Save gate:** This page guide does not authorize a write by itself. Write only after the contractor named a folder in this conversation. A job-site path explicitly pointed to earlier in this conversation counts; a bare "save it" asks for the folder and writes nothing.
+
 This is the body of the job's **Change orders** page. Put it inside the page shell from `../../contractor-skills/templates/job-site-pages.md` (the `contractor-skills` skill's folder), with `{{root}}` set to `../`, this job's sidebar block open and its "Change orders" link marked `aria-current="page"`. Use only classes from the shared `style.css` (the ones below); add no CSS, no `style` attributes and no scripts. Follow that file's writing rules: escape contractor text, nothing remote, relative links only, money as `$1,234.00` in cells and plain numbers (no `$`, no commas) in `data-` attributes.
 
 The page lists **every** change order for this job, newest first, in the summary table and in the full texts below it (same order in both). When you add a change order, keep every one already on the page exactly as it is and add the new one at the top of both. When you update one (for example it was signed), replace only that one's row and full text. The same number never appears twice.
