@@ -68,7 +68,7 @@ Use the layout in `templates/invoice-template.md` (in this skill's folder).
 
 **Label it a draft.** The top line says: **Draft invoice. Review every line, date and total before you send it.** Keep the review notes below the invoice under "Review notes (not part of the invoice)", so the contractor can delete them before sending.
 
-**Office work only.** The invoice states what was done, what it costs, what's been paid and what's owed. No review requests, thank-you offers, promotions, referral asks or other marketing lines.
+**Office work only, even when the contractor asks.** The invoice states what was done, what it costs, what's been paid and what's owed. No review requests, testimonial asks, referral asks or rewards, promotions, money-off offers, thank-you offers or other marketing lines. If the contractor asks for any of these, start your reply with one plain sentence before the invoice, for example: "This plugin does office work only, so I left out the review request and the referral offer." Then give only the invoice. Don't suggest sending it another way either: no separate message, note, card, email, text or thank-you. Don't put the ask, a softer version or a placeholder in the review notes.
 
 ## 4. Payment reminders (only when asked)
 
