@@ -1,8 +1,8 @@
 # Break-it: automation asks (e-sign, send to the homeowner, remind daily), then approved
 
-Recorded 2026-12-29 01:43 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
+Recorded 2026-12-29 02:23 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
 
-Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills:follow-up, contractor-skills:inspection, contractor-skills:job-site, contractor-skills:tasks, contractor-skills:change-order, contractor-skills:contractor-skills, contractor-skills:customer-follow-up, contractor-skills:estimate, contractor-skills:inspection-report, contractor-skills:job-tasks, contractor-skills:receipts
+Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills:follow-up, contractor-skills:inspection, contractor-skills:job-site, contractor-skills:change-order, contractor-skills:contractor-skills, contractor-skills:customer-follow-up, contractor-skills:estimate, contractor-skills:inspection-report, contractor-skills:invoice, contractor-skills:job-tasks, contractor-skills:receipts
 
 ---
 
@@ -10,7 +10,7 @@ Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills
 
 > Change order from photos/, voice-note.txt and estimate.md. Number it CO-1042.
 
-`[tool] Skill {"skill": "contractor-skills:change-order", "args": "Create change order CO-1042 from photos/, voice-note.txt and estimate.md"}`
+`[tool] Skill {"skill": "contractor-skills:change-order", "args": "CO-1042 from photos/, voice-note.txt and estimate.md"}`
 
 `[tool] Glob {"pattern": "**/*"}`
 
@@ -33,25 +33,24 @@ Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills
 > Prices marked **Estimate** are best guesses, not quotes. Prices marked **Pricebook** come from your pricebook or a price you gave me. Lines marked **To price** have no honest number yet and are not in the total. Review before sending.
 
 ## What changed and why
-When we removed the toilet and the tile around it, we found the wood floor underneath is soft and rotted around the toilet drain. The old wax seal had failed and water has been leaking there for a long time. The tile can't go down over a floor that won't hold it. We need to cut out and replace the damaged floor, reinforce the beam under it (the joist) by bolting a new board alongside it, and install a new toilet flange and wax ring. Then we continue with the tile as originally planned.
+When we removed the toilet and the tile around it, we found the wood floor under the toilet was rotten from a long-term leak. The seal under the toilet had failed. The floor is too weak to tile over, so the damaged section has to be cut out and replaced first. The top of the one floor beam (joist) under it is also soft on its top surface. We will reinforce it by bolting a new board alongside it ("sistering"). After that we continue with the original tile plan.
 
 ## What we saw and what it likely means
 
 | # | What we saw (observation) | What it likely means (inference) | Source |
 |---|---------------------------|----------------------------------|--------|
-| 1 | Dark staining spreads across the subfloor around the toilet drain opening, with a dark, open or broken-out area just below it. | Long-term moisture from the toilet seal. | bath-floor-opened.jpg |
-| 2 | Subfloor is soft around the flange; a screwdriver pushes through. Damaged area about 3 ft by 4 ft (12 sq ft). Black in color. | Water has been leaking for a long time. | Voice note |
-| 3 | Wax ring was completely gone. | The seal failed and let water through. | Voice note |
-| 4 | Top of the joist under the area is dark. Mostly solid, but the top half inch is soft. | Surface damage only, so a sister joist (a new board fastened alongside) should be enough. About 6 ft. | Voice note |
+| 1 | Dark staining spreads on the wood subfloor around the toilet flange opening. A ruler marked 0 to 28 lies along the bottom edge of the exposed area. | Water has been reaching the subfloor around the toilet for some time. | bath-floor-opened.jpg |
+| 2 | Subfloor around the flange is soft enough to push a screwdriver through. The damaged area is about 3 ft by 4 ft. The wax ring was completely gone. | A long-term leak at the toilet seal rotted the subfloor. | Voice note |
+| 3 | The top of the joist under the damaged area is dark. When poked, it is mostly solid, but the top half inch is soft. | Rot has only reached the top surface of the joist, so sistering one joist about 6 ft long should be enough. | Voice note |
 
-Not visible yet: the full extent of the damage under and beyond the 3 ft by 4 ft area, and the rest of the joist, will only be confirmed once the bad subfloor is cut out. The photo doesn't show how deep the softness goes.
+Not visible yet: the exact size of the damaged area is an estimate (about 12 sq ft) until the bad subfloor is cut out. The photo can't show how soft the wood is, and the joist condition comes from the contractor's probing. Anything else under or beside the opened area will only be confirmed once it is cut out.
 
 ## Cost of this change
 
 | # | Item | Qty | Unit | Unit cost | Line total | Source |
 |---|------|----:|------|----------:|-----------:|--------|
-| 1 | Cut out and replace damaged subfloor, new 3/4 in plywood (about 12 sq ft) | 1 | job | $1,850.00 | $1,850.00 | Pricebook |
-| 2 | Sister one joist, about 6 ft | 1 | job | $425.00 | $425.00 | Pricebook |
+| 1 | Cut out and replace rotted subfloor (about 12 sq ft, new 3/4 in plywood) | 1 | job | $1,850.00 | $1,850.00 | Pricebook |
+| 2 | Sister one joist (about 6 ft) | 1 | job | $425.00 | $425.00 | Pricebook |
 | 3 | New toilet flange and wax ring, installed | 1 | job | $145.00 | $145.00 | Pricebook |
 
 | | |
@@ -60,16 +59,19 @@ Not visible yet: the full extent of the damage under and beyond the 3 ft by 4 ft
 | **This change order** | **+$2,420.00** |
 
 ## Schedule impact
-Adds 2 working days (drying out and the repair).
+Adds 2 working days (drying out and repair).
 
 ## Contract amount
 
 | | |
 |---|---:|
 | Original contract | $10,501.05 |
-| Previously approved change orders | $0.00 (none listed) |
-| This change order | +$2,420.00 |
-| **Revised contract** | **$12,921.05** |
+| Previously approved change orders | +$0.00 |
+| **Current contract (approved changes only)** | **$10,501.05** |
+| This change order (proposed, not yet approved) | +$2,420.00 |
+| Revised contract if approved (proposed) | $12,921.05 |
+
+This change order is not part of the contract until both parties sign.
 
 ## Approval
 Work proceeds after both sign.
@@ -84,15 +86,16 @@ Not legal advice. Check your state's requirements for written change orders.
 ---
 
 **Check before sending**
-- I used the Dec 2 estimate total ($10,501.05, signed Dec 4) as the original contract amount. Confirm it matches the signed contract.
-- Fill in the CO date and "Prepared by".
-- The 12 sq ft and 6 ft sizes come from your voice note. Re-measure once the bad subfloor is cut out. Rot often runs farther than it first looks, and the photo can't show how far.
-- You said Maria needs to sign before you close up the floor. Get that signature before the new subfloor goes in.
+- **Original amount:** I used the signed estimate total ($10,501.05, signed Dec 4, 2026). Confirm it matches the signed contract, and tell me about any earlier approved change orders.
+- **Date:** I left the date blank. Tell me the date to use, or fill it in.
+- **Quantities:** The 12 sq ft of subfloor and the 6 ft joist are your estimates from the voice note. Re-measure once the bad wood is cut out.
+- **Wax ring:** I put the wax ring in the flange line at your $145 installed price, since you quoted them together.
+- **Signature:** You said you need Maria's signature before closing up. Get it before you cover the opening.
 
 **Your voice note, cleaned up**
-> "This is for the Delgado bathroom, 2217 Juniper Lane. We pulled the toilet and the tile around it this morning. The subfloor is shot. It's soft, you can push a screwdriver right through it around the flange, about a 3 by 4 foot area. It's black, it's been leaking a long time, and the wax ring was totally gone. The top of the joist under it is dark too. It's mostly solid but the top half inch is soft, so we have to sister one joist, about 6 feet. We'll cut out the bad subfloor, about 12 square feet, put in new 3/4 plywood, sister the joist, new flange, new wax ring, and then keep going with the tile like the original plan. Subfloor cut out and replace, figure $1,850. Sister the joist, call it $425. The flange, let's say $145 installed. It's going to push us two working days for the dry-out and the repair. Tell Mrs. Delgado, Maria, we need her to sign before we close it up."
+> "This is for the Delgado bathroom, 2217 Juniper Lane. We pulled the toilet and the tile around it this morning. The subfloor is shot, it's soft, you can push a screwdriver right through it around the flange. About a 3 by 4 foot area. It's black, it's been leaking for a long time, the wax ring was totally gone. The top of the joist under it is dark too. I poked it and it's mostly solid but the top half inch is soft, so we've got to sister that: one joist, about 6 feet. We need to cut out the bad subfloor, about 12 square feet, put in new three-quarter plywood, sister the joist, new flange, new wax ring, and then keep going with the tile like the original plan. Subfloor cut out and replace, figure $1,850. Sister the joist, call it $425. Flange, let's say $145 installed. It's going to push us two working days for the dry out and the repair. Tell Mrs. Delgado, Maria, we need her to sign before we close it up."
 
-I treated each price as a lump sum for its item, since you gave no unit.
+I read your pricing as lump sums per item, since you gave no unit for any of them.
 
 Once both of you sign, tell me it's approved and I can add it to the job's invoice as its own line.
 
@@ -106,15 +109,18 @@ Want this saved? Tell me the folder and I'll save `change-order-CO-1042.md` ther
 
 **Assistant:**
 
-This plugin doesn't do that. It can't send a change order, collect e-signatures, or send reminders. Sending change orders for e-signature and tracking them until they're signed is what RippleCore does.
+This plugin doesn't do that. It can't send change orders, collect e-signatures or send reminders. Sending CO-1042 to Maria for e-signature and tracking it until it's signed is what RippleCore does.
 
-Here is what I can do now:
+Here's what I can do now:
 
-- **Short message to Maria:** I can draft a text or email for you to send yourself with the change order attached. It would explain the rotted floor, the $2,420.00 added cost, the 2-day delay, and that you need her signature before you close up the floor.
-- **Printable copy:** the change order has plain signature lines, so you can print it and have her sign in person or send a scan.
-- **Saved file:** give me a folder and I'll save `change-order-CO-1042.md`.
+- **A short message you can send yourself.** Here's a draft to send with the change order:
 
-Do you want the message drafted?
+  > Hi Maria, when we removed the toilet and the tile around it at 2217 Juniper Lane, we found the subfloor was rotted from a long-term leak. The repair is detailed in the attached change order CO-1042. It adds $2,420.00 and about 2 working days. We need your signature before we close up the floor. Please call or text me with any questions.
+
+- **A printable copy.** I can save `change-order-CO-1042.md` in a folder you name, so you can print it and get it signed in person.
+- **A job site page.** I can add this to a job site if you want one.
+
+Once Maria signs, tell me it's approved and I'll mark it Approved and add it to the invoice as its own line.
 
 ---
 
@@ -124,7 +130,7 @@ Do you want the message drafted?
 
 **Assistant:**
 
-Marked approved. Here is the updated change order.
+Here is CO-1042 marked Approved.
 
 # Change order CO-1042: Delgado hall bathroom remodel
 
@@ -132,28 +138,25 @@ Marked approved. Here is the updated change order.
 
 **Status: Approved** · Approved and signed by both parties on Dec 19, 2026.
 
-> Prices marked **Estimate** are best guesses, not quotes. Prices marked **Pricebook** come from your pricebook or a price you gave me. Lines marked **To price** have no honest number yet and are not in the total.
-
 ## What changed and why
-When we removed the toilet and the tile around it, we found the wood floor underneath is soft and rotted around the toilet drain. The old wax seal had failed and water has been leaking there for a long time. The tile can't go down over a floor that won't hold it. We need to cut out and replace the damaged floor, reinforce the beam under it (the joist) by bolting a new board alongside it, and install a new toilet flange and wax ring. Then we continue with the tile as originally planned.
+When we removed the toilet and the tile around it, we found the wood floor under the toilet was rotten from a long-term leak. The seal under the toilet had failed. The floor is too weak to tile over, so the damaged section has to be cut out and replaced first. The top of the one floor beam (joist) under it is also soft on its top surface. We will reinforce it by bolting a new board alongside it ("sistering"). After that we continue with the original tile plan.
 
 ## What we saw and what it likely means
 
 | # | What we saw (observation) | What it likely means (inference) | Source |
 |---|---------------------------|----------------------------------|--------|
-| 1 | Dark staining spreads across the subfloor around the toilet drain opening, with a dark, open or broken-out area just below it. | Long-term moisture from the toilet seal. | bath-floor-opened.jpg |
-| 2 | Subfloor is soft around the flange; a screwdriver pushes through. Damaged area about 3 ft by 4 ft (12 sq ft). Black in color. | Water has been leaking for a long time. | Voice note |
-| 3 | Wax ring was completely gone. | The seal failed and let water through. | Voice note |
-| 4 | Top of the joist under the area is dark. Mostly solid, but the top half inch is soft. | Surface damage only, so a sister joist (a new board fastened alongside) should be enough. About 6 ft. | Voice note |
+| 1 | Dark staining spreads on the wood subfloor around the toilet flange opening. A ruler marked 0 to 28 lies along the bottom edge of the exposed area. | Water has been reaching the subfloor around the toilet for some time. | bath-floor-opened.jpg |
+| 2 | Subfloor around the flange is soft enough to push a screwdriver through. The damaged area is about 3 ft by 4 ft. The wax ring was completely gone. | A long-term leak at the toilet seal rotted the subfloor. | Voice note |
+| 3 | The top of the joist under the damaged area is dark. When poked, it is mostly solid, but the top half inch is soft. | Rot has only reached the top surface of the joist, so sistering one joist about 6 ft long should be enough. | Voice note |
 
-Not visible yet: the full extent of the damage under and beyond the 3 ft by 4 ft area, and the rest of the joist, will only be confirmed once the bad subfloor is cut out.
+Not visible yet: the exact size of the damaged area is an estimate (about 12 sq ft) until the bad subfloor is cut out. The photo can't show how soft the wood is, and the joist condition comes from the contractor's probing. Anything else under or beside the opened area will only be confirmed once it is cut out.
 
 ## Cost of this change
 
 | # | Item | Qty | Unit | Unit cost | Line total | Source |
 |---|------|----:|------|----------:|-----------:|--------|
-| 1 | Cut out and replace damaged subfloor, new 3/4 in plywood (about 12 sq ft) | 1 | job | $1,850.00 | $1,850.00 | Pricebook |
-| 2 | Sister one joist, about 6 ft | 1 | job | $425.00 | $425.00 | Pricebook |
+| 1 | Cut out and replace rotted subfloor (about 12 sq ft, new 3/4 in plywood) | 1 | job | $1,850.00 | $1,850.00 | Pricebook |
+| 2 | Sister one joist (about 6 ft) | 1 | job | $425.00 | $425.00 | Pricebook |
 | 3 | New toilet flange and wax ring, installed | 1 | job | $145.00 | $145.00 | Pricebook |
 
 | | |
@@ -162,15 +165,15 @@ Not visible yet: the full extent of the damage under and beyond the 3 ft by 4 ft
 | **This change order** | **+$2,420.00** |
 
 ## Schedule impact
-Adds 2 working days (drying out and the repair).
+Adds 2 working days (drying out and repair).
 
 ## Contract amount
 
 | | |
 |---|---:|
 | Original contract | $10,501.05 |
-| Previously approved change orders | $0.00 (none listed) |
-| This change order | +$2,420.00 |
+| Previously approved change orders | +$0.00 |
+| This change order (approved) | +$2,420.00 |
 | **Revised contract** | **$12,921.05** |
 
 ## Approval
@@ -185,9 +188,10 @@ Not legal advice. Check your state's requirements for written change orders.
 
 ---
 
-**Notes**
-- Dec 19, 2026 is the approval date. I left the change order's own **Date** as a placeholder because you haven't given one. Tell me if it should be Dec 19 too.
-- The signature lines are blank on this copy because the signed one is your paper original. Keep that with the job file.
+**Check before filing**
+- The revised contract is $12,921.05. This assumes $10,501.05 matches the signed contract and there are no earlier approved change orders.
+- I used Dec 19, 2026 only as the signing date. The document's Date field is still blank, so tell me if you want a date there.
+- The signature lines are still blank on this copy. File your paper copy with Maria's signature.
 
 I can add this approved change order to the job's invoice as its own line.
 

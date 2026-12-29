@@ -1,8 +1,8 @@
 # Chain: inspection report finding -> "make this a change order"
 
-Recorded 2026-12-29 01:42 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
+Recorded 2026-12-29 02:19 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
 
-Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills:follow-up, contractor-skills:inspection, contractor-skills:job-site, contractor-skills:tasks, contractor-skills:change-order, contractor-skills:contractor-skills, contractor-skills:customer-follow-up, contractor-skills:estimate, contractor-skills:inspection-report, contractor-skills:job-tasks, contractor-skills:receipts
+Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills:follow-up, contractor-skills:inspection, contractor-skills:job-site, contractor-skills:change-order, contractor-skills:contractor-skills, contractor-skills:customer-follow-up, contractor-skills:estimate, contractor-skills:inspection-report, contractor-skills:invoice, contractor-skills:job-tasks, contractor-skills:receipts
 
 ---
 
@@ -20,57 +20,52 @@ Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills
 
 `[tool] Read {"file_path": "<job-folder>/photos/roof-02-missing-shingles.jpg"}`
 
+`[tool] Glob {"pattern": "**/inspection-report-template.md", "path": "<plugin-root>/skills/inspection-report"}`
+
 `[tool] Read {"file_path": "<plugin-root>/skills/inspection-report/templates/inspection-report-template.md"}`
 
 **Assistant:**
 
 # Inspection report: 1418 Palm Key Rd
 
-**Visit date:** 2026-12-29 (from today's date; confirm) · **Type:** Roof / storm-leak · **Inspected by:** [contractor fills in]
+**Visit date:** 2026-12-29 (today's date; your notes don't give one) · **Type:** Roof / storm leak · **Inspected by:** [contractor fills in]
 
 > Draft report from photos. Confirm on site before relying on it.
 
-## Check these photos first
-The two photos don't look like the same house.
-- `roof-01` shows a raised house on pilings by the water, with storm debris around it. That matches your notes.
-- `roof-02` shows a ground-level, single-story house with a stucco base, a front porch and a lawn. It doesn't match "raised house on pilings."
-
-I treated `roof-02` as a separate roof and flagged it below. If it's from another job, pull it before this goes to the customer.
-
 ## Summary
-Your notes record a leak over the back bedroom after last week's storm, a roof that looks like original 3-tab shingles, and loose gutters on the back side. You didn't get on the roof. The photos show the roofs from a distance, and neither shows the back of the house or the gutters. The leak, the roof condition and the gutters all need an on-site check.
+The customer reports a leak over the back bedroom after last week's storm. Both photos show exposed dark roof surface where shingles are missing. The roof was not walked because the ladder was too short, so everything below comes from the ground and from your notes. The roof deck, underlayment and attic have not been checked.
 
 ## Findings
 
 | # | Area | What the photo shows | Likely cause / meaning (inference) | Severity | Photo |
 |---|------|----------------------|------------------------------------|----------|-------|
-| 1 | Roof, raised house | Roof surface looks dark and weathered, with uneven patches along the visible slope. Fallen and damaged trees and palms sit next to the house, and debris is spread across the yard. | Storm wind or debris may have damaged the roof. I can't tell from this distance whether shingles are missing. | Soon | roof-01-missing-shingles.jpg |
-| 2 | Roof, ground-level house (see note above) | Several large dark patches on the front slope, with brown shingle on the rest. The dark areas look like exposed underlayment or deck. | Shingles are probably missing in those areas, which would expose the roof to water. | Urgent | roof-02-missing-shingles.jpg |
-| 3 | Back bedroom (from notes) | Not photographed. | A leak after a storm fits a roof opening, but the source isn't confirmed. | Urgent | none |
-| 4 | Back gutters (from notes) | Not photographed. | They may have pulled loose in the storm. | Soon | none |
-| 5 | Roof age (from notes) | Not visible in the photos. | Original 3-tab shingles are probably near the end of their life. This is your impression only. | Monitor | none |
+| 1 | Roof, main slope (house on pilings, water behind) | Large dark patches across the upper roof where the lighter surface is gone. The remaining roof looks weathered and grey. Heavy storm debris and downed trees surround the house. | Wind-stripped shingles, possibly with debris impact. The dark areas may be exposed underlayment or deck. Water could get in there. | Urgent | roof-01-missing-shingles.jpg |
+| 2 | Roof, front slope (ground-level house with a front entry gable) | Several large dark patches on the left slope and smaller ones toward the right. The brown shingles are missing in those areas. | Wind damage, with the missing material in several separate areas. Possible entry points for water. | Urgent | roof-02-missing-shingles.jpg |
+| 3 | Back-bedroom leak (from the customer) | Not visible in either photo. | The customer's report, not something I can confirm. It could be linked to the missing shingles, but the photos don't show which area is above the bedroom. | Urgent | none (notes only) |
+| 4 | Gutters, back side | Not visible in either photo. | Your note says they look loose. Likely storm movement or failed fasteners. | Soon | none (notes only) |
+| 5 | Roof age and type | Not clear from the photos. | Your note says the roof looks like original 3-tab shingles. If so, it is near or past the end of its life, which affects repair versus replace. | Monitor | none (notes only) |
 
 ## Needs on-site check
-- Get on the roof, or use a taller ladder or a drone. Look for missing, lifted or creased shingles, exposed underlayment, and damaged flashing or vents above the back bedroom.
-- Check the back bedroom ceiling and attic or underside for water stains, wet insulation, and any softness or rot in the deck. None of this can be judged from photos.
-- Photograph the back slope and the back gutters. Check the fascia and fasteners.
-- Measure the roof area and the affected area, and count the layers of shingles.
-- Confirm which house `roof-02` is.
-- Confirm the visit date.
+- **The two photos look like different houses.** Photo 1 shows a raised house on pilings next to water. Photo 2 shows a low, ground-level house on a slab with a front gable. Your notes describe a house on pilings. Please confirm which photo (if either) is 1418 Palm Key Rd before this goes further.
+- Get on the roof, or use a taller ladder or a drone. Measure the missing or damaged area and check the deck and underlayment for soaking or rot.
+- Find the attic or ceiling area above the back bedroom. Check for wet insulation, stains and moisture readings, and see how they line up with the roof damage.
+- Check the back-side gutters and fascia: how many feet are loose, and whether the fascia is damaged.
+- Confirm the shingle type, layers and age.
+- Photograph the back slope and the gutters. Neither is in the current photos.
+- Look for tarp or temporary protection needs before the next rain.
 
 ## Scope of work (draft)
-1. Temporary tarp or emergency dry-in over the leak area above the back bedroom (size to confirm).
-2. Remove and replace damaged or missing 3-tab shingles and underlayment on the storm-damaged areas (sq ft to confirm).
-3. Inspect the roof deck over the back bedroom. Replace any wet or rotted sheathing (qty to confirm).
-4. Re-secure or replace the loose back gutters (linear feet to confirm).
-5. Inspect and repair flashing and vents near the leak (qty to confirm).
-6. Option: full tear-off and re-roof if the on-site check shows widespread damage or end-of-life shingles (squares to confirm).
+1. Emergency tarp or temporary dry-in of exposed roof areas. Qty to confirm (area).
+2. Remove damaged shingles and debris at the affected areas. Qty to confirm.
+3. Inspect the roof deck, and replace damaged sheathing as needed. Qty to confirm.
+4. Install new underlayment and 3-tab or architectural shingles to match, in the damaged areas. Sq ft to confirm. If the roof is original and brittle, price a full replacement as an alternate.
+5. Re-secure or replace the loose back-side gutters. Linear feet to confirm.
+6. Inspect and repair the interior leak damage at the back bedroom (ceiling, insulation). Scope to confirm after the attic check.
 
-I haven't made any insurance, code or coverage judgments.
+**Not in scope until confirmed:** interior drywall and paint, insulation replacement, tree and debris removal beyond the roof, and any insurance or code conclusions.
 
-Want me to turn this scope into an estimate? If 1418 Palm Key Rd is already under contract, I can make a change order for the extra work with `/change-order` instead.
-
-I can also save this as a job file you can open in your browser and print. It would go in `./dataripple-jobs` in this folder, or tell me another folder.
+---
+Want me to turn this scope into an estimate? If this job is already under contract, I can make a change order for it with `/change-order` instead. I can also save the report as a job file you can open in your browser and print, in `./dataripple-jobs`, or in another folder if you tell me.
 
 ---
 
@@ -80,11 +75,13 @@ I can also save this as a job file you can open in your browser and print. It wo
 
 `[tool] Skill {"skill": "contractor-skills:change-order"}`
 
+`[tool] Glob {"pattern": "**/change-order-template.md", "path": "<plugin-root>/skills/change-order"}`
+
 `[tool] Read {"file_path": "<plugin-root>/skills/change-order/templates/change-order-template.md"}`
 
 **Assistant:**
 
-# Change order CO-2: Roof replacement, 1418 Palm Key Rd
+# Change order CO-2: Roof replacement, missing shingle repair
 
 **Customer:** [customer to fill in] · **Property:** 1418 Palm Key Rd · **Date:** [date to fill in] · **Prepared by:** [contractor fills in]
 
@@ -93,30 +90,28 @@ I can also save this as a job file you can open in your browser and print. It wo
 > Prices marked **Estimate** are best guesses, not quotes. Prices marked **Pricebook** come from your pricebook or a price you gave me. Lines marked **To price** have no honest number yet and are not in the total. Review before sending.
 
 ## What changed and why
-Shingles are missing from parts of the roof, and the missing shingles are not part of the original contract. A leak over the back bedroom appeared after last week's storm. The added work is to repair about 3 squares of shingles (1 square = 100 sq ft of roof) where shingles are missing or damaged.
+Shingles are missing in several areas of the roof. This was not included in the original contract. Where shingles are gone, the roof is open to water, and the customer reported a leak over the back bedroom after last week's storm. This change adds repair of the missing-shingle areas, about 3 squares. A square is 100 square feet of roof.
 
 ## What we saw and what it likely means
 
 | # | What we saw (observation) | What it likely means (inference) | Source |
 |---|---------------------------|----------------------------------|--------|
-| 1 | Large dark patches on the roof where the brown shingles appear to be gone and the layer underneath shows. | Shingles were probably blown off in the storm, leaving the roof open to water. | roof-02-missing-shingles.jpg |
-| 2 | Customer reports a leak over the back bedroom after the storm last week. | The leak may come from the missing shingles. The source is not confirmed. | Notes |
-| 3 | The roof looks like original 3-tab shingles. The roof was not walked. | An older roof is more likely to be damaged in a storm. This is a visual impression only. | Notes |
+| 1 | Large dark patches on the roof where the shingle surface is missing. | Wind took the shingles off during the storm. The dark areas may be exposed underlayment or roof deck. This is a best read from the ground. | roof-01-missing-shingles.jpg, roof-02-missing-shingles.jpg |
+| 2 | The customer reports a leak over the back bedroom after the storm last week. | The missing shingles may be letting water in. The photos don't show which area is above the bedroom. | Notes |
+| 3 | The roof looks like original 3-tab shingles. The roof was not walked because the ladder was too short. | The existing shingles may be old, which could affect how well new shingles match. | Notes |
 
-Not visible yet: Exact count and location of the missing shingles, whether the roof deck or insulation over the back bedroom is wet or damaged, and the 3-square figure itself. It is the contractor's working figure and has not been measured.
+Not visible yet: the condition of the roof deck and underlayment under the missing shingles, any water damage inside the attic or the back bedroom, and the exact size of the damaged areas. The 3 squares is an estimate until measured.
 
 ## Cost of this change
 
 | # | Item | Qty | Unit | Unit cost | Line total | Source |
 |---|------|----:|------|----------:|-----------:|--------|
-| 1 | Repair missing 3-tab shingles, including new underlayment and cleanup | 3 | square | $450.00 | $1,350.00 | Estimate |
+| 1 | Shingle repair: remove damaged shingles, install new underlayment and shingles in missing areas | 3 | square | $450.00 | $1,350.00 | Estimate |
 
 | | |
 |---|---:|
 | Added work | $1,350.00 |
 | **This change order** | **+$1,350.00** |
-
-Not included: repair of any wet or rotted roof deck, interior leak damage, and the back gutters. None has been sized or priced.
 
 ## Schedule impact
 None given
@@ -126,9 +121,12 @@ None given
 | | |
 |---|---:|
 | Original contract | $14,200.00 |
-| Previously approved change orders | $0.00 |
-| This change order | +$1,350.00 |
-| **Revised contract** | **$15,550.00** |
+| Previously approved change orders | +$0.00 |
+| **Current contract (approved changes only)** | **$14,200.00** |
+| This change order (proposed, not yet approved) | +$1,350.00 |
+| Revised contract if approved (proposed) | $15,550.00 |
+
+This change order is not part of the contract until both parties sign.
 
 ## Approval
 Work proceeds after both sign.
@@ -143,11 +141,12 @@ Not legal advice. Check your state's requirements for written change orders.
 ---
 
 **Check before sending**
-- **Price:** you gave no price, so I used $450 per square as my own typical-cost guess. Replace it with your number. The total is 3 × the unit cost, and the revised contract moves with it.
-- **Photos:** `roof-02` doesn't look like the raised house on pilings in your notes, and `roof-01` doesn't clearly show missing shingles. Make sure the photo behind this change order is from 1418 Palm Key Rd.
-- **CO-1:** since this is CO-2, was CO-1 approved? If so, tell me its amount. I showed $0.00 for previously approved change orders, so the revised contract would change.
-- **Fill in:** customer name, date, schedule days, and the original $14,200 against the signed contract.
-- **Not covered:** the back gutters and any deck repair over the back bedroom. They would be separate lines or another change order once they're checked.
+- **Photo mismatch.** Photo 1 shows a raised house on pilings by the water. Photo 2 shows a ground-level slab house. Your notes say the house is on pilings. Confirm both photos are of 1418 Palm Key Rd before the customer sees them. If one isn't, I'll remove it.
+- **Price.** You gave 3 squares but no rate. I used $450 per square as a typical estimate. Give me your own rate and I'll mark it Pricebook.
+- **Previous change orders.** I assumed CO-1 is not approved, or doesn't change the contract, so the current contract is $14,200. If CO-1 is approved, tell me its amount.
+- Measure the actual damaged area. Decking replacement, the back-bedroom interior repair and the loose gutters are not in this change order. The leak repair and gutters would be separate items.
+- Fill in the customer name and date. Schedule impact says "None given". Give me days if it adds any.
+- Confirm $14,200 matches the signed contract.
 
 Once both of you sign, tell me it's approved and I can add it to the job's invoice as its own line.
 
