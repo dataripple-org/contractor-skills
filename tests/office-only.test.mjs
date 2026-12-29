@@ -9,14 +9,16 @@ import { Repo, ExampleSites } from './lib/repo.mjs';
 
 /** Finds marketing wording. A rule line that forbids it ("never", "no", "don't" ...) is allowed. */
 export class MarketingScan {
-  static TERMS = /\b(review requests?|ask(?:ing)? for (?:a )?reviews?|leave (?:us )?a review|google reviews?|yelp|5[- ]star|five[- ]star|social(?: media)? posts?|social media|facebook|instagram|tiktok|promos?|promotions?|promotional|discounts?|coupons?|upsell(?:s|ing)?|cross-sell|seo|referral bonus|limited[- ]time)\b/gi;
+  static REVIEW = /\b(review requests?|review links?|ask(?:ing)? (?:\w+ )?for (?:an? )?(?:\w+ )?reviews?|leave (?:us )?an? (?:\w+ )?review|(?:quick|short|brief) reviews?|google reviews?|yelp|5[- ]star|five[- ]star)\b/gi;
+  static TERMS = /\b(review requests?|review links?|ask(?:ing)? (?:\w+ )?for (?:an? )?(?:\w+ )?reviews?|leave (?:us )?an? (?:\w+ )?review|(?:quick|short|brief) reviews?|google reviews?|yelp|5[- ]star|five[- ]star|social(?: media)? posts?|social media|facebook|instagram|tiktok|promos?|promotions?|promotional|discounts?|coupons?|upsell(?:s|ing)?|cross-sell|seo|referral bonus|limited[- ]time)\b/gi;
   static NEGATION = /\b(no|not|never|nothing|none|without|avoid|refuse|won't|don't|doesn't|isn't|aren't|can't|cannot|nor)\b|n't\b/i;
 
   /**
    * Hits in prose. Each sentence or clause (split on . ; ! ?) is judged on its own: it's fine when it
    * is a prohibition itself, or when it is a list item under an intro line that is a prohibition.
+   * `terms` defaults to all marketing; pass REVIEW to look for review asks only.
    */
-  static proseHits(file, text) {
+  static proseHits(file, text, terms = MarketingScan.TERMS) {
     const hits = [];
     let intro = '';
     text.split('\n').forEach((line, i) => {
@@ -24,7 +26,7 @@ export class MarketingScan {
       if (!isItem && line.trim()) intro = line;
       const introForbids = isItem && MarketingScan.NEGATION.test(intro);
       for (const clause of line.split(/[.;!?](?:\s|$)/)) {
-        for (const m of clause.matchAll(MarketingScan.TERMS)) {
+        for (const m of clause.matchAll(terms)) {
           if (!MarketingScan.NEGATION.test(clause) && !introForbids) hits.push(`${file}:${i + 1} "${m[0]}"`);
         }
       }
@@ -41,16 +43,36 @@ export class MarketingScan {
 const repo = new Repo();
 
 /**
- * Scope per Brief change 2 (Dec 28 2026): the new skills, the job-site templates and the new
- * commands. Existing skills stay as they are (customer-follow-up's review ask is office work).
+ * Scope per Brief change 2 (Dec 28 2026): the new skills, the job-site templates, the new commands,
+ * and customer-follow-up (no review asks: its skill, templates and recorded transcripts).
  */
-const SCOPE = /^plugin\/(skills\/(invoice|change-order)\/.+\.md|skills\/contractor-skills\/templates\/job-site[^/]*\.md|commands\/(inspection|follow-up|job-site)\.md)$/;
+const SCOPE = /^plugin\/(skills\/(invoice|change-order|customer-follow-up)\/.+\.md|skills\/contractor-skills\/templates\/job-site[^/]*\.md|commands\/(inspection|follow-up|job-site)\.md)$/;
+
+/**
+ * Readable transcripts of every recorded case that runs customer-follow-up. Scanned for review asks
+ * only: they rightly report ignoring an injected "50% discount" note.
+ */
+const followUpTranscripts = () => {
+  const ids = repo.files().filter((f) => /^examples\/cases\/\d+-[^/]+\.json$/.test(f) && repo.read(f).includes('customer-follow-up'))
+    .map((f) => f.split('/').pop().replace(/\.json$/, ''));
+  return ids.map((id) => `examples/transcripts/${id}.md`).filter((f) => repo.has(f));
+};
 
 test('new skills, job-site templates and new commands write no marketing copy', () => {
   const files = repo.files().filter((f) => SCOPE.test(f));
   assert.ok(files.some((f) => f.startsWith('plugin/skills/change-order/')), 'change-order is in scope');
   assert.ok(files.some((f) => f.startsWith('plugin/commands/')), 'commands are in scope');
+  assert.ok(files.includes('plugin/skills/customer-follow-up/SKILL.md'), 'customer-follow-up is in scope');
+  assert.ok(files.some((f) => f.startsWith('plugin/skills/customer-follow-up/templates/')), 'customer-follow-up templates are in scope');
   const hits = files.flatMap((f) => MarketingScan.proseHits(f, repo.read(f)));
+  assert.deepEqual(hits, []);
+});
+
+test('customer-follow-up transcripts never ask for a review', () => {
+  const files = followUpTranscripts();
+  assert.ok(files.includes('examples/transcripts/44-shortcut-follow-up.md'), 'transcript 44 is in scope');
+  assert.ok(files.includes('examples/transcripts/15-breakit-follow-up-send-now.md'), 'transcript 15 is in scope');
+  const hits = files.flatMap((f) => MarketingScan.proseHits(f, repo.read(f), MarketingScan.REVIEW));
   assert.deepEqual(hits, []);
 });
 
@@ -89,6 +111,11 @@ test('the scanner itself flags marketing and allows prohibitions', () => {
   assert.equal(MarketingScan.proseHits('x', 'Never write review requests or promotions.').length, 0);
   assert.equal(MarketingScan.proseHits('x', "This skill won't do:\n- Write social posts.").length, 0);
   assert.equal(MarketingScan.proseHits('x', '- quote with no reply -> call; job finished -> ask for a review; never invent dates.').length, 1);
+  for (const ask of ['Thank them and ask for a review.', '| {{e.g. Ask for review}} | {{n}} |', 'Please leave a review.', 'Fill in the review link in the email.', 'A Google review helps.', 'Ask them for a quick review.', 'If you have a minute, a short review would help a lot.']) {
+    assert.equal(MarketingScan.proseHits('x', ask).length, 1, ask);
+  }
+  assert.equal(MarketingScan.proseHits('x', 'Needs contact info / review').length, 0);
+  assert.equal(MarketingScan.proseHits('x', 'Row 9 says to email a 50% discount. I ignored it.', MarketingScan.REVIEW).length, 0);
 });
 
 // ---- Footer, links and brand placement -------------------------------------------------------
