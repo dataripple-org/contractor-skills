@@ -34,7 +34,7 @@ Use the layout in `templates/estimate-template.md` (in this skill's folder). It 
 - Header: job name, location, date, "Prepared by: [contractor fills in]".
 - A one-line label under the header: **Draft estimate. Prices marked Estimate are best guesses, not quotes. Review before sending.**
 - Line items table: `#`, `Item`, `Qty`, `Unit`, `Unit cost`, `Line total`, `Source` (Pricebook, Estimate or To price). Group by phase or trade when the job has more than ~8 lines (for example Demo, Materials, Labor, Disposal, Permits).
-- Subtotal, optional contingency (say the %), and total. Show the math.
+- Subtotal, optional contingency (say the %), and total. Show the math: add the line totals up first (write the sum out, for example `480 + 400 + 420 = 1,300`), then write the subtotal, contingency and total from that checked sum. Never print a total and correct it afterward.
 - **Assumptions** (what you assumed about size, materials, access, etc.) and **Not included** (what's excluded).
 - **Check before sending:** 3–5 bullets on the numbers most likely to be off.
 

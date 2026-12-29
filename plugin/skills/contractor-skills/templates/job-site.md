@@ -114,4 +114,6 @@ Each number goes in its stat as `<b data-original-contract="10000.00">$10,000.00
 
 **Stay inside the job folder.** Write only `change-orders.html` or `invoices.html` and the job's `index.html`, all in this job's folder. Don't touch the jobs folder index, `style.css`, other pages or other jobs: the sidebar already links both pages on every page, so nothing else needs to change. If this job's folder has no `change-orders.html` or `invoices.html` link in its sidebar, or the overview has no `<!-- money:start -->` block, the job site came from an older build: tell the contractor in one line, and update only this job's own pages.
 
+**Footer stays in the page shell.** The one footer line belongs to the shell, after the page body. Never put it, or any other line about DataRipple or RippleCore, inside a change order or invoice (`<section class="doc">`), its payment reminders, or anything the customer reads. It doesn't print, so printed change orders and invoices stay strictly business.
+
 **Tell the contractor** which page you added or updated, the new overview numbers (revised contract and balance due), and the path to the job's `index.html` with its `file://` address.

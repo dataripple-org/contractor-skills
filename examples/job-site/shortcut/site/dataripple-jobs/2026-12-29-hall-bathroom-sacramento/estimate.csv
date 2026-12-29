@@ -1,0 +1,16 @@
+item,qty,unit,unit_cost,line_total,source,section
+Demo vanity toilet and floor tile,1,lot,300.00,300.00,Estimate,Labor
+Install vanity faucet and plumbing hookup,1,ea,350.00,350.00,Estimate,Labor
+Install toilet,1,ea,175.00,175.00,Estimate,Labor
+Install LVP flooring,40,sf,4.00,160.00,Estimate,Labor
+Replace exhaust fan (duct and electrical connection),1,ea,350.00,350.00,Estimate,Labor
+Paint walls and ceiling,1,lot,650.00,650.00,Estimate,Labor
+"36"" vanity with top and faucet",1,ea,650.00,650.00,Estimate,Materials
+Standard toilet,1,ea,280.00,280.00,Estimate,Materials
+LVP flooring (40 sf + about 10% waste),44,sf,4.50,198.00,Estimate,Materials
+Floor prep underlayment transition,1,lot,120.00,120.00,Estimate,Materials
+Exhaust fan,1,ea,140.00,140.00,Estimate,Materials
+Paint and supplies,1,lot,90.00,90.00,Estimate,Materials
+Debris haul-away / disposal,1,lot,150.00,150.00,Estimate,Other
+Contingency (10% of 3613.00 subtotal),,,,361.30,Estimate,Other
+TOTAL,,,,3974.30,,

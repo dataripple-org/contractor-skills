@@ -28,7 +28,7 @@ Type a short command to start a skill straight away (Claude Code). In apps witho
 | `/contractor-skills` | The menu | The skill itself |
 | `/estimate` | `estimate` | The skill itself |
 | `/inspection` | `inspection-report` | Thin command in `commands/inspection.md` |
-| `/tasks` | `job-tasks` | Thin command in `commands/tasks.md` |
+| `/job-tasks` | `job-tasks` | The skill itself (`/tasks` is taken by a built-in Claude Code command) |
 | `/follow-up` | `customer-follow-up` | Thin command in `commands/follow-up.md` |
 | `/receipts` | `receipts` | The skill itself |
 | `/invoice` | `invoice` | The skill itself |

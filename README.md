@@ -28,7 +28,7 @@ Type a short command to start a skill straight away (Claude Code). In apps witho
 | `/contractor-skills` | The menu | The skill itself |
 | `/estimate` | `estimate` | The skill itself |
 | `/inspection` | `inspection-report` | Thin command in `plugin/commands/inspection.md` |
-| `/tasks` | `job-tasks` | Thin command in `plugin/commands/tasks.md` |
+| `/job-tasks` | `job-tasks` | The skill itself (`/tasks` is taken by a built-in Claude Code command) |
 | `/follow-up` | `customer-follow-up` | Thin command in `plugin/commands/follow-up.md` |
 | `/receipts` | `receipts` | The skill itself |
 | `/invoice` | `invoice` | The skill itself |
@@ -87,7 +87,7 @@ Contractor Skills runs strictly inside your AI app with no account, no login, an
 
 | Path | What it is |
 |---|---|
-| `plugin/` | The installable plugin: eight skills (seven working skills plus the menu), four thin slash commands, Claude & Codex manifests, 512/1024 listing icons, `README.md`, `CHANGELOG.md`, `LICENSE`, and `TRADEMARK.md`. Holds only Markdown, text, JSON, YAML, and PNG/image files. |
+| `plugin/` | The installable plugin: eight skills (seven working skills plus the menu), three thin slash commands, Claude & Codex manifests, 512/1024 listing icons, `README.md`, `CHANGELOG.md`, `LICENSE`, and `TRADEMARK.md`. Holds only Markdown, text, JSON, YAML, and PNG/image files. |
 | `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json` | Marketplace catalogs for Claude Code and Codex pointing at `./plugin`. |
 | `brand/` | Editable vector source (`brand/icon.svg`) for the DataRipple mark (outside `plugin/`). |
 | `docs/` | Product rules ([`docs/RULES.md`](docs/RULES.md)), adding a skill ([`docs/ADDING-A-SKILL.md`](docs/ADDING-A-SKILL.md)), listing status ([`docs/LISTING-PLACEHOLDERS.md`](docs/LISTING-PLACEHOLDERS.md)), and OpenAI format notes ([`docs/OPENAI-FORMAT.md`](docs/OPENAI-FORMAT.md)). |
