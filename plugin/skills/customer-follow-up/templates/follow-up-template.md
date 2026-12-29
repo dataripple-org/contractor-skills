@@ -26,8 +26,6 @@
 - **Draft:**
   > {{Short, plain message in the contractor's voice}}
 
-Office follow-up only: no review, testimonial or referral asks, offers, coupons or social posts in any draft or next step, even when asked. A finished job gets a thank-you, the final paperwork or a balance check.
-
 ---
 
 ## Export format (only when asked, and only after the contractor names a folder)
@@ -38,3 +36,5 @@ CSV columns for `customer-follow-up.csv`:
 row,customer,contact,channel,next_step,draft,flags
 2,"Jordan Lee","555-0142","text","Call or text to check on open quote","Hi Jordan, just checking in on the roof quote I sent 12 days ago. Happy to answer any questions or walk through options whenever you have a minute. - [Your name]",""
 ```
+
+Template rules (not part of the output; don't print them): office work only, so no review, testimonial or referral asks, offers, coupons or social posts in any draft, next step, count or CSV row, even when the contractor asks. A finished job gets a thank-you, the final paperwork or a balance check. The CSV is written only after the contractor names a folder in this conversation; a bare "save it" gets the question "Which folder?" and nothing is written.
