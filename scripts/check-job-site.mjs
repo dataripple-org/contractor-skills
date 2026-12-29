@@ -322,7 +322,7 @@ export class ContractMoneyCheck {
     const coRates = [...this.page('change-orders.html').matchAll(/\bdata-co-tax-rate="([^"]*)"/g)]
       .some((m) => m[1].trim().toLowerCase() !== '' && m[1].trim().toLowerCase() !== 'none');
     const billed = new DataAttrs(this.page('invoices.html')).rows('data-invoice').map((r) => DataAttrs.num(r['data-tax-billed']));
-    return estimateRates.some((r) => r !== '' && r !== 'none') || estimateTax.some((t) => Number.isFinite(t) && t !== 0)
+    return estimateRates.some((r) => r !== '' && r !== 'none' && r !== 'not-given') || estimateTax.some((t) => Number.isFinite(t) && t !== 0)
       || coRates || billed.some((t) => Number.isFinite(t) && t > 0);
   }
 
@@ -485,7 +485,12 @@ export class ContractMoneyCheck {
     const estimateTotal = estimateData.one('data-total');
     const estimateInclusive = estimateData.one('data-total-incl-tax');
     const original = attrs.one('data-original-contract');
-    if (strictTax && estimateTotal !== null) {
+    const rateNotGiven = /\bdata-tax-rate="not-given"/.test(this.page('estimate.html'));
+    if (rateNotGiven) {
+      this.log.check(estimateData.one('data-tax') === null && estimateInclusive === null, `${this.job}/estimate.html: no rate given, so no tax amount or tax-inclusive total is recorded`);
+      this.log.check(/Tax: not included \(add your rate\)/.test(this.page('estimate.html')), `${this.job}/estimate.html: no-rate tax row says "Tax: not included (add your rate)"`);
+    }
+    if (strictTax && estimateTotal !== null && !rateNotGiven) {
       this.log.check(estimateInclusive !== null, `${this.job}/estimate.html: tax-inclusive estimate contract total is recorded`);
       this.log.check(estimateData.one('data-tax') !== null && estimateData.one('data-taxable-subtotal') !== null, `${this.job}/estimate.html: source-document tax and taxable subtotal are recorded`);
     }
