@@ -61,7 +61,7 @@ The page lists **every** change order for this job, newest first, in the summary
 <dl class="facts">
 <div><dt>Schedule impact</dt><dd>{{"Adds n working days", or "None given"}}</dd></div>
 <div><dt>Original contract</dt><dd>{{$ amount, or "Not given"}}</dd></div>
-<div><dt>Revised contract with this change</dt><dd>{{$ amount, or "Not shown: original contract not given"}}</dd></div>
+<div><dt>{{Draft: "Revised contract if approved (proposed)" | Approved: "Revised contract with this change"}}</dt><dd>{{$ amount, or "Not shown: original contract not given"}}</dd></div>
 </dl>
 <h3>Approval</h3>
 <p><b>Work proceeds after both sign.</b></p>

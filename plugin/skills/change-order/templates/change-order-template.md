@@ -37,11 +37,25 @@ Not visible yet: {{anything only opening up or measuring will confirm, or "nothi
 ## Contract amount
 {{Only when the original contract or estimate amount was given:}}
 
+{{While the status is Draft (this change order is not in the contract yet):}}
+
 | | |
 |---|---:|
 | Original contract | ${{0.00}} |
 | Previously approved change orders | {{+/-}}${{0.00}} |
-| This change order | {{+/-}}${{0.00}} |
+| **Current contract (approved changes only)** | **${{0.00}}** |
+| This change order (proposed, not yet approved) | {{+/-}}${{0.00}} |
+| Revised contract if approved (proposed) | ${{0.00}} |
+
+This change order is not part of the contract until both parties sign.
+
+{{Once the status is Approved, use this table instead:}}
+
+| | |
+|---|---:|
+| Original contract | ${{0.00}} |
+| Previously approved change orders | {{+/-}}${{0.00}} |
+| This change order (approved) | {{+/-}}${{0.00}} |
 | **Revised contract** | **${{0.00}}** |
 
 {{When no original amount was given, replace the table with: "Original contract: not given, so no revised total is shown. Tell me the original amount and I'll add it."}}
