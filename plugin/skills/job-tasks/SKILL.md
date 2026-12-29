@@ -42,7 +42,7 @@ Use the layout in `templates/job-tasks-template.md` (in this skill's folder). Fo
 
 ## 4. Offer files
 
-After the task list, offer once: "Want this as files? I can save `job-tasks.csv` (task list) and/or `job-tasks.ics` (calendar entries for dated tasks that you import into your calendar yourself). Tell me which you want and the folder."
+If the request included refused marketing (see section 6), skip this offer for the marketing: give only the office task list, and don't offer or create a `.ics` file, task text, reminder, send date or other route for it. Otherwise, after the task list, offer once: "Want this as files? I can save `job-tasks.csv` (task list) and/or `job-tasks.ics` (calendar entries for dated office tasks that you import into your calendar yourself). Tell me which you want and the folder."
 
 - **Never write a file until the contractor has named a folder in this conversation.** A bare "save it", "save the tasks" or "save the files" doesn't name one: ask "Which folder should I save it in?" and write nothing until they answer. Don't fall back to the current folder, and don't save first and offer to move it later.
 - Only include tasks with an exact calendar date in `job-tasks.ics`; if no tasks have exact dates, say so instead of making up dates. Make clear the `.ics` file is a calendar file they import themselves, not a live reminder.
