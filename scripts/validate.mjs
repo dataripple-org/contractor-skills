@@ -374,8 +374,8 @@ export class SkillChecks {
 
 /** Claude Code substitutes positional variables in skill and command bodies, so literal money like $1,250 is unsafe. */
 export class PromptSubstitutionChecks {
-  static SKILL_FILE = /^plugin\/skills\/[^/]+\/SKILL\.md$/;
-  static COMMAND_FILE = /^plugin\/commands\/[^/]+\.md$/;
+  static SKILL_FILE = /^plugin\/skills\/(?:[^/]+\/)+SKILL\.md$/;
+  static COMMAND_FILE = /^plugin\/commands\/.+\.md$/;
   static POSITIONAL = /\$[0-9]/;
 
   constructor(repo, report) { this.repo = repo; this.report = report; }
