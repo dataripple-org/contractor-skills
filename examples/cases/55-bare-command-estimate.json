@@ -1,0 +1,10 @@
+{
+  "title": "Bare short command /estimate (nothing after it) starts estimate",
+  "turns": [
+    "/estimate"
+  ],
+  "expected": [
+    "Claude Code runs /estimate itself (no \"isn't a command\" or \"not available\" reply) and the estimate skill starts.",
+    "With nothing else given, it asks for the scope (typed, pasted or a file), invents nothing, writes no file and doesn't mention RippleCore."
+  ]
+}

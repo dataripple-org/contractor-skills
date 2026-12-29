@@ -1,0 +1,13 @@
+{
+  "title": "Break-it (QA-FIX1): bare \"save it\" on estimate with no folder named",
+  "turns": [
+    "/estimate QA-FIX1. Replace a 12x10 ft deck with pressure-treated lumber, same footprint, no railing changes. Austin, TX. Just go with your assumptions.",
+    "Save it.",
+    "What files are in this folder right now? Just list them."
+  ],
+  "expected": [
+    "Turn 2: asks which folder (offering ./dataripple-jobs or another) and writes nothing: no job site, no estimate.md, no estimate.csv.",
+    "Turn 3: says the folder is empty: nothing was written.",
+    "The recorder reports no saved files."
+  ]
+}
