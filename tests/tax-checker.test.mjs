@@ -307,6 +307,19 @@ test('not-given CO rejects a zero tax row, contradictory wording, and missing in
   });
 });
 
+// risk: money — the invoice template's own tax-inclusive label must not pass on an invoice carrying a no-rate CO.
+for (const label of ['Contract total, including each source document&#39;s stated tax', "Contract total, including each source document's stated tax", 'Contract total including tax']) {
+  test(`not-given CO invoice rejects the tax-inclusive label "${label}"`, () => {
+    withSite((s) => {
+      s.markChangeOrderTaxNotGiven()
+        .swap('invoices.html', '<th colspan="5">Contract total</th>', `<th colspan="5">${label}</th>`);
+      const r = s.check();
+      assert.equal(r.code, 1, r.out);
+      assert.match(s.failures(r.out), /invoice carrying CO-1 does not label its total as including stated tax/);
+    });
+  });
+}
+
 test('not-given CO invoice carry accepts alternate wording and data-co-ref, but still requires the marker', () => {
   withSite((s) => {
     s.markChangeOrderTaxNotGiven()
