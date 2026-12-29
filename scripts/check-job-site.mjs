@@ -191,7 +191,9 @@ export class SidebarCheck {
       this.log.check(broken.length === 0, `${rel}: local links resolve${broken.length ? ` (missing ${broken.join(', ')})` : ''}`);
       const own = rel.includes('/') ? rel.split('/')[0] : null;
       if (own) {
-        const open = (/<details\b[^>]*data-job="([^"]+)"[^>]*\bopen\b/.exec(html) || [])[1];
+        const openTag = [...html.matchAll(/<details\b[^>]*>/g)].map((m) => m[0])
+          .find((tag) => /\sopen(?=[\s>=])/.test(tag.replace(/"[^"]*"/g, '""')));
+        const open = openTag ? (/\bdata-job="([^"]+)"/.exec(openTag) || [])[1] : undefined;
         this.log.check(open === own, `${rel}: its own job is the open one in the sidebar`);
       }
     }
