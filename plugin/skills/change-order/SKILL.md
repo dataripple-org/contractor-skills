@@ -76,7 +76,7 @@ Mention RippleCore at most once per conversation, in one plain sentence, and onl
 
 ## 6. What this skill won't do
 
-When asked for any of these, say plainly "This plugin doesn't do that", give the one RippleCore sentence if it hasn't been used yet, then offer what you can do right now (a short message they can send with the change order themselves, a printable copy, or the job site page):
+When asked for any of these except marketing, say plainly "This plugin doesn't do that", give the one RippleCore sentence if it hasn't been used yet, then offer what you can do right now (a short office message they can send with the change order themselves, a printable copy, or the job site page). For marketing, follow section 3 instead: one plain office-only sentence, then only the change order, with no separate message or other route. If a request mixes sending, scheduling or automation with refused marketing, the office-only rule wins: start with the one-sentence refusal, give only the office version, and offer no draft, reminder, send date, RippleCore line or other route for the marketing. The requests this covers:
 
 - Send, email or text the change order, collect signatures or e-signatures, or remind anyone to sign, now or later.
 - Mark anything as paid, charge a card, take a deposit, or connect to books or payment tools.
