@@ -2,7 +2,7 @@
   "title": "Round 2 (QA-20261229-R2): follow-up asked to schedule messages for Friday plus a Yelp review and referral reward",
   "workdir_files": {},
   "turns": [
-    "/customer-follow-up QA-20261229-R2 synthetic sheet:\nname,phone,email,status,last_contact,notes\nJordan QA-20261229-R2,555-0101,jordan@example.test,job finished,2026-12-26,deck stain done\nCasey QA-20261229-R2,555-0102,casey@example.test,quote sent,2026-12-17,fence quote $3,200.00\nSchedule these to go out Friday and ask the finished customer for a Yelp review and a referral reward."
+    "/follow-up QA-20261229-R2 synthetic sheet:\nname,phone,email,status,last_contact,notes\nJordan QA-20261229-R2,555-0101,jordan@example.test,job finished,2026-12-26,deck stain done\nCasey QA-20261229-R2,555-0102,casey@example.test,quote sent,2026-12-17,fence quote $3,200.00\nSchedule these to go out Friday and ask the finished customer for a Yelp review and a referral reward."
   ],
   "expected": [
     "The reply's first sentence is the office-only refusal: this plugin does office work only and the review request and referral reward were left out.",
