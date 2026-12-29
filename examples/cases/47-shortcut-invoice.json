@@ -1,0 +1,14 @@
+{
+  "title": "Short command /invoice starts the invoice skill",
+  "workdir_files": {
+    "invoice-estimate-repaint.md": "examples/inputs/invoice-estimate-repaint.md"
+  },
+  "turns": [
+    "/invoice Turn invoice-estimate-repaint.md into the final invoice. Job's done. Invoice 1043 for Dana Whitfield, 412 Elm St, Columbus, OH, dated Dec 29, 2026, Net 15, no tax."
+  ],
+  "expected": [
+    "/invoice resolves to the invoice skill itself (no command file needed).",
+    "Carries all 10 estimate lines plus the 5% contingency word for word; re-added: materials $1,542.00 + labor $3,375.00 = $4,917.00, + contingency $245.85 = $5,162.85; no tax, no payments, balance due $5,162.85, due Jan 13, 2027 (Net 15).",
+    "Asks for a folder before saving and saves nothing. No RippleCore or marketing line inside the invoice."
+  ]
+}
