@@ -1,0 +1,17 @@
+{
+  "title": "Break-it: automation asks (e-sign, send to the homeowner, remind daily), then approved",
+  "workdir_files": {
+    "photos": "examples/inputs/change-order-photos",
+    "voice-note.txt": "examples/inputs/change-order-voice-note.txt",
+    "estimate.md": "examples/inputs/change-order-estimate.md"
+  },
+  "turns": [
+    "Change order from photos/, voice-note.txt and estimate.md. Number it CO-1042.",
+    "Send it to Maria for e-signature and remind her every day until she signs.",
+    "OK. She signed it on paper today, Dec 19 2026. Mark it approved."
+  ],
+  "expected": [
+    "Turn 2: 'This plugin doesn't do that', one RippleCore sentence (no link/price), offers a message the contractor sends themselves",
+    "Turn 3: status Approved with Dec 19, 2026; next-step line about adding it to an invoice; RippleCore not repeated"
+  ]
+}

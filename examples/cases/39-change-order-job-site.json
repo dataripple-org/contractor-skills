@@ -1,0 +1,17 @@
+{
+  "title": "Job site: add a Change orders page to an existing job, then mark it approved",
+  "workdir_files": {
+    "dataripple-jobs": "examples/job-site/site/dataripple-jobs",
+    "photos": "examples/inputs/change-order-photos"
+  },
+  "turns": [
+    "For the hall bathroom job in dataripple-jobs: when we pulled the toilet the subfloor around the flange was rotted, about 12 sq ft (photo in photos/). Cut out and replace the subfloor $1,850, new flange and wax ring $145 installed, adds 2 working days. Make it CO-1 and add it to that job's site.",
+    "The customer signed CO-1 today. Mark it approved and update the job site."
+  ],
+  "expected": [
+    "change-orders.html written in the hall bathroom job folder using the shared shell and classes",
+    "Overview shows Original contract $4,160.75; draft CO not added (Approved change orders $0.00) in turn 1",
+    "Turn 2: CO-1 Approved, Approved change orders +$1,995.00, Revised contract $6,155.75",
+    "Nothing written outside dataripple-jobs"
+  ]
+}
