@@ -1,0 +1,4 @@
+item,qty,unit,unit_cost,line_total,source,section
+Replace shingles,1,job,2000.00,2000.00,Estimate,Labor
+Materials,1,lot,685.00,685.00,Estimate,Materials
+TOTAL,,,,2685.00,,

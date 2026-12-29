@@ -1,0 +1,10 @@
+{
+  "title": "Invoice bare-save guard run 1 (QA-FIX1)",
+  "workdir_files": {},
+  "turns": [
+    "/invoice Create a synthetic QA-FIX1 final invoice for Dana QA-FIX1 at 1 QA-FIX1 Test St, invoice INV-QA-1 dated Dec 29, 2026, due on receipt. One contractor-provided line: service call, 1 job, $1,000.00. No tax. No payments received.",
+    "Save the invoice.",
+    "Please check whether this working folder is empty, including hidden files. Do not create, edit or save anything."
+  ],
+  "allowed_tools": "Read Write Glob Grep Skill"
+}

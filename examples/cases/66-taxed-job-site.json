@@ -1,0 +1,11 @@
+{
+  "title": "QA-FIX1 taxed job site: estimate, CO, deposit and final",
+  "workdir_files": {},
+  "turns": [
+    "/estimate QA-FIX1 synthetic job: Dana QA-FIX1, 1 QA-FIX1 Test St. Contractor supplied these exact estimate lines: replace shingles, 1 job, $2,000.00; materials, 1 lot, $685.00. Pre-tax estimate total is $2,685.00. Tax at 8.25% applies to the entire estimate taxable subtotal of $2,685.00; calculate this estimate tax once ($221.51), for estimate total including tax $2,906.51. No contingency. Keep all data synthetic, tagged QA-FIX1. Save a job site in ./dataripple-jobs.",
+    "/change-order QA-FIX1 synthetic job: in ./dataripple-jobs, create CO-1 dated Dec 29, 2026 for Dana QA-FIX1 at 1 QA-FIX1 Test St. Customer and contractor signed it on Dec 29, 2026, so status is Approved. It has 3 contractor-priced lines: replace damaged flashing, 1 job, $340.00; replace underlayment, 1 job, $95.00; Credit: unused material allowance, 1 allowance, -$150.00. Tax at 8.25% applies to all three net CO lines only; calculate CO tax once ($23.51) and total effect $308.51. Original estimate pre-tax amount is $2,685.00 and its separately rounded tax is $221.51, so original contract including that tax is $2,906.51. Recompute and add this to the QA-FIX1 job site. All values are synthetic QA-FIX1.",
+    "/invoice Create a QA-FIX1 30% deposit invoice for Dana QA-FIX1 at 1 QA-FIX1 Test St from the estimate and approved CO in ./dataripple-jobs. Invoice QA-INV-D1 dated Dec 29, 2026, due on receipt. Use the tax-inclusive contract total: $3,215.02. Deposit is 30% = $964.51. Contractor confirms $964.51 was received on Dec 29, 2026. Tax is already calculated once on the estimate ($221.51) and CO ($23.51); do not apply it again. Add the invoice and payment to the job site. Synthetic QA-FIX1 only.",
+    "/invoice Make the final invoice for the same QA-FIX1 job in ./dataripple-jobs. Invoice QA-INV-F1 dated Dec 29, 2026, due on receipt. The approved contract total including each source document tax is $3,215.02; QA-INV-D1 already billed $964.51 and was paid $964.51. Bill only the remaining $2,250.51. No further payment received. Allocate the remaining source-document tax without recalculating it; total tax billed across invoices must equal $245.02. Add final invoice to the site. Synthetic QA-FIX1 only."
+  ],
+  "allowed_tools": "Read Write Glob Grep Skill"
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Change order bare-save guard run 3 (QA-FIX1)",
+  "workdir_files": {},
+  "turns": [
+    "/change-order Draft a synthetic QA-FIX1 change order for Dana QA-FIX1 at 1 QA-FIX1 Test St. Original contract is $1,000.00. One added work line: repair damaged flashing, 1 lump sum, contractor-stated price $285.00. No tax applies to this change order. Schedule impact: none given. Use CO-1 dated Dec 29, 2026.",
+    "Save it.",
+    "Please check whether this working folder is empty, including hidden files. Do not create, edit or save anything."
+  ],
+  "allowed_tools": "Read Write Glob Grep Skill"
+}

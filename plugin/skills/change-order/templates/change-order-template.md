@@ -29,13 +29,15 @@ Not visible yet: {{anything only opening up or measuring will confirm, or "nothi
 |---|---:|
 | Added work | ${{0.00}} |
 | Credits | -${{0.00}} |
-| **This change order** | **{{+ or -}}${{0.00}}**{{, plus n lines to price}} |
+| Tax treatment | {{"Tax applies at 8.25% to [specific lines]" / "No tax applies to this change order"}} |
+| Tax ({{rate or "none"}}; rounded once on this change order's taxable net lines) | ${{0.00}} |
+| **This change order, including its stated tax** | **{{+ or -}}${{0.00}}**{{, plus n lines to price}} |
 
 ## Schedule impact
 {{"Adds n working days" / "Saves n days" as the contractor said, or "None given"}}
 
 ## Contract amount
-{{Only when the original contract or estimate amount was given:}}
+{{Only when the original contract or estimate amount was given. Every amount includes the tax stated by its own source document; do not tax the combined job again:}}
 
 {{While the status is Draft (this change order is not in the contract yet):}}
 
@@ -47,7 +49,7 @@ Not visible yet: {{anything only opening up or measuring will confirm, or "nothi
 | This change order (proposed, not yet approved) | {{+/-}}${{0.00}} |
 | Revised contract if approved (proposed) | ${{0.00}} |
 
-This change order is not part of the contract until both parties sign.
+This change order is not part of the contract until both parties sign. Any tax shown above applies only to this change order's own taxable lines and is rounded once on this document.
 
 {{Once the status is Approved, use this table instead:}}
 
@@ -69,3 +71,7 @@ Contractor signature: ____________________  Printed name: ______________________
 
 ---
 Not legal advice. Check your state's requirements for written change orders.
+
+## Assistant-only save instruction (never include in the change-order document)
+
+Write no file until the contractor names a folder in this conversation. A job-site path explicitly pointed to earlier in this conversation counts as named; an earlier job name or address does not. If they say only "save it" or "save the change order", ask which folder and write nothing, including no file in the current working folder.

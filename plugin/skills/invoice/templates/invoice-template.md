@@ -13,7 +13,7 @@
 
 ## Line items
 
-For a deposit or progress invoice, title this "Contract summary": it shows what the contract is, not what's due now.
+For a deposit or progress invoice, title this "Contract summary": it shows what the contract is, not what's due now. **Tax rounding:** tax each source document's taxable net subtotal once, half away from zero to cents; never recalculate from the combined job. Carry the estimate's tax-inclusive total and each approved change order's own tax-inclusive total; do not tax those lines twice. A change order is taxed only when that CO itself states a rate. During deposits/progress, allocate already-computed source tax cumulatively over billed pre-tax amounts so the final invoice catches any rounding cents; do not recalculate tax per installment.
 
 | # | Item | Qty | Unit | Unit price | Line total |
 |---|------|----:|------|-----------:|-----------:|
@@ -39,7 +39,7 @@ For a deposit or progress invoice, title this "Contract summary": it shows what 
 
 | | |
 |---|---:|
-| Contract total | ${{0.00}} |
+| Contract total, including each source document's stated tax | ${{0.00}} |
 | **Deposit due now ({{30}}% of contract total, or the amount given)** | **${{0.00}}** |
 | Remaining after this deposit | ${{0.00}} |
 
@@ -47,7 +47,7 @@ For a deposit or progress invoice, title this "Contract summary": it shows what 
 
 | | |
 |---|---:|
-| Contract total | ${{0.00}} |
+| Contract total, including each source document's stated tax | ${{0.00}} |
 | Billed to date ({{60}}% complete) | ${{0.00}} |
 | Less earlier invoices: {{deposit, invoice # / date}} | -${{0.00}} |
 | **Amount due this invoice** | **${{0.00}}** |
@@ -57,7 +57,7 @@ For a deposit or progress invoice, title this "Contract summary": it shows what 
 
 | | |
 |---|---:|
-| Contract total (original lines + approved change orders{{ + tax}}) | ${{0.00}} |
+| Contract total, including each source document's stated tax | ${{0.00}} |
 | Less billed on invoice {{D-1}} ({{deposit}}, {{date or "date not given"}}) | -${{0.00}} |
 | Less billed on invoice {{P-1}} ({{progress}}, {{date or "date not given"}}) | -${{0.00}} |
 | **Amount due this invoice** | **${{0.00}}** |
@@ -81,7 +81,7 @@ Use only the one block that matches this invoice's type.
 
 **How to pay:** {{their payment instructions as given, card and bank numbers masked to the last 4, no routing numbers, or "[How to pay: add your payment instructions]"}}
 
-*Math checked: every line total is qty × unit price, and the subtotal, tax, payments and amount due were re-added.*
+*Math checked: every line total is qty × unit price; each source document's tax was rounded once; no change-order tax was added twice; payments and amount due were re-added.*
 
 ---
 
@@ -106,3 +106,5 @@ invoice_number,invoice_date,due_date,type,kind,item,qty,unit,unit_price,amount
 "1042","2026-12-29","2027-01-13","final","amount_due","Amount due this invoice",,,,8200.00
 "1042","2026-12-29","2027-01-13","final","job_balance","Total still owed on the job (paid 3000.00 on D-1 2026-11-05)",,,,8200.00
 ```
+
+**Assistant instruction (not part of the invoice):** save no file until the contractor names a folder in this conversation. A job-site path explicitly pointed to earlier in this conversation counts as named. If they say only "save the invoice" or "save it", ask which folder and write nothing, including no file in the current working folder.

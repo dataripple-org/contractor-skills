@@ -1,12 +1,16 @@
 # Job site: Change orders page body (`change-orders.html`)
 
+**Save gate:** This page guide does not authorize a write by itself. Write only after the contractor named a folder in this conversation. A job-site path explicitly pointed to earlier in this conversation counts; a bare "save it" asks for the folder and writes nothing.
+
 This is the body of the job's **Change orders** page. Put it inside the page shell from `../../contractor-skills/templates/job-site-pages.md` (the `contractor-skills` skill's folder), with `{{root}}` set to `../`, this job's sidebar block open and its "Change orders" link marked `aria-current="page"`. Use only classes from the shared `style.css` (the ones below); add no CSS, no `style` attributes and no scripts. Follow that file's writing rules: escape contractor text, nothing remote, relative links only, money as `$1,234.00` in cells and plain numbers (no `$`, no commas) in `data-` attributes.
 
 The page lists **every** change order for this job, newest first, in the summary table and in the full texts below it (same order in both). When you add a change order, keep every one already on the page exactly as it is and add the new one at the top of both. When you update one (for example it was signed), replace only that one's row and full text. The same number never appears twice.
 
-- The summary table has exactly one row per change order: `<tr data-co="CO-2" data-status="draft|approved" data-co-total="1250.00">`. `data-co-total` is the total effect: priced added lines minus credits, so a credit change order is negative (for example `-300.00`). Put `data-co`, `data-status` and `data-co-total` nowhere else on the page.
+- The summary table has exactly one row per change order: `<tr data-co="CO-2" data-status="draft|approved" data-co-subtotal="1250.00" data-co-taxable-subtotal="1250.00" data-co-tax-rate="8.25" data-co-tax="103.13" data-co-total="1353.13">`. `data-co-subtotal` is priced added lines minus credits before tax; `data-co-taxable-subtotal` is the net of only lines the contractor says are taxable. `data-co-tax-rate` is the stated rate or `none`; `data-co-tax` is the one rounded tax amount; and `data-co-total` is subtotal plus its tax, so credits stay negative. With no tax, use taxable subtotal `0.00`, rate `none`, tax `0.00`, and total equal to subtotal. Keep `data-co`, `data-status` and `data-co-total` only in the summary row.
+- Every full change-order document visibly says either `Tax applies at [rate]% to [taxable lines]` or `No tax applies to this change order`. Never infer tax from an invoice's rate. Tax is calculated once per change-order document, half away from zero to cents, never from the whole job total.
 - `data-status` is `approved` only when the contractor said it was signed or approved; otherwise `draft`. Drafts are listed but never added to the contract.
 - Re-add every line and total before saving, and say on the page that you did.
+- The Contract amounts block under the summary table carries plain numbers in `data-co-original-contract`, `data-co-approved-total` and `data-co-revised-contract` (leave an attribute off when its amount is `Not given`). They must equal the overview. Only this block carries them; the full change-order texts below do not.
 
 ````html
 <header class="page-head">
@@ -20,18 +24,18 @@ The page lists **every** change order for this job, newest first, in the summary
 <div class="table-wrap"><table>
 <thead><tr><th>Number</th><th>What changed</th><th>Date</th><th>Status</th><th class="num">Total effect</th></tr></thead>
 <tbody>
-<tr data-co="{{CO number}}" data-status="{{draft|approved}}" data-co-total="{{1825.00 or -450.00}}"><td><a href="#{{co-anchor}}">{{CO number}}</a></td><td>{{short title}}</td><td>{{Mon D, YYYY or "Not given"}}</td><td><span class="tag {{draft|approved}}">{{Draft|Approved}}</span></td><td class="num">{{+$1,825.00 or -$450.00}}{{, plus n to price}}</td></tr>
+<tr data-co="{{CO number}}" data-status="{{draft|approved}}" data-co-subtotal="{{1825.00 or -450.00}}" data-co-taxable-subtotal="{{1825.00 or 0.00}}" data-co-tax-rate="{{8.25 or none}}" data-co-tax="{{150.56 or 0.00}}" data-co-total="{{1975.56 or -450.00}}"><td><a href="#{{co-anchor}}">{{CO number}}</a></td><td>{{short title}}</td><td>{{Mon D, YYYY or "Not given"}}</td><td><span class="tag {{draft|approved}}">{{Draft|Approved}}</span></td><td class="num">{{+$1,975.56 or -$450.00}}{{, plus n to price}}</td></tr>
 </tbody>
 </table></div>
 <dl class="facts">
-<div><dt>Original contract</dt><dd>{{$ amount, or "Not given"}}</dd></div>
-<div><dt>Approved change orders</dt><dd>{{+/-$ amount, or "$0.00"}}</dd></div>
-<div><dt>Revised contract</dt><dd>{{$ amount, or "Not given"}}</dd></div>
+<div><dt>Original contract (including stated tax)</dt><dd data-co-original-contract="{{10000.00, or leave the attribute off when not given}}">{{$ amount, or "Not given"}}</dd></div>
+<div><dt>Approved change orders (including each CO's stated tax)</dt><dd data-co-approved-total="{{0.00}}">{{+/-$ amount, or "$0.00"}}</dd></div>
+<div><dt>Revised contract total (including stated tax)</dt><dd data-co-revised-contract="{{10000.00, or leave the attribute off when not given}}">{{$ amount, or "Not given"}}</dd></div>
 </dl>
 <p class="note">Math checked: every line total is qty × unit cost, each change order's total is its added lines minus its credits, and only approved change orders are added to the contract.</p>
 </section>
 
-<section class="doc" id="{{co-anchor}}">
+<section class="doc" id="{{co-anchor}}" data-co-document="{{CO number}}">
 <h2>{{CO number}}: {{short title}}</h2>
 <p class="meta"><span>{{Mon D, YYYY or "Date not given"}}</span><span>Customer: {{name or "Not given"}}</span><span class="tag {{draft|approved}}">{{Draft|Approved}}</span></p>
 <h3>What changed and why</h3>
@@ -48,20 +52,22 @@ The page lists **every** change order for this job, newest first, in the summary
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>Item</th><th class="num">Qty</th><th>Unit</th><th class="num">Unit cost</th><th class="num">Line total</th><th>Source</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>{{added work}}</td><td class="num">{{qty}}</td><td>{{unit}}</td><td class="num">{{$1,825.00}}</td><td class="num">{{$1,825.00}}</td><td><span class="tag {{estimate|pricebook}}">{{Estimate|Pricebook}}</span></td></tr>
-<tr><td>2</td><td>Credit: {{work removed}}</td><td class="num">{{qty}}</td><td>{{unit}}</td><td class="num">{{-$450.00}}</td><td class="num">{{-$450.00}}</td><td><span class="tag {{estimate|pricebook}}">{{Estimate|Pricebook}}</span></td></tr>
+<tr data-co-line-total="{{1825.00}}" data-co-taxable="{{true|false}}"><td>1</td><td>{{added work}}</td><td class="num">{{qty}}</td><td>{{unit}}</td><td class="num">{{$1,825.00}}</td><td class="num">{{$1,825.00}}</td><td><span class="tag {{estimate|pricebook}}">{{Estimate|Pricebook}}</span></td></tr>
+<tr data-co-line-total="{{-450.00}}" data-co-taxable="{{true|false}}"><td>2</td><td>Credit: {{work removed}}</td><td class="num">{{qty}}</td><td>{{unit}}</td><td class="num">{{-$450.00}}</td><td class="num">{{-$450.00}}</td><td><span class="tag {{estimate|pricebook}}">{{Estimate|Pricebook}}</span></td></tr>
 <tr class="to-price"><td>3</td><td>{{item}}</td><td class="num">{{qty}}</td><td>{{unit}}</td><td class="num">-</td><td class="num">-</td><td><span class="tag to-price">To price</span></td></tr>
 </tbody>
 <tfoot>
 <tr><th colspan="5">Added work</th><td class="num">{{$0.00}}</td><td></td></tr>
 <tr><th colspan="5">Credits</th><td class="num">{{-$0.00}}</td><td></td></tr>
-<tr class="grand"><th colspan="5">This change order{{, plus n lines to price}}</th><td class="num">{{+$0.00}}</td><td></td></tr>
+<tr><th colspan="5">Tax treatment</th><td colspan="2">{{Tax applies at 8.25% to [specific lines] / No tax applies to this change order}}</td></tr>
+<tr><th colspan="5">Tax (rounded once on this change order)</th><td class="num">{{$23.51 or $0.00}}</td><td></td></tr>
+<tr class="grand"><th colspan="5">This change order, including stated tax{{, plus n lines to price}}</th><td class="num">{{+$308.51 or -$0.00}}</td><td></td></tr>
 </tfoot>
 </table></div>
 <dl class="facts">
 <div><dt>Schedule impact</dt><dd>{{"Adds n working days", or "None given"}}</dd></div>
-<div><dt>Original contract</dt><dd>{{$ amount, or "Not given"}}</dd></div>
-<div><dt>{{Draft: "Revised contract if approved (proposed)" | Approved: "Revised contract with this change"}}</dt><dd>{{$ amount, or "Not shown: original contract not given"}}</dd></div>
+<div><dt>Original contract (including stated tax)</dt><dd>{{$ amount, or "Not given"}}</dd></div>
+<div><dt>{{Draft: "Revised contract if approved (proposed, including this CO's stated tax)" | Approved: "Revised contract including this CO's stated tax"}}</dt><dd>{{$ amount, or "Not shown: original contract not given"}}</dd></div>
 </dl>
 <h3>Approval</h3>
 <p><b>Work proceeds after both sign.</b></p>

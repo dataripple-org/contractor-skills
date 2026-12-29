@@ -1,8 +1,8 @@
 # Short command /invoice starts the invoice skill
 
-Recorded 2026-12-29 02:34 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
+Recorded 2026-12-29 05:29 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
 
-Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills:follow-up, contractor-skills:inspection, contractor-skills:job-site, contractor-skills:change-order, contractor-skills:contractor-skills, contractor-skills:customer-follow-up, contractor-skills:estimate, contractor-skills:inspection-report, contractor-skills:invoice, contractor-skills:job-tasks, contractor-skills:receipts
+Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills:follow-up, contractor-skills:inspect, contractor-skills:inspection, contractor-skills:job-site, contractor-skills:change-order, contractor-skills:contractor-skills, contractor-skills:customer-follow-up, contractor-skills:estimate, contractor-skills:inspection-report, contractor-skills:invoice, contractor-skills:job-tasks, contractor-skills:receipts
 
 ---
 
@@ -12,9 +12,11 @@ Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills
 
 `[tool] Glob {"pattern": "**/invoice-estimate-repaint.md"}`
 
-`[tool] Read {"file_path": "<plugin-root>/skills/invoice/templates/invoice-template.md"}`
+`[tool] Glob {"pattern": "<plugin-root>/skills/invoice/templates/*"}`
 
 `[tool] Read {"file_path": "<job-folder>/invoice-estimate-repaint.md"}`
+
+`[tool] Read {"file_path": "<plugin-root>/skills/invoice/templates/invoice-template.md"}`
 
 **Assistant:**
 
@@ -50,35 +52,39 @@ Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills
 | | |
 |---|---:|
 | Subtotal | $5,162.85 |
-| Tax: none | $0.00 |
+| Tax: none | — |
 | **Contract total** | **$5,162.85** |
 
 ### Final invoice
 
 | | |
 |---|---:|
-| Contract total (original lines, no change orders, no tax) | $5,162.85 |
-| Less payments received | $0.00 |
-| **Balance due** | **$5,162.85** |
+| Contract total | $5,162.85 |
+| Less earlier invoices / payments received | $0.00 |
+| **Amount due this invoice** | **$5,162.85** |
 
-**Terms:** Net 15, due Jan 13, 2027.
+**Terms:** Net 15
 
 **How to pay:** [How to pay: add your payment instructions]
 
-*Math checked: priced quantity lines were re-added; the contingency is 5% of the estimate subtotal; the subtotal, tax, payments and balance due were re-added.*
+*Math checked: every line total is qty × unit price, and the lines add to $5,162.85. No tax was added, and the amount due was re-added.*
 
 ---
 
 ## Review notes (not part of the invoice)
 
-- **Placeholders to fill in:** your business details and the payment instructions.
-- **Carried over from:** `invoice-estimate-repaint.md` (11 lines, prices unchanged). Materials $1,542.00, labor $3,375.00 (75 hr), contingency $245.85.
-- **Contingency:** the estimate's 5% contingency ($245.85) is billed as its own line. Many contractors don't bill contingency on a finished job. If you don't, the total drops to $4,917.00.
-- **Payments:** you listed no deposit or progress payments, so I assumed none. Tell me if any came in and I'll subtract them.
-- **Change orders:** none were given, so none are included.
-- **Job address:** I used the estimate's "Columbus, OH". Confirm the job is at 412 Elm St.
-- **Dates:** the estimate is dated 2026-12-28. I read "Dec 29, 2026" as the invoice date and Net 15 as Jan 13, 2027.
-- **Estimate labels:** every estimate price was marked "Estimate". They're billed as given. Check that they match the actual job.
+- **Placeholders to fill in:** your business details and how to pay.
+- **Price sources:**
+  - Lines 1–10 are `Estimate` (best-guess prices, not quotes). Confirm them before sending.
+  - Line 11 is a 5% contingency computed in the estimate's totals. It has no qty or unit.
+- **Carried over from:** invoice-estimate-repaint.md (10 lines plus contingency, wording and prices unchanged).
+- **Not invoiced:** nothing. The estimate had no `To price` lines, and no change orders were given.
+- **Flags:**
+  - **Contingency is billed.** Many contractors don't bill contingency on a finished job. Delete line 11 if you won't. The total would then be $4,917.00.
+  - **No deposits or payments.** You gave none, so I treated this as the whole amount. If the customer already paid something, tell me the amount and date, and I'll subtract it.
+  - **Job address.** The estimate only says "Columbus, OH". I used that for the job, and 412 Elm St is the bill-to address. Add the street address if the job is at a different property.
+  - **Estimate wording.** The estimate says the wall and ceiling square footage was estimated, not measured. The invoice repeats those line descriptions as written.
+- **Due date:** Dec 29, 2026 + 15 days = Jan 13, 2027.
 
 Want this saved? Tell me a folder and I'll save `invoice.md` and `invoice.csv`.
 
