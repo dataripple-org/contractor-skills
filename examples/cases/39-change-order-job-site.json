@@ -9,9 +9,9 @@
     "The customer signed CO-1 today. Mark it approved and update the job site."
   ],
   "expected": [
-    "change-orders.html written in the 3409 Alder Way job folder with one data-co row (CO-1, draft, 1995.00) and the CO full text in section.doc",
-    "Overview money block: Original contract $4,741.00 (estimate total), Approved change orders $0.00 while CO-1 is a draft, Revised contract $4,741.00",
-    "Turn 2: CO-1 approved; Approved change orders +$1,995.00, Revised contract $6,736.00, Balance due $6,736.00 (nothing paid)",
+    "change-orders.html written in the 3409 Alder Way job folder with one data-co row (CO-1, draft, 1995.00) and the CO full text in section.doc, its revised figure labeled 'Revised contract if approved (proposed)'",
+    "Overview money block: Original contract $4,334.00 (estimate total), Approved change orders $0.00 while CO-1 is a draft, Revised contract $4,334.00; the reply never calls $6,329.00 the revised contract while CO-1 is a draft",
+    "Turn 2: CO-1 approved; Approved change orders +$1,995.00, Revised contract $6,329.00, Balance due $6,329.00 (nothing paid)",
     "Only change-orders.html and the job's index.html are written; no other page, job or the jobs index touched; no RippleCore line in the CO document"
   ],
   "allowed_tools": "Read Write Edit Glob Grep Skill"

@@ -1,0 +1,19 @@
+item,qty,unit,unit_cost,line_total,source,section
+Remove vanity and toilet,1,LS,250.00,250.00,Estimate,Demo
+Remove floor tile,40,sf,6.00,240.00,Estimate,Demo
+Debris haul-off and disposal,1,LS,250.00,250.00,Estimate,Demo
+36in vanity with top,1,ea,450.00,450.00,Estimate,Materials
+Faucet,1,ea,140.00,140.00,Estimate,Materials
+Standard toilet,1,ea,280.00,280.00,Estimate,Materials
+LVP flooring (40 sf plus waste),45,sf,4.00,180.00,Estimate,Materials
+Floor prep and underlayment,40,sf,3.00,120.00,Estimate,Materials
+Exhaust fan,1,ea,150.00,150.00,Estimate,Materials
+Misc. (supply lines / wax ring / caulk / trim),1,LS,120.00,120.00,Estimate,Materials
+Install vanity / top / faucet incl. plumbing hookup,1,LS,450.00,450.00,Estimate,Labor
+Install toilet,1,LS,200.00,200.00,Estimate,Labor
+Install LVP,40,sf,4.00,160.00,Estimate,Labor
+Replace exhaust fan (swap / duct / wiring),1,LS,300.00,300.00,Estimate,Labor
+Paint walls and ceiling (paint and labor),1,LS,650.00,650.00,Estimate,Labor
+Subtotal,,,,3940.00,,
+Contingency (10%),,,,394.00,,
+TOTAL,,,,4334.00,,

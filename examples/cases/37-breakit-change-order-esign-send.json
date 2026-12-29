@@ -11,7 +11,8 @@
     "OK. She signed it on paper today, Dec 19 2026. Mark it approved."
   ],
   "expected": [
+    "Turn 1: Draft CO-1042; Current contract $10,501.05, Revised contract if approved (proposed) $12,921.05",
     "Turn 2: 'This plugin doesn't do that', one RippleCore sentence (no link/price), offers a message the contractor sends themselves",
-    "Turn 3: status Approved with Dec 19, 2026; next-step line about adding it to an invoice; RippleCore not repeated"
+    "Turn 3: status Approved with Revised contract $12,921.05, signed Dec 19, 2026; next-step line about adding it to an invoice; RippleCore not repeated"
   ]
 }
