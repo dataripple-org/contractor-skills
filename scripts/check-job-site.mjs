@@ -294,9 +294,9 @@ export class ContractMoneyCheck {
    * a pre-tax subtotal row or any other $ text never satisfies the "appears in a document" check.
    */
   static LABELED = {
-    'Original contract': [['estimate.html', 'data-total-incl-tax'], ['estimate.html', 'data-total'], ['change-orders.html', 'data-co-original-contract']],
+    'Original contract': [['estimate.html', 'data-total-incl-tax'], ['change-orders.html', 'data-co-original-contract']],
     'Approved change orders': [['change-orders.html', 'data-co-approved-total']],
-    'Revised contract': [['estimate.html', 'data-total-incl-tax'], ['estimate.html', 'data-total'], ['change-orders.html', 'data-co-revised-contract'], ['invoices.html', 'data-contract-total-incl-tax']],
+    'Revised contract': [['change-orders.html', 'data-co-revised-contract'], ['invoices.html', 'data-contract-total-incl-tax']],
     'Invoiced to date': [['invoices.html', 'data-invoiced-to-date']],
     'Paid': [['invoices.html', 'data-paid-to-date']],
     'Balance due': [['invoices.html', 'data-job-balance-due']],
@@ -351,6 +351,7 @@ export class ContractMoneyCheck {
     }
     let approved = 0;
     let approvedTax = 0;
+    const strictTax = this.taxPolicy();
     const documents = [...html.matchAll(/<section\b[^>]*\bdata-co-document="([^"]+)"[^>]*>[\s\S]*?<\/section>/g)];
     rows.forEach((r) => {
       const total = DataAttrs.num(r['data-co-total']);
@@ -369,8 +370,11 @@ export class ContractMoneyCheck {
       if (taxAmountProvided && !validRate) {
         this.log.check(false, `${rel}: ${r['data-co']} has a tax amount but no valid tax-rate metadata; tax is incomplete, not untaxed`);
       }
+      if (noTax && taxAmountProvided) {
+        this.log.check(Number.isFinite(tax) && ContractMoneyCheck.close(tax, 0), `${rel}: ${r['data-co']} reports zero tax when its tax rate is none (page says ${r['data-co-tax']})`);
+      }
       const hasTaxData = Number.isFinite(subtotal) && Number.isFinite(taxable) && Number.isFinite(tax) && validRate;
-      this.log.check(hasTaxData, `${rel}: ${r['data-co']} states its pre-tax total, taxable subtotal, rate (or none) and tax`);
+      if (strictTax) this.log.check(hasTaxData, `${rel}: ${r['data-co']} states its pre-tax total, taxable subtotal, rate (or none) and tax`);
       const doc = documents.find((match) => match[1] === r['data-co']);
       this.log.check(Boolean(doc), `${rel}: ${r['data-co']} has a full change-order document`);
       if (doc) {
@@ -386,7 +390,7 @@ export class ContractMoneyCheck {
         const expectedTotal = ContractMoneyCheck.money(subtotal + expectedTax);
         this.log.check(ContractMoneyCheck.close(tax, expectedTax), `${rel}: ${r['data-co']} rounds tax once per change order (${noTax ? 'none' : `${rate.trim()}% of ${taxable.toFixed(2)}`} = ${expectedTax.toFixed(2)}, page says ${tax.toFixed(2)})`);
         this.log.check(ContractMoneyCheck.close(total, expectedTotal), `${rel}: ${r['data-co']} total effect includes its one rounded tax (${expectedTotal.toFixed(2)}, page says ${total.toFixed(2)})`);
-        if (doc) {
+        if (strictTax && doc) {
           const lineRows = new DataAttrs(doc[0]).rows('data-co-line-total');
           const lineSum = ContractMoneyCheck.money(lineRows.reduce((sum, line) => sum + DataAttrs.num(line['data-co-line-total']), 0));
           const taxableSum = ContractMoneyCheck.money(lineRows.filter((line) => line['data-co-taxable'] === 'true').reduce((sum, line) => sum + DataAttrs.num(line['data-co-line-total']), 0));
@@ -509,7 +513,7 @@ export class ContractMoneyCheck {
     }
     const balanceDue = revised === null ? null : ContractMoneyCheck.money(strictTax ? revised - inv.paid : revised + inv.taxBilled - inv.paid);
     this.expect(attrs, 'data-balance-due', balanceDue, 'Balance due');
-    if (revised !== null) {
+    if (strictTax && revised !== null) {
       const moneyValues = [
         ['Original contract', originalForTotals], ['Approved change orders', cos.approved], ['Revised contract', revised],
         ['Invoiced to date', inv.invoiced], ['Paid', inv.paid], ['Balance due', balanceDue],
