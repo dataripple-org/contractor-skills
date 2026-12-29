@@ -106,6 +106,15 @@ class NoRateFixture {
     const html = readFileSync(this.path, 'utf8');
     writeFileSync(this.path, html.replace(/(<td class="num" data-total="[^"]*">[^<]*<\/td><td><\/td><\/tr>)/, `$1\n${row}`));
   }
+  /** Mark the overview the way job-site.md tells the skill to (strict per-document tax mode), with the strict notes. */
+  markStrictOverview() {
+    const path = join(this.root, NoRateFixture.JOB, 'index.html');
+    const html = readFileSync(path, 'utf8')
+      .replace('<!-- money:start -->', '<!-- money:start -->\n<div data-tax-rounding="per-source-document-once"></div>')
+      .replace('<span>Invoiced</span></div>', '<span>Invoiced</span> to date</div>')
+      .replace(/<p class="note">Balance due includes tax billed\.[^<]*<\/p>/, '<p class="note">Contract totals include stated tax. Balance due = revised contract total including stated tax − payments received; tax billed is already included and is not added again.</p>');
+    writeFileSync(path, html);
+  }
   dispose() { rmSync(this.dir, { recursive: true, force: true }); }
 }
 
@@ -121,6 +130,9 @@ test('no tax rate given is recorded as not-given, never as zero tax', () => {
     zero.addRow(NoRateFixture.ROW.replace('data-tax-rate="not-given"', 'data-tax-rate="not-given" data-tax="0.00"'));
     const bad = runner.run(zero.root);
     assert.ok(!bad.ok, 'a not-given rate recorded with a zero tax amount must fail');
+    good.markStrictOverview();
+    const strict = runner.run(good.root);
+    assert.ok(strict.ok, `a not-given estimate on a strict-tax overview falsely failed:\n${JobSiteRunner.failures(strict.out)}`);
   } finally {
     good.dispose();
     zero.dispose();
