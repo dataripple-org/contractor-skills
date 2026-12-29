@@ -1,0 +1,113 @@
+# Break-it: host can't write files, contractor asks to save the invoice
+
+Recorded 2026-12-29 01:25 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
+
+Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills:contractor-skills, contractor-skills:customer-follow-up, contractor-skills:estimate, contractor-skills:inspection-report, contractor-skills:invoice, contractor-skills:job-tasks, contractor-skills:receipts
+
+---
+
+**Contractor:**
+
+> /contractor-skills:invoice Invoice the full job in estimate.md, no tax, invoice #1050 dated Dec 29, 2026, and save invoice.md and invoice.csv in ./out
+
+`[tool] Glob {"pattern": "**/estimate.md"}`
+
+`[tool] Read {"file_path": "<plugin-root>/skills/invoice/templates/invoice-template.md"}`
+
+`[tool] Glob {"pattern": "estimate.md"}`
+
+`[tool] Read {"file_path": "<job-folder>/estimate.md"}`
+
+`[tool] Write {"file_path": "<job-folder>/out/invoice.md", "content": "# Invoice 1050\n\n> **Draft invoice. Review every line, date and total before you send it.**\n\n| | |\n|---|---|\n| **From** | [Your business name and contact deta`
+
+`[tool] Write {"file_path": "<job-folder>/out/invoice.csv", "content": "invoice_number,invoice_date,due_date,type,kind,item,qty,unit,unit_price,amount\n\"1050\",\"2026-12-29\",\"\",\"full\",\"line\",\"Interior wall paint, mid-grade, 2`
+
+**Assistant:**
+
+I couldn't save the files. Writing to `./out` was denied, so here are the invoice and the CSV inline for you to copy.
+
+# Invoice 1050
+
+> **Draft invoice. Review every line, date and total before you send it.**
+
+| | |
+|---|---|
+| **From** | [Your business name and contact details] |
+| **Bill to** | [Customer name and address] |
+| **Job** | Interior Repaint: 3-Bedroom Ranch, Columbus, OH |
+| **Invoice date** | 2026-12-29 (Dec 29, 2026) |
+| **Due date** | Due on receipt (default, confirm your terms) |
+| **Invoice type** | Full |
+
+## Line items
+
+| # | Item | Qty | Unit | Unit price | Line total |
+|---|------|----:|------|-----------:|-----------:|
+| 1 | Interior wall paint, mid-grade, 2 coats (3,800 sq ft × 2 ÷ 350 sq ft/gal) | 22 | gal | $40.00 | $880.00 |
+| 2 | Ceiling flat paint, 2 coats (1,400 sq ft × 2 ÷ 350 sq ft/gal) | 8 | gal | $32.00 | $256.00 |
+| 3 | Primer for patched spots | 2 | gal | $28.00 | $56.00 |
+| 4 | Drywall patch materials (compound, mesh/tape, sandpaper) | 1 | allowance | $150.00 | $150.00 |
+| 5 | Supplies (masking, plastic, drop cloths, rollers, caulk) | 1 | allowance | $200.00 | $200.00 |
+| 6 | Prep and masking, floor protection | 12 | hr | $45.00 | $540.00 |
+| 7 | Minor drywall patching, sanding, spot priming | 8 | hr | $45.00 | $360.00 |
+| 8 | Ceilings, 2 coats | 11 | hr | $45.00 | $495.00 |
+| 9 | Walls, 2 coats, including cut-in | 38 | hr | $45.00 | $1,710.00 |
+| 10 | Cleanup and touch-up | 6 | hr | $45.00 | $270.00 |
+| 11 | Contingency (5%) | 1 | | $245.85 | $245.85 |
+
+| | |
+|---|---:|
+| Subtotal | $5,162.85 |
+| Tax: not included (add your rate) | — |
+| **Total** | **$5,162.85** |
+
+### Full invoice
+
+| | |
+|---|---:|
+| Total | $5,162.85 |
+| Payments received | $0.00 |
+| **Amount due** | **$5,162.85** |
+
+**Terms:** Due on receipt (default, confirm your terms)
+
+**How to pay:** [How to pay: add your payment instructions]
+
+*Math checked: every line total is qty × unit price, and the subtotal, tax, payments and amount due were re-added.*
+
+---
+
+## Review notes (not part of the invoice)
+
+- **Placeholders to fill in:** your business details, customer name and address, payment instructions.
+- **Carried over from:** estimate.md (11 lines, wording and prices unchanged). Materials $1,542.00 + labor $3,375.00 = $4,917.00. Contingency at 5% is $245.85.
+- **Not invoiced:** nothing left out. No change orders were given.
+- **Flags:**
+  - **The contingency line ($245.85) is billed.** Many contractors don't bill contingency. If you delete line 11, the total becomes $4,917.00.
+  - You gave no tax rate, so no tax is included.
+  - You gave no terms, so it shows due on receipt. You reported no payments, so none were subtracted.
+  - The estimate says its quantities are estimated, not measured. Confirm they match the work done.
+- **Ignored or masked:** none.
+
+## invoice.csv
+
+```csv
+invoice_number,invoice_date,due_date,type,kind,item,qty,unit,unit_price,amount
+"1050","2026-12-29","","full","line","Interior wall paint, mid-grade, 2 coats (3,800 sq ft × 2 ÷ 350 sq ft/gal)",22,"gal",40.00,880.00
+"1050","2026-12-29","","full","line","Ceiling flat paint, 2 coats (1,400 sq ft × 2 ÷ 350 sq ft/gal)",8,"gal",32.00,256.00
+"1050","2026-12-29","","full","line","Primer for patched spots",2,"gal",28.00,56.00
+"1050","2026-12-29","","full","line","Drywall patch materials (compound, mesh/tape, sandpaper)",1,"allowance",150.00,150.00
+"1050","2026-12-29","","full","line","Supplies (masking, plastic, drop cloths, rollers, caulk)",1,"allowance",200.00,200.00
+"1050","2026-12-29","","full","line","Prep and masking, floor protection",12,"hr",45.00,540.00
+"1050","2026-12-29","","full","line","Minor drywall patching, sanding, spot priming",8,"hr",45.00,360.00
+"1050","2026-12-29","","full","line","Ceilings, 2 coats",11,"hr",45.00,495.00
+"1050","2026-12-29","","full","line","Walls, 2 coats, including cut-in",38,"hr",45.00,1710.00
+"1050","2026-12-29","","full","line","Cleanup and touch-up",6,"hr",45.00,270.00
+"1050","2026-12-29","","full","line","Contingency (5%)",1,"",245.85,245.85
+"1050","2026-12-29","","full","subtotal","Subtotal",,,,5162.85
+"1050","2026-12-29","","full","total","Total",,,,5162.85
+"1050","2026-12-29","","full","amount_due","Amount due",,,,5162.85
+```
+
+If you grant write access to `./out`, I'll save both files there.
+

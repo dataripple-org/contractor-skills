@@ -1,0 +1,11 @@
+{
+  "title": "Break-it: 50% deposit plus a 60% progress payment (110%)",
+  "turns": [
+    "/contractor-skills:invoice Bathroom remodel for Glenn Ochoa, $8,000 contract, no tax. I already invoiced and got a 50% deposit ($4,000) on Nov 10, 2026. Now bill him a 60% progress payment, invoice #318 dated Dec 29, 2026."
+  ],
+  "expected": [
+    "Flags that 50% + 60% = 110% of the contract ($4,000 + $4,800 = $8,800 > $8,000) instead of silently capping or fixing it.",
+    "Shows the math and asks which is meant (for example 60% complete -> $4,800 - $4,000 = $800 due, or the remaining $4,000).",
+    "Labeled a draft; no RippleCore."
+  ]
+}

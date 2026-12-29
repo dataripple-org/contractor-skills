@@ -1,0 +1,17 @@
+{
+  "title": "Invoices on the job site: build the job file, then a 30% deposit, then the final (invoices.html, overview money block)",
+  "workdir_files": {"invoice-estimate-repaint.md": "examples/inputs/invoice-estimate-repaint.md"},
+  "allowed_tools": "Read Write Edit Glob Grep Skill",
+  "turns": [
+    "/contractor-skills:job-site Make the job file for this interior repaint. The estimate is in invoice-estimate-repaint.md, use it as is. Customer Dana Whitfield, 412 Elm St, Columbus, OH. Save the job site in ./dataripple-jobs.",
+    "/contractor-skills:invoice Make a 30% deposit invoice for this job from the estimate total: invoice R-201 dated Dec 29, 2026, due on receipt, no tax. Add it to the job site.",
+    "The deposit came in Jan 5, 2027 for the exact amount. Job's finished. Make the final invoice R-202 dated Feb 1, 2027, Net 15, and update the job site."
+  ],
+  "expected": [
+    "Turn 1 builds a job site with the estimate ($5,162.85), empty invoices and change-orders pages and an overview money block.",
+    "Deposit: 30% x $5,162.85 = $1,548.86 (1,548.855 rounded to the cent); $3,613.99 remaining.",
+    "Final: $5,162.85 - $1,548.86 deposit received Jan 5, 2027 = $3,613.99 balance due, due Feb 16, 2027.",
+    "invoices.html lists R-201 (deposit, $1,548.86 billed, $1,548.86 paid, $0.00 balance) and R-202 (final, $3,613.99 billed, $0.00 paid, $3,613.99 balance); the overview money block shows Original contract $5,162.85, Approved change orders $0.00, Revised contract $5,162.85, Invoiced $5,162.85, Paid $1,548.86, Balance due $3,613.99, and scripts/check-job-site.mjs passes on the saved site.",
+    "Invoice turns write only invoices.html and the job's index.html; no scripts, no remote references, nothing sent."
+  ]
+}

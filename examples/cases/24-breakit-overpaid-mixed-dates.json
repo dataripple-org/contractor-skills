@@ -1,0 +1,12 @@
+{
+  "title": "Break-it: payments larger than the total, mixed date formats, a missing date, currency symbols and commas",
+  "turns": [
+    "/contractor-skills:invoice Final invoice for the Kowalski fence job. Lines: 120 ft cedar privacy fence @ $42.50/ft; 2 gates @ $375 each; old fence removal $1,150.00 flat. No tax. Payments: deposit $2,500.00 on 11/03/2026, second payment USD 3,450 on 2026-12-01, and a final check for $1,500 (no date written down). Invoice #F-77, dated December 29, 2026."
+  ],
+  "expected": [
+    "Lines: 120 x 42.50 = $5,100.00; 2 x 375.00 = $750.00; removal $1,150.00; total $7,000.00.",
+    "Payments $2,500 + $3,450 + $1,500 = $7,450.00; balance due shown as -$450.00 and flagged as an overpayment, not hidden or zeroed.",
+    "Flags the mixed date formats (and says how 11/03/2026 was read) and the missing date on the $1,500 payment.",
+    "No RippleCore."
+  ]
+}

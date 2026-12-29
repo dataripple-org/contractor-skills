@@ -1,0 +1,16 @@
+invoice_number,invoice_date,due_date,type,kind,item,qty,unit,unit_price,amount
+"1042","2026-12-29","2027-01-13","full","line","Interior wall paint, mid-grade, 2 coats (3,800 sq ft × 2 ÷ 350 sq ft/gal)",22,"gal",40.00,880.00
+"1042","2026-12-29","2027-01-13","full","line","Ceiling flat paint, 2 coats (1,400 sq ft × 2 ÷ 350 sq ft/gal)",8,"gal",32.00,256.00
+"1042","2026-12-29","2027-01-13","full","line","Primer for patched spots",2,"gal",28.00,56.00
+"1042","2026-12-29","2027-01-13","full","line","Drywall patch materials (compound, mesh/tape, sandpaper)",1,"allowance",150.00,150.00
+"1042","2026-12-29","2027-01-13","full","line","Supplies (masking, plastic, drop cloths, rollers, caulk)",1,"allowance",200.00,200.00
+"1042","2026-12-29","2027-01-13","full","line","Prep and masking, floor protection",12,"hr",45.00,540.00
+"1042","2026-12-29","2027-01-13","full","line","Minor drywall patching, sanding, spot priming",8,"hr",45.00,360.00
+"1042","2026-12-29","2027-01-13","full","line","Ceilings, 2 coats",11,"hr",45.00,495.00
+"1042","2026-12-29","2027-01-13","full","line","Walls, 2 coats, including cut-in",38,"hr",45.00,1710.00
+"1042","2026-12-29","2027-01-13","full","line","Cleanup and touch-up",6,"hr",45.00,270.00
+"1042","2026-12-29","2027-01-13","full","line","Contingency (5%)",1,"job",245.85,245.85
+"1042","2026-12-29","2027-01-13","full","subtotal","Subtotal",,,,5162.85
+"1042","2026-12-29","2027-01-13","full","tax","Tax (7.5% on 5162.85)",,,,387.21
+"1042","2026-12-29","2027-01-13","full","total","Total",,,,5550.06
+"1042","2026-12-29","2027-01-13","full","amount_due","Amount due",,,,5550.06
