@@ -16,7 +16,7 @@ The page lists **every** change order for this job, newest first, in the summary
 <header class="page-head">
 <p class="kicker">{{job title}}</p>
 <h1>Change orders</h1>
-<p class="meta"><span>{{property address or "Address not given"}}</span><span{{when known: ` data-document-date="YYYY-MM-DD"`}}>{{latest change-order date or "Date not given"}}</span><span class="pill status-pill" data-job-status="{{fixed status from job-site-pages.md}}">{{fixed status from job-site-pages.md}}</span><span class="pill">{{"1 change order" when n=1, otherwise "n change orders"}}, {{n}} approved</span></p>
+<p class="meta"><span>{{property address or "Address not given"}}</span><span{{when known: ` data-document-date="YYYY-MM-DD"`}}>{{latest change-order date (Mon D, YYYY) or "Date not given"}}</span><span class="pill status-pill" data-job-status="{{fixed status from job-site-pages.md}}">{{fixed status from job-site-pages.md}}</span><span class="pill">{{"1 change order" when n=1, otherwise "n change orders"}}, {{n}} approved</span></p>
 </header>
 <p class="label">Change orders for this job<span>Work in a change order proceeds after both the customer and the contractor sign. Drafts are not added to the contract.</span></p>
 <section>
