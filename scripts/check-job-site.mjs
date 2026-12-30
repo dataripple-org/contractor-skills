@@ -989,7 +989,9 @@ export class OverviewMoneyCheck {
       this.log.check(this.hasCreditFlag(flags), `${this.job}/index.html: overpayment has a visible credit flag`);
     }
     if (revised !== null && invoiced > revised + 0.005) {
-      this.log.check(this.hasSeparateInvoiceAndCreditFlags(flags), `${this.job}/index.html: invoiced amount above contract has a separate visible flag`);
+      const credit = balanceDue !== null && balanceDue < -0.005;
+      this.log.check(credit ? this.hasSeparateInvoiceAndCreditFlags(flags) : flags.some((flag) => this.isOverInvoiceFlag(flag)),
+        `${this.job}/index.html: invoiced amount above contract has a separate visible flag`);
     }
     this.log.check(revised === null ? /\bcontract amount is not given yet\b/i.test(body) : /\bof\b.{0,100}\brevised contract\b/i.test(body), `${this.job}/index.html: hero states the revised contract amount or honestly says it is not given`);
     const percent = attrs.one('data-paid-percent');
