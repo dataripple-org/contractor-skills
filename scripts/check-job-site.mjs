@@ -559,6 +559,43 @@ export class InvoiceSummaryCheck {
   }
 }
 
+/** Verifies the hero's displayed money and paid-bar fractions against reconciled invoices. */
+export class OverviewMoneyCheck {
+  constructor(job, overview, log) { this.job = job; this.overview = overview || ''; this.log = log; }
+
+  value(attrs, name, expected, label) {
+    const actual = attrs.one(name);
+    if (expected === null) {
+      this.log.check(actual === null, `${this.job}/index.html: hero keeps ${label} not given`);
+      return;
+    }
+    this.log.check(actual !== null && ContractMoneyCheck.close(actual, expected), `${this.job}/index.html: hero ${label} matches the ledger (${expected.toFixed(2)}${actual === null ? ', missing' : `; page says ${actual.toFixed(2)}`})`);
+  }
+
+  run({ revised, paid, balanceDue }) {
+    const hero = new HtmlSections(this.overview).byId('balance-due');
+    this.log.check(Boolean(hero), `${this.job}/index.html: hero money block exists`);
+    if (!hero) return;
+    const attrs = new DataAttrs(hero.html);
+    this.value(attrs, 'data-revised-contract', revised, 'revised contract');
+    this.value(attrs, 'data-balance-due', balanceDue, 'balance due');
+    this.value(attrs, 'data-paid', paid, 'paid amount');
+    const body = hero.html.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ');
+    this.log.check(/\b(?:Balance due|Credit due)\b/.test(body), `${this.job}/index.html: hero labels balance due or credit due`);
+    this.log.check(/\bof\b.{0,100}\brevised contract\b/i.test(body), `${this.job}/index.html: hero states the revised contract denominator`);
+    const percent = attrs.one('data-paid-percent');
+    const visual = attrs.one('data-visual-percent');
+    const actualPercent = revised === null || Math.abs(revised) < 0.005 ? 0 : Number((paid / revised * 100).toFixed(2));
+    const visualPercent = Math.min(100, Math.max(0, actualPercent));
+    this.log.check(ContractMoneyCheck.close(percent, actualPercent), `${this.job}/index.html: paid-share legend percent is the actual paid/revised fraction (${actualPercent.toFixed(2)}%, page says ${Number.isFinite(percent) ? `${percent.toFixed(2)}%` : 'missing'})`);
+    this.log.check(ContractMoneyCheck.close(visual, visualPercent), `${this.job}/index.html: paid-bar visual fraction is clamped without changing its money values (${visualPercent.toFixed(2)}%, page says ${Number.isFinite(visual) ? `${visual.toFixed(2)}%` : 'missing'})`);
+    const paidWidth = /<span\b[^>]*class="[^"]*\bbar-paid\b[^"]*"[^>]*style="width:([\d.]+)%"/i.exec(hero.html);
+    const owedWidth = /<span\b[^>]*class="[^"]*\bbar-owed\b[^"]*"[^>]*style="width:([\d.]+)%"/i.exec(hero.html);
+    this.log.check(Boolean(paidWidth) && ContractMoneyCheck.close(Number(paidWidth?.[1]), visualPercent), `${this.job}/index.html: paid-bar fill width matches the clamped fraction`);
+    this.log.check(Boolean(owedWidth) && ContractMoneyCheck.close(Number(owedWidth?.[1]), 100 - visualPercent), `${this.job}/index.html: unpaid bar width is the remainder of the clamped fraction`);
+  }
+}
+
 /**
  * The pages other skills add (change-orders.html, invoices.html) and the overview's contract and
  * payment numbers: Original contract, Approved change orders, Revised contract, Invoiced, Paid,
@@ -950,6 +987,7 @@ export class ContractMoneyCheck {
     }
     const balanceDue = revised === null ? null : ContractMoneyCheck.money(strictTax ? revised - inv.paid : revised + inv.taxBilled - inv.paid);
     this.expect(attrs, 'data-balance-due', balanceDue, 'Balance due');
+    new OverviewMoneyCheck(this.job, overview, this.log).run({ revised, paid: inv.paid, balanceDue });
     new InvoiceSummaryCheck(this.job, this.page('invoices.html'), this.log).run({
       invoiced: inv.invoiced,
       paid: inv.paid,
