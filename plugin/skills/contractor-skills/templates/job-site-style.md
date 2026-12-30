@@ -312,7 +312,8 @@ tfoot .grand td, tfoot .grand th { font-size: 16px; background: var(--panel); }
 @media print {
   body { font-size: 11pt; background: #fff; }
   .shell { display: block; }
-  .side, .foot { display: none !important; }
+  .side { display: none !important; }
+  .foot { display: none !important; }
   .main { padding: 0; max-width: none; }
   h2 { margin-top: 22pt; break-after: avoid; }
   a { color: inherit; text-decoration: none; }

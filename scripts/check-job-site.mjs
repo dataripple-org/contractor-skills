@@ -109,7 +109,10 @@ export class ResponsivePrintCheck {
     this.log.check(mobileStart >= 0 && phoneStart > mobileStart, `${rel}: responsive tablet and phone breakpoints exist`);
     this.log.check(mobile.includes('.brand') && mobile.includes('.job ul { display: flex') && mobile.includes('.job:not([open])'), `${rel}: narrow navigation keeps the brand row and wraps the open job links into page chips without JavaScript`);
     this.log.check(printStart >= 0 && /@page\s*\{\s*size:\s*Letter/i.test(css), `${rel}: print stylesheet declares Letter paper`);
-    this.log.check(printStart >= 0 && /\.side,\s*\.foot\s*\{\s*display:\s*none\s*!important/i.test(css.slice(printStart)), `${rel}: print hides navigation and the screen-only footer link`);
+    const print = css.slice(printStart);
+    const hidesSide = /\.side\s*\{\s*display:\s*none\s*!important/i.test(print);
+    const hidesFooter = /\.foot\s*\{\s*display:\s*none\s*!important/i.test(print);
+    this.log.check(printStart >= 0 && hidesSide && hidesFooter, `${rel}: print hides navigation and the screen-only footer link`);
   }
 }
 
@@ -553,6 +556,11 @@ export class InvoiceSummaryCheck {
 
   text(markup) { return String(markup).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim(); }
 
+  notGivenLabel(body, label) {
+    const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`${escaped}\\b[^.]{0,100}\\bnot given\\b|\\bnot given\\b[^.]{0,100}${escaped}\\b`, 'i').test(body);
+  }
+
   amount(attrs, name, expected, label) {
     const actual = attrs.one(name);
     if (expected === null) {
@@ -598,8 +606,8 @@ export class InvoiceSummaryCheck {
     }
     if (revised === null) {
       this.log.check(contract === null && inclusive === null, `${rel}: unknown contract total has no invented numeric contract attribute`);
-      this.log.check(/contract total\b[^.]{0,100}\bnot given\b/i.test(body), `${rel}: Summary says contract total is not given`);
-      this.log.check(/total balance due on the job\b[^.]{0,100}\bnot given\b/i.test(body), `${rel}: Summary says job balance is not given when the contract total is unknown`);
+      this.log.check(this.notGivenLabel(body, 'Contract total'), `${rel}: Summary says contract total is not given`);
+      this.log.check(this.notGivenLabel(body, 'Total balance due on the job'), `${rel}: Summary says job balance is not given when the contract total is unknown`);
     } else if (noRate) {
       this.amount(attrs, 'data-contract-total', revised, 'pre-tax contract amount');
       this.log.check(inclusive === null, `${rel}: unknown source tax rate is not mislabeled as a tax-inclusive contract total`);
@@ -1017,7 +1025,7 @@ export class ContractMoneyCheck {
           this.log.check(notIncluded.has(id.toLowerCase()), `${this.job}/index.html: ${id} tax is not included yet`);
         }
         this.log.check(!/\bContract totals include stated tax\b|\bcontract total including stated tax\b/i.test(taxExplanation), `${this.job}/index.html: no rate given, so the overview never calls the contract tax-inclusive`);
-      } else {
+      } else if (attrs.one('data-revised-contract') !== null) {
         this.log.check(/Contract totals include stated tax|revised contract total including stated tax/i.test(taxExplanation), `${this.job}/index.html: overview says contract totals include stated tax`);
       }
     }

@@ -168,12 +168,12 @@ Refresh this page whenever any job is created, renamed, re-estimated, inspected,
 <table class="contract-ledger" data-tax-rounding="per-source-document-once"{{ data-original-source="signed" only when a signed amount was supplied}}>
 <tbody>
 {{Approved change-order rows carry data-co-ref, title and signed effect. Draft CO rows may appear separately as Proposed but never enter totals. If there are no COs, state "No change orders" and show the lifecycle step as skipped.}}
-<tr class="ledger-total"><th scope="row">Original contract</th><td data-original-contract="{{original plain amount, when known}}">{{formatted original amount or "Not given"}}</td></tr>
-<tr><th scope="row">Approved change orders</th><td data-approved-change-orders="{{approved sum with stated CO tax once}}">{{formatted approved sum}}</td></tr>
-<tr class="ledger-total"><th scope="row">Revised contract</th><td data-revised-contract="{{revised plain amount, when known}}">{{formatted revised amount or "Not given"}}</td></tr>
-<tr class="ledger-gap"><th scope="row">Invoiced to date</th><td data-invoiced="{{sum of invoice data-amount}}">{{formatted invoiced}}</td></tr>
-<tr><th scope="row">Paid</th><td data-paid="{{sum of invoice data-paid}}">{{formatted paid}}</td></tr>
-<tr class="ledger-balance"><th scope="row">{{"Credit due" for a negative balance, otherwise "Balance due"}}</th><td data-balance-due="{{revised contract minus paid, signed plain number}}">{{formatted balance; say credit due when negative}}</td></tr>
+<tr class="ledger-total"><th scope="row"><span>Original contract</span></th><td data-original-contract="{{original plain amount, when known}}">{{formatted original amount or "Not given"}}</td></tr>
+<tr><th scope="row"><span>Approved change orders</span></th><td data-approved-change-orders="{{approved sum with stated CO tax once}}">{{formatted approved sum}}</td></tr>
+<tr class="ledger-total"><th scope="row"><span>Revised contract</span></th><td data-revised-contract="{{revised plain amount, when known}}">{{formatted revised amount or "Not given"}}</td></tr>
+<tr class="ledger-gap"><th scope="row"><span>Invoiced</span> to date</th><td data-invoiced="{{sum of invoice data-amount}}">{{formatted invoiced}}</td></tr>
+<tr><th scope="row"><span>Paid</span></th><td data-paid="{{sum of invoice data-paid}}">{{formatted paid}}</td></tr>
+<tr class="ledger-balance"><th scope="row"><span>Balance due</span>{{Add a visible "Credit due" tag when the signed balance is negative.}}</th><td data-balance-due="{{revised contract minus paid, signed plain number when known}}">{{formatted balance or "Not given"; call a negative amount credit due}}</td></tr>
 </tbody>
 </table>
 {{Flag invoice totals above revised contract here, without changing the true totals.}}
