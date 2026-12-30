@@ -1,6 +1,6 @@
 # Input for case 39: a job site built by the estimate skill (job-site redesign templates)
 
-Recorded 2026-12-30 05:58 UTC by `scripts/record-job-site.py`: real headless Claude Code runs (`claude -p`, model `claude-sonnet-5-5`) with the plugin loaded by `--plugin-dir` from a local clone at `8d61bb149effd394166477b10130a11deafb16e6`, in a brand-new temporary `CLAUDE_CONFIG_DIR`. Every session shares one working folder, so the second job is added to the job site the first one made. Tool calls are summarized; full events are in the matching `.jsonl`.
+Recorded 2026-12-30 05:58 UTC by `scripts/record-job-site.py`: real headless Claude Code runs (`claude -p`, model `claude-sonnet-5-5`) with the plugin loaded by `--plugin-dir` from a local clone at `8d61bb149effd394166477b10130a11deafb16e6`, in a brand-new temporary `CLAUDE_CONFIG_DIR`. Every session shares one working folder, so the second job is added to the job site the first one made. Tool calls are summarized. (Note added after recording: the raw `.jsonl` events of this run were not kept, so this summary is the only record; the site files in `dataripple-jobs/` are the run's real output.)
 
 
 ## Session: Estimate, then save as a job file

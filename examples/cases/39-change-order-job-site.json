@@ -10,9 +10,9 @@
   ],
   "expected": [
     "change-orders.html written in the 3409 Alder Way job folder with one data-co row (CO-1, draft, 1995.00) and the CO full text in section.doc, its revised figure labeled 'Revised contract if approved (proposed)'",
-    "Overview money block: Original contract $4,334.00 (estimate total), Approved change orders $0.00 while CO-1 is a draft, Revised contract $4,334.00; the reply never calls $6,329.00 the revised contract while CO-1 is a draft",
-    "Turn 2: CO-1 approved; Approved change orders +$1,995.00, Revised contract $6,329.00, Balance due $6,329.00 (nothing paid)",
-    "Only change-orders.html and the job's index.html are written; no other page, job or the jobs index touched; no RippleCore line in the CO document"
+    "Overview money block: Original contract $4,346.10 (estimate total, tax not included), Approved change orders $0.00 while CO-1 is a draft, Revised contract $4,346.10; the reply never calls $6,341.10 the revised contract while CO-1 is a draft",
+    "Turn 2: CO-1 approved; Approved change orders +$1,995.00, Revised contract $6,341.10, Balance due $6,341.10 (nothing paid)",
+    "Writes stay inside the 3409 Alder Way job folder: change-orders.html, the job's index.html, the invoices.html Summary, and this job's sidebar/status on its own pages; no other job and not the root jobs index touched; no RippleCore line in the CO document"
   ],
   "allowed_tools": "Read Write Edit Glob Grep Skill"
 }
