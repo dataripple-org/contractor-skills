@@ -1055,6 +1055,11 @@ export class ContractMoneyCheck {
     return /\bno tax applies\b|\bno tax (?:is )?(?:charged|applied)\b|\bTax:\s*none\b/i.test(text);
   }
 
+  /** The invoice document minus its Flags list: a flag saying a CO is NOT on this invoice does not carry it. */
+  withoutFlags(doc) {
+    return String(doc).replace(/<h3\b[^>]*>\s*Flags\s*<\/h3>\s*<ul\b[^>]*>[\s\S]*?<\/ul>/i, '');
+  }
+
   text(markup) { return String(markup).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim(); }
 
   validateNotGivenTaxFlags(documents) {
@@ -1065,7 +1070,7 @@ export class ContractMoneyCheck {
       const taxNotIncluded = /\btax\b[\s\S]{0,100}\bnot included\b|\bnot included\b[\s\S]{0,100}\btax\b/i.test(flagText);
       // A CO's unknown tax only needs a flag on invoices that bill or list that CO (outside the Flags list itself);
       // an earlier invoice made before the CO existed cannot carry it.
-      const body = doc.replace(/<h3\b[^>]*>\s*Flags\s*<\/h3>\s*<ul\b[^>]*>[\s\S]*?<\/ul>/i, '');
+      const body = this.withoutFlags(doc);
       for (const source of sources) {
         if (source !== 'estimate' && !this.documentReferencesChangeOrder(body, source)) continue;
         const named = source === 'estimate' ? /\bestimate\b/i.test(flagText) : this.changeOrderIdPattern(source).test(flagText);
@@ -1080,7 +1085,7 @@ export class ContractMoneyCheck {
     const hasFullOrFinalInvoice = new DataAttrs(html).rows('data-invoice')
       .some((row) => ['full', 'final'].includes(String(row['data-type'] || '').trim().toLowerCase()));
     for (const id of this.changeOrderIdsWithUnknownTax()) {
-      const mentions = documents.filter((doc) => this.documentReferencesChangeOrder(doc, id));
+      const mentions = documents.filter((doc) => this.documentReferencesChangeOrder(this.withoutFlags(doc), id));
       if (hasFullOrFinalInvoice) {
         this.log.check(mentions.length > 0, `${this.job}/invoices.html: a full/final invoice references ${id} when carrying the approved change order`);
       }
