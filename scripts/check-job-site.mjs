@@ -1466,7 +1466,7 @@ export class ContractMoneyCheck {
       return;
     }
     const visibleRaw = tagged ? Money.visibleAmount(tagged.innerHtml) : null;
-    const creditLabel = tagged !== null && /\bcredit due\b/i.test(Money.text(tagged.innerHtml));
+    const creditLabel = Boolean(tagged) && /\bcredit due\b/i.test(Money.text(tagged.innerHtml));
     const visible = name === 'data-balance-due' && visibleRaw !== null && (creditLabel || page < -0.005 || value < -0.005)
       ? -Math.abs(visibleRaw) : visibleRaw;
     this.log.check(ContractMoneyCheck.close(page, value), `${this.job}/index.html: ${label} data attribute matches the recomputed amount`);
