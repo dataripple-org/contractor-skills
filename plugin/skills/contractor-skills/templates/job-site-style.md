@@ -76,9 +76,11 @@ code { font-family: var(--mono); font-size: .9em; background: var(--panel-2); bo
 
 /* Page header */
 .page-head { padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
+.page-head h1 { margin: 0; font-size: 32px; line-height: 1.12; letter-spacing: -.02em; overflow-wrap: anywhere; }
 .kicker { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
 .meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; color: var(--muted); font-size: 14px; }
 .pill { display: inline-block; padding: 1px 10px; border-radius: 999px; background: var(--panel); color: var(--heading); font-size: 13px; font-weight: 700; }
+.page-head .status-pill { vertical-align: middle; }
 
 /* Overview: lead with the contract balance and the next real office action. */
 .overview-head { padding-bottom: 0; margin-bottom: 0; }
@@ -289,10 +291,13 @@ tfoot .grand td, tfoot .grand th { font-size: 16px; background: var(--panel); }
   h1 { font-size: 24px; }
 }
 @media (max-width: 520px) {
+  .main { padding: 22px 14px; }
   .overview-head h1 { font-size: 28px; }
   .balance-card { padding: 22px 20px 20px; }
-  .balance-amount strong { font-size: 52px; }
+  .balance-amount strong { max-width: 100%; font-size: clamp(34px, 12vw, 48px); overflow-wrap: anywhere; }
   .next-card { padding: 20px 18px 8px; }
+  .next-card li a, .next-card li > span { grid-template-columns: 26px minmax(0, 1fr); }
+  .next-amount { grid-column: 2; white-space: normal; }
   .overview-section { margin-top: 44px; }
   .contract-ledger { font-size: 14px; }
   .contract-ledger .ledger-balance th, .contract-ledger .ledger-balance td { font-size: 17px; }
@@ -320,6 +325,7 @@ tfoot .grand td, tfoot .grand th { font-size: 16px; background: var(--panel); }
   .doc { break-before: page; border: 0; padding: 0; margin: 0; }
   .sign { break-inside: avoid; }
   .overview-top { grid-template-columns: 1.3fr 1fr; gap: 14pt; margin-top: 14pt; }
+  .overview-top { break-inside: avoid; }
   .balance-card, .next-card { padding: 14pt; border: 1px solid #999; box-shadow: none; }
   .balance-amount strong { font-size: 36pt; }
   .overview-section { margin-top: 22pt; break-inside: avoid; }

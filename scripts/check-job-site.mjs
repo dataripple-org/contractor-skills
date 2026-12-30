@@ -350,14 +350,17 @@ export class OverviewStructureCheck {
       const attrs = {};
       for (const attr of match[1].matchAll(/\b(data-[a-z-]+)="([^"]*)"/g)) attrs[attr[1]] = attr[2];
       const status = /<span\b[^>]*class="[^"]*\bstep-status\b[^"]*"[^>]*>([\s\S]*?)<\/span>/i.exec(match[2]);
-      return { step: attrs['data-step'], state: attrs['data-state'], status: status ? this.text(status[1]) : '' };
+      const detail = /<span\b[^>]*class="[^"]*\bstep-detail\b[^"]*"[^>]*>([\s\S]*?)<\/span>/i.exec(match[2]);
+      return { step: attrs['data-step'], state: attrs['data-state'], status: status ? this.text(status[1]) : '', detail: detail ? this.text(detail[1]) : '' };
     });
     const ordered = JSON.stringify(rows.map((row) => row.step)) === JSON.stringify(OverviewStructureCheck.STEPS);
     this.log.check(ordered, `${this.job}/index.html: lifecycle has the seven steps in inspection → estimate → change orders → deposit → progress → final invoice → paid-in-full order`);
     this.log.check(rows.every((row) => OverviewStructureCheck.STATES.includes(row.state)), `${this.job}/index.html: every lifecycle step has a real done|current|next|skipped state`);
     this.log.check(rows.every((row) => row.status === OverviewStructureCheck.STATUS_TEXT[row.state]), `${this.job}/index.html: lifecycle state text matches each machine state`);
     const current = rows.filter((row) => row.state === 'current').length;
-    this.log.check(current === 1 || (current === 0 && rows.length === OverviewStructureCheck.STEPS.length && rows.every((row) => row.state === 'done')), `${this.job}/index.html: lifecycle has one current step, or all seven steps are done`);
+    this.log.check(current === 1 || (current === 0 && rows.every((row) => ['done', 'skipped'].includes(row.state))), `${this.job}/index.html: lifecycle has one current step, or no applicable work remains`);
+    this.log.check(rows.filter((row) => row.state === 'skipped').every((row) => /\bNone\b/i.test(row.detail)), `${this.job}/index.html: skipped lifecycle steps say None instead of inventing a milestone`);
+    new LifecycleStateCheck(this.folder, this.log, this.job).run(rows, html);
   }
 
   run() {
@@ -397,6 +400,55 @@ export class OverviewStructureCheck {
   }
 }
 
+/** Derives lifecycle completion/current/next states from the generated job documents. */
+export class LifecycleStateCheck {
+  constructor(folder, log, job) { this.folder = folder; this.log = log; this.job = job; }
+
+  page(name) { return this.folder.has(`${this.job}/${name}`) ? this.folder.read(`${this.job}/${name}`) : ''; }
+
+  paidRows(rows) { return rows.reduce((sum, row) => sum + (Number.isFinite(DataAttrs.num(row['data-paid'])) ? DataAttrs.num(row['data-paid']) : 0), 0); }
+
+  fullyPaid(rows) {
+    return rows.length > 0 && rows.every((row) => Number.isFinite(DataAttrs.num(row['data-balance'])) && DataAttrs.num(row['data-balance']) <= 0);
+  }
+
+  run(actualRows, overview) {
+    const inspection = this.page('inspection.html');
+    const estimate = new DataAttrs(this.page('estimate.html')).one('data-total');
+    const coRows = new DataAttrs(this.page('change-orders.html')).rows('data-co');
+    const invoiceRows = new DataAttrs(this.page('invoices.html')).rows('data-invoice');
+    const revised = new DataAttrs(overview).one('data-revised-contract');
+    const paid = this.paidRows(invoiceRows);
+    const hasInspection = /Draft report from photos|<h[1-6]\b[^>]*>\s*(?:Summary|Findings)\s*<\/h[1-6]>/i.test(inspection)
+      && !/No site inspection for this job yet/i.test(inspection);
+    const hasEstimate = estimate !== null;
+    const deposits = invoiceRows.filter((row) => row['data-type'] === 'deposit');
+    const progress = invoiceRows.filter((row) => row['data-type'] === 'progress');
+    const finals = invoiceRows.filter((row) => ['full', 'final'].includes(row['data-type']));
+    const expected = {
+      inspection: hasInspection ? 'done' : 'skipped',
+      estimate: hasEstimate ? 'done' : 'skipped',
+      'change-orders': coRows.length === 0 ? 'skipped' : coRows.every((row) => row['data-status'] === 'approved') ? 'done' : 'pending',
+      deposit: deposits.length === 0 ? 'skipped' : this.fullyPaid(deposits) ? 'done' : 'pending',
+      progress: progress.length === 0 ? 'skipped' : this.fullyPaid(progress) ? 'done' : 'pending',
+      'final-invoice': finals.length > 0 ? this.fullyPaid(finals) ? 'done' : 'pending' : (hasEstimate || revised !== null) ? 'pending' : 'skipped',
+      'paid-in-full': revised === null ? 'skipped' : paid >= revised - 0.005 ? 'done' : 'pending',
+    };
+    const pending = OverviewStructureCheck.STEPS.filter((step) => expected[step] === 'pending');
+    if (pending.length > 0) {
+      expected[pending[0]] = 'current';
+      for (const step of pending.slice(1)) expected[step] = 'next';
+    }
+    const actualByStep = new Map(actualRows.map((row) => [row.step, row.state]));
+    for (const step of OverviewStructureCheck.STEPS) {
+      this.log.check(actualByStep.get(step) === expected[step], `${this.job}/index.html: lifecycle ${step} state follows the job documents (${expected[step]}, page says ${actualByStep.get(step) || 'missing'})`);
+    }
+    const number = /\b(?:Step\s*)?(\d+)\s+of\s+7\b/i.exec(overview);
+    const expectedNumber = pending.length > 0 ? OverviewStructureCheck.STEPS.indexOf(pending[0]) + 1 : 7;
+    this.log.check(Boolean(number) && Number(number[1]) === expectedNumber, `${this.job}/index.html: lifecycle position is ${expectedNumber} of 7 from the first remaining applicable step`);
+  }
+}
+
 /** Checks every generated job-status pill against the template's fixed status vocabulary. */
 export class JobStatusCheck {
   static VALUES = [
@@ -426,7 +478,11 @@ export class JobStatusCheck {
         this.log.check(JobStatusCheck.VALUES.includes(dataStatus), `${rel}: job status metadata is a real generator value (${dataStatus || 'missing'})`);
         this.log.check(status === dataStatus && JobStatusCheck.VALUES.includes(status), `${rel}: visible status text matches its real data-job-status value (${status || 'missing'})`);
       }
-      if (rel.includes('/')) this.log.check(pills.length > 0, `${rel}: page header has a status pill`);
+      const expectedPills = rel === 'index.html' ? this.folder.jobDirs().length : rel.includes('/') ? 1 : null;
+      if (expectedPills !== null) this.log.check(pills.length === expectedPills, `${rel}: has ${expectedPills} status pill(s) in the page header or matching job cards (found ${pills.length})`);
+      if (rel === 'index.html' || rel.includes('/')) {
+        this.log.check(sidebar.length === this.folder.jobDirs().length, `${rel}: every sidebar job has one fixed status entry`);
+      }
     }
   }
 }
@@ -461,6 +517,8 @@ export class InvoiceSummaryCheck {
     this.amount(attrs, 'data-job-balance-due', balanceDue, 'Total balance due on the job');
     this.log.check(/\bInvoiced to date\b/i.test(body), `${rel}: Summary labels Invoiced to date`);
     this.log.check(/\bPaid\b/i.test(body), `${rel}: Summary labels Paid`);
+    this.log.check(/\bUnpaid on these invoices\b/i.test(body), `${rel}: Summary labels unpaid invoice amounts`);
+    this.log.check(/\bTotal balance due on the job\b/i.test(body), `${rel}: Summary labels total job balance`);
 
     const contract = attrs.one('data-contract-total');
     const inclusive = attrs.one('data-contract-total-incl-tax');
@@ -497,6 +555,7 @@ export class InvoiceSummaryCheck {
       if (contract !== null) this.amount(attrs, 'data-contract-total', revised, 'contract amount');
       if (inclusive !== null) this.amount(attrs, 'data-contract-total-incl-tax', revised, 'tax-inclusive contract amount');
     }
+    if (revised !== null) this.log.check(/\bContract total\b/i.test(body), `${rel}: Summary labels the contract total`);
   }
 }
 
@@ -646,6 +705,11 @@ export class ContractMoneyCheck {
 
   documentHasAmount(label, value) {
     return this.labeledAmounts(label).some((amount) => ContractMoneyCheck.close(amount, value));
+  }
+
+  overviewLabel(block, label) {
+    const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`<(?:span|th)\\b[^>]*>\\s*${escaped}\\s*<\\/(?:span|th)>`, 'i').test(block);
   }
 
   changeOrders() {
@@ -809,13 +873,14 @@ export class ContractMoneyCheck {
     const inv = this.invoices();
     if (!this.log.check(block !== undefined, `${this.job}/index.html: overview has the contract and payment numbers (money:start / money:end)`)) return null;
     const attrs = new DataAttrs(block);
-    const labels = ['Original contract', 'Approved change orders', 'Revised contract', 'Invoiced', 'Paid', 'Balance due'];
+    const labels = ['Original contract', 'Approved change orders', 'Revised contract', 'Paid', 'Balance due'];
     for (const label of labels) {
-      this.log.check(block.includes(`<span>${label}</span>`), `${this.job}/index.html: overview shows "${label}"`);
+      this.log.check(this.overviewLabel(block, label), `${this.job}/index.html: overview shows "${label}"`);
     }
+    this.log.check(this.overviewLabel(block, 'Invoiced to date') || this.overviewLabel(block, 'Invoiced') || /<span>Invoiced<\/span>\s+to date/.test(block), `${this.job}/index.html: overview shows "Invoiced to date"`);
     const noRate = this.rateNotGiven();
     if (strictTax) {
-      this.log.check(block.includes('<span>Invoiced</span> to date'), `${this.job}/index.html: overview identifies Invoiced to date`);
+      this.log.check(this.overviewLabel(block, 'Invoiced to date') || this.overviewLabel(block, 'Invoiced') || /<span>Invoiced<\/span>\s+to date/.test(block), `${this.job}/index.html: overview identifies Invoiced to date`);
       if (noRate) {
         const estimateNoRate = this.estimateRateNotGiven();
         const notIncluded = this.sourcesNamedTaxNotIncluded(block);
