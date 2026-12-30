@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Epic R
+
+- Review fixes: the checker reconciles visible hero, legend, ledger and root-card money against attributes and document totals; derives job status from source pages; uses integer-cents percent rounding; and treats intentionally stale root-card/other-job sidebar copies as warnings. Invoice and change-order skills now write only inside the current job folder, and unknown-contract/lifecycle wording stays honest.
+
 ## 0.3.0 — 2026-12-28
 
 - Job sites now lead with balance and progress, derive next actions and lifecycle from real documents, and refresh the shared job index and fixed statuses alongside cent-matched payment totals.

@@ -16,7 +16,7 @@ The body of the job's Invoices page. Drop it into the page shell from `job-site-
 
 ````html
 {{page header with page name "Invoices"}}
-<p class="label">Draft invoices to review<span>Nothing on this page has been sent. Payments shown are only the ones you told me about.</span></p>
+<p class="label">Invoice status<span>Draft invoices are for your review. Sent and paid rows reflect what you told me.</span></p>
 <section>
 <h2>Summary</h2>
 <div class="stats">
