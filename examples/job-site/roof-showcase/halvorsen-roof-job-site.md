@@ -1019,3 +1019,58 @@ _Turn result: success, 43 model turns, 89 s_
 
 **Files in the working folder after this session:** `co-1-decking-note.txt`, `co-2-ridge-vent-note.txt`, `dataripple-jobs/2026-12-30-4182-n-larkspur-hollow-ln-roof/after.html`, `dataripple-jobs/2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html`, `dataripple-jobs/2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.csv`, `dataripple-jobs/2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html`, `dataripple-jobs/2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html`, `dataripple-jobs/2026-12-30-4182-n-larkspur-hollow-ln-roof/inputs.html`, `dataripple-jobs/2026-12-30-4182-n-larkspur-hollow-ln-roof/inspection.html`, `dataripple-jobs/2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html`, `dataripple-jobs/2026-12-30-4182-n-larkspur-hollow-ln-roof/media/01-south-slope-curling-shingles.jpg`, `dataripple-jobs/2026-12-30-4182-n-larkspur-hollow-ln-roof/media/02-north-valley-soft-decking.jpg`, `dataripple-jobs/2026-12-30-4182-n-larkspur-hollow-ln-roof/media/03-bath-vent-pipe-boot-cracked.jpg`, `dataripple-jobs/2026-12-30-4182-n-larkspur-hollow-ln-roof/media/04-front-eave-drip-edge-fascia.jpg`, `dataripple-jobs/2026-12-30-4182-n-larkspur-hollow-ln-roof/media/05-attic-valley-stain.jpg`, `dataripple-jobs/2026-12-30-4182-n-larkspur-hollow-ln-roof/media/scope-and-pricing.txt`, `dataripple-jobs/2026-12-30-4182-n-larkspur-hollow-ln-roof/scope.html`, `dataripple-jobs/index.html`, `dataripple-jobs/style.css`, `photos/01-south-slope-curling-shingles.jpg`, `photos/02-north-valley-soft-decking.jpg`, `photos/03-bath-vent-pipe-boot-cracked.jpg`, `photos/04-front-eave-drip-edge-fascia.jpg`, `photos/05-attic-valley-stain.jpg`, `scope-and-pricing.txt`, `visit-notes.txt`
 
+
+## Session: 8. Job site refresh, so the jobs index shows where the job stands
+
+_New conversation; same working folder._
+
+Session init: plugin contractor-skills; skills: contractor-skills:change-order, contractor-skills:contractor-skills, contractor-skills:customer-follow-up, contractor-skills:estimate, contractor-skills:follow-up, contractor-skills:inspect, contractor-skills:inspection, contractor-skills:inspection-report, contractor-skills:invoice, contractor-skills:job-site, contractor-skills:job-tasks, contractor-skills:receipts; tools: Task, Bash, CronCreate, CronDelete, CronList, Edit, EnterWorktree, ExitWorktree, Glob, Grep, ListAgents, Monitor, NotebookEdit, Read, RemoteTrigger, ReportFindings, ScheduleWakeup, SendMessage, Skill, TaskStop, ToolSearch, Workflow, Write
+
+---
+
+**Contractor:**
+
+> /job-site Refresh the job site in ./dataripple-jobs for the Halvorsen roof job.
+
+`[tool] Skill {"skill": "contractor-skills:contractor-skills", "args": "Start at Job site: Refresh the job site in ./dataripple-jobs for the Halvorsen roof job."}`
+
+`[tool] Bash {"command": "cat <plugin-root>/skills/contractor-skills/templates/job-site.md; echo ----; ls -R ./dataripple-jobs | head -50"}`
+
+`[tool] Read {"file_path": "<plugin-root>/skills/contractor-skills/templates/job-site.md"}`
+
+`[tool] Glob {"pattern": "**/*", "path": "<job-folder>"}`
+
+`[tool] Bash {"command": "cd <job-folder>/dataripple-jobs; ls -la; cat index.html; echo ======; cat 2026*/index.html"}`
+
+`[tool] Read {"file_path": "<plugin-root>/skills/contractor-skills/templates/job-site-pages.md"}`
+
+`[tool] Bash {"command": "cd <job-folder>/dataripple-jobs; grep -c 'data-job-status=\"Inspected\"' index.html */*.html; grep -o 'aria-current=\"page\"' -c */*.html; grep -o 'data-invoiced-to-date=\"[^\"]*\"\\|data-paid-to-date=\"[^\"`
+
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/index.html", "old_string": "<span class=\"job-meta\" data-job-status=\"Inspected\">Dec 7, 2026 \u00b7 Inspected</span>", "new_string": "<span class=\"job-`
+
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/index.html", "old_string": "<span class=\"status-pill\" data-job-status=\"Inspected\">Inspected</span><span class=\"job-index-money\"><span>Balance due No`
+
+`[tool] Bash {"command": "cd <job-folder>/dataripple-jobs; grep -c 'Inspected' index.html */*.html | grep -v ':0'; grep -h 'class=\"job-meta\"' */*.html | sort | uniq -c; pwd"}`
+
+**Assistant:**
+
+I refreshed the Halvorsen roof job site. Only the root index was out of date, so that's all I changed.
+
+The jobs-folder `index.html` still showed the job as "Inspected" with "Not given" for the balance and contract. It now says:
+- **Status:** Final invoice drafted, in both the sidebar and the job card.
+- **Balance due:** $6,340.00.
+- **Revised contract:** $20,200.00.
+
+Those figures match the job's overview, its change orders and its invoices page. The job's eight pages already had the right status and sidebar, so I didn't rewrite them. The job's change orders, invoices and estimate are untouched. There's only one job in the folder, so there were no other sidebars to update.
+
+Open it here: `<job-folder>/dataripple-jobs/index.html`
+Browser address: `file://<job-folder>/dataripple-jobs/index.html`
+
+All eight job pages are filled in. It prints on Letter paper from the browser's Print command, and the sidebar doesn't print.
+
+_Turn result: success, 12 model turns, 20 s_
+
+---
+
+**Files in the working folder after this session:** `co-1-decking-note.txt`, `co-2-ridge-vent-note.txt`, `dataripple-jobs/2026-12-30-4182-n-larkspur-hollow-ln-roof/after.html`, `dataripple-jobs/2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html`, `dataripple-jobs/2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.csv`, `dataripple-jobs/2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html`, `dataripple-jobs/2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html`, `dataripple-jobs/2026-12-30-4182-n-larkspur-hollow-ln-roof/inputs.html`, `dataripple-jobs/2026-12-30-4182-n-larkspur-hollow-ln-roof/inspection.html`, `dataripple-jobs/2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html`, `dataripple-jobs/2026-12-30-4182-n-larkspur-hollow-ln-roof/media/01-south-slope-curling-shingles.jpg`, `dataripple-jobs/2026-12-30-4182-n-larkspur-hollow-ln-roof/media/02-north-valley-soft-decking.jpg`, `dataripple-jobs/2026-12-30-4182-n-larkspur-hollow-ln-roof/media/03-bath-vent-pipe-boot-cracked.jpg`, `dataripple-jobs/2026-12-30-4182-n-larkspur-hollow-ln-roof/media/04-front-eave-drip-edge-fascia.jpg`, `dataripple-jobs/2026-12-30-4182-n-larkspur-hollow-ln-roof/media/05-attic-valley-stain.jpg`, `dataripple-jobs/2026-12-30-4182-n-larkspur-hollow-ln-roof/media/scope-and-pricing.txt`, `dataripple-jobs/2026-12-30-4182-n-larkspur-hollow-ln-roof/scope.html`, `dataripple-jobs/index.html`, `dataripple-jobs/style.css`, `photos/01-south-slope-curling-shingles.jpg`, `photos/02-north-valley-soft-decking.jpg`, `photos/03-bath-vent-pipe-boot-cracked.jpg`, `photos/04-front-eave-drip-edge-fascia.jpg`, `photos/05-attic-valley-stain.jpg`, `scope-and-pricing.txt`, `visit-notes.txt`
+

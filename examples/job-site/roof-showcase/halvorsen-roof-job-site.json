@@ -51,6 +51,12 @@
       "turns": [
         "/invoice Roof is done on the Halvorsen job in ./dataripple-jobs. Make the final invoice for whatever is left, with both change orders on it. Invoice 1203, dated Dec 22, 2026, Net 10. Nothing paid on it yet, I want to look it over before I send it. Add it to the job file."
       ]
+    },
+    {
+      "name": "8. Job site refresh, so the jobs index shows where the job stands",
+      "turns": [
+        "/job-site Refresh the job site in ./dataripple-jobs for the Halvorsen roof job."
+      ]
     }
   ]
 }

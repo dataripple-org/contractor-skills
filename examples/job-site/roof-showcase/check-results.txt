@@ -154,9 +154,9 @@ PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/scope.html: page status pill der
 PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/scope.html: has one status pill matching its job documents (found 1)
 PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/scope.html: 2026-12-30-4182-n-larkspur-hollow-ln-roof sidebar status derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
 PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/scope.html: every sidebar job has one fixed status entry
-WARN  index.html: 2026-12-30-4182-n-larkspur-hollow-ln-roof root-card status derives from the job documents as "Final invoice drafted" (data says Inspected, visible says Inspected)
+PASS  index.html: 2026-12-30-4182-n-larkspur-hollow-ln-roof root-card status derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
 PASS  index.html: has one status pill for each job card (found 1)
-WARN  index.html: 2026-12-30-4182-n-larkspur-hollow-ln-roof sidebar status derives from the job documents as "Final invoice drafted" (data says Inspected, visible says Inspected)
+PASS  index.html: 2026-12-30-4182-n-larkspur-hollow-ln-roof sidebar status derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
 PASS  index.html: every sidebar job has one fixed status entry
 PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: overview starts with its job header
 PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: balance hero section exists
@@ -327,7 +327,7 @@ PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: Paid (data-paid-t
 PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: Total balance due on the job (data-job-balance-due) matches the overview 6340.00 (page says 6340.00)
 PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: tax billed (0.00) does not exceed tax on the estimate and approved change orders (0.00)
 PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: fully billed job tax 0.00 equals source-document tax 0.00
-WARN  index.html: 2026-12-30-4182-n-larkspur-hollow-ln-roof card balance due does not match its job overview (6340); root-card totals are warnings because invoice/change-order runs update only the job folder
-WARN  index.html: 2026-12-30-4182-n-larkspur-hollow-ln-roof card revised contract does not match its job overview (20200); root-card totals are warnings because invoice/change-order runs update only the job folder
+PASS  index.html: 2026-12-30-4182-n-larkspur-hollow-ln-roof card balance due does not match its job overview (6340); --full-refresh requires the root card to be current
+PASS  index.html: 2026-12-30-4182-n-larkspur-hollow-ln-roof card revised contract does not match its job overview (20200); --full-refresh requires the root card to be current
 
 OK: 0 failure(s).
