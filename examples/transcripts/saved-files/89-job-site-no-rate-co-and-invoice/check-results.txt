@@ -1,4 +1,4 @@
-$ node scripts/check-job-site.mjs examples/transcripts/saved-files/89-job-site-no-rate-co-and-invoice/dataripple-jobs   (checker at 01478fd; job site recorded on 118220f)
+$ node scripts/check-job-site.mjs examples/transcripts/saved-files/89-job-site-no-rate-co-and-invoice/dataripple-jobs   (checker at dad855b; job site recorded on 118220f)
 PASS  sidebar lists every job folder exactly once [2026-12-30-89-qa-20261229-r3-test-ave-deck]
 PASS  sidebar order is newest date first
 PASS  jobs folder index.html exists

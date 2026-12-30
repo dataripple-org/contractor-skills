@@ -1,6 +1,6 @@
 # Invoices on the job site: build the job file, 30% deposit, an approved and a draft change order, then the final (invoices.html, overview money block)
 
-Recorded 2026-12-30 06:15 UTC by `scripts/record-job-site.py`: real headless Claude Code runs (`claude -p`, model `claude-sonnet-5-5`) with the plugin loaded by `--plugin-dir` from a local clone at `acb1da4c1615298066029a5fc0c17690e0e928ee`, in a brand-new temporary `CLAUDE_CONFIG_DIR`. Every session shares one working folder, so the second job is added to the job site the first one made. Tool calls are summarized; full events are in the matching `.jsonl`.
+Recorded 2026-12-30 06:26 UTC by `scripts/record-job-site.py`: real headless Claude Code runs (`claude -p`, model `claude-sonnet-5-5`) with the plugin loaded by `--plugin-dir` from a local clone at `d01d0a317e6ab39d8c73038cddfa2a8cd1f5c7f4`, in a brand-new temporary `CLAUDE_CONFIG_DIR`. Every session shares one working folder, so the second job is added to the job site the first one made. Tool calls are summarized; full events are in the matching `.jsonl`.
 
 
 ## Session: Single conversation (same turns as examples/cases/22-invoice-job-site.json)
@@ -19,11 +19,11 @@ Session init: plugin contractor-skills; skills: contractor-skills:change-order, 
 
 `[tool] Glob {"pattern": "**/*"}`
 
+`[tool] Read {"file_path": "<plugin-root>/skills/contractor-skills/templates/job-site.md"}`
+
 `[tool] Read {"file_path": "<job-folder>/invoice-estimate-repaint.md"}`
 
-`[tool] Glob {"pattern": "<plugin-root>/skills/contractor-skills/**/*"}`
-
-`[tool] Read {"file_path": "<plugin-root>/skills/contractor-skills/templates/job-site.md"}`
+`[tool] Glob {"pattern": "dataripple-jobs/**/*"}`
 
 `[tool] Read {"file_path": "<plugin-root>/skills/contractor-skills/templates/job-site-pages.md"}`
 
@@ -31,21 +31,11 @@ Session init: plugin contractor-skills; skills: contractor-skills:change-order, 
 
 `[tool] Read {"file_path": "<plugin-root>/skills/contractor-skills/templates/job-site-illustration.md"}`
 
-`[tool] Read {"file_path": "<plugin-root>/skills/contractor-skills/templates/money-rules.md"}`
-
-`[tool] Bash {"command": "mkdir -p dataripple-jobs/2026-12-30-412-elm-st-repaint/media && cp invoice-estimate-repaint.md dataripple-jobs/2026-12-30-412-elm-st-repaint/media/ && ls -R dataripple-jobs", "description": "Create job folde`
+`[tool] Bash {"command": "mkdir -p dataripple-jobs/2026-12-30-412-elm-st-repaint/media && cp invoice-estimate-repaint.md dataripple-jobs/2026-12-30-412-elm-st-repaint/media/ && ls -R dataripple-jobs"}`
 
 `[tool] Write {"file_path": "<job-folder>/dataripple-jobs/style.css", "content": "/* Contractor Skills job site. Light, offline, print-friendly. Loads no fonts, images or scripts. */\n:root {\n  --red: #cc0c1f;\n  --red-strong: #a80a1`
 
-**Assistant:**
-
-Style sheet is saved. Next I'll copy the estimate into the job folder and write the pages.
-
-`[tool] Bash {"command": "cp invoice-estimate-repaint.md dataripple-jobs/2026-12-30-412-elm-st-repaint/media/invoice-estimate-repaint.md", "description": "Copy estimate file into the job's media folder"}`
-
-**Assistant:**
-
-The host won't let me copy files, so the inputs page will link the estimate where it already sits. Now the pages, starting with the overview.
+`[tool] Bash {"command": "cp invoice-estimate-repaint.md dataripple-jobs/2026-12-30-412-elm-st-repaint/media/invoice-estimate-repaint.md", "description": "Copy the estimate into the job's media folder"}`
 
 `[tool] Write {"file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "content": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-wid`
 
@@ -57,50 +47,53 @@ The host won't let me copy files, so the inputs page will link the estimate wher
 
 `[tool] Write {"file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/estimate.html", "content": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-`
 
+`[tool] Write {"file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/estimate.csv", "content": "item,qty,unit,unit_cost,line_total,source,section\n\"Interior wall paint, mid-grade, 2 coats (3,800 sq ft \u00d7 2 \u00`
+
 `[tool] Write {"file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/change-orders.html", "content": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=de`
 
 `[tool] Write {"file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/invoices.html", "content": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-`
 
-`[tool] Write {"file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/after.html", "content": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-wid`
-
-`[tool] Write {"file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/estimate.csv", "content": "item,qty,unit,unit_cost,line_total,source,section\n\"Interior wall paint, mid-grade, 2 coats (3,800 sq ft \u00d7 2 \u00`
-
 **Assistant:**
 
-Now the root index.
+Now the After page and the root index.
+
+`[tool] Write {"file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/after.html", "content": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-wid`
 
 `[tool] Write {"file_path": "<job-folder>/dataripple-jobs/index.html", "content": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta `
 
-`[tool] Bash {"command": "cd <job-folder>/dataripple-jobs && grep -rl '{{' . ; ls -R . ; pwd", "description": "Check for leftover placeholders and list files"}`
+`[tool] Grep {"pattern": "\\{\\{", "path": "<job-folder>/dataripple-jobs", "output_mode": "count"}`
 
 **Assistant:**
 
-The job file for Dana Whitfield's interior repaint is saved. It has no leftover placeholders. I haven't opened it in a browser.
+The job file for the Whitfield interior repaint is built in `./dataripple-jobs`. I didn't open it in a browser.
 
-Open it here: `<job-folder>/dataripple-jobs/index.html`, or paste `file://<job-folder>/dataripple-jobs/index.html` into your browser.
+- **Open it at:** `<job-folder>/dataripple-jobs/index.html`
+- **Browser address:** `file://<job-folder>/dataripple-jobs/index.html`
+- **Job folder:** `2026-12-30-412-elm-st-repaint`, with Dana Whitfield, 412 Elm St, Columbus, OH.
 
-The job folder is `2026-12-30-412-elm-st-repaint`, and it's the only job in the site. The estimate is used as written: 10 lines, subtotal $4,917.00, 5% contingency $245.85, total **$5,162.85**. I re-added every line and the totals, and they match.
+**Estimate used as is.** I re-added the math: materials $1,542.00 and labor $3,375.00 make a $4,917.00 subtotal. Contingency at 5% is $245.85, which gives a $5,162.85 total.
 
-- **Tax:** the estimate gave no tax rate, so tax is marked "not included (add your rate)". The $5,162.85 is a pre-tax number, and the overview and invoices page say so.
-- **Estimate file not copied:** this host wouldn't let me copy files, so the "What we're building from" page links `invoice-estimate-repaint.md` where it already sits (`../../invoice-estimate-repaint.md`). If you move the dataripple-jobs folder, that link breaks.
-- **Overview:** status is "Estimated", with $5,162.85 balance due and nothing paid. "What's next" says to invoice the deposit.
-- **Illustration:** the After page shows one room with the walls repainted, in a neutral color since none was chosen. Ceilings are listed in the text but not drawn.
+**No tax.** The estimate didn't give a tax rate, so no tax is included and the pages say so. The balance due is $5,162.85, with nothing invoiced or paid yet. Give me your rate if you want tax added.
 
-**What's filled in:**
-- Overview
-- What we're building from
-- Scope of work
-- Internal estimate, plus `estimate.csv`
-- After page
+**Pages**
+- **Filled in:**
+  - Overview
+  - What we're building from
+  - Scope of work
+  - Estimate (internal), plus `estimate.csv`
+  - After (illustration)
+- **Empty until you ask for them:**
+  - Inspection report (no inspection yet)
+  - Change orders
+  - Invoices
 
-**What's waiting:**
-- Inspection report: none yet.
-- Change orders: none yet.
-- Invoices: none yet.
+**Copy blocked.** The command to copy `invoice-estimate-repaint.md` into the job's `media/` folder needed your approval, so I didn't copy it. The inputs page links to the original file instead and says so. If you approve the copy, the `media/` folder will hold it.
+
+**After illustration.** It shows the walls in a neutral color, since none was chosen. Ceilings aren't drawn.
 
 It prints on Letter paper from the browser's Print command, and the sidebar doesn't print.
 
-_Turn result: success, 25 model turns, 237 s_
+_Turn result: success, 24 model turns, 225 s_
 
 ---
 
@@ -114,23 +107,19 @@ _Turn result: success, 25 model turns, 237 s_
 
 `[tool] Write {"file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/invoices.html", "content": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-`
 
-`[tool] Read {"file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/estimate.html", "offset": 60, "limit": 60}`
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<span class=\"job-meta\" data-job-status=\"Estimated\">Dec 30, 2026 \u00b7 Estimated</span>", "n`
 
-**Assistant:**
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<span class=\"status-pill\" data-job-status=\"Estimated\">Estimated</span></div>", "new_string":`
 
-Now the estimate's tax rows (you said no tax) and the status updates on each page.
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<li><a href=\"invoices.html\"><span class=\"next-action\">Invoice the deposit</span><span class=`
 
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/estimate.html", "old_string": "<tr><th colspan=\"5\">Tax: not included (add your rate)</th><td class=\"num\" data-tax-rate=\`
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "Still owed <b>$5,162.85</b></span></p>", "new_string": "Still owed <b>$5,162.85</b> \u00b7 on R-`
 
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/estimate.html", "old_string": "Estimate tax is not included yet (no rate was given); no tax-inclusive contract total was cal`
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<span class=\"step-status\">Current</span><span class=\"step-detail\">Not invoiced yet</span>", `
 
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/estimate.html", "old_string": "<tr><td>Tax</td><td><span class=\"tag low\">Low</span></td><td>No tax rate was given, so none`
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<td data-invoiced=\"0.00\">$0.00</td>", "new_string": "<td data-invoiced=\"1548.86\">$1,548.86</`
 
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/estimate.html", "old_string": "<li>Tax: add your rate if tax applies.</li>\n", "new_string": ""}`
-
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/estimate.html", "old_string": "<span class=\"job-meta\" data-job-status=\"Estimated\">Dec 30, 2026 \u00b7 Estimated</span>",`
-
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/estimate.html", "old_string": "<span class=\"pill status-pill\" data-job-status=\"Estimated\">Estimated</span>", "new_string`
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<b>Invoices</b><span>None yet</span>", "new_string": "<b>Invoices</b><span>1 draft deposit invoi`
 
 `[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/inputs.html", "old_string": "<span class=\"job-meta\" data-job-status=\"Estimated\">Dec 30, 2026 \u00b7 Estimated</span>", "`
 
@@ -144,6 +133,10 @@ Now the estimate's tax rows (you said no tax) and the status updates on each pag
 
 `[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/inspection.html", "old_string": "<span class=\"pill status-pill\" data-job-status=\"Estimated\">Estimated</span>", "new_stri`
 
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/estimate.html", "old_string": "<span class=\"job-meta\" data-job-status=\"Estimated\">Dec 30, 2026 \u00b7 Estimated</span>",`
+
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/estimate.html", "old_string": "<span class=\"pill status-pill\" data-job-status=\"Estimated\">Estimated</span>", "new_string`
+
 `[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/change-orders.html", "old_string": "<span class=\"job-meta\" data-job-status=\"Estimated\">Dec 30, 2026 \u00b7 Estimated</sp`
 
 `[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/change-orders.html", "old_string": "<span class=\"pill status-pill\" data-job-status=\"Estimated\">Estimated</span>", "new_s`
@@ -152,64 +145,38 @@ Now the estimate's tax rows (you said no tax) and the status updates on each pag
 
 `[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/after.html", "old_string": "<span class=\"pill status-pill\" data-job-status=\"Estimated\">Estimated</span>", "new_string": `
 
-`[tool] Read {"file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "offset": 30, "limit": 20}`
-
 **Assistant:**
 
-Now the overview.
+Deposit invoice R-201 is drafted and added to the job site. I haven't opened it in a browser or sent it.
 
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<span class=\"job-meta\" data-job-status=\"Estimated\">Dec 30, 2026 \u00b7 Estimated</span>", "n`
+**Invoice R-201, deposit (30%)**
+- **Bill to:** Dana Whitfield, 412 Elm St, Columbus, OH
+- **Dated:** Dec 29, 2026
+- **Due:** on receipt
+- **Contract summary:** the 10 estimate lines, unchanged, plus the 5% contingency of $245.85 as line 11. The subtotal and contract total are both $5,162.85.
+- **Tax:** none, as you said.
+- **Deposit due now:** **$1,548.86**. 30% of $5,162.85 is $1,548.855, which rounds up to $1,548.86.
+- **Remaining after this deposit:** $3,613.99
+- I re-added the math.
 
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<span class=\"status-pill\" data-job-status=\"Estimated\">Estimated</span></div>", "new_string":`
+**Review before you send**
+- **Contingency:** the $245.85 is billed as part of the contract total. Many contractors don't bill it, so decide.
+- **Prices:** the line prices are the estimate's best guesses, not quotes. Confirm them.
+- **Blanks:** your business details and how to pay are placeholders to fill in.
+- **Dates:** the invoice date, Dec 29, is one day before the job file's Dec 30 date.
+- **Estimate tax:** the estimate page still has no tax rate, so the job overview says its tax isn't included yet. I didn't change the estimate page. Tell me if "no tax" should apply to the whole job and I'll update it.
 
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "Still owed <b>$5,162.85</b></span>", "new_string": "Still owed <b>$5,162.85</b> \u00b7 on R-201<`
+**Job site changes**
+- **Invoices page:** it now has the invoice summary, an invoice row, and the full invoice with flags.
+- **Overview:** invoiced to date is $1,548.86, paid is $0.00, and balance due is still $5,162.85. The next step reads "Send deposit invoice R-201".
+- **Status:** it changed to "Deposit invoice drafted" on this job's pages.
+- **Root jobs index:** I left it alone, so its card still says "Estimated" until you run `/job-site`.
 
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<li><span><span class=\"next-action\">Invoice the deposit</span><span class=\"next-detail\">The `
+Open it at `file://<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/invoices.html`.
 
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<span class=\"step-detail\">$5,162.85, tax not included yet</span>", "new_string": "<span class=`
+I haven't saved a separate `invoice.md` or `invoice.csv`. If you want them, tell me which folder.
 
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<span class=\"step-detail\">No deposit invoice yet</span>", "new_string": "<span class=\"step-de`
-
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<td data-invoiced=\"0.00\">$0.00</td>", "new_string": "<td data-invoiced=\"1548.86\">$1,548.86</`
-
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<span>10 priced lines, $5,162.85 before any tax</span>", "new_string": "<span>10 priced lines, $`
-
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<b>Invoices</b><span>None yet</span>", "new_string": "<b>Invoices</b><span>1 draft deposit invoi`
-
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<p>Estimate tax is not included yet (no tax rate was given). Balance due = revised contract amou`
-
-**Assistant:**
-
-The deposit invoice R-201 is drafted and added to the job site. I haven't opened the pages in a browser.
-
-**Invoice R-201, deposit (30%), dated Dec 29, 2026, due on receipt, tax: none**
-
-| | |
-|---|---|
-| Contract total (10 lines $4,917.00 + 5% contingency $245.85) | $5,162.85 |
-| **Deposit due now (30%)** | **$1,548.86** |
-| Remaining after this deposit | $3,613.99 |
-
-- **Rounding:** 30% of $5,162.85 is $1,548.855, which rounds half up to $1,548.86.
-- **Estimate line items:** the line table on the invoice is labeled "Contract summary", and every line carries over word for word from the estimate.
-- **Contingency:** the $245.85 contingency is billed inside the contract total. Check that you want to bill it.
-- **Prices:** every price in the estimate is still a best guess, not a quote.
-- **Placeholder:** the payment instructions line is `[How to pay: add your payment instructions]`.
-- **Status:** I marked R-201 as a draft, since you haven't said it was sent. I can't send it for you.
-
-**What I changed**
-- **Invoices page:** it now lists R-201 with the full invoice, a summary, and the draft status.
-- **Estimate page:** it now says "Tax: none" and shows a contract total of $5,162.85, because you said no tax. It had said tax was not included yet.
-- **Overview:** the status is now "Deposit invoice drafted". Invoiced is $1,548.86, paid is $0.00, and the balance due is $5,162.85. "What's next" says to send R-201. The tax note now uses the "no tax" wording.
-- **Other pages in the job:** their sidebar status shows the new text.
-
-**Not changed**
-- **Change orders page:** its contract line still says "estimate tax not included yet". The amounts are right, but the wording is out of date. That page isn't one the invoice step updates, so I left it. Tell me if you want it fixed.
-- **Root jobs index and sidebars:** the card still shows "Estimated". A `/job-site` refresh will update it.
-
-You can open the invoices page at `file://<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/invoices.html`.
-
-_Turn result: success, 32 model turns, 94 s_
+_Turn result: success, 23 model turns, 78 s_
 
 ---
 
@@ -223,69 +190,77 @@ _Turn result: success, 32 model turns, 94 s_
 
 `[tool] Write {"file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/change-orders.html", "content": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=de`
 
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/invoices.html", "old_string": "<div class=\"stat\"><b data-contract-total-incl-tax=\"5162.85\">$5,162.85</b><span>Contract t`
-
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/invoices.html", "old_string": "The estimate states no tax applies (your instruction on R-201), so the contract amount is $5,`
-
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/invoices.html", "old_string": "<li>Placeholder to fill in: payment instructions.</li>", "new_string": "<li>Placeholder to fi`
-
 `[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<strong data-balance-due=\"5162.85\">$5,162.85</strong><span>of <b data-revised-contract=\"5162.`
 
 `[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "aria-label=\"Paid $0.00 of $5,162.85, 0.00 percent\"", "new_string": "aria-label=\"Paid $0.00 of`
 
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "Still owed <b>$5,162.85</b> \u00b7 on R-201", "new_string": "Still owed <b>$5,802.85</b> \u00b7 `
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "Still owed <b>$5,162.85</b>", "new_string": "Still owed <b>$5,802.85</b>"}`
 
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<span class=\"next-amount\">$1,548.86</span></a></li>", "new_string": "<span class=\"next-amount`
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "</a></li>\n</ol>\n</section>\n</div>", "new_string": "</a></li>\n<li><a href=\"change-orders.htm`
 
 `[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<p>4 of 7</p>", "new_string": "<p>3 of 7</p>"}`
 
 `[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<li data-step=\"change-orders\" data-state=\"skipped\"><span class=\"step-dot\" aria-hidden=\"tr`
 
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<li data-step=\"paid-in-full\" data-state=\"next\"><span class=\"step-dot\" aria-hidden=\"true\"`
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<li data-step=\"deposit\" data-state=\"current\"><span class=\"step-dot\" aria-hidden=\"true\"><`
+
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<span class=\"step-detail\">Balance $5,162.85</span>", "new_string": "<span class=\"step-detail\`
 
 `[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<tr><th scope=\"row\"><span>Approved change orders</span> (no change orders)</th><td data-approv`
 
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<td data-balance-due=\"5162.85\">$5,162.85</td>", "new_string": "<td data-balance-due=\"5802.85\`
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<td data-balance-due=\"5162.85\">$5,162.85</td></tr>", "new_string": "<td data-balance-due=\"580`
 
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<b>Change orders</b><span>None yet</span>", "new_string": "<b>Change orders</b><span>CO-1 approv`
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<b>Change orders</b><span>None yet</span>", "new_string": "<b>Change orders</b><span>2 change or`
 
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<p>Contract totals include stated tax when it applies, or follow an explicit no-tax instruction.`
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "billed; job balance $5,162.85", "new_string": "billed; job balance $5,802.85"}`
+
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<p>Estimate tax is not included yet (no rate was given).", "new_string": "<p>Estimate tax and CO`
+
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/invoices.html", "old_string": "<div class=\"stat\"><b data-contract-total=\"5162.85\" data-contract-tax-status=\"source-rate`
+
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/invoices.html", "old_string": "<p class=\"note\">The estimate page has no tax rate, so its tax is not included in the contra`
 
 **Assistant:**
 
-Both change orders are on the job site's Change orders page. I haven't opened the pages in a browser. CO-1 is approved and CO-2 is a draft.
+Both change orders are on the job site's Change orders page. CO-1 counts toward the contract and CO-2 doesn't yet. I haven't opened the pages in a browser or sent anything.
 
-| | Amount | Status | Counts toward contract |
-|---|---|---|---|
-| CO-1: Add hallway and stairwell walls | +$640.00 flat | Approved (signed Jan 8, 2027) | Yes |
-| CO-2: Paint the closet interiors | +$280.00 flat | Draft, unsigned | No |
+| | CO-1: hallway and stairwell walls | CO-2: closet interiors |
+|---|---|---|
+| Status | **Approved**, Dana signed Jan 8, 2027 | **Draft**, not signed |
+| Amount | +$640.00 flat, materials and labor | +$280.00 flat |
+| Source | Pricebook (the price you gave) | Pricebook (the price you gave) |
+| Schedule | None given | None given |
+| Effect on contract | Counted | Not counted until both sign |
 
-- **Original contract:** $5,162.85, from the estimate.
-- **Approved change orders:** +$640.00.
-- **Revised contract:** $5,802.85.
-- **Paid:** $0.00, so the balance due is $5,802.85.
-- **If CO-2 is signed:** the revised contract would be $6,082.85.
+**Contract, with no tax rate given**
 
-CO-2 says the original estimate listed closet interiors as not included. The $640.00 and $280.00 are priced as Pricebook, since you gave them.
+| | Amount |
+|---|---:|
+| Original contract (the estimate) | $5,162.85 |
+| Approved change orders (CO-1) | +$640.00 |
+| **Revised contract** | **$5,802.85** |
+| Revised contract if CO-2 is approved | $6,082.85 |
+
+- **Tax:** none of these figures include tax, because neither change order has a rate. I didn't reuse the "no tax" from invoice R-201. If you give me a rate or say "no tax" for the change orders, I'll update them.
+- **Balance due:** nothing has been paid, so it is **$5,802.85**.
+- **Invoiced:** the deposit invoice R-201 is still $1,548.86. It was 30% of the original $5,162.85, so it doesn't include CO-1.
 
 **Check before sending**
-- **Tax:** you gave no tax rate for either change order, so each shows "Tax: not included (add your rate)". I did not carry over the "no tax" you gave for invoice R-201. The revised contract is therefore not tax-inclusive, and the pages say CO-1's tax isn't included yet. Give me a rate, or say "no tax" for the change orders, and I'll update them.
-- **Date:** you told me Dana signed CO-1 on Jan 8, 2027. Today's date in this session is Dec 30, 2026. I used the date as you gave it, so check it. CO-2 has no date.
-- **Schedule:** neither change order has any schedule impact given, so both say "None given".
-- **Measurements:** the hallway, stairwell and closet sizes weren't given. Both flat prices are as you stated and are not checked against a measurement.
-- **CO-2 signature:** get Dana's signature on CO-2 before the closet work starts.
+- **CO-1 may overlap the estimate:** it assumed about 3,800 sq ft of walls estimated from floor area. Confirm the hallway and stairwell weren't already in that figure.
+- **CO-2:** the estimate listed closet interiors as not included, so this is real added work. Dana still needs to sign it.
+- **Dates:** neither change order has its own date, so both show "Date not given". CO-1 shows Dana's Jan 8, 2027 signing.
+- **Signature:** you told me Dana signed CO-1. The page says "Customer signed on Jan 8, 2027" and still shows both signature lines, so make sure you've signed it too.
 
-**What changed in the job site**
-- **Change orders page:** it lists CO-2 first, then CO-1, each with a full signable text. I re-added the totals, and they match.
-- **Overview:** it shows the new revised contract and balance due. "What's next" now includes getting CO-2 signed. The status stays "Deposit invoice drafted".
-- **Invoices page:** its contract amount and balance due now show $5,802.85. R-201 itself is unchanged and is still 30% of the original $5,162.85. I added a flag saying it doesn't include CO-1 or CO-2.
-- **Root jobs index and other jobs' sidebars:** I didn't touch them. A `/job-site` refresh will update them.
+**Job site pages changed**
+- **Change orders page:** a summary table and the full text of each change order, CO-2 first.
+- **Overview:** the balance, ledger, "Where the job stands" and "What's next" are updated. "What's next" now includes getting CO-2 signed. The job status stays "Deposit invoice drafted".
+- **Invoices page Summary:** contract total and job balance are updated to $5,802.85.
 
-Overview: `file://<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html`
+Open `file://<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html`.
 
-Once Dana signs CO-2, tell me and I'll mark it approved. I can also add the approved change orders to the job's invoice as their own lines.
+Once you've signed CO-2 as well, tell me it's approved and I can add it to the job's invoice as its own line. I can also add CO-1 to the invoice now.
 
-_Turn result: success, 18 model turns, 91 s_
+_Turn result: success, 19 model turns, 75 s_
 
 ---
 
@@ -293,111 +268,98 @@ _Turn result: success, 18 model turns, 91 s_
 
 > The deposit came in Jan 5, 2027 for the exact amount. Job's finished. Make the final invoice R-202 dated Feb 1, 2027, Net 15, and update the job site.
 
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/invoices.html", "old_string": "<tr data-invoice=\"R-201\" data-type=\"deposit\" data-status=\"draft\" data-amount=\"1548.86\`
+`[tool] Write {"file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/invoices.html", "content": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-`
 
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/invoices.html", "old_string": "<div class=\"stat\"><b data-invoiced-to-date=\"1548.86\">$1,548.86</b><span>Invoiced to date<`
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<span class=\"job-meta\" data-job-status=\"Deposit invoice drafted\">Dec 30, 2026 \u00b7 Deposit`
 
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/invoices.html", "old_string": "<b data-job-balance-due=\"5802.85\">$5,802.85</b>", "new_string": "<b data-job-balance-due=\"`
-
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/invoices.html", "old_string": "<li>This deposit is 30% of the original contract, $5,162.85. It does not include CO-1 (approv`
-
-`[tool] Grep {"pattern": "Estimate prices are best|best guesses \\(Estimate\\)|</section>|This deposit is", "path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/invoices.html", "output_mode": "content"}`
-
-`[tool] Read {"file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/invoices.html", "offset": 96, "limit": 12}`
-
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/invoices.html", "old_string": "<li>All estimate prices are best guesses (Estimate), not quotes. Confirm before sending.</li>`
-
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/invoices.html", "old_string": "data-job-status=\"Deposit invoice drafted\">Dec 30, 2026 \u00b7 Deposit invoice drafted", "ne`
-
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/invoices.html", "old_string": "data-job-status=\"Deposit invoice drafted\">Deposit invoice drafted", "new_string": "data-job`
-
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/inputs.html", "old_string": "data-job-status=\"Deposit invoice drafted\">Dec 30, 2026 \u00b7 Deposit invoice drafted", "new_`
-
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/inputs.html", "old_string": "data-job-status=\"Deposit invoice drafted\">Deposit invoice drafted", "new_string": "data-job-s`
-
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/scope.html", "old_string": "data-job-status=\"Deposit invoice drafted\">Dec 30, 2026 \u00b7 Deposit invoice drafted", "new_s`
-
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/scope.html", "old_string": "data-job-status=\"Deposit invoice drafted\">Deposit invoice drafted", "new_string": "data-job-st`
-
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/inspection.html", "old_string": "data-job-status=\"Deposit invoice drafted\">Dec 30, 2026 \u00b7 Deposit invoice drafted", "`
-
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/inspection.html", "old_string": "data-job-status=\"Deposit invoice drafted\">Deposit invoice drafted", "new_string": "data-j`
-
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/estimate.html", "old_string": "data-job-status=\"Deposit invoice drafted\">Dec 30, 2026 \u00b7 Deposit invoice drafted", "ne`
-
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/estimate.html", "old_string": "data-job-status=\"Deposit invoice drafted\">Deposit invoice drafted", "new_string": "data-job`
-
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/after.html", "old_string": "data-job-status=\"Deposit invoice drafted\">Dec 30, 2026 \u00b7 Deposit invoice drafted", "new_s`
-
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/after.html", "old_string": "data-job-status=\"Deposit invoice drafted\">Deposit invoice drafted", "new_string": "data-job-st`
-
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/change-orders.html", "old_string": "data-job-status=\"Deposit invoice drafted\">Dec 30, 2026 \u00b7 Deposit invoice drafted"`
-
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/change-orders.html", "old_string": "data-job-status=\"Deposit invoice drafted\">Deposit invoice drafted", "new_string": "dat`
-
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "data-job-status=\"Deposit invoice drafted\">Dec 30, 2026 \u00b7 Deposit invoice drafted", "new_s`
-
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "data-job-status=\"Deposit invoice drafted\">Deposit invoice drafted", "new_string": "data-job-st`
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<span class=\"status-pill\" data-job-status=\"Deposit invoice drafted\">Deposit invoice drafted<`
 
 `[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<strong data-balance-due=\"5802.85\">$5,802.85</strong>", "new_string": "<strong data-balance-du`
 
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "aria-label=\"Paid $0.00 of $5,802.85, 0.00 percent\" data-paid-percent=\"0.00\" data-visual-perc`
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<div class=\"paid-bar\" role=\"img\" aria-label=\"Paid $0.00 of $5,802.85, 0.00 percent\" data-p`
 
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "Paid <b data-paid=\"0.00\">$0.00</b> \u00b7 0.00%</span><span class=\"legend-due\"><i class=\"ke`
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<li><a href=\"invoices.html#r-201\"><span class=\"next-action\">Send deposit invoice R-201</span`
 
-**Assistant:**
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<span class=\"next-detail\">Closet interiors. Draft, not counted in the contract until both sign`
 
-Invoice pages are updated. I'm finishing the overview's next steps, lifecycle and money block now.
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<li data-step=\"deposit\" data-state=\"next\"><span class=\"step-dot\" aria-hidden=\"true\"></sp`
 
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<li><a href=\"invoices.html#inv-r-201\"><span class=\"next-action\">Send deposit invoice R-201</`
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<b>Final invoice</b><span class=\"step-status\">Next</span><span class=\"step-detail\">Not invoi`
 
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<li data-step=\"deposit\" data-state=\"current\"><span class=\"step-dot\" aria-hidden=\"true\"><`
-
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<span class=\"step-detail\">$5,802.85 still owed</span>", "new_string": "<span class=\"step-deta`
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<span class=\"step-detail\">Balance $5,802.85</span>", "new_string": "<span class=\"step-detail\`
 
 `[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<td data-invoiced=\"1548.86\">$1,548.86</td></tr>\n<tr><th scope=\"row\"><span>Paid</span></th><`
 
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<td data-balance-due=\"5802.85\">$5,802.85</td>", "new_string": "<td data-balance-due=\"4253.99\`
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<span>1 draft deposit invoice (R-201), $1,548.86 billed; job balance $5,802.85</span>", "new_str`
 
-`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/index.html", "old_string": "<span>1 draft deposit invoice, R-201, $1,548.86 unpaid</span>", "new_string": "<span>2 invoices:`
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/inputs.html", "old_string": "<span class=\"job-meta\" data-job-status=\"Deposit invoice drafted\">Dec 30, 2026 \u00b7 Deposi`
+
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/inputs.html", "old_string": "<span class=\"pill status-pill\" data-job-status=\"Deposit invoice drafted\">Deposit invoice dr`
+
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/scope.html", "old_string": "<span class=\"job-meta\" data-job-status=\"Deposit invoice drafted\">Dec 30, 2026 \u00b7 Deposit`
+
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/scope.html", "old_string": "<span class=\"pill status-pill\" data-job-status=\"Deposit invoice drafted\">Deposit invoice dra`
+
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/inspection.html", "old_string": "<span class=\"job-meta\" data-job-status=\"Deposit invoice drafted\">Dec 30, 2026 \u00b7 De`
+
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/inspection.html", "old_string": "<span class=\"pill status-pill\" data-job-status=\"Deposit invoice drafted\">Deposit invoic`
+
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/estimate.html", "old_string": "<span class=\"job-meta\" data-job-status=\"Deposit invoice drafted\">Dec 30, 2026 \u00b7 Depo`
+
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/estimate.html", "old_string": "<span class=\"pill status-pill\" data-job-status=\"Deposit invoice drafted\">Deposit invoice `
+
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/change-orders.html", "old_string": "<span class=\"job-meta\" data-job-status=\"Deposit invoice drafted\">Dec 30, 2026 \u00b7`
+
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/change-orders.html", "old_string": "<span class=\"pill status-pill\" data-job-status=\"Deposit invoice drafted\">Deposit inv`
+
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/after.html", "old_string": "<span class=\"job-meta\" data-job-status=\"Deposit invoice drafted\">Dec 30, 2026 \u00b7 Deposit`
+
+`[tool] Edit {"replace_all": false, "file_path": "<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/after.html", "old_string": "<span class=\"pill status-pill\" data-job-status=\"Deposit invoice drafted\">Deposit invoice dra`
 
 **Assistant:**
 
-Final invoice R-202 is drafted and added to the job site. I haven't opened the pages in a browser.
+Final invoice R-202 is drafted and on the job site, and R-201 is marked paid. I haven't opened the pages in a browser or sent anything.
 
-**Invoice R-202, final, dated Feb 1, 2027, Net 15, due Feb 16, 2027**
+**Invoice R-202, final**
+- **Bill to:** Dana Whitfield, 412 Elm St, Columbus, OH
+- **Dated:** Feb 1, 2027
+- **Terms:** Net 15, so it is due **Feb 16, 2027**.
+- **Lines:** the 10 estimate lines, the 5% contingency of $245.85, and approved CO-1 for $640.00.
 
-| | |
-|---|---|
-| Original lines 1–10 plus 5% contingency | $5,162.85 |
-| CO-1: Add hallway and stairwell walls (approved Jan 8, 2027) | $640.00 |
-| **Contract amount** (CO-1 tax not included yet) | **$5,802.85** |
-| Less billed on R-201 (deposit) | -$1,548.86 |
+| | Amount |
+|---|---:|
+| Contract amount (estimate $5,162.85 + CO-1 $640.00) | $5,802.85 |
+| Less billed on R-201 (deposit, Dec 29, 2026) | -$1,548.86 |
 | **Amount due this invoice** | **$4,253.99** |
 
-- **R-201:** paid $1,548.86 on Jan 5, 2027, the exact amount, so nothing is open on it.
-- **Total still owed on the job:** $4,253.99, which is $5,802.85 minus the $1,548.86 paid.
-- **Tax:** the estimate has no tax. CO-1 has no rate, so it's carried at $640.00 with "Tax: not included (add your rate)".
+- **R-201:** the deposit is paid in full, with $1,548.86 received Jan 5, 2027 and nothing left open. Total still owed on the job is $4,253.99, which is this invoice.
+- **Math:** I re-added everything.
 
 **Check before sending**
-- **CO-2 isn't billed.** The $280.00 closet-interiors change order is still unsigned. If Dana signs it, tell me and I'll add it. The final would then be $4,533.99.
-- **Contingency:** the $245.85 is billed inside the contract amount. Confirm you want that.
-- **Payment instructions:** they're a placeholder, `[How to pay: add your payment instructions]`.
-- **Prices:** the estimate prices are still best guesses, not quotes.
-- **Dates:** every date you've given falls after this session's date (Dec 30, 2026). I used them as given.
+- **CO-2 isn't billed.** The closet interiors ($280.00) are still unsigned, so they aren't on this invoice. If the closets were painted, get CO-2 signed and I'll add it. If not, it can be dropped. The overview shows it as the current step until then.
+- **Tax:** the estimate and CO-1 have no tax rate recorded, so the invoice shows "Tax: not included (add your rate)". R-201 was made with "no tax". Tell me if that applies to the whole job and I'll update the estimate, CO-1 and this invoice.
+- **Contingency:** the $245.85 is still billed as part of the contract. The job is finished, so decide whether to keep it.
+- **CO-1:** its $640.00 may overlap the wall area the estimate already priced. Confirm it wasn't covered twice.
+- **Blanks:** your business details and how to pay are placeholders to fill in.
 
 **Job site changes**
-- **Invoices page:** R-201 is now marked Paid, and R-202 is added as a draft with the full invoice.
-- **Invoices summary:** invoiced to date $5,802.85, paid $1,548.86, unpaid $4,253.99.
-- **Overview:** the status is now "Final invoice drafted". Balance due is $4,253.99 of $5,802.85, with 26.69% paid. "What's next" says to send R-202 and get CO-2 signed.
-- **Other job pages:** their sidebar status now reads "Final invoice drafted".
-- **Root jobs index:** I didn't touch it, so its card still says "Estimated" and shows the old balance. A `/job-site` refresh will update it.
+- **Invoices page:** R-201 is now marked paid, and R-202 is added with its full text and earlier-invoices table.
+- **Overview numbers:**
 
-Invoices page: `file://<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/invoices.html`
+| | Amount |
+|---|---:|
+| Invoiced | $5,802.85 |
+| Paid | $1,548.86 (26.69%) |
+| **Balance due** | **$4,253.99** |
 
-These are drafts for you to send yourself.
+- **Status:** it now reads "Final invoice drafted". The next step is sending R-202, then getting CO-2 signed.
+- **Root jobs index:** I left it alone, so its card still shows the old status and balance until you run `/job-site`.
 
-_Turn result: success, 33 model turns, 103 s_
+Open `file://<job-folder>/dataripple-jobs/2026-12-30-412-elm-st-repaint/invoices.html`.
+
+I haven't saved a separate `invoice.md` or `invoice.csv`. If you want them, tell me which folder.
+
+_Turn result: success, 25 model turns, 96 s_
 
 ---
 
