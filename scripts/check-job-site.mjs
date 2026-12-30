@@ -1546,7 +1546,7 @@ export class JobsIndexCardMoneyCheck {
   }
 }
 
-/** Checks the jobs index against machine-readable source dates when every job page provides them. */
+/** Checks the jobs index Updated date against the latest machine-readable source date on any job page. */
 export class JobsIndexUpdatedDateCheck {
   constructor(folder, log) { this.folder = folder; this.log = log; }
 
@@ -1583,24 +1583,20 @@ export class JobsIndexUpdatedDateCheck {
     const jobs = this.folder.jobDirs();
     if (jobs.length === 0) return;
     const dates = [];
-    let sawDate = false;
-    let complete = true;
     for (const job of jobs) {
       for (const page of JobSiteFolder.PAGES) {
         const rel = `${job}/${page}`;
-        if (!this.folder.has(rel)) { complete = false; continue; }
+        if (!this.folder.has(rel)) continue;
         const html = this.folder.read(rel);
         const matches = [...html.matchAll(/\bdata-document-date="([^"]*)"/g)];
-        if (matches.length > 0) sawDate = true;
-        if (matches.length !== 1) {
-          if (matches.length > 1) this.log.check(false, `${rel}: has exactly one machine-readable source document date`);
-          complete = false;
+        if (matches.length === 0) continue;
+        if (matches.length > 1) {
+          this.log.check(false, `${rel}: has exactly one machine-readable source document date`);
           continue;
         }
         const date = matches[0][1];
         if (!this.validDate(date)) {
           this.log.check(false, `${rel}: data-document-date is a real ISO calendar date`);
-          complete = false;
           continue;
         }
         dates.push(date);
@@ -1608,18 +1604,13 @@ export class JobsIndexUpdatedDateCheck {
           .filter((element) => HtmlSections.attribute(element.openingTag, 'data-document-date') !== undefined);
         if (headerDates.length !== 1) {
           this.log.check(false, `${rel}: source document date is in the single visible page-header date element`);
-          complete = false;
         } else if (Money.text(headerDates[0].innerHtml) !== this.displayDate(date)) {
           this.log.check(false, `${rel}: visible page date matches data-document-date (${date})`);
         }
       }
     }
-    if (!sawDate) {
-      this.log.info('root index Updated-date check skipped: legacy job pages have no machine-readable source dates');
-      return;
-    }
-    if (!complete || dates.length === 0) {
-      this.log.info('root index Updated-date check skipped: at least one job page has no known machine-readable date');
+    if (dates.length === 0) {
+      this.log.info('root index Updated-date check skipped: no job page has a machine-readable source date');
       return;
     }
     const latest = dates.sort().at(-1);
