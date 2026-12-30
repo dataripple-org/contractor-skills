@@ -45,27 +45,20 @@ for (const root of roots) {
   });
 }
 
-/** A scratch copy of a passing example site with one extra change-order row. */
+/** A scratch copy of a passing example site with one extra change order (unknown tax rate, so total = pre-tax amount). */
 class ChangeOrderFixture {
   constructor(source) {
-    this.dir = mkdtempSync(join(tmpdir(), 'cs-co-'));
-    this.root = join(this.dir, 'dataripple-jobs');
-    cpSync(source, this.root, { recursive: true });
-    this.job = readdirSync(this.root).find((d) => /^\d{4}-\d{2}-\d{2}-/.test(d));
+    this.site = new SiteCopy(source, 'cs-co-');
+    this.root = this.site.root;
   }
-  addRow(status, total) {
-    const p = join(this.root, this.job, 'change-orders.html');
-    const html = readFileSync(p, 'utf8');
-    const row = `<table><tbody><tr data-co="CO-99" data-status="${status}" data-co-total="${total}" data-co-tax-rate="none"><td>CO-99</td></tr></tbody></table>`;
-    const doc = '<section data-co-document="CO-99"><p>No tax applies to this change order</p></section>';
-    const existing = new DataAttrs(html).rows('data-co');
-    const count = existing.length + 1;
-    const approved = existing.filter((r) => r['data-status'] === 'approved').length + (status === 'approved' ? 1 : 0);
-    const pill = `${count === 1 ? '1 change order' : `${count} change orders`}, ${approved} approved`;
-    const withRow = html.replace('</main>', `${row}\n${doc}\n</main>`);
-    writeFileSync(p, withRow.replace(/(<span\b[^>]*class="pill"[^>]*>)[^<]*(<\/span>)/i, `$1${pill}$2`));
+  addChangeOrder(status, total) {
+    const row = `<table><tbody><tr data-co="CO-99" data-status="${status}" data-co-subtotal="${total}" data-co-tax-rate="not-given" data-co-total="${total}"><td>CO-99</td></tr></tbody></table>`;
+    const doc = `<section class="doc" data-co-document="CO-99"><p>Tax: not included (add your rate)</p><table><tbody><tr data-co-line-total="${total}"><td>Extra work</td></tr></tbody></table></section>`;
+    const pill = `<span class="pill">1 change order, ${status === 'approved' ? 1 : 0} approved</span>`;
+    this.site.sub('change-orders.html', /(<span class="pill status-pill"[^>]*>[^<]*<\/span>)/, `$1${pill}`)
+      .swap('change-orders.html', '</main>', `${row}\n${doc}\n</main>`);
   }
-  dispose() { rmSync(this.dir, { recursive: true, force: true }); }
+  dispose() { this.site.dispose(); }
 }
 
 /** A temporary copy of the minimal fixture, used to add a drawing without changing tracked files. */
@@ -152,14 +145,14 @@ test('a draft change order is not counted in the contract totals; an approved on
   const approved = new ChangeOrderFixture(source);
   try {
     // Compare with the untouched site, so unrelated example drift doesn't mask or fake the result.
-    const fails = (out) => out.split('\n').filter((l) => l.startsWith('FAIL'));
+    const fails = (out) => out.split('\n').filter((l) => l.startsWith('FAIL  '));
     const base = new Set(fails(runner.run(source).out));
-    draft.addRow('draft', '999.00');
+    draft.addChangeOrder('draft', '999.00');
     const d = runner.run(draft.root);
     // A new draft CO legitimately moves the status pill and lifecycle (derived from documents); money must not move.
     const added = fails(d.out).filter((l) => !base.has(l) && !/status|lifecycle/i.test(l));
     assert.deepEqual(added, [], 'a draft CO changed the totals check');
-    approved.addRow('approved', '999.00');
+    approved.addChangeOrder('approved', '999.00');
     const a = runner.run(approved.root);
     assert.ok(!a.ok, 'an approved CO missing from the overview totals must fail the check');
     assert.match(a.out, /FAIL .*Approved change orders (?:data attribute matches|visible money matches)/);
