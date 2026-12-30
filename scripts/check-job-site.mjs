@@ -749,7 +749,7 @@ export class InvoiceSummaryCheck {
       for (const id of unknownCoIds) named.add(id.toLowerCase());
       const textNamed = new Set();
       const source = String.raw`(?:estimate|CO-\d+)(?:\s+tax)?`;
-      const list = new RegExp(String.raw`(${source}(?:(?:\s*,\s*(?:and\s+)?|\s+and\s+)${source})*)\s+(?:is|are)\s+not included yet`, 'gi');
+      const list = new RegExp(String.raw`(${source}(?:(?:\s*,\s*(?:and\s+)?|\s+and\s+)${source})*)\s+(?:(?:is|are)\s+)?not included yet`, 'gi');
       for (const match of summary.html.matchAll(list)) {
         if (!/\btax\s*$/i.test(match[1])) continue;
         for (const id of match[1].match(/estimate|CO-\d+/gi) || []) textNamed.add(id.toLowerCase());
@@ -1029,10 +1029,11 @@ export class ContractMoneyCheck {
       || this.changeOrderIdPattern(id).test(doc);
   }
 
-  // Sources named in "X tax is not included yet", including lists such as "Estimate tax and CO-1 tax are not included yet".
+  // Sources named in "X tax is not included yet", including lists such as "Estimate tax and CO-1 tax are not included yet"
+  // and the template's label form "estimate and CO-1 tax not included yet".
   sourcesNamedTaxNotIncluded(text) {
     const source = String.raw`(?:estimate|CO-\d+)(?:\s+tax)?`;
-    const list = new RegExp(String.raw`(${source}(?:(?:\s*,\s*(?:and\s+)?|\s+and\s+)${source})*)\s+(?:is|are)\s+not included yet`, 'gi');
+    const list = new RegExp(String.raw`(${source}(?:(?:\s*,\s*(?:and\s+)?|\s+and\s+)${source})*)\s+(?:(?:is|are)\s+)?not included yet`, 'gi');
     const named = new Set();
     for (const m of text.matchAll(list)) {
       if (!/\btax\s*$/i.test(m[1])) continue;
@@ -1062,7 +1063,11 @@ export class ContractMoneyCheck {
       const flags = /<h3\b[^>]*>\s*Flags\s*<\/h3>\s*<ul\b[^>]*>([\s\S]*?)<\/ul>/i.exec(doc)?.[1] || '';
       const flagText = this.text(flags);
       const taxNotIncluded = /\btax\b[\s\S]{0,100}\bnot included\b|\bnot included\b[\s\S]{0,100}\btax\b/i.test(flagText);
+      // A CO's unknown tax only needs a flag on invoices that bill or list that CO (outside the Flags list itself);
+      // an earlier invoice made before the CO existed cannot carry it.
+      const body = doc.replace(/<h3\b[^>]*>\s*Flags\s*<\/h3>\s*<ul\b[^>]*>[\s\S]*?<\/ul>/i, '');
       for (const source of sources) {
+        if (source !== 'estimate' && !this.documentReferencesChangeOrder(body, source)) continue;
         const named = source === 'estimate' ? /\bestimate\b/i.test(flagText) : this.changeOrderIdPattern(source).test(flagText);
         this.log.check(taxNotIncluded && named, `${this.job}/invoices.html: Flags warn that ${source} tax is not included yet`);
       }
