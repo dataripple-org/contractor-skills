@@ -58,6 +58,7 @@ export class OfflineCheck {
   static URL = /(?:https?:)?\/\/[a-z0-9][a-z0-9.-]*\.[a-z]{2,}[^\s"'<>)]*/gi;
   static ATTR_REMOTE = /\b(?:src|href|action|poster|srcset)\s*=\s*["']?\s*(?:https?:|\/\/|ftp:)/gi;
   static SCRIPT_SRC = /<script\b[^>]*\bsrc\s*=/i;
+  static SCRIPT_OR_HANDLER = /<script\b|\son[a-z]+\s*=/i;
   static TRACKING = /\b(?:gtag|dataLayer|sendBeacon|XMLHttpRequest|WebSocket|EventSource|fetch\s*\(|fbq|_paq|hotjar|mixpanel)\b|<(?:iframe|form|object|embed|base)\b|@import|@font-face/i;
 
   constructor(folder, log) { this.folder = folder; this.log = log; }
@@ -75,6 +76,7 @@ export class OfflineCheck {
       const remoteNonFooter = remote.length - (rel.endsWith('.html') && t.includes(`href="${OfflineCheck.FOOTER_HREF}"`) ? 1 : 0);
       this.log.check(remoteNonFooter <= 0, `${rel}: no remote src/href besides the footer link`);
       this.log.check(!OfflineCheck.SCRIPT_SRC.test(t), `${rel}: no <script src>`);
+      this.log.check(!OfflineCheck.SCRIPT_OR_HANDLER.test(t), `${rel}: no script elements or inline event handlers`);
       const track = t.match(OfflineCheck.TRACKING);
       this.log.check(!track, `${rel}: no tracking, remote loading or forms${track ? ` (found ${track[0]})` : ''}`);
       if (rel.endsWith('.html')) {
@@ -90,6 +92,24 @@ export class OfflineCheck {
       }
     }
     this.log.info(`${files.length} files scanned, ${urls} URL occurrences in total (footer only)`);
+  }
+}
+
+/** Verifies the shared stylesheet keeps the 390px chip navigation and print-safe page shell. */
+export class ResponsivePrintCheck {
+  constructor(folder, log) { this.folder = folder; this.log = log; }
+
+  run() {
+    const rel = 'style.css';
+    const css = this.folder.has(rel) ? this.folder.read(rel) : '';
+    const mobileStart = css.indexOf('@media (max-width: 860px)');
+    const phoneStart = css.indexOf('@media (max-width: 520px)');
+    const printStart = css.indexOf('@media print');
+    const mobile = mobileStart >= 0 && phoneStart > mobileStart ? css.slice(mobileStart, phoneStart) : '';
+    this.log.check(mobileStart >= 0 && phoneStart > mobileStart, `${rel}: responsive tablet and phone breakpoints exist`);
+    this.log.check(mobile.includes('.brand') && mobile.includes('.job ul { display: flex') && mobile.includes('.job:not([open])'), `${rel}: narrow navigation keeps the brand row and wraps the open job links into page chips without JavaScript`);
+    this.log.check(printStart >= 0 && /@page\s*\{\s*size:\s*Letter/i.test(css), `${rel}: print stylesheet declares Letter paper`);
+    this.log.check(printStart >= 0 && /\.side,\s*\.foot\s*\{\s*display:\s*none\s*!important/i.test(css.slice(printStart)), `${rel}: print hides navigation and the screen-only footer link`);
   }
 }
 
@@ -572,7 +592,7 @@ export class OverviewMoneyCheck {
     this.log.check(actual !== null && ContractMoneyCheck.close(actual, expected), `${this.job}/index.html: hero ${label} matches the ledger (${expected.toFixed(2)}${actual === null ? ', missing' : `; page says ${actual.toFixed(2)}`})`);
   }
 
-  run({ revised, paid, balanceDue }) {
+  run({ revised, invoiced, paid, balanceDue }) {
     const hero = new HtmlSections(this.overview).byId('balance-due');
     this.log.check(Boolean(hero), `${this.job}/index.html: hero money block exists`);
     if (!hero) return;
@@ -582,6 +602,15 @@ export class OverviewMoneyCheck {
     this.value(attrs, 'data-paid', paid, 'paid amount');
     const body = hero.html.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ');
     this.log.check(/\b(?:Balance due|Credit due)\b/.test(body), `${this.job}/index.html: hero labels balance due or credit due`);
+    if (balanceDue !== null && balanceDue < -0.005) {
+      this.log.check(/\bCredit due\b/i.test(body), `${this.job}/index.html: negative balance is labeled credit due`);
+      const flags = [...hero.html.matchAll(/<[^>]+class="[^"]*\bmoney-flag\b[^"]*"[^>]*>([\s\S]*?)<\/[a-z]+>/gi)].map((match) => match[1].replace(/<[^>]*>/g, ' '));
+      this.log.check(flags.some((flag) => /credit|overpaid/i.test(flag)), `${this.job}/index.html: overpayment has a visible credit flag`);
+    }
+    if (revised !== null && invoiced > revised + 0.005) {
+      const flags = [...hero.html.matchAll(/<[^>]+class="[^"]*\bmoney-flag\b[^"]*"[^>]*>([\s\S]*?)<\/[a-z]+>/gi)].map((match) => match[1].replace(/<[^>]*>/g, ' '));
+      this.log.check(flags.some((flag) => /(?:invoice|invoiced).*(?:above|exceed|over)|(?:above|exceed|over).*(?:invoice|invoiced)/i.test(flag) && /revised contract/i.test(flag)), `${this.job}/index.html: invoiced amount above contract has a separate visible flag`);
+    }
     this.log.check(/\bof\b.{0,100}\brevised contract\b/i.test(body), `${this.job}/index.html: hero states the revised contract denominator`);
     const percent = attrs.one('data-paid-percent');
     const visual = attrs.one('data-visual-percent');
@@ -987,7 +1016,7 @@ export class ContractMoneyCheck {
     }
     const balanceDue = revised === null ? null : ContractMoneyCheck.money(strictTax ? revised - inv.paid : revised + inv.taxBilled - inv.paid);
     this.expect(attrs, 'data-balance-due', balanceDue, 'Balance due');
-    new OverviewMoneyCheck(this.job, overview, this.log).run({ revised, paid: inv.paid, balanceDue });
+    new OverviewMoneyCheck(this.job, overview, this.log).run({ revised, invoiced: inv.invoiced, paid: inv.paid, balanceDue });
     new InvoiceSummaryCheck(this.job, this.page('invoices.html'), this.log).run({
       invoiced: inv.invoiced,
       paid: inv.paid,
@@ -1037,6 +1066,7 @@ export class JobSiteChecker {
   run() {
     new SidebarCheck(this.folder, this.log, this.expectOrder).run();
     new OfflineCheck(this.folder, this.log).run();
+    new ResponsivePrintCheck(this.folder, this.log).run();
     new LabelCheck(this.folder, this.log).run();
     new JobStatusCheck(this.folder, this.log).run();
     for (const job of this.folder.jobDirs()) {
