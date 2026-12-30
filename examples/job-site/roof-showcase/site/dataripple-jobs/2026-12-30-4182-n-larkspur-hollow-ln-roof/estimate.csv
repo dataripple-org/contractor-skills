@@ -1,0 +1,14 @@
+item,qty,unit,unit_cost,line_total,source,section
+"Tear off 1 layer, haul off (dumpster included)",24,sq,110.00,2640.00,Pricebook,Labor
+"Ice & water shield, eaves + valley",6,roll,145.00,870.00,Pricebook,Materials
+Synthetic underlayment,24,sq,42.00,1008.00,Pricebook,Materials
+"Architectural shingles, 30 yr, installed",24,sq,420.00,10080.00,Pricebook,Materials
+Starter strip + hip & ridge cap,1,lot,640.00,640.00,Pricebook,Materials
+"New drip edge, prefinished bronze",210,lf,4.50,945.00,Pricebook,Materials
+"Pipe boots, replace all 4",4,ea,65.00,260.00,Pricebook,Materials
+Chimney step + counter flashing,1,job,680.00,680.00,Pricebook,Materials
+Fascia replace stained boards (2 x 16),32,lf,12.00,384.00,Pricebook,Materials
+"Box vents, replace",6,ea,68.00,408.00,Pricebook,Materials
+"Reroof permit, City of Boise",1,ea,185.00,185.00,Pricebook,Other
+Cleanup + magnet sweep,1,job,350.00,350.00,Pricebook,Other
+TOTAL,,,,18450.00,,

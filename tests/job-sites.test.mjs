@@ -8,6 +8,7 @@ import { cpSync, mkdtempSync, readFileSync, writeFileSync, readdirSync, rmSync }
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Repo, ExampleSites } from './lib/repo.mjs';
+import { SiteCopy } from './lib/site-fixture.mjs';
 import { DataAttrs } from '../scripts/check-job-site.mjs';
 
 /** Runs the repo's own job-site checker on a folder. */
@@ -37,34 +38,27 @@ for (const root of roots) {
   test(`check-job-site passes on ${root}`, () => {
     const r = runner.run(root);
     assert.ok(r.ok, `check-job-site failed on ${root}:\n${JobSiteRunner.failures(r.out)}`);
+    assert.match(r.out, /OK: 0 failure\(s\)/);
     assert.match(r.out, /change-orders\.html exists/);
     assert.match(r.out, /invoices\.html exists/);
-    assert.match(r.out, /Balance due re-added/);
-    assert.match(r.out, /Revised contract re-added|Revised contract is "Not given"/);
+    assert.match(r.out, /hero balance due (?:data attribute matches|visibly remains Not given)/);
   });
 }
 
-/** A scratch copy of a passing example site with one extra change-order row. */
+/** A scratch copy of a passing example site with one extra change order (unknown tax rate, so total = pre-tax amount). */
 class ChangeOrderFixture {
   constructor(source) {
-    this.dir = mkdtempSync(join(tmpdir(), 'cs-co-'));
-    this.root = join(this.dir, 'dataripple-jobs');
-    cpSync(source, this.root, { recursive: true });
-    this.job = readdirSync(this.root).find((d) => /^\d{4}-\d{2}-\d{2}-/.test(d));
+    this.site = new SiteCopy(source, 'cs-co-');
+    this.root = this.site.root;
   }
-  addRow(status, total) {
-    const p = join(this.root, this.job, 'change-orders.html');
-    const html = readFileSync(p, 'utf8');
-    const row = `<table><tbody><tr data-co="CO-99" data-status="${status}" data-co-total="${total}" data-co-tax-rate="none"><td>CO-99</td></tr></tbody></table>`;
-    const doc = '<section data-co-document="CO-99"><p>No tax applies to this change order</p></section>';
-    const existing = new DataAttrs(html).rows('data-co');
-    const count = existing.length + 1;
-    const approved = existing.filter((r) => r['data-status'] === 'approved').length + (status === 'approved' ? 1 : 0);
-    const pill = `${count === 1 ? '1 change order' : `${count} change orders`}, ${approved} approved`;
-    const withRow = html.replace('</main>', `${row}\n${doc}\n</main>`);
-    writeFileSync(p, withRow.replace(/(<span\b[^>]*class="pill"[^>]*>)[^<]*(<\/span>)/i, `$1${pill}$2`));
+  addChangeOrder(status, total) {
+    const row = `<table><tbody><tr data-co="CO-99" data-status="${status}" data-co-subtotal="${total}" data-co-tax-rate="not-given" data-co-total="${total}"><td>CO-99</td></tr></tbody></table>`;
+    const doc = `<section class="doc" data-co-document="CO-99"><p>Tax: not included (add your rate)</p><table><tbody><tr data-co-line-total="${total}"><td>Extra work</td></tr></tbody></table></section>`;
+    const pill = `<span class="pill">1 change order, ${status === 'approved' ? 1 : 0} approved</span>`;
+    this.site.sub('change-orders.html', /(<span class="pill status-pill"[^>]*>[^<]*<\/span>)/, `$1${pill}`)
+      .swap('change-orders.html', '</main>', `${row}\n${doc}\n</main>`);
   }
-  dispose() { rmSync(this.dir, { recursive: true, force: true }); }
+  dispose() { this.site.dispose(); }
 }
 
 /** A temporary copy of the minimal fixture, used to add a drawing without changing tracked files. */
@@ -83,82 +77,65 @@ class IllustrationFixture {
 }
 
 test('sidebar logo SVG is not an illustration, but a real unlabeled drawing still fails', () => {
+  // The minimal fixture predates the redesign and fails unrelated layout checks, so compare against it:
+  // only the drawing-label check may change between the logo-only copy and the copy with a drawing.
   const source = repo.abs('tests/fixtures/job-site-sidebar-svg/dataripple-jobs');
   const logoOnly = runner.run(source);
-  assert.ok(logoOnly.ok, `sidebar logo SVG falsely failed the after-page check:\n${JobSiteRunner.failures(logoOnly.out)}`);
+  assert.doesNotMatch(logoOnly.out, /FAIL .*drawing labeled/, 'sidebar logo SVG falsely counted as an unlabeled illustration');
 
   const drawing = new IllustrationFixture(source);
   try {
     drawing.addUnlabeledDrawing();
     const r = runner.run(drawing.root);
     assert.ok(!r.ok, 'an unlabeled illustration in the marked figure must fail');
-    assert.match(r.out, /after\.html: drawing labeled "Illustration, not to scale"/);
+    assert.match(r.out, /FAIL .*after\.html: drawing labeled "Illustration, not to scale"/);
   } finally {
     drawing.dispose();
   }
 });
 
-/** A copy of the recorded roof site whose estimate has the "no rate given" tax row. */
-class NoRateFixture {
-  static JOB = '2026-12-29-1418-palm-key-rd-roof';
-  static ROW = '<tr><th colspan="5">Tax: not included (add your rate)</th><td class="num" data-tax-rate="not-given">-</td><td></td></tr>';
-  constructor(source) {
-    this.dir = mkdtempSync(join(tmpdir(), 'cs-norate-'));
-    this.root = join(this.dir, 'dataripple-jobs');
-    cpSync(source, this.root, { recursive: true });
-    this.path = join(this.root, NoRateFixture.JOB, 'estimate.html');
-  }
-  addRow(row = NoRateFixture.ROW) {
-    const html = readFileSync(this.path, 'utf8');
-    writeFileSync(this.path, html.replace(/(<td class="num" data-total="[^"]*">[^<]*<\/td><td><\/td><\/tr>)/, `$1\n${row}`));
-  }
-  /** Mark the overview the way job-site.md tells the skill to (strict per-document tax mode), with the strict notes. */
-  markStrictOverview(note = 'Estimate tax is not included yet (no rate given). Balance due = revised contract amount − payments received; tax billed is already included and is not added again.') {
-    const path = join(this.root, NoRateFixture.JOB, 'index.html');
-    const html = readFileSync(path, 'utf8')
-      .replace('<!-- money:start -->', '<!-- money:start -->\n<div data-tax-rounding="per-source-document-once"></div>')
-      .replace('<span>Invoiced</span></div>', '<span>Invoiced</span> to date</div>')
-      .replace(/<p class="note">Balance due includes tax billed\.[^<]*<\/p>/, `<p class="note">${note}</p>`);
-    writeFileSync(path, html);
-  }
-  dispose() { rmSync(this.dir, { recursive: true, force: true }); }
-}
+// Story: the homeowner is never shown an invented $0.00 tax; an unknown tax rate stays "not included yet".
+// Asked: 2026-12-28 · Source: Epic Q acceptance Q14 and Epic R brief R-unknown-values (Not given, tax not included yet).
+// Catches: a no-rate estimate recorded as zero tax, a tax-inclusive contract total, or an overview missing the caveat.
+// The re-recorded two-jobs site already carries a no-rate estimate (data-tax-rate="not-given"), so the good case is the
+// untouched site and each bad case is one mutation of it that must add its own specific failure.
+const NO_RATE_SITE = 'examples/job-site/site/dataripple-jobs';
+const NO_RATE_JOB = 'palm-key';
 
-test('no tax rate given is recorded as not-given, never as zero tax', () => {
-  const source = repo.abs('examples/job-site/site/dataripple-jobs');
-  const good = new NoRateFixture(source);
-  const zero = new NoRateFixture(source);
+test('no tax rate given: the recorded site passes, and each way of faking a tax amount fails for its own reason', () => {
+  const good = new SiteCopy(NO_RATE_SITE);
   try {
-    good.addRow();
-    const unmarked = runner.run(good.root);
-    assert.ok(!unmarked.ok, 'a not-given estimate turns on strict tax checks, so an overview without the no-rate caveat must fail');
-    assert.match(unmarked.out, /no rate given, so the overview says estimate tax is not included yet/);
-    zero.addRow(NoRateFixture.ROW.replace('data-tax-rate="not-given"', 'data-tax-rate="not-given" data-tax="0.00"'));
-    const bad = runner.run(zero.root);
-    assert.ok(!bad.ok, 'a not-given rate recorded with a zero tax amount must fail');
-    good.markStrictOverview();
-    const strict = runner.run(good.root);
-    assert.ok(strict.ok, `a not-given estimate on a strict-tax overview falsely failed:\n${JobSiteRunner.failures(strict.out)}`);
-    assert.match(strict.out, /no rate given, so no tax amount/);
-    const invoicesPath = join(good.root, NoRateFixture.JOB, 'invoices.html');
-    const invoicesHtml = readFileSync(invoicesPath, 'utf8');
-    writeFileSync(invoicesPath, invoicesHtml.replace('</main>', '<span data-contract-total-incl-tax="1.00"></span></main>'));
-    assert.ok(!runner.run(good.root).ok, 'a not-given estimate with a stale tax-inclusive invoice contract total must fail');
-    writeFileSync(invoicesPath, invoicesHtml);
-    const inclusive = new NoRateFixture(source);
+    const base = good.check();
+    assert.ok(base.ok, `the untouched no-rate site must pass:\n${base.failText()}`);
+    assert.match(base.out, /no rate given, so no tax amount/);
+    assert.match(base.out, /no rate given, so the overview says estimate tax is not included yet/);
+  } finally { good.dispose(); }
+
+  const mutations = [
+    ['overview drops the "tax not included yet" caveat',
+      (s) => s.sub('index.html', /Estimate tax is not included yet \(no rate was given\)\./, 'Totals are final.', NO_RATE_JOB),
+      /FAIL .*no rate given, so the overview says estimate tax is not included yet/],
+    ['not-given rate recorded with a $0.00 tax amount',
+      (s) => s.swap('estimate.html', 'data-tax-rate="not-given"', 'data-tax-rate="not-given" data-tax="0.00"', NO_RATE_JOB),
+      /FAIL .*no rate given, so no tax amount or tax-inclusive total is recorded/],
+    ['not-given rate with a stale taxable subtotal',
+      (s) => s.swap('estimate.html', 'data-tax-rate="not-given"', 'data-tax-rate="not-given" data-taxable-subtotal="100.00"', NO_RATE_JOB),
+      /FAIL .*no rate given, so no tax amount or tax-inclusive total is recorded/],
+    ['invoice Summary carries a stale tax-inclusive contract total',
+      (s) => s.swap('invoices.html', '</main>', '<span data-contract-total-incl-tax="1.00"></span></main>', NO_RATE_JOB),
+      /FAIL .*Summary has no data-contract-total-incl-tax/],
+    ['overview calls the no-rate contract tax-inclusive',
+      (s) => s.sub('index.html', /Estimate tax is not included yet \(no rate was given\)\./, 'Contract totals include stated tax.', NO_RATE_JOB),
+      /FAIL .*never calls the contract tax-inclusive/],
+  ];
+  for (const [label, mutate, expected] of mutations) {
+    const site = new SiteCopy(NO_RATE_SITE);
     try {
-      inclusive.addRow();
-      inclusive.markStrictOverview('Contract totals include stated tax. Balance due = revised contract total including stated tax − payments received; tax billed is already included and is not added again.');
-      assert.ok(!runner.run(inclusive.root).ok, 'a not-given estimate whose overview calls the contract tax-inclusive must fail');
-      const stale = new NoRateFixture(source);
-      try {
-        stale.addRow(NoRateFixture.ROW.replace('data-tax-rate="not-given"', 'data-tax-rate="not-given" data-taxable-subtotal="100.00"'));
-        assert.ok(!runner.run(stale.root).ok, 'a not-given rate with a stale taxable subtotal must fail');
-      } finally { stale.dispose(); }
-    } finally { inclusive.dispose(); }
-  } finally {
-    good.dispose();
-    zero.dispose();
+      mutate(site);
+      const r = site.check();
+      assert.ok(!r.ok, `${label} must fail`);
+      assert.match(r.failText(), expected, `${label}: wrong failure reason:\n${r.failText()}`);
+    } finally { site.dispose(); }
   }
 });
 
@@ -168,16 +145,17 @@ test('a draft change order is not counted in the contract totals; an approved on
   const approved = new ChangeOrderFixture(source);
   try {
     // Compare with the untouched site, so unrelated example drift doesn't mask or fake the result.
-    const fails = (out) => out.split('\n').filter((l) => l.startsWith('FAIL'));
+    const fails = (out) => out.split('\n').filter((l) => l.startsWith('FAIL  '));
     const base = new Set(fails(runner.run(source).out));
-    draft.addRow('draft', '999.00');
+    draft.addChangeOrder('draft', '999.00');
     const d = runner.run(draft.root);
-    const added = fails(d.out).filter((l) => !base.has(l));
+    // A new draft CO legitimately moves the status pill and lifecycle (derived from documents); money must not move.
+    const added = fails(d.out).filter((l) => !base.has(l) && !/status|lifecycle/i.test(l));
     assert.deepEqual(added, [], 'a draft CO changed the totals check');
-    approved.addRow('approved', '999.00');
+    approved.addChangeOrder('approved', '999.00');
     const a = runner.run(approved.root);
     assert.ok(!a.ok, 'an approved CO missing from the overview totals must fail the check');
-    assert.match(a.out, /FAIL .*Approved change orders re-added = 999\.00/);
+    assert.match(a.out, /FAIL .*Approved change orders (?:data attribute matches|visible money matches)/);
   } finally {
     draft.dispose();
     approved.dispose();

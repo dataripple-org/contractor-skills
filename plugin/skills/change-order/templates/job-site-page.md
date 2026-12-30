@@ -2,7 +2,7 @@
 
 **Save gate:** This page guide does not authorize a write by itself. Write only after the contractor named a folder in this conversation. A job-site path explicitly pointed to earlier in this conversation counts; a bare "save it" asks for the folder and writes nothing.
 
-This is the body of the job's **Change orders** page. Put it inside the page shell from `../../contractor-skills/templates/job-site-pages.md` (the `contractor-skills` skill's folder), with `{{root}}` set to `../`, this job's sidebar block open and its "Change orders" link marked `aria-current="page"`. Use only classes from the shared `style.css` (the ones below); add no CSS, no `style` attributes and no scripts. Follow that file's writing rules: escape contractor text, nothing remote, relative links only, money as `$1,234.00` in cells and plain numbers (no `$`, no commas) in `data-` attributes. When a change order is added or approved, update the job status on every page to reflect the latest documents (for example, `Change order approved, invoiced` or `Paid`).
+This is the body of the job's **Change orders** page. Put it inside the page shell from `../../contractor-skills/templates/job-site-pages.md` (the `contractor-skills` skill's folder), with `{{root}}` set to `../`, this job's sidebar block open and its "Change orders" link marked `aria-current="page"`. Use only classes from the shared `style.css` (the ones below); add no CSS, no `style` attributes and no scripts. Follow that file's writing rules: escape contractor text, nothing remote, relative links only, money as `$1,234.00` in cells and plain numbers (no `$`, no commas) in `data-` attributes. When a CO is added or approved, refresh the exact fixed status from `job-site-pages.md` in the overview pill and this job's own sidebar copies only. Do not edit the root jobs-folder index or another job's folder; `/job-site` refreshes the root cards and other-job sidebar copies later.
 
 The page lists **every** change order for this job, newest first, in the summary table and in the full texts below it (same order in both). When you add a change order, keep every one already on the page exactly as it is and add the new one at the top of both. When you update one (for example it was signed), replace only that one's row and full text. The same number never appears twice.
 
@@ -16,7 +16,7 @@ The page lists **every** change order for this job, newest first, in the summary
 <header class="page-head">
 <p class="kicker">{{job title}}</p>
 <h1>Change orders</h1>
-<p class="meta"><span>{{property address or "Address not given"}}</span><span>{{Mon D, YYYY}}</span><span class="pill">{{"1 change order" when n=1, otherwise "n change orders"}}, {{n}} approved</span></p>
+<p class="meta"><span>{{property address or "Address not given"}}</span><span>{{Mon D, YYYY}}</span><span class="pill status-pill" data-job-status="{{fixed status from job-site-pages.md}}">{{fixed status from job-site-pages.md}}</span><span class="pill">{{"1 change order" when n=1, otherwise "n change orders"}}, {{n}} approved</span></p>
 </header>
 <p class="label">Change orders for this job<span>Work in a change order proceeds after both the customer and the contractor sign. Drafts are not added to the contract.</span></p>
 <section>
@@ -72,6 +72,7 @@ The page lists **every** change order for this job, newest first, in the summary
 <div><dt>Original contract (including stated tax)</dt><dd>{{$ amount, or "Not given"}}</dd></div>
 <div><dt>{{Draft: "Revised contract if approved (proposed, including this CO's stated tax)" | Approved: "Revised contract including this CO's stated tax"}}</dt><dd>{{$ amount, or "Not shown: original contract not given"}}</dd></div>
 </dl>
+<!-- When this change order (or the estimate) has no tax rate and no explicit no-tax instruction, never write "including stated tax" or "including this CO's stated tax" anywhere on this document. Use these labels instead: "Original contract (estimate tax not included yet)" when the estimate rate is not given, and "Revised contract if approved (proposed; CO-n tax not included yet)" (draft) or "Revised contract (CO-n tax not included yet)" (approved), naming each source whose tax is not included yet. -->
 <h3>Approval</h3>
 <p><b>Work proceeds after both sign.</b></p>
 <div class="sign"><div>Contractor signature and date</div><div>Customer signature and date</div></div>

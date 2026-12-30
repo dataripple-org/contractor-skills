@@ -1,7 +1,13 @@
 # Changelog
 
+## Unreleased — Epic R
+
+- Review fixes: the checker reconciles visible hero, legend, ledger and root-card money against attributes and document totals; derives job status from source pages; uses integer-cents percent rounding; and treats intentionally stale root-card/other-job sidebar copies as warnings. Invoice and change-order skills now write only inside the current job folder, and unknown-contract/lifecycle wording stays honest.
+
 ## 0.3.0 — 2026-12-28
 
+- Job sites now lead with balance and progress, derive next actions and lifecycle from real documents, and refresh the shared job index and fixed statuses alongside cent-matched payment totals.
+- The job-site checker now enforces the overview sequence, the seven-step lifecycle and real status vocabulary, reconciles invoice Summary values even with no invoices, keeps unknown contract totals honestly not given, checks that unknown source tax remains visible in invoice Flags, distinguishes unknown tax from an explicit no-tax choice, and scans nested sections and status spans without truncating them.
 - Hardened command-safe money examples, named-folder save boundaries and office-only refusals; kept job-site labels accurate and excluded sidebar logos from illustration checks.
 - New: **job files.** The `estimate` and `inspection-report` skills can save each job as a small local website in `./dataripple-jobs` (only after the contractor approves the folder): an overview, what the job was built from (every photo and file, every question and answer), the scope with an explicit "Not in scope" list, the inspection report, an internal estimate labeled "Internal estimate - not a customer quote", and an after illustration labeled "Illustration, not to scale". A sidebar lists every job, newest first; each job opens to its pages.
 - The pages are static and self-contained: they work offline straight from disk, load no fonts, images or scripts from the web, have no tracking, and print cleanly on Letter paper. Hosts that can't save files still get the estimate or report inline.

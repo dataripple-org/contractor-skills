@@ -2,19 +2,21 @@
 
 **Save gate:** This page guide does not authorize a write by itself. Write only after the contractor named a folder in this conversation. A job-site path explicitly pointed to earlier in this conversation counts; a bare "save the invoice" / "save it" asks for the folder and writes nothing.
 
-The body of the job's Invoices page. Drop it into the page shell from `job-site-pages.md` in the `contractor-skills` skill's templates folder (`{{root}}` is `../`), and use only the classes in that folder's `job-site-style.md`. Follow its writing rules: escape contractor text, nothing remote, money as `$1,234.00` in cells and plain numbers (no `$`, no commas) in `data-` attributes. When an invoice is added, update the job status on every page to reflect the latest documents (for example, `Invoiced` or `Paid`).
+The body of the job's Invoices page. Drop it into the page shell from `job-site-pages.md` in the `contractor-skills` skill's templates folder (`{{root}}` is `../`), and use only the classes in that folder's `job-site-style.md`. Follow its writing rules: escape contractor text, nothing remote, money as `$1,234.00` in cells and plain numbers (no `$`, no commas) in `data-` attributes. An invoice row includes `data-status="draft|sent|paid"`; when its due date is a real calendar date, also include `data-due-date="YYYY-MM-DD"`. Refresh the one fixed job status from `job-site-pages.md` in the overview pill, each sidebar meta, and the jobs-folder index card whenever an invoice or payment changes.
 
 - One summary table row and one invoice section per invoice for this job, oldest first (deposit, progress, final). Keep invoices already on the page; replace only the one you are updating.
 - **One row per invoice** in the "All invoices" table, with `data-invoice`, `data-type` (`full`, `deposit`, `progress` or `final`), `data-amount`, `data-tax-billed` (source-document tax inside that invoice's amount), `data-paid` and `data-balance` (= `data-amount` minus `data-paid`). Record each payment once, under the invoice it paid: a final invoice's own `data-paid` is only what was paid against the final, not the earlier deposit or progress payments. The overview balance is the revised contract amount minus payments received; never add invoice tax billed a second time. Call the contract tax-inclusive only when every source's rate is stated or it explicitly says no tax; if an estimate or CO rate was not given, name that source and say its tax is not included yet.
 - **Amount billed** is the new money that invoice asks for (a deposit's amount, a progress invoice's amount due, a final invoice's amount due: the contract total minus what earlier invoices already billed, never the full contract total when earlier invoices exist, so the rows never double count). **Payments received** are only payments the contractor told you about for that invoice. **Balance due** = amount billed minus payments received.
 - The summary at the top shows **Invoiced to date** = sum of amounts billed, **Paid** = sum of payments received and **Unpaid on these invoices** = sum of row balances. It also repeats the contract amount and **Total balance due on the job** (contract amount minus all payments received), so every overview amount appears in a document. Each Summary number also goes in its plain-number attribute (`data-invoiced-to-date`, `data-paid-to-date`, `data-unpaid-on-invoices`, `data-job-balance-due`), equal to the overview to the cent. Use `data-contract-total-incl-tax` only when every source document's tax is stated or explicitly none. If an estimate or CO has a not-given rate, label the contract amount with the source whose tax is not included yet, store it in `data-contract-total` with `data-contract-tax-status="source-rate-not-given"`, and omit `data-contract-total-incl-tax`; never treat unknown tax as zero or call the amount tax-inclusive. When a change order is added or approved later, the change-order skill refreshes this Summary block. Contract tax is computed once per source estimate/change-order document; invoice rows only report the portion billed so far. Do not tax any source twice or add `data-tax-billed` to the contract again.
+- Keep the Summary section even when the job has zero invoices: invoiced, paid and unpaid are `0.00`, and the contract and job balance still show the known totals or honestly say `Not given`. In the All invoices area, replace the table and invoice documents with the empty-state message. Never replace the whole page with an empty message that drops the Summary.
 - A negative balance is shown as it is (for example `-$500.00`) with a note, never hidden.
 - Payment reminder drafts go inside the section of the invoice they belong to, each in its own `quote` block, with the "today" date used.
 - An invoice is `Draft` (`tag draft`) until the contractor says it was sent; then it is `Due` (`tag due`) until the contractor says it was paid, when it is `Paid` (`tag paid`). Reminder drafts stay `Draft`. Each full invoice sits in its own `<section class="doc">` so it prints on its own page.
+- If any source rate is unknown, the invoice's `Flags` list names the affected estimate or change order and says its tax is not included yet; do not write `None` or imply no tax applies.
 
 ````html
 {{page header with page name "Invoices"}}
-<p class="label">Draft invoices to review<span>Nothing on this page has been sent. Payments shown are only the ones you told me about.</span></p>
+<p class="label">Invoice status<span>Draft invoices are for your review. Sent and paid rows reflect what you told me.</span></p>
 <section>
 <h2>Summary</h2>
 <div class="stats">
@@ -31,12 +33,12 @@ The body of the job's Invoices page. Drop it into the page shell from `job-site-
 <div class="table-wrap"><table>
 <thead><tr><th>Invoice</th><th>Date</th><th>Type</th><th class="num">Amount billed</th><th class="num">Payments received</th><th class="num">Balance due</th><th>Status</th></tr></thead>
 <tbody>
-<tr data-invoice="{{invoice number, for example INV-1001}}" data-type="{{full|deposit|progress|final}}" data-amount="{{3000.00}}" data-tax-billed="{{0.00}}" data-paid="{{3000.00}}" data-balance="{{0.00}}"><td><a href="#{{invoice anchor, for example inv-1041}}">{{invoice number or "[Invoice #]"}}</a></td><td>{{date or "[Invoice date]"}}</td><td>{{Deposit (30%) / Progress (60% complete) / Final / Full}}</td><td class="num">{{$3,000.00}}</td><td class="num">{{$3,000.00}}</td><td class="num">{{$0.00}}</td><td><span class="tag {{draft|due|paid}}">{{Draft|Due|Paid}}</span></td></tr>
+<tr data-invoice="{{invoice number, for example INV-1001}}" data-type="{{full|deposit|progress|final}}" data-status="{{draft|sent|paid}}"{{ data-due-date="YYYY-MM-DD" only when an actual calendar due date is known}} data-amount="{{3000.00}}" data-tax-billed="{{0.00}}" data-paid="{{3000.00}}" data-balance="{{0.00}}"><td><a href="#{{invoice anchor, for example inv-1041}}">{{invoice number or "[Invoice #]"}}</a></td><td>{{date or "[Invoice date]"}}</td><td>{{Deposit (30%) / Progress (60% complete) / Final / Full}}</td><td class="num">{{$3,000.00}}</td><td class="num">{{$3,000.00}}</td><td class="num">{{$0.00}}</td><td><span class="tag {{draft|due|paid}}">{{Draft|Due|Paid}}</span></td></tr>
 </tbody>
 </table></div>
 <p class="note">Math checked: every invoice below was re-added from its lines, and invoiced to date, paid and unpaid amounts were re-added from this table. Tax billed is an allocation of source-document tax, not extra tax added to the contract.</p>
 </section>
-<section class="doc" id="{{invoice anchor}}">
+<section class="doc" id="{{invoice anchor}}" data-invoice-document="{{invoice number}}">
 <h2>Invoice {{invoice number}} · {{type}}</h2>
 <dl class="facts">
 <div><dt>Bill to</dt><dd>{{customer or "Not given"}}</dd></div>
@@ -71,4 +73,4 @@ The body of the job's Invoices page. Drop it into the page shell from `job-site-
 
 Leave out "Approved change orders" when there are none, and "Payment reminder drafts" when none were asked for. For a deposit or progress invoice, the line table is the contract summary; the `tfoot` rows show the contract total, then how this invoice's amount was worked out.
 
-**Empty state** (no invoices yet, so the sidebar link never breaks): the page header, then `<p class="empty">No invoices yet. Ask for one and this page will list each invoice, payments received and the balance due.</p>`.
+**Empty state** (no invoices yet): keep the page header and Summary section above. Under All invoices, replace its table and invoice sections with `<p class="empty">No invoices yet. Ask for one and this page will list each invoice, payments received and the balance due.</p>` so the sidebar link works and the zero-invoice totals remain checkable.
