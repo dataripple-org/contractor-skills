@@ -70,6 +70,10 @@ export class SiteCopy {
     return this.write(page, html.replace(re, to), hint);
   }
 
+  /** The jobs folder's own index.html (root card and sidebar). */
+  rootRead() { return readFileSync(join(this.root, 'index.html'), 'utf8'); }
+  rootWrite(text) { writeFileSync(join(this.root, 'index.html'), text); return this; }
+
   drop(page, text, hint) { return this.swap(page, text, '', hint); }
   has(rel) { return existsSync(join(this.root, rel)); }
   remove(rel) { rmSync(join(this.root, rel), { force: true, recursive: true }); return this; }
