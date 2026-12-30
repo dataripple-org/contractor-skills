@@ -1,0 +1,56 @@
+{
+  "title": "Job site: Halvorsen roof replacement, inspection to final invoice",
+  "workdir_files": {
+    "photos": "examples/inputs/roof-showcase/photos",
+    "visit-notes.txt": "examples/inputs/roof-showcase/visit-notes.txt",
+    "scope-and-pricing.txt": "examples/inputs/roof-showcase/scope-and-pricing.txt",
+    "co-1-decking-note.txt": "examples/inputs/roof-showcase/co-1-decking-note.txt",
+    "co-2-ridge-vent-note.txt": "examples/inputs/roof-showcase/co-2-ridge-vent-note.txt"
+  },
+  "allowed_tools": "Read Write Edit Glob Grep Skill Bash(cp:*) Bash(mkdir:*)",
+  "sessions": [
+    {
+      "name": "1. Roof inspection from photos and visit notes, saved as a job site",
+      "turns": [
+        "Write up this morning's roof inspection at the Halvorsen place. Photos are in photos/ and my notes are in visit-notes.txt. I'm Wes Andrade, Bitterbrush Roofing Co. here in Boise.",
+        "Hold off on the estimate, I'll do my pricing tonight. Save the report as a job file in ./dataripple-jobs."
+      ]
+    },
+    {
+      "name": "2. Estimate from the contractor's own pricing, added to the same job",
+      "turns": [
+        "/estimate My pricing for the Halvorsen reroof is in scope-and-pricing.txt. Those are my installed prices, use them as they are. No contingency and no sales tax on this one, like the note says. Date it Dec 8, 2026, prepared by Wes Andrade, Bitterbrush Roofing Co. It's the same job as the Halvorsen inspection already in ./dataripple-jobs, so add the estimate to that job."
+      ]
+    },
+    {
+      "name": "3. Deposit invoice at signing, paid",
+      "turns": [
+        "/invoice Renée and Tomás signed the Halvorsen contract. Make the deposit invoice for the job in ./dataripple-jobs: 30% at signing like my pricing says. Invoice 1187, dated Dec 9, 2026, due on receipt. Checks payable to Bitterbrush Roofing Co. Renée paid it by check on Dec 10, 2026, so show it paid. Add it to the job file."
+      ]
+    },
+    {
+      "name": "4. Change order CO-1, rotted decking at the north valley, approved",
+      "turns": [
+        "/change-order Halvorsen job in ./dataripple-jobs. My note from tear-off today is co-1-decking-note.txt. Make it CO-1, dated Dec 14, 2026. Renée and I both signed it on site, so it's approved. No sales tax on it, same as the estimate. Add it to the job file."
+      ]
+    },
+    {
+      "name": "5. Change order CO-2, ridge vent, approved",
+      "turns": [
+        "/change-order One more for the Halvorsen job in ./dataripple-jobs, note is co-2-ridge-vent-note.txt. CO-2, dated Dec 15, 2026. Renée signed it this afternoon and so did I 👍 so it's approved. No sales tax. Add it to the job file."
+      ]
+    },
+    {
+      "name": "6. Progress invoice at dry-in, paid",
+      "turns": [
+        "/invoice Halvorsen roof in ./dataripple-jobs is dried in: tear-off, decking, valley and underlayment are done. Second draw per our contract is $8,325.00. Invoice 1191, dated Dec 16, 2026, Net 10. They paid it in full by ACH on Dec 18, 2026. Add it to the job file."
+      ]
+    },
+    {
+      "name": "7. Final invoice, drafted for review",
+      "turns": [
+        "/invoice Roof is done on the Halvorsen job in ./dataripple-jobs. Make the final invoice for whatever is left, with both change orders on it. Invoice 1203, dated Dec 22, 2026, Net 10. Nothing paid on it yet, I want to look it over before I send it. Add it to the job file."
+      ]
+    }
+  ]
+}
