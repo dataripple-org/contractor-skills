@@ -842,12 +842,13 @@ export class OverviewMoneyCheck {
         const proposedVisible = Money.visibleAmount(new HtmlElements(row.html).elements('td').map((cell) => cell.innerHtml).join(' '));
         const proposedTotal = coRef ? coById.get(coRef) : undefined;
         if (proposedVisible !== null && Number.isFinite(proposedTotal)) {
-          this.log.check(ContractMoneyCheck.close(Math.abs(proposedVisible), Math.abs(proposedTotal)),
+          this.log.check(ContractMoneyCheck.close(proposedVisible, proposedTotal),
             `${this.job}/index.html: ledger Proposed ${coRef} amount matches its change order total`);
         }
         continue;
       }
-      if (coRef) ledgerApprovedRefs.add(coRef);
+      // An approved CO only counts as present when its row shows a real amount (a placeholder row does not).
+      if (coRef && new HtmlElements(row.html).elements('td').some((cell) => Money.visibleAmount(cell.innerHtml) !== null)) ledgerApprovedRefs.add(coRef);
       const coExpected = coRef ? coById.get(coRef) : undefined;
       const rowText = Money.text(new HtmlElements(row.html).elements('th').map((cell) => cell.innerHtml).join(' '));
       const labelExpected = expectedByLabel.find(([pattern]) => pattern.test(rowText))?.[1];
@@ -1075,12 +1076,27 @@ export class ContractMoneyCheck {
 
   /** True only when this invoice's own totals tax row says "Tax: none" (free text elsewhere does not count). */
   ownTaxRowStatesNoTax(doc) {
-    return /<t[hd]\b[^>]*>\s*Tax:\s*none\b[^<]*<\/t[hd]>/i.test(String(doc));
+    // The totals tax row is the row carrying data-tax; its label cell may wrap the text in inline markup.
+    return new HtmlElements(String(doc)).elements('tr')
+      .filter((row) => /\bdata-tax(?:-rate)?="/.test(row.html))
+      .some((row) => new HtmlElements(row.html).elements('th').concat(new HtmlElements(row.html).elements('td'))
+        .some((cell) => /^Tax:\s*none\b/i.test(this.text(cell.innerHtml))));
   }
 
   /** The invoice document minus its Flags list: a flag saying a CO is NOT on this invoice does not carry it. */
   withoutFlags(doc) {
-    return String(doc).replace(/<h3\b[^>]*>\s*Flags\s*<\/h3>\s*<ul\b[^>]*>[\s\S]*?<\/ul>/i, '');
+    const list = this.flagsList(doc);
+    return list ? String(doc).slice(0, list.start) + String(doc).slice(list.end) : String(doc);
+  }
+
+  /** The balanced <ul> right after the Flags heading (nested lists stay inside it), with absolute offsets. */
+  flagsList(doc) {
+    const html = String(doc);
+    const heading = /<h3\b[^>]*>\s*Flags\s*<\/h3>\s*/i.exec(html);
+    if (!heading) return null;
+    const offset = heading.index + heading[0].length;
+    const list = new HtmlElements(html.slice(offset)).elements('ul').find((element) => element.start === 0);
+    return list ? { ...list, start: offset, end: offset + list.end } : null;
   }
 
   text(markup) { return String(markup).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim(); }
@@ -1088,8 +1104,9 @@ export class ContractMoneyCheck {
   validateNotGivenTaxFlags(documents) {
     const sources = this.estimateRateNotGiven() ? ['estimate', ...this.changeOrderIdsWithUnknownTax()] : this.changeOrderIdsWithUnknownTax();
     for (const doc of documents) {
-      const flags = /<h3\b[^>]*>\s*Flags\s*<\/h3>\s*<ul\b[^>]*>([\s\S]*?)<\/ul>/i.exec(doc)?.[1] || '';
-      const flagItems = [...flags.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)].map((m) => this.text(m[1]));
+      const flags = this.flagsList(doc)?.innerHtml || '';
+      // Balanced items: a parent warning keeps its nested source list in the same item.
+      const flagItems = new HtmlElements(flags).elements('li').map((item) => this.text(item.innerHtml));
       const notIncluded = (t) => /\btax\b[\s\S]{0,100}\bnot included\b|\bnot included\b[\s\S]{0,100}\btax\b/i.test(t);
       // A CO's unknown tax only needs a flag on invoices that bill or list that CO (outside the Flags list itself);
       // an earlier invoice made before the CO existed cannot carry it.
