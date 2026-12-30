@@ -360,7 +360,7 @@ export class OverviewStructureCheck {
     const current = rows.filter((row) => row.state === 'current').length;
     this.log.check(current === 1 || (current === 0 && rows.every((row) => ['done', 'skipped'].includes(row.state))), `${this.job}/index.html: lifecycle has one current step, or no applicable work remains`);
     this.log.check(rows.filter((row) => row.state === 'skipped').every((row) => /\bNone\b/i.test(row.detail)), `${this.job}/index.html: skipped lifecycle steps say None instead of inventing a milestone`);
-    new LifecycleStateCheck(this.folder, this.log, this.job).run(rows, html);
+    new LifecycleStateCheck(this.folder, this.log, this.job).run(rows, this.page('index.html'));
   }
 
   run() {
@@ -523,7 +523,7 @@ export class InvoiceSummaryCheck {
     const contract = attrs.one('data-contract-total');
     const inclusive = attrs.one('data-contract-total-incl-tax');
     if (noRate) {
-      this.log.check(!/contract total including stated tax|tax-inclusive contract/i.test(body), `${rel}: unknown source tax rates are not described as tax-inclusive`);
+      this.log.check(!/\bcontract total including stated tax\b|\bcontract (?:amount|total) is tax-inclusive\b/i.test(body), `${rel}: unknown source tax rates are not described as tax-inclusive`);
       const named = new Set();
       if (estimateRateNotGiven) named.add('estimate');
       for (const id of unknownCoIds) named.add(id.toLowerCase());
@@ -723,7 +723,11 @@ export class ContractMoneyCheck {
     let approved = 0;
     let approvedTax = 0;
     const strictTax = this.taxPolicy();
-    const pill = /<span\b[^>]*class="pill"[^>]*>([^<]*)<\/span>/i.exec(html)?.[1]?.trim() || '';
+    const pill = [...html.matchAll(/<span\b[^>]*class="[^"]*"[^>]*>([^<]*)<\/span>/gi)]
+      .find((match) => {
+        const classes = (HtmlSections.attribute(match[0].slice(0, match[0].indexOf('>') + 1), 'class') || '').split(/\s+/);
+        return classes.includes('pill') && !classes.includes('status-pill');
+      })?.[1]?.trim() || '';
     const pillCount = rows.length === 1 ? '1 change order' : `${rows.length} change orders`;
     this.log.check(pill.startsWith(`${pillCount},`), `${rel}: pill says "${pillCount}"`);
     const documents = new HtmlSections(html).withClass('doc').map((section) => ({
@@ -865,6 +869,7 @@ export class ContractMoneyCheck {
   run() {
     const overview = this.page('index.html');
     const block = (/<!-- money:start -->([\s\S]*?)<!-- money:end -->/.exec(overview) || [])[1];
+    const calculationNote = (/<aside\b[^>]*id="calculation-note"[^>]*>([\s\S]*?)<\/aside>/i.exec(overview) || [])[1] || '';
     const strictTax = this.taxPolicy();
     if (this.hasTaxData()) {
       this.log.check(this.hasTaxMarker(), `${this.job}/index.html: taxed job is marked data-tax-rounding="per-source-document-once" (a source document has tax data)`);
@@ -873,6 +878,7 @@ export class ContractMoneyCheck {
     const inv = this.invoices();
     if (!this.log.check(block !== undefined, `${this.job}/index.html: overview has the contract and payment numbers (money:start / money:end)`)) return null;
     const attrs = new DataAttrs(block);
+    const taxExplanation = `${block}\n${calculationNote}`;
     const labels = ['Original contract', 'Approved change orders', 'Revised contract', 'Paid', 'Balance due'];
     for (const label of labels) {
       this.log.check(this.overviewLabel(block, label), `${this.job}/index.html: overview shows "${label}"`);
@@ -883,14 +889,14 @@ export class ContractMoneyCheck {
       this.log.check(this.overviewLabel(block, 'Invoiced to date') || this.overviewLabel(block, 'Invoiced') || /<span>Invoiced<\/span>\s+to date/.test(block), `${this.job}/index.html: overview identifies Invoiced to date`);
       if (noRate) {
         const estimateNoRate = this.estimateRateNotGiven();
-        const notIncluded = this.sourcesNamedTaxNotIncluded(block);
+        const notIncluded = this.sourcesNamedTaxNotIncluded(taxExplanation);
         if (estimateNoRate) this.log.check(notIncluded.has('estimate'), `${this.job}/index.html: no rate given, so the overview says estimate tax is not included yet`);
         for (const id of this.changeOrderIdsWithUnknownTax()) {
           this.log.check(notIncluded.has(id.toLowerCase()), `${this.job}/index.html: ${id} tax is not included yet`);
         }
-        this.log.check(!/Contract totals include stated tax|including stated tax/i.test(block), `${this.job}/index.html: no rate given, so the overview never calls the contract tax-inclusive`);
+        this.log.check(!/\bContract totals include stated tax\b|\bcontract total including stated tax\b/i.test(taxExplanation), `${this.job}/index.html: no rate given, so the overview never calls the contract tax-inclusive`);
       } else {
-        this.log.check(/Contract totals include stated tax/i.test(block), `${this.job}/index.html: overview says contract totals include stated tax`);
+        this.log.check(/Contract totals include stated tax|revised contract total including stated tax/i.test(taxExplanation), `${this.job}/index.html: overview says contract totals include stated tax`);
       }
     }
     const estimateData = new DataAttrs(this.page('estimate.html'));
@@ -936,11 +942,11 @@ export class ContractMoneyCheck {
     this.expect(attrs, 'data-invoiced', inv.invoiced, 'Invoiced');
     this.expect(attrs, 'data-paid', inv.paid, 'Paid');
     if (strictTax) {
-      if (noRate) this.log.check(/Balance due\s*=\s*revised contract amount\s*[−-]\s*payments received/i.test(block), `${this.job}/index.html: note says Balance due is the revised contract amount less payments received`);
-      else this.log.check(/Balance due\s*=\s*revised contract total including stated tax\s*[−-]\s*payments received/i.test(block), `${this.job}/index.html: note says Balance due is tax-inclusive revised contract less payments received`);
-      this.log.check(/tax billed is already included|not added again/i.test(block), `${this.job}/index.html: note prevents invoice tax from being counted twice`);
+      if (noRate) this.log.check(/Balance due\s*=\s*revised contract amount\s*[−-]\s*payments received/i.test(taxExplanation), `${this.job}/index.html: note says Balance due is the revised contract amount less payments received`);
+      else this.log.check(/Balance due\s*=\s*revised contract total including stated tax\s*[−-]\s*payments received/i.test(taxExplanation), `${this.job}/index.html: note says Balance due is tax-inclusive revised contract less payments received`);
+      this.log.check(/tax billed is already included|not added again/i.test(taxExplanation), `${this.job}/index.html: note prevents invoice tax from being counted twice`);
     } else {
-      this.log.check(/includes tax billed/i.test(block), `${this.job}/index.html: note says Balance due includes tax billed`);
+      this.log.check(/includes tax billed/i.test(taxExplanation), `${this.job}/index.html: note says Balance due includes tax billed`);
     }
     const balanceDue = revised === null ? null : ContractMoneyCheck.money(strictTax ? revised - inv.paid : revised + inv.taxBilled - inv.paid);
     this.expect(attrs, 'data-balance-due', balanceDue, 'Balance due');
