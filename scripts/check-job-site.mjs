@@ -750,9 +750,11 @@ export class InvoiceSummaryCheck {
     const rel = `${this.job}/invoices.html`;
     const banner = new HtmlElements(this.html).elements('p').find((element) => (HtmlSections.attribute(element.openingTag, 'class') || '').split(/\s+/).includes('label'));
     const bannerText = banner ? this.text(banner.innerHtml) : '';
-    const hasInvoiceRows = /<tr\b[^>]*\bdata-invoice=/i.test(this.html);
+    const invoiceRows = new DataAttrs(this.html).rows('data-invoice');
     this.log.check(!/nothing on this page has been sent/i.test(bannerText), `${rel}: review banner does not contradict sent/paid rows`);
-    if (hasInvoiceRows) this.log.check(/\bdraft invoices? (?:are|is) for (?:your )?review\b/i.test(bannerText), `${rel}: review banner applies only to draft invoices`);
+    if (invoiceRows.some((row) => String(row['data-status'] || '').trim().toLowerCase() === 'draft')) {
+      this.log.check(/\bdraft invoices? (?:are|is) for (?:your )?review\b/i.test(bannerText), `${rel}: draft invoices have the exact review banner`);
+    }
     const sections = new HtmlSections(this.html).sections;
     const summary = sections.find((section) => /<h[1-6]\b[^>]*>\s*(?:Summary|Job totals)\s*<\/h[1-6]>/i.test(section.html))
       || sections.find((section) => /data-invoiced-to-date=/.test(section.html));
@@ -898,7 +900,7 @@ export class OverviewMoneyCheck {
         const attributeAmount = rawAttr === undefined ? null : DataAttrs.num(rawAttr);
         const label = attrName || coRef || 'contract ledger total';
         if (expected === null) {
-          this.log.check(attributeAmount === null && /\bnot given\b/i.test(visibleText), `${this.job}/index.html: ledger ${label} visibly says Not given without inventing an amount`);
+          this.log.check(attributeAmount === null && /\bnot given\b/i.test(visibleText) && visible === null, `${this.job}/index.html: ledger ${label} visibly says Not given without inventing an amount`);
         } else {
           this.log.check(Number.isFinite(expected) && Number.isFinite(attributeAmount) && ContractMoneyCheck.close(attributeAmount, expected), `${this.job}/index.html: ledger ${label} data attribute matches the recomputed amount`);
           this.log.check(visible !== null && ContractMoneyCheck.close(visible, attributeAmount) && ContractMoneyCheck.close(visible, expected), `${this.job}/index.html: ledger ${label} visible money matches its data attribute and recomputed amount`);
@@ -922,6 +924,7 @@ export class OverviewMoneyCheck {
     this.log.check(Boolean(hero), `${this.job}/index.html: hero money block exists`);
     if (!hero) return;
     const attrs = new DataAttrs(hero.html);
+    const flags = this.moneyFlags(hero.html);
     this.value(attrs, 'data-revised-contract', revised, 'revised contract');
     this.value(attrs, 'data-balance-due', balanceDue, 'balance due');
     this.value(attrs, 'data-paid', paid, 'paid amount');
@@ -931,7 +934,8 @@ export class OverviewMoneyCheck {
       || /\bcontract amount is not given yet\b/i.test(Money.text(span.innerHtml)));
     if (revised === null) {
       this.log.check(Boolean(denominator) && /\bcontract amount is not given yet\b/i.test(Money.text(denominator.innerHtml))
-        && !/\bof\s+contract amount is not given yet\s+revised contract\b/i.test(Money.text(denominator.innerHtml)), `${this.job}/index.html: unknown contract has natural not-given denominator wording and no numeric denominator`);
+        && !/\bof\s+contract amount is not given yet\s+revised contract\b/i.test(Money.text(denominator.innerHtml))
+        && Money.visibleAmount(denominator.innerHtml) === null, `${this.job}/index.html: unknown contract has natural not-given denominator wording and no numeric denominator`);
     } else {
       const visibleDenominator = denominator ? Money.visibleAmount(denominator.innerHtml) : null;
       this.log.check(Boolean(denominator) && /\bof\b[\s\S]*\brevised contract\b/i.test(Money.text(denominator.innerHtml))
@@ -939,12 +943,12 @@ export class OverviewMoneyCheck {
     }
     if (balanceDue !== null && balanceDue < -0.005) {
       this.log.check(/\bCredit due\b/i.test(body), `${this.job}/index.html: negative balance is labeled credit due`);
-      const flags = this.moneyFlags(hero.html);
       this.log.check(flags.some((flag) => /credit|overpaid/i.test(flag)), `${this.job}/index.html: overpayment has a visible credit flag`);
     }
     if (revised !== null && invoiced > revised + 0.005) {
-      const flags = this.moneyFlags(hero.html);
-      this.log.check(flags.some((flag) => /(?:invoice|invoiced).*(?:above|exceed|over)|(?:above|exceed|over).*(?:invoice|invoiced)/i.test(flag) && /revised contract/i.test(flag)), `${this.job}/index.html: invoiced amount above contract has a separate visible flag`);
+      const overInvoiceFlag = flags.find((flag) => /(?:invoice|invoiced).*(?:above|exceed|over)|(?:above|exceed|over).*(?:invoice|invoiced)/i.test(flag) && /revised contract/i.test(flag));
+      const creditFlag = flags.find((flag) => /credit|overpaid/i.test(flag));
+      this.log.check(overInvoiceFlag !== undefined && (creditFlag === undefined || overInvoiceFlag !== creditFlag), `${this.job}/index.html: invoiced amount above contract has a separate visible flag`);
     }
     this.log.check(revised === null ? /\bcontract amount is not given yet\b/i.test(body) : /\bof\b.{0,100}\brevised contract\b/i.test(body), `${this.job}/index.html: hero states the revised contract amount or honestly says it is not given`);
     const percent = attrs.one('data-paid-percent');
@@ -1542,6 +1546,88 @@ export class JobsIndexCardMoneyCheck {
   }
 }
 
+/** Checks the jobs index against machine-readable source dates when every job page provides them. */
+export class JobsIndexUpdatedDateCheck {
+  constructor(folder, log) { this.folder = folder; this.log = log; }
+
+  validDate(iso) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(iso || ''))) return false;
+    const date = new Date(`${iso}T00:00:00Z`);
+    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === iso;
+  }
+
+  monthNumber(name) {
+    return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].indexOf(name) + 1;
+  }
+
+  displayDate(iso) {
+    const [year, month, day] = iso.split('-').map(Number);
+    const monthName = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][month - 1];
+    return `${monthName} ${day}, ${year}`;
+  }
+
+  updatedDate() {
+    if (!this.folder.has('index.html')) return null;
+    const meta = new HtmlElements(this.folder.read('index.html')).elements('p').find((element) => {
+      const classes = (HtmlSections.attribute(element.openingTag, 'class') || '').split(/\s+/);
+      return classes.includes('meta') && /\bUpdated\b/i.test(Money.text(element.innerHtml));
+    });
+    const match = /\bUpdated\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2}),\s*(\d{4})\b/i
+      .exec(meta ? Money.text(meta.innerHtml) : '');
+    if (!match) return null;
+    const month = this.monthNumber(match[1].slice(0, 1).toUpperCase() + match[1].slice(1, 3).toLowerCase());
+    return `${match[3]}-${String(month).padStart(2, '0')}-${String(Number(match[2])).padStart(2, '0')}`;
+  }
+
+  run() {
+    const jobs = this.folder.jobDirs();
+    if (jobs.length === 0) return;
+    const dates = [];
+    let sawDate = false;
+    let complete = true;
+    for (const job of jobs) {
+      for (const page of JobSiteFolder.PAGES) {
+        const rel = `${job}/${page}`;
+        if (!this.folder.has(rel)) { complete = false; continue; }
+        const html = this.folder.read(rel);
+        const matches = [...html.matchAll(/\bdata-document-date="([^"]*)"/g)];
+        if (matches.length > 0) sawDate = true;
+        if (matches.length !== 1) {
+          if (matches.length > 1) this.log.check(false, `${rel}: has exactly one machine-readable source document date`);
+          complete = false;
+          continue;
+        }
+        const date = matches[0][1];
+        if (!this.validDate(date)) {
+          this.log.check(false, `${rel}: data-document-date is a real ISO calendar date`);
+          complete = false;
+          continue;
+        }
+        dates.push(date);
+        const headerDates = [...new HtmlElements(html).elements('span'), ...new HtmlElements(html).elements('li')]
+          .filter((element) => HtmlSections.attribute(element.openingTag, 'data-document-date') !== undefined);
+        if (headerDates.length !== 1) {
+          this.log.check(false, `${rel}: source document date is in the single visible page-header date element`);
+          complete = false;
+        } else if (Money.text(headerDates[0].innerHtml) !== this.displayDate(date)) {
+          this.log.check(false, `${rel}: visible page date matches data-document-date (${date})`);
+        }
+      }
+    }
+    if (!sawDate) {
+      this.log.info('root index Updated-date check skipped: legacy job pages have no machine-readable source dates');
+      return;
+    }
+    if (!complete || dates.length === 0) {
+      this.log.info('root index Updated-date check skipped: at least one job page has no known machine-readable date');
+      return;
+    }
+    const latest = dates.sort().at(-1);
+    const actual = this.updatedDate();
+    this.log.check(actual === latest, `index.html: Updated date matches the latest dated job document (${latest}; page says ${actual || 'missing'})`);
+  }
+}
+
 export class JobSiteChecker {
   constructor(root, expectOrder = null, fullRefresh = false) {
     this.folder = new JobSiteFolder(root);
@@ -1573,6 +1659,7 @@ export class JobSiteChecker {
         new JobsIndexCardMoneyCheck(this.folder, this.log, this.fullRefresh).run(job, contract);
       }
     }
+    new JobsIndexUpdatedDateCheck(this.folder, this.log).run();
     return this;
   }
 }
