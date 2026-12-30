@@ -1,106 +1,106 @@
-PASS  sidebar lists every job folder exactly once [2026-12-30-1-qa-fix1-test-st-shingles]
+PASS  sidebar lists every job folder exactly once [2026-12-30-1-qa-fix1-test-st]
 PASS  sidebar order is newest date first
 PASS  jobs folder index.html exists
 PASS  shared style.css exists
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html exists
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inputs.html exists
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/scope.html exists
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inspection.html exists
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/estimate.html exists
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/change-orders.html exists
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html exists
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/after.html exists
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/after.html: sidebar lists 1 jobs, newest first [2026-12-30-1-qa-fix1-test-st-shingles]
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/after.html: local links resolve
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/after.html: its own job is the open one in the sidebar
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/change-orders.html: sidebar lists 1 jobs, newest first [2026-12-30-1-qa-fix1-test-st-shingles]
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/change-orders.html: local links resolve
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/change-orders.html: its own job is the open one in the sidebar
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/estimate.html: sidebar lists 1 jobs, newest first [2026-12-30-1-qa-fix1-test-st-shingles]
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/estimate.html: local links resolve
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/estimate.html: its own job is the open one in the sidebar
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: sidebar lists 1 jobs, newest first [2026-12-30-1-qa-fix1-test-st-shingles]
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: local links resolve
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: its own job is the open one in the sidebar
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inputs.html: sidebar lists 1 jobs, newest first [2026-12-30-1-qa-fix1-test-st-shingles]
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inputs.html: local links resolve
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inputs.html: its own job is the open one in the sidebar
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inspection.html: sidebar lists 1 jobs, newest first [2026-12-30-1-qa-fix1-test-st-shingles]
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inspection.html: local links resolve
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inspection.html: its own job is the open one in the sidebar
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: sidebar lists 1 jobs, newest first [2026-12-30-1-qa-fix1-test-st-shingles]
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: local links resolve
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: its own job is the open one in the sidebar
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/scope.html: sidebar lists 1 jobs, newest first [2026-12-30-1-qa-fix1-test-st-shingles]
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/scope.html: local links resolve
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/scope.html: its own job is the open one in the sidebar
-PASS  index.html: sidebar lists 1 jobs, newest first [2026-12-30-1-qa-fix1-test-st-shingles]
+PASS  2026-12-30-1-qa-fix1-test-st/index.html exists
+PASS  2026-12-30-1-qa-fix1-test-st/inputs.html exists
+PASS  2026-12-30-1-qa-fix1-test-st/scope.html exists
+PASS  2026-12-30-1-qa-fix1-test-st/inspection.html exists
+PASS  2026-12-30-1-qa-fix1-test-st/estimate.html exists
+PASS  2026-12-30-1-qa-fix1-test-st/change-orders.html exists
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html exists
+PASS  2026-12-30-1-qa-fix1-test-st/after.html exists
+PASS  2026-12-30-1-qa-fix1-test-st/after.html: sidebar lists 1 jobs, newest first [2026-12-30-1-qa-fix1-test-st]
+PASS  2026-12-30-1-qa-fix1-test-st/after.html: local links resolve
+PASS  2026-12-30-1-qa-fix1-test-st/after.html: its own job is the open one in the sidebar
+PASS  2026-12-30-1-qa-fix1-test-st/change-orders.html: sidebar lists 1 jobs, newest first [2026-12-30-1-qa-fix1-test-st]
+PASS  2026-12-30-1-qa-fix1-test-st/change-orders.html: local links resolve
+PASS  2026-12-30-1-qa-fix1-test-st/change-orders.html: its own job is the open one in the sidebar
+PASS  2026-12-30-1-qa-fix1-test-st/estimate.html: sidebar lists 1 jobs, newest first [2026-12-30-1-qa-fix1-test-st]
+PASS  2026-12-30-1-qa-fix1-test-st/estimate.html: local links resolve
+PASS  2026-12-30-1-qa-fix1-test-st/estimate.html: its own job is the open one in the sidebar
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: sidebar lists 1 jobs, newest first [2026-12-30-1-qa-fix1-test-st]
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: local links resolve
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: its own job is the open one in the sidebar
+PASS  2026-12-30-1-qa-fix1-test-st/inputs.html: sidebar lists 1 jobs, newest first [2026-12-30-1-qa-fix1-test-st]
+PASS  2026-12-30-1-qa-fix1-test-st/inputs.html: local links resolve
+PASS  2026-12-30-1-qa-fix1-test-st/inputs.html: its own job is the open one in the sidebar
+PASS  2026-12-30-1-qa-fix1-test-st/inspection.html: sidebar lists 1 jobs, newest first [2026-12-30-1-qa-fix1-test-st]
+PASS  2026-12-30-1-qa-fix1-test-st/inspection.html: local links resolve
+PASS  2026-12-30-1-qa-fix1-test-st/inspection.html: its own job is the open one in the sidebar
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: sidebar lists 1 jobs, newest first [2026-12-30-1-qa-fix1-test-st]
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: local links resolve
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: its own job is the open one in the sidebar
+PASS  2026-12-30-1-qa-fix1-test-st/scope.html: sidebar lists 1 jobs, newest first [2026-12-30-1-qa-fix1-test-st]
+PASS  2026-12-30-1-qa-fix1-test-st/scope.html: local links resolve
+PASS  2026-12-30-1-qa-fix1-test-st/scope.html: its own job is the open one in the sidebar
+PASS  index.html: sidebar lists 1 jobs, newest first [2026-12-30-1-qa-fix1-test-st]
 PASS  index.html: local links resolve
-INFO  jobs found: 2026-12-30-1-qa-fix1-test-st-shingles
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/after.html: no external URL except the footer
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/after.html: no remote src/href besides the footer link
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/after.html: no <script src>
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/after.html: no script elements or inline event handlers
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/after.html: no tracking, remote loading or forms
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/after.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/after.html: no unfilled {{placeholders}}
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/after.html: no "free" wording
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/change-orders.html: no external URL except the footer
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/change-orders.html: no remote src/href besides the footer link
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/change-orders.html: no <script src>
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/change-orders.html: no script elements or inline event handlers
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/change-orders.html: no tracking, remote loading or forms
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/change-orders.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/change-orders.html: no unfilled {{placeholders}}
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/change-orders.html: no "free" wording
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/estimate.html: no external URL except the footer
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/estimate.html: no remote src/href besides the footer link
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/estimate.html: no <script src>
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/estimate.html: no script elements or inline event handlers
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/estimate.html: no tracking, remote loading or forms
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/estimate.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/estimate.html: no unfilled {{placeholders}}
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/estimate.html: no "free" wording
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: no external URL except the footer
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: no remote src/href besides the footer link
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: no <script src>
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: no script elements or inline event handlers
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: no tracking, remote loading or forms
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: no unfilled {{placeholders}}
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: no "free" wording
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inputs.html: no external URL except the footer
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inputs.html: no remote src/href besides the footer link
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inputs.html: no <script src>
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inputs.html: no script elements or inline event handlers
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inputs.html: no tracking, remote loading or forms
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inputs.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inputs.html: no unfilled {{placeholders}}
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inputs.html: no "free" wording
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inspection.html: no external URL except the footer
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inspection.html: no remote src/href besides the footer link
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inspection.html: no <script src>
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inspection.html: no script elements or inline event handlers
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inspection.html: no tracking, remote loading or forms
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inspection.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inspection.html: no unfilled {{placeholders}}
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inspection.html: no "free" wording
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: no external URL except the footer
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: no remote src/href besides the footer link
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: no <script src>
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: no script elements or inline event handlers
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: no tracking, remote loading or forms
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: no unfilled {{placeholders}}
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: no "free" wording
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/scope.html: no external URL except the footer
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/scope.html: no remote src/href besides the footer link
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/scope.html: no <script src>
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/scope.html: no script elements or inline event handlers
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/scope.html: no tracking, remote loading or forms
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/scope.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/scope.html: no unfilled {{placeholders}}
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/scope.html: no "free" wording
+INFO  jobs found: 2026-12-30-1-qa-fix1-test-st
+PASS  2026-12-30-1-qa-fix1-test-st/after.html: no external URL except the footer
+PASS  2026-12-30-1-qa-fix1-test-st/after.html: no remote src/href besides the footer link
+PASS  2026-12-30-1-qa-fix1-test-st/after.html: no <script src>
+PASS  2026-12-30-1-qa-fix1-test-st/after.html: no script elements or inline event handlers
+PASS  2026-12-30-1-qa-fix1-test-st/after.html: no tracking, remote loading or forms
+PASS  2026-12-30-1-qa-fix1-test-st/after.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-1-qa-fix1-test-st/after.html: no unfilled {{placeholders}}
+PASS  2026-12-30-1-qa-fix1-test-st/after.html: no "free" wording
+PASS  2026-12-30-1-qa-fix1-test-st/change-orders.html: no external URL except the footer
+PASS  2026-12-30-1-qa-fix1-test-st/change-orders.html: no remote src/href besides the footer link
+PASS  2026-12-30-1-qa-fix1-test-st/change-orders.html: no <script src>
+PASS  2026-12-30-1-qa-fix1-test-st/change-orders.html: no script elements or inline event handlers
+PASS  2026-12-30-1-qa-fix1-test-st/change-orders.html: no tracking, remote loading or forms
+PASS  2026-12-30-1-qa-fix1-test-st/change-orders.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-1-qa-fix1-test-st/change-orders.html: no unfilled {{placeholders}}
+PASS  2026-12-30-1-qa-fix1-test-st/change-orders.html: no "free" wording
+PASS  2026-12-30-1-qa-fix1-test-st/estimate.html: no external URL except the footer
+PASS  2026-12-30-1-qa-fix1-test-st/estimate.html: no remote src/href besides the footer link
+PASS  2026-12-30-1-qa-fix1-test-st/estimate.html: no <script src>
+PASS  2026-12-30-1-qa-fix1-test-st/estimate.html: no script elements or inline event handlers
+PASS  2026-12-30-1-qa-fix1-test-st/estimate.html: no tracking, remote loading or forms
+PASS  2026-12-30-1-qa-fix1-test-st/estimate.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-1-qa-fix1-test-st/estimate.html: no unfilled {{placeholders}}
+PASS  2026-12-30-1-qa-fix1-test-st/estimate.html: no "free" wording
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: no external URL except the footer
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: no remote src/href besides the footer link
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: no <script src>
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: no script elements or inline event handlers
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: no tracking, remote loading or forms
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: no unfilled {{placeholders}}
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: no "free" wording
+PASS  2026-12-30-1-qa-fix1-test-st/inputs.html: no external URL except the footer
+PASS  2026-12-30-1-qa-fix1-test-st/inputs.html: no remote src/href besides the footer link
+PASS  2026-12-30-1-qa-fix1-test-st/inputs.html: no <script src>
+PASS  2026-12-30-1-qa-fix1-test-st/inputs.html: no script elements or inline event handlers
+PASS  2026-12-30-1-qa-fix1-test-st/inputs.html: no tracking, remote loading or forms
+PASS  2026-12-30-1-qa-fix1-test-st/inputs.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-1-qa-fix1-test-st/inputs.html: no unfilled {{placeholders}}
+PASS  2026-12-30-1-qa-fix1-test-st/inputs.html: no "free" wording
+PASS  2026-12-30-1-qa-fix1-test-st/inspection.html: no external URL except the footer
+PASS  2026-12-30-1-qa-fix1-test-st/inspection.html: no remote src/href besides the footer link
+PASS  2026-12-30-1-qa-fix1-test-st/inspection.html: no <script src>
+PASS  2026-12-30-1-qa-fix1-test-st/inspection.html: no script elements or inline event handlers
+PASS  2026-12-30-1-qa-fix1-test-st/inspection.html: no tracking, remote loading or forms
+PASS  2026-12-30-1-qa-fix1-test-st/inspection.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-1-qa-fix1-test-st/inspection.html: no unfilled {{placeholders}}
+PASS  2026-12-30-1-qa-fix1-test-st/inspection.html: no "free" wording
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: no external URL except the footer
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: no remote src/href besides the footer link
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: no <script src>
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: no script elements or inline event handlers
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: no tracking, remote loading or forms
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: no unfilled {{placeholders}}
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: no "free" wording
+PASS  2026-12-30-1-qa-fix1-test-st/scope.html: no external URL except the footer
+PASS  2026-12-30-1-qa-fix1-test-st/scope.html: no remote src/href besides the footer link
+PASS  2026-12-30-1-qa-fix1-test-st/scope.html: no <script src>
+PASS  2026-12-30-1-qa-fix1-test-st/scope.html: no script elements or inline event handlers
+PASS  2026-12-30-1-qa-fix1-test-st/scope.html: no tracking, remote loading or forms
+PASS  2026-12-30-1-qa-fix1-test-st/scope.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-1-qa-fix1-test-st/scope.html: no unfilled {{placeholders}}
+PASS  2026-12-30-1-qa-fix1-test-st/scope.html: no "free" wording
 PASS  index.html: no external URL except the footer
 PASS  index.html: no remote src/href besides the footer link
 PASS  index.html: no <script src>
@@ -119,185 +119,185 @@ PASS  style.css: responsive tablet and phone breakpoints exist
 PASS  style.css: narrow navigation keeps the brand row and wraps the open job links into page chips without JavaScript
 PASS  style.css: print stylesheet declares Letter paper
 PASS  style.css: print hides navigation and the screen-only footer link
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/after.html: drawing labeled "Illustration, not to scale"
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/scope.html: has a "Not in scope" section
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inspection.html: draft label or empty state
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/after.html: page status pill derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/after.html: has one status pill matching its job documents (found 1)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/after.html: 2026-12-30-1-qa-fix1-test-st-shingles sidebar status derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/after.html: every sidebar job has one fixed status entry
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/change-orders.html: page status pill derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/change-orders.html: has one status pill matching its job documents (found 1)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/change-orders.html: 2026-12-30-1-qa-fix1-test-st-shingles sidebar status derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/change-orders.html: every sidebar job has one fixed status entry
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/estimate.html: page status pill derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/estimate.html: has one status pill matching its job documents (found 1)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/estimate.html: 2026-12-30-1-qa-fix1-test-st-shingles sidebar status derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/estimate.html: every sidebar job has one fixed status entry
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: page status pill derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: has one status pill matching its job documents (found 1)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: 2026-12-30-1-qa-fix1-test-st-shingles sidebar status derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: every sidebar job has one fixed status entry
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inputs.html: page status pill derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inputs.html: has one status pill matching its job documents (found 1)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inputs.html: 2026-12-30-1-qa-fix1-test-st-shingles sidebar status derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inputs.html: every sidebar job has one fixed status entry
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inspection.html: page status pill derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inspection.html: has one status pill matching its job documents (found 1)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inspection.html: 2026-12-30-1-qa-fix1-test-st-shingles sidebar status derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/inspection.html: every sidebar job has one fixed status entry
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: page status pill derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: has one status pill matching its job documents (found 1)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: 2026-12-30-1-qa-fix1-test-st-shingles sidebar status derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: every sidebar job has one fixed status entry
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/scope.html: page status pill derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/scope.html: has one status pill matching its job documents (found 1)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/scope.html: 2026-12-30-1-qa-fix1-test-st-shingles sidebar status derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/scope.html: every sidebar job has one fixed status entry
-WARN  index.html: 2026-12-30-1-qa-fix1-test-st-shingles root-card status derives from the job documents as "Final invoice drafted" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-1-qa-fix1-test-st/after.html: drawing labeled "Illustration, not to scale"
+PASS  2026-12-30-1-qa-fix1-test-st/scope.html: has a "Not in scope" section
+PASS  2026-12-30-1-qa-fix1-test-st/inspection.html: draft label or empty state
+PASS  2026-12-30-1-qa-fix1-test-st/after.html: page status pill derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-1-qa-fix1-test-st/after.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-1-qa-fix1-test-st/after.html: 2026-12-30-1-qa-fix1-test-st sidebar status derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-1-qa-fix1-test-st/after.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-1-qa-fix1-test-st/change-orders.html: page status pill derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-1-qa-fix1-test-st/change-orders.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-1-qa-fix1-test-st/change-orders.html: 2026-12-30-1-qa-fix1-test-st sidebar status derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-1-qa-fix1-test-st/change-orders.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-1-qa-fix1-test-st/estimate.html: page status pill derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-1-qa-fix1-test-st/estimate.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-1-qa-fix1-test-st/estimate.html: 2026-12-30-1-qa-fix1-test-st sidebar status derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-1-qa-fix1-test-st/estimate.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: page status pill derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: 2026-12-30-1-qa-fix1-test-st sidebar status derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-1-qa-fix1-test-st/inputs.html: page status pill derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-1-qa-fix1-test-st/inputs.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-1-qa-fix1-test-st/inputs.html: 2026-12-30-1-qa-fix1-test-st sidebar status derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-1-qa-fix1-test-st/inputs.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-1-qa-fix1-test-st/inspection.html: page status pill derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-1-qa-fix1-test-st/inspection.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-1-qa-fix1-test-st/inspection.html: 2026-12-30-1-qa-fix1-test-st sidebar status derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-1-qa-fix1-test-st/inspection.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: page status pill derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: 2026-12-30-1-qa-fix1-test-st sidebar status derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-1-qa-fix1-test-st/scope.html: page status pill derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-1-qa-fix1-test-st/scope.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-1-qa-fix1-test-st/scope.html: 2026-12-30-1-qa-fix1-test-st sidebar status derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-1-qa-fix1-test-st/scope.html: every sidebar job has one fixed status entry
+WARN  index.html: 2026-12-30-1-qa-fix1-test-st root-card status derives from the job documents as "Final invoice drafted" (data says Estimated, visible says Estimated)
 PASS  index.html: has one status pill for each job card (found 1)
-WARN  index.html: 2026-12-30-1-qa-fix1-test-st-shingles sidebar status derives from the job documents as "Final invoice drafted" (data says Estimated, visible says Estimated)
+WARN  index.html: 2026-12-30-1-qa-fix1-test-st sidebar status derives from the job documents as "Final invoice drafted" (data says Estimated, visible says Estimated)
 PASS  index.html: every sidebar job has one fixed status entry
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: overview starts with its job header
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: balance hero section exists
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: What's next section exists
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: lifecycle strip section exists
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: contract and payments ledger section exists
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: paid-share bar is inside the balance hero
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: omits the inspection-photo section when the job has no photos
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: overview order matches the approved layout: header → balance hero/paid bar and What's next → lifecycle → photos when present → ledger → calculation note → footer
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: balance hero includes the paid-share bar and remaining segment
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: hero shows paid totals and either a numeric known contract/balance or an honest not-given contract state
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: What's next has one to three document-grounded actions
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: contract and payments uses the ledger table
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: lifecycle has the seven steps in inspection → estimate → change orders → deposit → progress → final invoice → paid-in-full order
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: every lifecycle step has a real done|current|next|skipped state
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: lifecycle state text matches each machine state
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: lifecycle has one current step, or no applicable work remains
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: skipped lifecycle steps say None instead of inventing a milestone
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: lifecycle inspection state follows the job documents (skipped, page says skipped)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: lifecycle estimate state follows the job documents (done, page says done)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: lifecycle change-orders state follows the job documents (done, page says done)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: lifecycle deposit state follows the job documents (done, page says done)
-FAIL  2026-12-30-1-qa-fix1-test-st-shingles/index.html: lifecycle progress state follows the job documents (current, page says skipped)
-FAIL  2026-12-30-1-qa-fix1-test-st-shingles/index.html: lifecycle final-invoice state follows the job documents (next, page says current)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: lifecycle paid-in-full state follows the job documents (next, page says next)
-FAIL  2026-12-30-1-qa-fix1-test-st-shingles/index.html: lifecycle position is 5 of 7 from the first remaining applicable step
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/estimate.html: "Internal estimate - not a customer quote" label present
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/estimate.html: line 1 1 x 2000 = 2000.00 (page says 2000)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/estimate.html: line 2 1 x 685 = 685.00 (page says 685)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/estimate.html: subtotal re-added = 2685.00 (page says 2685)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/estimate.html: contingency 0% of 2685.00 = 0.00 (page says 0)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/estimate.html: total re-added = 2685.00 (page says 2685)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/estimate.html: tax is rounded once for this source document (8.25% of 2685.00 = 221.51, page says 221.51)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/estimate.html: tax-inclusive contract total = 2906.51 (page says 2906.51)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: taxed job is marked data-tax-rounding="per-source-document-once" (a source document has tax data)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/change-orders.html: pill says "1 change order"
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/change-orders.html: CO-1 has status draft|approved (approved) and a plain-number total (308.51)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/change-orders.html: CO-1 states an explicit numeric data-co-tax-rate, "none", or "not-given"
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/change-orders.html: CO-1 states its pre-tax total, taxable subtotal, rate (or none) and tax
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/change-orders.html: CO-1 has a full change-order document
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/change-orders.html: CO-1 document states tax applies at 8.25%
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/change-orders.html: CO-1 rounds tax once per change order (8.25% of 285.00 = 23.51, page says 23.51)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/change-orders.html: CO-1 total effect includes its one rounded tax (308.51, page says 308.51)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/change-orders.html: CO-1 pre-tax total re-added from its priced lines = 285.00 (summary says 285.00)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/change-orders.html: CO-1 taxable line subtotal re-added = 285.00 (summary says 285.00)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: QA-INV-D1 type is full|deposit|progress|final (deposit)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: QA-INV-D1 tax billed is a plain number (73.51)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: QA-INV-D1 balance 964.51 - 964.51 = 0.00 (page says 0.00)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: QA-INV-F1 type is full|deposit|progress|final (final)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: QA-INV-F1 tax billed is a plain number (171.51)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: QA-INV-F1 balance 2250.51 - 0 = 2250.51 (page says 2250.51)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: overview has the contract and payment numbers (money:start / money:end)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: overview shows "Original contract"
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: overview shows "Approved change orders"
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: overview shows "Revised contract"
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: overview shows "Paid"
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: overview shows "Balance due"
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: overview shows "Invoiced to date"
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: overview identifies Invoiced to date
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: overview says contract totals include stated tax
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/estimate.html: tax-inclusive estimate contract total is recorded
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/estimate.html: source-document tax and taxable subtotal are recorded
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: Original contract has a data-original-contract amount because the estimate provides a source total (2906.51)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: Revised contract is required when Original contract is known
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: Balance due is required when Original contract is known
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: Original contract data attribute matches the recomputed amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: Original contract visible money matches its data attribute and recomputed amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: Approved change orders data attribute matches the recomputed amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: Approved change orders visible money matches its data attribute and recomputed amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: Revised contract data attribute matches the recomputed amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: Revised contract visible money matches its data attribute and recomputed amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: Invoiced data attribute matches the recomputed amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: Invoiced visible money matches its data attribute and recomputed amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: Paid data attribute matches the recomputed amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: Paid visible money matches its data attribute and recomputed amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: note says Balance due is tax-inclusive revised contract less payments received
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: note prevents invoice tax from being counted twice
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: Balance due data attribute matches the recomputed amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: Balance due visible money matches its data attribute and recomputed amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: hero money block exists
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: hero revised contract data attribute matches the recomputed ledger amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: hero revised contract visible money matches its data attribute and the recomputed amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: hero balance due data attribute matches the recomputed ledger amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: hero balance due visible money matches its data attribute and the recomputed amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: hero paid amount data attribute matches the recomputed ledger amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: hero paid amount visible money matches its data attribute and the recomputed amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: hero labels balance due or credit due
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: visible "of revised contract" line matches the recomputed contract amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: hero states the revised contract amount or honestly says it is not given
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: paid-share legend percent data attribute is the integer-rounded paid/revised fraction (30%, page says 30%)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: visible paid-bar legend percent matches the recomputed paid/revised fraction (30%)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: visible paid amount in the legend matches the recomputed payments
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: paid-bar visual fraction is clamped without changing its money values (30%, page says 30%)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: paid-bar fill width matches the clamped fraction
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: unpaid bar width is the remainder of the clamped fraction
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: balance legend uses Still owed for the signed balance
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: visible balance legend amount equals the absolute recomputed balance (2250.51)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: ledger data-original-contract data attribute matches the recomputed amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: ledger data-original-contract visible money matches its data attribute and recomputed amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: ledger data-co-effect data attribute matches the recomputed amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: ledger data-co-effect visible money matches its data attribute and recomputed amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: ledger data-approved-change-orders data attribute matches the recomputed amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: ledger data-approved-change-orders visible money matches its data attribute and recomputed amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: ledger data-revised-contract data attribute matches the recomputed amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: ledger data-revised-contract visible money matches its data attribute and recomputed amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: ledger data-invoiced data attribute matches the recomputed amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: ledger data-invoiced visible money matches its data attribute and recomputed amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: ledger data-paid data attribute matches the recomputed amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: ledger data-paid visible money matches its data attribute and recomputed amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: ledger data-balance-due data attribute matches the recomputed amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: ledger data-balance-due visible money matches its data attribute and recomputed amount
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: review banner does not contradict sent/paid rows
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: review banner applies only to draft invoices
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: Summary section exists even when there are no invoices
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: Summary Invoiced to date matches the job ledger (3215.02; page says 3215.02)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: Summary Paid matches the job ledger (964.51; page says 964.51)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: Summary Unpaid on these invoices matches the job ledger (2250.51; page says 2250.51)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: Summary Total balance due on the job matches the job ledger (2250.51; page says 2250.51)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: Summary labels Invoiced to date
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: Summary labels Paid
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: Summary labels unpaid invoice amounts
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: Summary labels total job balance
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: Summary tax-inclusive contract amount matches the job ledger (3215.02; page says 3215.02)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: known tax rates use a tax-inclusive contract attribute
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: Summary labels the contract total
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: Original contract 2906.51 also appears in a document as a labeled total (estimate.html data-total-incl-tax or change-orders.html data-co-original-contract)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: Approved change orders 308.51 also appears in a document as a labeled total (change-orders.html data-co-approved-total)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: Revised contract 3215.02 also appears in a document as a labeled total (change-orders.html data-co-revised-contract or invoices.html data-contract-total-incl-tax)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: Invoiced to date 3215.02 also appears in a document as a labeled total (invoices.html data-invoiced-to-date)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: Paid 964.51 also appears in a document as a labeled total (invoices.html data-paid-to-date)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/index.html: Balance due 2250.51 also appears in a document as a labeled total (invoices.html data-job-balance-due)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/change-orders.html: Original contract (data-co-original-contract) matches the overview 2906.51 (page says 2906.51)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/change-orders.html: Approved change orders (data-co-approved-total) matches the overview 308.51 (page says 308.51)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/change-orders.html: Revised contract total (data-co-revised-contract) matches the overview 3215.02 (page says 3215.02)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: Contract total including stated tax (data-contract-total-incl-tax) matches the overview 3215.02 (page says 3215.02)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: Invoiced to date (data-invoiced-to-date) matches the overview 3215.02 (page says 3215.02)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: Paid (data-paid-to-date) matches the overview 964.51 (page says 964.51)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: Total balance due on the job (data-job-balance-due) matches the overview 2250.51 (page says 2250.51)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: tax billed (245.02) does not exceed tax on the estimate and approved change orders (245.02)
-PASS  2026-12-30-1-qa-fix1-test-st-shingles/invoices.html: fully billed job tax 245.02 equals source-document tax 245.02
-WARN  index.html: 2026-12-30-1-qa-fix1-test-st-shingles card balance due does not match its job overview (2250.51); root-card totals are warnings because invoice/change-order runs update only the job folder
-WARN  index.html: 2026-12-30-1-qa-fix1-test-st-shingles card revised contract does not match its job overview (3215.02); root-card totals are warnings because invoice/change-order runs update only the job folder
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: overview starts with its job header
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: balance hero section exists
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: What's next section exists
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: lifecycle strip section exists
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: contract and payments ledger section exists
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: paid-share bar is inside the balance hero
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: omits the inspection-photo section when the job has no photos
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: overview order matches the approved layout: header → balance hero/paid bar and What's next → lifecycle → photos when present → ledger → calculation note → footer
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: balance hero includes the paid-share bar and remaining segment
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: hero shows paid totals and either a numeric known contract/balance or an honest not-given contract state
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: What's next has one to three document-grounded actions
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: contract and payments uses the ledger table
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: lifecycle has the seven steps in inspection → estimate → change orders → deposit → progress → final invoice → paid-in-full order
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: every lifecycle step has a real done|current|next|skipped state
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: lifecycle state text matches each machine state
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: lifecycle has one current step, or no applicable work remains
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: skipped lifecycle steps say None instead of inventing a milestone
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: lifecycle inspection state follows the job documents (skipped, page says skipped)
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: lifecycle estimate state follows the job documents (done, page says done)
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: lifecycle change-orders state follows the job documents (done, page says done)
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: lifecycle deposit state follows the job documents (done, page says done)
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: lifecycle progress state follows the job documents (current, page says current)
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: lifecycle final-invoice state follows the job documents (next, page says next)
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: lifecycle paid-in-full state follows the job documents (next, page says next)
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: lifecycle position is 5 of 7 from the first remaining applicable step
+PASS  2026-12-30-1-qa-fix1-test-st/estimate.html: "Internal estimate - not a customer quote" label present
+PASS  2026-12-30-1-qa-fix1-test-st/estimate.html: line 1 1 x 2000 = 2000.00 (page says 2000)
+PASS  2026-12-30-1-qa-fix1-test-st/estimate.html: line 2 1 x 685 = 685.00 (page says 685)
+PASS  2026-12-30-1-qa-fix1-test-st/estimate.html: subtotal re-added = 2685.00 (page says 2685)
+PASS  2026-12-30-1-qa-fix1-test-st/estimate.html: contingency 0% of 2685.00 = 0.00 (page says 0)
+PASS  2026-12-30-1-qa-fix1-test-st/estimate.html: total re-added = 2685.00 (page says 2685)
+PASS  2026-12-30-1-qa-fix1-test-st/estimate.html: tax is rounded once for this source document (8.25% of 2685.00 = 221.51, page says 221.51)
+PASS  2026-12-30-1-qa-fix1-test-st/estimate.html: tax-inclusive contract total = 2906.51 (page says 2906.51)
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: taxed job is marked data-tax-rounding="per-source-document-once" (a source document has tax data)
+PASS  2026-12-30-1-qa-fix1-test-st/change-orders.html: pill says "1 change order"
+PASS  2026-12-30-1-qa-fix1-test-st/change-orders.html: CO-1 has status draft|approved (approved) and a plain-number total (308.51)
+PASS  2026-12-30-1-qa-fix1-test-st/change-orders.html: CO-1 states an explicit numeric data-co-tax-rate, "none", or "not-given"
+PASS  2026-12-30-1-qa-fix1-test-st/change-orders.html: CO-1 states its pre-tax total, taxable subtotal, rate (or none) and tax
+PASS  2026-12-30-1-qa-fix1-test-st/change-orders.html: CO-1 has a full change-order document
+PASS  2026-12-30-1-qa-fix1-test-st/change-orders.html: CO-1 document states tax applies at 8.25%
+PASS  2026-12-30-1-qa-fix1-test-st/change-orders.html: CO-1 rounds tax once per change order (8.25% of 285.00 = 23.51, page says 23.51)
+PASS  2026-12-30-1-qa-fix1-test-st/change-orders.html: CO-1 total effect includes its one rounded tax (308.51, page says 308.51)
+PASS  2026-12-30-1-qa-fix1-test-st/change-orders.html: CO-1 pre-tax total re-added from its priced lines = 285.00 (summary says 285.00)
+PASS  2026-12-30-1-qa-fix1-test-st/change-orders.html: CO-1 taxable line subtotal re-added = 285.00 (summary says 285.00)
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: QA-INV-D1 type is full|deposit|progress|final (deposit)
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: QA-INV-D1 tax billed is a plain number (73.51)
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: QA-INV-D1 balance 964.51 - 964.51 = 0.00 (page says 0.00)
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: QA-INV-F1 type is full|deposit|progress|final (final)
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: QA-INV-F1 tax billed is a plain number (171.51)
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: QA-INV-F1 balance 2250.51 - 0 = 2250.51 (page says 2250.51)
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: overview has the contract and payment numbers (money:start / money:end)
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: overview shows "Original contract"
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: overview shows "Approved change orders"
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: overview shows "Revised contract"
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: overview shows "Paid"
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: overview shows "Balance due"
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: overview shows "Invoiced to date"
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: overview identifies Invoiced to date
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: overview says contract totals include stated tax
+PASS  2026-12-30-1-qa-fix1-test-st/estimate.html: tax-inclusive estimate contract total is recorded
+PASS  2026-12-30-1-qa-fix1-test-st/estimate.html: source-document tax and taxable subtotal are recorded
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: Original contract has a data-original-contract amount because the estimate provides a source total (2906.51)
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: Revised contract is required when Original contract is known
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: Balance due is required when Original contract is known
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: Original contract data attribute matches the recomputed amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: Original contract visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: Approved change orders data attribute matches the recomputed amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: Approved change orders visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: Revised contract data attribute matches the recomputed amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: Revised contract visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: Invoiced data attribute matches the recomputed amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: Invoiced visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: Paid data attribute matches the recomputed amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: Paid visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: note says Balance due is tax-inclusive revised contract less payments received
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: note prevents invoice tax from being counted twice
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: Balance due data attribute matches the recomputed amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: Balance due visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: hero money block exists
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: hero revised contract data attribute matches the recomputed ledger amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: hero revised contract visible money matches its data attribute and the recomputed amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: hero balance due data attribute matches the recomputed ledger amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: hero balance due visible money matches its data attribute and the recomputed amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: hero paid amount data attribute matches the recomputed ledger amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: hero paid amount visible money matches its data attribute and the recomputed amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: hero labels balance due or credit due
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: visible "of revised contract" line matches the recomputed contract amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: hero states the revised contract amount or honestly says it is not given
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: paid-share legend percent data attribute is the integer-rounded paid/revised fraction (30%, page says 30%)
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: visible paid-bar legend percent matches the recomputed paid/revised fraction (30%)
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: visible paid amount in the legend matches the recomputed payments
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: paid-bar visual fraction is clamped without changing its money values (30%, page says 30%)
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: paid-bar fill width matches the clamped fraction
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: unpaid bar width is the remainder of the clamped fraction
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: balance legend uses Still owed for the signed balance
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: visible balance legend amount equals the absolute recomputed balance (2250.51)
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: ledger data-co-effect data attribute matches the recomputed amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: ledger data-co-effect visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: ledger data-original-contract data attribute matches the recomputed amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: ledger data-original-contract visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: ledger data-approved-change-orders data attribute matches the recomputed amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: ledger data-approved-change-orders visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: ledger data-revised-contract data attribute matches the recomputed amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: ledger data-revised-contract visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: ledger data-invoiced data attribute matches the recomputed amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: ledger data-invoiced visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: ledger data-paid data attribute matches the recomputed amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: ledger data-paid visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: ledger data-balance-due data attribute matches the recomputed amount
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: ledger data-balance-due visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: review banner does not contradict sent/paid rows
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: review banner applies only to draft invoices
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: Summary section exists even when there are no invoices
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: Summary Invoiced to date matches the job ledger (3215.02; page says 3215.02)
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: Summary Paid matches the job ledger (964.51; page says 964.51)
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: Summary Unpaid on these invoices matches the job ledger (2250.51; page says 2250.51)
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: Summary Total balance due on the job matches the job ledger (2250.51; page says 2250.51)
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: Summary labels Invoiced to date
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: Summary labels Paid
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: Summary labels unpaid invoice amounts
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: Summary labels total job balance
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: Summary tax-inclusive contract amount matches the job ledger (3215.02; page says 3215.02)
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: known tax rates use a tax-inclusive contract attribute
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: Summary labels the contract total
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: Original contract 2906.51 also appears in a document as a labeled total (estimate.html data-total-incl-tax or change-orders.html data-co-original-contract)
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: Approved change orders 308.51 also appears in a document as a labeled total (change-orders.html data-co-approved-total)
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: Revised contract 3215.02 also appears in a document as a labeled total (change-orders.html data-co-revised-contract or invoices.html data-contract-total-incl-tax)
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: Invoiced to date 3215.02 also appears in a document as a labeled total (invoices.html data-invoiced-to-date)
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: Paid 964.51 also appears in a document as a labeled total (invoices.html data-paid-to-date)
+PASS  2026-12-30-1-qa-fix1-test-st/index.html: Balance due 2250.51 also appears in a document as a labeled total (invoices.html data-job-balance-due)
+PASS  2026-12-30-1-qa-fix1-test-st/change-orders.html: Original contract (data-co-original-contract) matches the overview 2906.51 (page says 2906.51)
+PASS  2026-12-30-1-qa-fix1-test-st/change-orders.html: Approved change orders (data-co-approved-total) matches the overview 308.51 (page says 308.51)
+PASS  2026-12-30-1-qa-fix1-test-st/change-orders.html: Revised contract total (data-co-revised-contract) matches the overview 3215.02 (page says 3215.02)
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: Contract total including stated tax (data-contract-total-incl-tax) matches the overview 3215.02 (page says 3215.02)
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: Invoiced to date (data-invoiced-to-date) matches the overview 3215.02 (page says 3215.02)
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: Paid (data-paid-to-date) matches the overview 964.51 (page says 964.51)
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: Total balance due on the job (data-job-balance-due) matches the overview 2250.51 (page says 2250.51)
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: tax billed (245.02) does not exceed tax on the estimate and approved change orders (245.02)
+PASS  2026-12-30-1-qa-fix1-test-st/invoices.html: fully billed job tax 245.02 equals source-document tax 245.02
+WARN  index.html: 2026-12-30-1-qa-fix1-test-st card balance due does not match its job overview (2250.51); root-card totals are warnings because invoice/change-order runs update only the job folder
+WARN  index.html: 2026-12-30-1-qa-fix1-test-st card revised contract does not match its job overview (3215.02); root-card totals are warnings because invoice/change-order runs update only the job folder
 
-FAILED: 3 failure(s).
+OK: 0 failure(s).
