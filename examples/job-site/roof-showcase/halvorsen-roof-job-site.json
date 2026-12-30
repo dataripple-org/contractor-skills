@@ -19,7 +19,7 @@
     {
       "name": "2. Estimate from the contractor's own pricing, added to the same job",
       "turns": [
-        "/estimate My pricing for the Halvorsen reroof is in scope-and-pricing.txt. Those are my installed prices, use them as they are. Date it Dec 8, 2026, prepared by Wes Andrade, Bitterbrush Roofing Co. It's the same job as the Halvorsen inspection already in ./dataripple-jobs, so add the estimate to that job."
+        "/estimate My pricing for the Halvorsen reroof is in scope-and-pricing.txt. Those are my installed prices, use them as they are. No contingency and no sales tax on this one, like the note says. Date it Dec 8, 2026, prepared by Wes Andrade, Bitterbrush Roofing Co. It's the same job as the Halvorsen inspection already in ./dataripple-jobs, so add the estimate to that job."
       ]
     },
     {
