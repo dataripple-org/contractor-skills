@@ -538,6 +538,8 @@ export class OverviewStructureCheck {
       const count = estimateMath.toPriceCount();
       this.log.check(this.pricesAllToPriceLines(nextText, count),
         `${rel}: What's next names pricing all ${count} To price lines`);
+      this.log.check(!/\bInvoice the deposit\b/i.test(nextText),
+        `${rel}: an all-To-price estimate never asks to invoice the deposit`);
     } else if (invoiceRows.length === 0 && estimateTotal !== null) {
       this.log.check(/\bInvoice the deposit\b/i.test(this.text(nextList)), `${rel}: a fresh estimated/contracted job with no invoices says to invoice the deposit next`);
     }
