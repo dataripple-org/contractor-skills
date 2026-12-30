@@ -118,7 +118,7 @@ Refresh this page when `/job-site` runs or when estimate/inspection creates a ne
 <header class="overview-head">
 <p class="kicker">{{job type, e.g. Roof replacement}}</p>
 <div class="title-row"><h1>{{homeowner or customer/title}}</h1><span class="status-pill" data-job-status="{{fixed status}}">{{fixed status}}</span></div>
-<ul class="overview-meta"><li>{{property address or "Address not given"}}</li><li{{when known: ` data-document-date="YYYY-MM-DD"`}}>{{latest source-document date or "Date not given"}}</li><li>{{contractor-given start/completion dates, when present}}</li></ul>
+<ul class="overview-meta"><li>{{property address or "Address not given"}}</li><li{{when known: ` data-document-date="YYYY-MM-DD"`}}>{{latest source-document date (Mon D, YYYY) or "Date not given"}}</li><li>{{contractor-given start/completion dates, when present}}</li></ul>
 </header>
 
 <div class="overview-top">
@@ -140,7 +140,7 @@ Refresh this page when `/job-site` runs or when estimate/inspection creates a ne
 <section id="whats-next" class="next-card" aria-labelledby="next-title" data-next-actions>
 <h2 id="next-title">What's next</h2>
 <ol>
-{{1 to 3 actions derived only from current job documents; link real invoice/CO ids to their document anchors. If overpaid, include the real credit amount and ask the contractor to confirm how to apply it. If paid exactly in full, use one item: "Nothing owed."}}
+{{1 to 3 actions derived only from current job documents; link real invoice/CO ids to their document anchors. For an open invoice, wrap the amount being drafted or remaining in `<span class="next-amount">...</span>`. If overpaid, include the real credit amount and ask the contractor to confirm how to apply it. If paid exactly in full, use one item: "Nothing owed."}}
 </ol>
 </section>
 </div>
