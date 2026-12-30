@@ -821,6 +821,8 @@ export class OverviewMoneyCheck {
       'data-balance-due': balanceDue,
     };
     const coById = new Map(changeOrderRows.map((row) => [row['data-co'], DataAttrs.num(row['data-co-total'])]));
+    const coStatusById = new Map(changeOrderRows.map((row) => [row['data-co'], String(row['data-status'] || '').trim().toLowerCase()]));
+    const ledgerApprovedRefs = new Set();
     const expectedByLabel = [
       [/\bOriginal contract\b/i, original], [/\bApproved change orders\b/i, approvedChangeOrders],
       [/\bRevised contract\b/i, revised], [/\bInvoiced\b/i, invoiced], [/\bPaid\b/i, paid], [/\bBalance due\b/i, balanceDue],
@@ -831,8 +833,21 @@ export class OverviewMoneyCheck {
       const rowClass = (HtmlSections.attribute(row.openingTag, 'class') || '').split(/\s+/);
       const draftStatus = Object.entries(rowAttrs).some(([name, value]) => /(?:^|-)status$/i.test(name)
         && /\b(?:draft|proposed)\b/i.test(value));
-      if (rowClass.includes('proposed') || draftStatus) continue;
       const coRef = rowAttrs['data-co-ref'];
+      if (rowClass.includes('proposed') || draftStatus) {
+        // A Proposed row is only allowed for a change order that really is still a draft; check its amount too.
+        const coStatus = coRef ? coStatusById.get(coRef) : undefined;
+        this.log.check(coStatus !== undefined && coStatus !== 'approved',
+          `${this.job}/index.html: ledger Proposed row ${coRef || '(no data-co-ref)'} refers to a change order that is still a draft`);
+        const proposedVisible = Money.visibleAmount(new HtmlElements(row.html).elements('td').map((cell) => cell.innerHtml).join(' '));
+        const proposedTotal = coRef ? coById.get(coRef) : undefined;
+        if (proposedVisible !== null && Number.isFinite(proposedTotal)) {
+          this.log.check(ContractMoneyCheck.close(Math.abs(proposedVisible), Math.abs(proposedTotal)),
+            `${this.job}/index.html: ledger Proposed ${coRef} amount matches its change order total`);
+        }
+        continue;
+      }
+      if (coRef) ledgerApprovedRefs.add(coRef);
       const coExpected = coRef ? coById.get(coRef) : undefined;
       const rowText = Money.text(new HtmlElements(row.html).elements('th').map((cell) => cell.innerHtml).join(' '));
       const labelExpected = expectedByLabel.find(([pattern]) => pattern.test(rowText))?.[1];
@@ -857,6 +872,9 @@ export class OverviewMoneyCheck {
           this.log.check(visible !== null && ContractMoneyCheck.close(visible, attributeAmount) && ContractMoneyCheck.close(visible, expected), `${this.job}/index.html: ledger ${label} visible money matches its data attribute and recomputed amount`);
         }
       }
+    }
+    for (const [id, status] of coStatusById) {
+      if (status === 'approved') this.log.check(ledgerApprovedRefs.has(id), `${this.job}/index.html: ledger has a counted row for approved ${id}`);
     }
   }
 
@@ -1055,6 +1073,11 @@ export class ContractMoneyCheck {
     return /\bno tax applies\b|\bno tax (?:is )?(?:charged|applied)\b|\bTax:\s*none\b/i.test(text);
   }
 
+  /** True only when this invoice's own totals tax row says "Tax: none" (free text elsewhere does not count). */
+  ownTaxRowStatesNoTax(doc) {
+    return /<t[hd]\b[^>]*>\s*Tax:\s*none\b[^<]*<\/t[hd]>/i.test(String(doc));
+  }
+
   /** The invoice document minus its Flags list: a flag saying a CO is NOT on this invoice does not carry it. */
   withoutFlags(doc) {
     return String(doc).replace(/<h3\b[^>]*>\s*Flags\s*<\/h3>\s*<ul\b[^>]*>[\s\S]*?<\/ul>/i, '');
@@ -1066,17 +1089,18 @@ export class ContractMoneyCheck {
     const sources = this.estimateRateNotGiven() ? ['estimate', ...this.changeOrderIdsWithUnknownTax()] : this.changeOrderIdsWithUnknownTax();
     for (const doc of documents) {
       const flags = /<h3\b[^>]*>\s*Flags\s*<\/h3>\s*<ul\b[^>]*>([\s\S]*?)<\/ul>/i.exec(doc)?.[1] || '';
-      const flagText = this.text(flags);
-      const taxNotIncluded = /\btax\b[\s\S]{0,100}\bnot included\b|\bnot included\b[\s\S]{0,100}\btax\b/i.test(flagText);
+      const flagItems = [...flags.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)].map((m) => this.text(m[1]));
+      const notIncluded = (t) => /\btax\b[\s\S]{0,100}\bnot included\b|\bnot included\b[\s\S]{0,100}\btax\b/i.test(t);
       // A CO's unknown tax only needs a flag on invoices that bill or list that CO (outside the Flags list itself);
       // an earlier invoice made before the CO existed cannot carry it.
       const body = this.withoutFlags(doc);
       for (const source of sources) {
         if (source !== 'estimate' && !this.documentReferencesChangeOrder(body, source)) continue;
         // The contractor explicitly said "no tax" for this invoice: that is an honest answer, not a missing rate.
-        if (source === 'estimate' && this.explicitlyStatesNoTax(this.text(body))) continue;
-        const named = source === 'estimate' ? /\bestimate\b/i.test(flagText) : this.changeOrderIdPattern(source).test(flagText);
-        this.log.check(taxNotIncluded && named, `${this.job}/invoices.html: Flags warn that ${source} tax is not included yet`);
+        if (source === 'estimate' && this.ownTaxRowStatesNoTax(body)) continue;
+        // The source and the "not included" wording must sit in the same Flags item.
+        const names = (t) => (source === 'estimate' ? /\bestimate\b/i.test(t) : this.changeOrderIdPattern(source).test(t));
+        this.log.check(flagItems.some((t) => notIncluded(t) && names(t)), `${this.job}/invoices.html: Flags warn that ${source} tax is not included yet`);
       }
     }
   }
