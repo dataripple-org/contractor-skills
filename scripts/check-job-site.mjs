@@ -48,6 +48,13 @@ export class JobSiteFolder {
 
   read(rel) { return readFileSync(join(this.root, rel), 'utf8'); }
   has(rel) { return existsSync(join(this.root, rel)); }
+
+  mediaImageFiles(job) {
+    const media = join(this.root, job, 'media');
+    if (!existsSync(media) || !lstatSync(media).isDirectory()) return [];
+    return readdirSync(media).filter((name) => lstatSync(join(media, name)).isFile()
+      && /\.(?:avif|bmp|gif|heic|heif|jpe?g|png|svg|tiff?|webp)$/i.test(name)).sort();
+  }
 }
 
 /** No request may leave the computer: only the one footer link may point at the web. */
@@ -475,13 +482,21 @@ export class OverviewStructureCheck {
     this.log.check(paidBar >= 0, `${rel}: paid-share bar is inside the balance hero`);
     if (!balance || !next || !lifecycle || !ledger || head < 0) return;
 
+    const mediaImages = this.folder.mediaImageFiles(this.job);
     const inspectionHasPhotos = /<img\b[^>]*\bsrc=["']media\//i.test(this.page('inspection.html'));
-    if (inspectionHasPhotos) this.log.check(Boolean(photos), `${rel}: inspection photos appear on the overview when job photos exist`);
+    if (mediaImages.length > 0 || inspectionHasPhotos) this.log.check(Boolean(photos), `${rel}: inspection photos appear on the overview when job photos exist`);
     else this.log.check(!photos, `${rel}: omits the inspection-photo section when the job has no photos`);
     if (photos) {
-      this.log.check(/<figure\b[^>]*class="[^"]*\binspection-photo\b/.test(photos.html), `${rel}: photo section has a real inspection photo card`);
+      const cards = new HtmlElements(photos.html).elements('figure').filter((card) => (HtmlSections.attribute(card.openingTag, 'class') || '').split(/\s+/).includes('inspection-photo'));
+      this.log.check(cards.length > 0, `${rel}: photo section has a real inspection photo card`);
       this.log.check(/class="finding-flag\s+(?:urgent|soon|monitor)"/.test(photos.html), `${rel}: photo card carries an inspection finding flag`);
       this.log.check(/<figcaption\b/i.test(photos.html), `${rel}: photo card has a caption`);
+      if (mediaImages.length > 0) {
+        this.log.check(cards.length === mediaImages.length, `${rel}: overview has exactly one photo card per image in media/ (${cards.length} card(s) for ${mediaImages.length} image file(s))`);
+        const cardSources = cards.flatMap((card) => [...card.html.matchAll(/<img\b[^>]*\bsrc=["']media\/([^"']+)["']/gi)].map((match) => match[1]));
+        const expectedSources = mediaImages.map((name) => name.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'));
+        this.log.check(cardSources.length === mediaImages.length && expectedSources.every((name) => cardSources.includes(name)), `${rel}: each image file in media/ is referenced by its matching overview photo card`);
+      }
     }
     const ordered = [head, balance.start, paidBar, next.start, lifecycle.start, ...(photos ? [photos.start] : []), ledger.start, note, footer];
     this.log.check(ordered.every((position) => position >= 0) && ordered.every((position, index) => index === 0 || ordered[index - 1] < position), `${rel}: overview order matches the approved layout: header → balance hero/paid bar and What's next → lifecycle → photos when present → ledger → calculation note → footer`);
@@ -491,7 +506,7 @@ export class OverviewStructureCheck {
     const balanceAmount = heroMoney.one('data-balance-due');
     const paidAmount = heroMoney.one('data-paid');
     const knownContract = revisedAmount !== null && balanceAmount !== null;
-    const unknownContract = revisedAmount === null && balanceAmount === null && /(?:contract amount|contract total)[^<]{0,60}\bnot given\b/i.test(balance.html);
+    const unknownContract = revisedAmount === null && balanceAmount === null && /\bcontract amount is not given yet\b/i.test(balance.html);
     this.log.check(paidAmount !== null && (knownContract || unknownContract), `${rel}: hero shows paid totals and either a numeric known contract/balance or an honest not-given contract state`);
     const nextList = /<ol\b[^>]*>([\s\S]*?)<\/ol>/i.exec(next.html)?.[1] || '';
     const nextCount = (nextList.match(/<li\b/gi) || []).length;
@@ -539,15 +554,16 @@ export class LifecycleStateCheck {
     const progress = invoiceRows.filter((row) => row['data-type'] === 'progress');
     const finals = invoiceRows.filter((row) => ['full', 'final'].includes(row['data-type']));
     const hasContractBasis = hasEstimate || revised !== null;
+    const awaitingEstimate = hasInspection && !hasEstimate;
     const fullOrFinalIssued = finals.some((row) => ['sent', 'paid'].includes(row['data-status']));
     const expected = {
       inspection: hasInspection ? 'done' : 'skipped',
-      estimate: hasEstimate ? 'done' : 'skipped',
-      'change-orders': coRows.length === 0 ? 'skipped' : coRows.every((row) => row['data-status'] === 'approved') ? 'done' : 'pending',
-      deposit: deposits.length > 0 ? this.fullyPaid(deposits) ? 'done' : 'pending' : fullOrFinalIssued ? 'skipped' : hasContractBasis ? 'pending' : 'skipped',
-      progress: progress.length > 0 ? this.fullyPaid(progress) ? 'done' : 'pending' : fullOrFinalIssued ? 'skipped' : hasContractBasis ? 'pending' : 'skipped',
-      'final-invoice': finals.length > 0 ? this.fullyPaid(finals) ? 'done' : 'pending' : (hasEstimate || revised !== null) ? 'pending' : 'skipped',
-      'paid-in-full': revised === null ? 'skipped' : paid >= revised - 0.005 ? 'done' : 'pending',
+      estimate: hasEstimate ? 'done' : awaitingEstimate ? 'pending' : 'skipped',
+      'change-orders': coRows.length === 0 ? awaitingEstimate ? 'pending' : 'skipped' : coRows.every((row) => row['data-status'] === 'approved') ? 'done' : 'pending',
+      deposit: deposits.length > 0 ? this.fullyPaid(deposits) ? 'done' : 'pending' : fullOrFinalIssued ? 'skipped' : hasContractBasis || awaitingEstimate ? 'pending' : 'skipped',
+      progress: progress.length > 0 ? this.fullyPaid(progress) ? 'done' : 'pending' : fullOrFinalIssued ? 'skipped' : hasContractBasis || awaitingEstimate ? 'pending' : 'skipped',
+      'final-invoice': finals.length > 0 ? this.fullyPaid(finals) ? 'done' : 'pending' : (hasEstimate || revised !== null || awaitingEstimate) ? 'pending' : 'skipped',
+      'paid-in-full': revised === null ? awaitingEstimate ? 'pending' : 'skipped' : paid >= revised - 0.005 ? 'done' : 'pending',
     };
     const pending = OverviewStructureCheck.STEPS.filter((step) => expected[step] === 'pending');
     if (pending.length > 0) {
@@ -833,10 +849,10 @@ export class OverviewMoneyCheck {
     const body = hero.html.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ');
     this.log.check(/\b(?:Balance due|Credit due)\b/.test(body), `${this.job}/index.html: hero labels balance due or credit due`);
     const denominator = new HtmlElements(hero.html).elements('span').find((span) => /\bof\b[\s\S]*\brevised contract\b/i.test(Money.text(span.innerHtml))
-      || /\bcontract amount not given\b/i.test(Money.text(span.innerHtml)));
+      || /\bcontract amount is not given yet\b/i.test(Money.text(span.innerHtml)));
     if (revised === null) {
-      this.log.check(Boolean(denominator) && /\bcontract amount not given\b/i.test(Money.text(denominator.innerHtml))
-        && !/\bof\s+contract amount not given\s+revised contract\b/i.test(Money.text(denominator.innerHtml)), `${this.job}/index.html: unknown contract has natural not-given denominator wording`);
+      this.log.check(Boolean(denominator) && /\bcontract amount is not given yet\b/i.test(Money.text(denominator.innerHtml))
+        && !/\bof\s+contract amount is not given yet\s+revised contract\b/i.test(Money.text(denominator.innerHtml)), `${this.job}/index.html: unknown contract has natural not-given denominator wording and no numeric denominator`);
     } else {
       const visibleDenominator = denominator ? Money.visibleAmount(denominator.innerHtml) : null;
       this.log.check(Boolean(denominator) && /\bof\b[\s\S]*\brevised contract\b/i.test(Money.text(denominator.innerHtml))
@@ -851,7 +867,7 @@ export class OverviewMoneyCheck {
       const flags = [...hero.html.matchAll(/<[^>]+class="[^"]*\bmoney-flag\b[^"]*"[^>]*>([\s\S]*?)<\/[a-z]+>/gi)].map((match) => match[1].replace(/<[^>]*>/g, ' '));
       this.log.check(flags.some((flag) => /(?:invoice|invoiced).*(?:above|exceed|over)|(?:above|exceed|over).*(?:invoice|invoiced)/i.test(flag) && /revised contract/i.test(flag)), `${this.job}/index.html: invoiced amount above contract has a separate visible flag`);
     }
-    this.log.check(revised === null ? /\bcontract amount not given\b/i.test(body) : /\bof\b.{0,100}\brevised contract\b/i.test(body), `${this.job}/index.html: hero states the revised contract amount or honestly says it is not given`);
+    this.log.check(revised === null ? /\bcontract amount is not given yet\b/i.test(body) : /\bof\b.{0,100}\brevised contract\b/i.test(body), `${this.job}/index.html: hero states the revised contract amount or honestly says it is not given`);
     const percent = attrs.one('data-paid-percent');
     const visual = attrs.one('data-visual-percent');
     const actualPercent = revised === null || Math.abs(revised) < 0.005 ? 0 : Money.percent(paid, revised);
