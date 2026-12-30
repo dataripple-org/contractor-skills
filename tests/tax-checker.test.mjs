@@ -48,6 +48,14 @@ class TaxedSite {
     writeFileSync(p, html.split(from).join(to));
     return this;
   }
+  /** Regex replace in a page; throws when nothing matched. */
+  sub(page, re, to) {
+    const p = join(this.root, this.job, page);
+    const html = readFileSync(p, 'utf8');
+    if (!re.test(html)) throw new Error(`fixture drift: ${page} has no match for ${re}`);
+    writeFileSync(p, html.replace(re, to));
+    return this;
+  }
   /** Converts the taxed fixture's approved CO to an unknown-rate CO and re-adds dependent totals. */
   markChangeOrderTaxNotGiven() {
     return this.set('change-orders.html', 'data-co-tax-rate', '8.25', 'not-given')
@@ -58,7 +66,7 @@ class TaxedSite {
       .set('change-orders.html', 'data-co-approved-total', '308.51', '285.00')
       .set('change-orders.html', 'data-co-revised-contract', '3215.02', '3191.51')
       .swap('change-orders.html',
-        '<tr><th colspan="5">Tax treatment</th><td colspan="2">Tax applies at 8.25% to all three lines (net $285.00)</td></tr>\n<tr><th colspan="5">Tax (rounded once on this change order)</th><td class="num">$23.51</td><td></td></tr>',
+        '<tr><th colspan="5">Tax treatment</th><td colspan="2">Tax applies at 8.25% to all three net change-order lines ($285.00)</td></tr>\n<tr><th colspan="5">Tax</th><td class="num">$23.51</td><td></td></tr>',
         '<tr><th colspan="5">Tax: not included (add your rate)</th><td colspan="2">-</td></tr>')
       .swap('change-orders.html', 'This change order, including stated tax', 'This change order before any tax not yet included')
       .swap('change-orders.html', 'Original contract (including stated tax)', 'Original contract including stated tax')
@@ -69,9 +77,15 @@ class TaxedSite {
       .set('index.html', 'data-invoiced', '3215.02', '3191.51')
       .set('index.html', 'data-paid', '964.51', '957.45')
       .set('index.html', 'data-balance-due', '2250.51', '2234.06')
-      .swap('index.html',
-        'Contract totals include stated tax; approved change orders include each CO\'s stated tax only when the CO shows it. Tax rounding: tax each source document once at its stated rate, rounded half away from zero to cents; never recompute tax from the combined job. Balance due = revised contract total including stated tax − payments received; invoice tax billed is already included and is not added again.',
-        'CO-1 tax is not included yet (no rate given). Balance due = revised contract amount − payments received; invoice tax billed is already included and is not added again.')
+      .sub('index.html', /(<h2 id="calc-title">[^<]*<\/h2>\s*<p>)[^<]*(<\/p>)/,
+        '$1CO-1 tax is not included yet (no rate given). Balance due = revised contract amount − payments received; invoice tax billed is already included and is not added again.$2')
+      // Visible overview money follows the data attributes above.
+      .swap('index.html', '$3,215.02', '$3,191.51')
+      .swap('index.html', '$2,250.51', '$2,234.06')
+      .swap('index.html', '$964.51', '$957.45')
+      .swap('index.html', '+$308.51 incl. tax', '+$285.00, tax not included yet')
+      .swap('index.html', '+$308.51', '+$285.00')
+      .swap('index.html', ', incl. $23.51 tax', ', tax not included yet')
       .set('invoices.html', 'data-invoiced-to-date', '3215.02', '3191.51')
       .set('invoices.html', 'data-paid-to-date', '964.51', '957.45')
       .set('invoices.html', 'data-unpaid-on-invoices', '2250.51', '2234.06')
@@ -96,8 +110,12 @@ class TaxedSite {
       .swap('invoices.html', '$245.02', '$221.51')
       .swap('invoices.html', '$73.51', '$66.45')
       .swap('invoices.html', '$171.51', '$155.06')
-      .swap('invoices.html', 'estimate 8.25% on $2,685.00 = $221.51; CO-1 8.25% on $285.00 = $23.51', 'estimate 8.25% on $2,685.00 = $221.51; CO-1 tax is not included yet')
-      .swap('invoices.html', 'Change order CO-1: Flashing and underlayment replacement, less unused material allowance (approved Dec 29, 2026)', 'Change order CO-1: Flashing and underlayment replacement, less unused material allowance (approved Dec 29, 2026; Tax: not included (add your rate))');
+      .swap('invoices.html', "Contract total, including each source document's stated tax", 'Contract total')
+      .swap('invoices.html', '<h3>Flags</h3>\n<ul>', '<h3>Flags</h3>\n<ul><li>CO-1 tax is not included yet (no rate given).</li>')
+      .set('index.html', 'data-co-effect', '308.51', '285.00')
+      .swap('invoices.html', 'estimate $221.51 + CO-1 $23.51 (8.25%)', 'estimate $221.51; CO-1 tax is not included yet')
+      .swap('invoices.html', 'and approved CO-1\'s own tax ($23.51 at 8.25% on $285.00, rounded once): $2,906.51 + $308.51', 'and approved CO-1\'s tax is not included yet: $2,906.51 + $285.00')
+      .swap('invoices.html', 'less unused material allowance (approved Dec 29, 2026; net of', 'less unused material allowance (approved Dec 29, 2026; Tax: not included (add your rate); net of');
   }
   check() {
     const r = spawnSync(process.execPath, [repo.abs('scripts/check-job-site.mjs'), this.root], { cwd: repo.root, encoding: 'utf8' });
@@ -162,7 +180,17 @@ test('a draft-only change order ($0.00 approved) on a correct taxed job passes',
       .set('invoices.html', 'data-unpaid-on-invoices', '2250.51', '1942.00')
       .set('invoices.html', 'data-amount', '2250.51', '1942.00')
       .set('invoices.html', 'data-balance', '2250.51', '1942.00')
-      .set('invoices.html', 'data-tax-billed', '171.51', '148.00');
+      .set('invoices.html', 'data-tax-billed', '171.51', '148.00')
+      // The overview's visible money, paid bar and lifecycle follow the documents too.
+      .swap('index.html', '$3,215.02', '$2,906.51')
+      .swap('index.html', '$2,250.51', '$1,942.00')
+      .swap('index.html', '30.00', '33.18').swap('index.html', '70.00', '66.82')
+      .swap('index.html', '<li data-step="change-orders" data-state="done">', '<li data-step="change-orders" data-state="current">')
+      .swap('index.html', '<li data-step="progress" data-state="current">', '<li data-step="progress" data-state="next">')
+      .swap('index.html', '<p>5 of 7</p>', '<p>3 of 7</p>')
+      .swap('index.html', '<b>Change orders</b><span class="step-status">Done</span>', '<b>Change orders</b><span class="step-status">Current</span>')
+      .swap('index.html', '<b>Progress</b><span class="step-status">Current</span>', '<b>Progress</b><span class="step-status">Next</span>')
+      .swap('index.html', '+$308.51</td></tr>\n<tr class="ledger-total"><th scope="row"><span>Revised', '+$0.00</td></tr>\n<tr class="ledger-total"><th scope="row"><span>Revised');
     const r = s.check();
     assert.equal(r.code, 0, s.failures(r.out));
   });
@@ -219,7 +247,7 @@ test('CO rate none with nonzero tax fails', () => {
 
 test('CO document missing its tax sentence fails', () => {
   withSite((s) => {
-    s.swap('change-orders.html', 'Tax applies at 8.25% to all three lines', 'Taxes included');
+    s.swap('change-orders.html', 'Tax applies at 8.25% to all three net change-order lines', 'Taxes included');
     const r = s.check();
     assert.equal(r.code, 1, r.out);
     assert.match(s.failures(r.out), /CO-1 document states tax applies at 8\.25%/);
@@ -231,7 +259,7 @@ test('correct untaxed CO (rate none, tax 0.00, "No tax applies") raises no chang
     s.set('change-orders.html', 'data-co-tax-rate', '8.25', 'none')
       .set('change-orders.html', 'data-co-tax', '23.51', '0.00')
       .set('change-orders.html', 'data-co-total', '308.51', '285.00')
-      .swap('change-orders.html', 'Tax applies at 8.25% to all three lines (net $285.00)', 'No tax applies to this change order');
+      .swap('change-orders.html', 'Tax applies at 8.25% to all three net change-order lines ($285.00)', 'No tax applies to this change order');
     const f = s.failures(s.check().out);
     assert.doesNotMatch(f, /CO-1 (states|has a tax|reports zero|document|rounds|total effect)/);
   });
@@ -256,10 +284,10 @@ test('not-given CO keeps its pre-tax amount and rejects zero/no-tax invoice trea
     assert.match(s.failures(zeroTax.out), /CO-1 with a not-given rate has no taxable subtotal or tax amount/);
 
     s.drop('change-orders.html', ' data-co-tax="0.00"')
-      .swap('invoices.html', 'Tax: not included (add your rate)', 'with no tax');
+      .swap('invoices.html', 'Tax: not included (add your rate)', 'Tax: none');
     const invoice = s.check();
     assert.equal(invoice.code, 1, invoice.out);
-    assert.match(s.failures(invoice.out), /invoice does not bill CO-1 with no tax or label it Tax: none/);
+    assert.match(s.failures(invoice.out), /invoice does not falsely state that CO-1 has no tax/);
   });
 });
 
@@ -293,10 +321,10 @@ test('not-given CO rejects a zero tax row, contradictory wording, and missing in
     s.markChangeOrderTaxNotGiven()
       .swap('invoices.html', 'Change order CO-1:', 'CO-1:')
       .swap('invoices.html', '; Tax: not included (add your rate)', '')
-      .swap('invoices.html', 'CO-1: Flashing and underlayment replacement, less unused material allowance (approved Dec 29, 2026)', 'CO-1 has no tax');
+      .swap('invoices.html', 'CO-1: Flashing and underlayment replacement, less unused material allowance (approved Dec 29, 2026; net of', 'CO-1 Tax: none (approved Dec 29, 2026; net of');
     const noTaxClaim = s.check();
     assert.equal(noTaxClaim.code, 1, noTaxClaim.out);
-    assert.match(s.failures(noTaxClaim.out), /invoice does not bill CO-1 with no tax or label it Tax: none/);
+    assert.match(s.failures(noTaxClaim.out), /invoice does not falsely state that CO-1 has no tax/);
   });
 
   withSite((s) => {
@@ -363,7 +391,10 @@ test('not-given CO invoice carry accepts alternate wording and data-co-ref, but 
   withSite((s) => {
     s.markChangeOrderTaxNotGiven()
       .swap('invoices.html', 'CO-1', 'source CO')
-      .swap('invoices.html', '<section class="doc" id="qa-inv-f1">', '<section class="doc" id="qa-inv-f1" data-co-ref="CO-1">');
+      // Flags and the Summary still name CO-1 (they are not the carried document line being tested).
+      .swap('invoices.html', 'source CO tax is not included yet', 'CO-1 tax is not included yet')
+      .swap('invoices.html', '(source CO tax not included yet)', '(CO-1 tax not included yet)')
+      .swap('invoices.html', '<section class="doc" id="inv-qa-inv-f1" data-invoice-document="QA-INV-F1">', '<section class="doc" id="inv-qa-inv-f1" data-invoice-document="QA-INV-F1" data-co-ref="CO-1">');
     const dataReference = s.check();
     assert.equal(dataReference.code, 0, s.failures(dataReference.out));
   });
