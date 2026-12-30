@@ -5,7 +5,7 @@ argument-hint: "[which job, or the folder it is in]"
 disable-model-invocation: true
 ---
 
-Start the `contractor-skills` skill and go straight to its Job site section. Follow its guide exactly. `/job-site` refreshes the root jobs index and every job's sidebar block on every page. Invoice, change-order, estimate and inspection updates to an existing job write only inside that job folder, including its own sidebar block; they do not update the root index or another job. Creating a new job from an estimate or inspection is allowed site creation and adds its root card and sidebar block on every page. Use the guide's full-refresh verification steps for `/job-site`.
+Start the `contractor-skills` skill and follow its Job site section. /job-site refreshes the root index and every job's sidebar block. Updates to an existing job from invoice, change order, estimate or inspection write only inside that job folder. Creating a new job from estimate or inspection adds its root card and sidebar entry on every page. Follow the guide's full-refresh verification steps.
 
 Never write probe, test or placeholder files. Write only named files inside the named job folder.
 
