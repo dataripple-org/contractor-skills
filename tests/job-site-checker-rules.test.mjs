@@ -49,6 +49,9 @@ test('Proposed ledger rows must reference a non-approved CO and show its exact s
   assertBad(RUN22, 'Proposed row points at an approved CO',
     (s) => s.sub('index.html', PROPOSED_ROW, (row) => row.replace('data-co-ref="CO-2"', 'data-co-ref="CO-1"')),
     /FAIL .*ledger Proposed row CO-1 refers to a change order that is still a draft/);
+  assertBad(RUN22, 'Proposed row shows a dash instead of its signed amount',
+    (s) => s.sub('index.html', PROPOSED_ROW, (row) => row.replace('<td>+$280.00</td>', '<td>—</td>')),
+    /FAIL .*ledger Proposed CO-2 row shows its signed amount/);
 });
 
 // Story: every approved change order is visible in the contract ledger with its real money amount.
@@ -89,6 +92,10 @@ test('estimate-tax flag is skipped only by the invoice\'s own "Tax: none" totals
   // R-201 loses its "Tax: none" row label: its estimate flag becomes required again.
   assertBad(RUN22, 'R-201 without "Tax: none" needs the estimate flag',
     (s) => s.swap('invoices.html', '<th colspan="5">Tax: none</th>', '<th colspan="5">Tax</th>'),
+    expected);
+  // R-201's totals row also says the rate is not given: that contradicts "no tax", so the flag is required.
+  assertBad(RUN22, 'Tax: none row with data-tax-rate="not-given" does not excuse R-201',
+    (s) => s.swap('invoices.html', '<td class="num" data-tax="0.00">$0.00</td></tr>', '<td class="num" data-tax="0.00" data-tax-rate="not-given">$0.00</td></tr>'),
     expected);
 });
 
