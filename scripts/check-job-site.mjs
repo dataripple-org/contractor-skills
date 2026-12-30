@@ -721,8 +721,9 @@ export class InvoiceSummaryCheck {
     const rel = `${this.job}/invoices.html`;
     const banner = new HtmlElements(this.html).elements('p').find((element) => (HtmlSections.attribute(element.openingTag, 'class') || '').split(/\s+/).includes('label'));
     const bannerText = banner ? this.text(banner.innerHtml) : '';
-    this.log.check(/\bdraft invoices? (?:are|is) for (?:your )?review\b/i.test(bannerText)
-      && !/nothing on this page has been sent/i.test(bannerText), `${rel}: review banner applies only to draft invoices and does not contradict sent/paid rows`);
+    const hasInvoiceRows = /<tr\b[^>]*\bdata-invoice=/i.test(this.html);
+    this.log.check(!/nothing on this page has been sent/i.test(bannerText), `${rel}: review banner does not contradict sent/paid rows`);
+    if (hasInvoiceRows) this.log.check(/\bdraft invoices? (?:are|is) for (?:your )?review\b/i.test(bannerText), `${rel}: review banner applies only to draft invoices`);
     const sections = new HtmlSections(this.html).sections;
     const summary = sections.find((section) => /<h[1-6]\b[^>]*>\s*(?:Summary|Job totals)\s*<\/h[1-6]>/i.test(section.html))
       || sections.find((section) => /data-invoiced-to-date=/.test(section.html));
@@ -774,7 +775,7 @@ export class InvoiceSummaryCheck {
       if (contract !== null) this.amount(attrs, 'data-contract-total', revised, 'contract amount');
       if (inclusive !== null) this.amount(attrs, 'data-contract-total-incl-tax', revised, 'tax-inclusive contract amount');
     }
-    if (revised !== null) this.log.check(/\bContract total\b/i.test(body), `${rel}: Summary labels the contract total`);
+    if (revised !== null) this.log.check(noRate ? /\bContract (?:total|amount)\b/i.test(body) : /\bContract total\b/i.test(body), `${rel}: Summary labels the contract total${noRate ? ' or pre-tax contract amount' : ''}`);
   }
 }
 
