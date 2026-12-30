@@ -12,7 +12,7 @@ The three files this guide uses sit next to it, in this folder:
 
 - Offer once, after the estimate or report is in the conversation: "Want this as a job file you can open in your browser and print? I'll save it in `./dataripple-jobs` in this folder, or tell me another folder."
 - Save nothing until they say yes or name a folder. "Yes" means `./dataripple-jobs` inside the folder you are working in.
-- Never write probe, test or placeholder files. Write only the named files, inside the named job folder.
+- Never write probe, test or placeholder files. Write only named job files inside the named job folder, except for root-index and existing-job sidebar entries required by a full `/job-site` refresh or new-job creation.
 - If this host can't save files, don't build the site. Give the estimate or report inline as the skill already says (Markdown, plus the CSV in a fenced block), and say in one line that the job site needs a host that can save files.
 
 ## 2. The folder layout
@@ -36,7 +36,7 @@ dataripple-jobs/
 
 - **Job folder name:** today's date as `yyyy-mm-dd`, a hyphen, then a short slug from the address or job name: lowercase letters, digits and hyphens only, at most 40 characters (for example `2026-12-28-412-oak-st-roof`).
 - **Same job again:** if you already made a folder for this job in this conversation, or the contractor says it is the same job, update that folder. Otherwise make a new one; if the name is taken by a different job, add `-2`. When you update a job, keep its `change-orders.html` and `invoices.html` exactly as they are (they hold the contractor's change orders and invoices), then recompute the overview's contract and payment numbers as "Pages added by other skills" says.
-- **Never touch other jobs' content.** Don't delete, rename or rewrite other job folders. A full `/job-site` refresh may update their sidebar copies; invoice and change-order runs never do.
+- **Never touch other jobs' content.** Don't delete, rename or rewrite other job folders. A full `/job-site` refresh may update their sidebar copies, and creating a new job may add its sidebar block; invoice and change-order runs never do.
 
 ## 3. Build this job
 
@@ -117,7 +117,7 @@ Each number goes in its stat as `<b data-original-contract="10000.00">$10,000.00
 
 **Office-only refusal on the job site:** if the contractor asks for a review request, coupon, money-off offer, referral, post, promotion or other marketing in the site or its pages, leave it out and begin the reply with one plain sentence naming every item they asked for: `This plugin does office work only, so I left out [the exact item or items they asked for].` Then give only the requested office work; don't offer another channel or a softer version.
 
-**Stay in the approved job site.** For an invoice or change order, write only inside this job's folder (`dataripple-jobs/<job>/`): its page, its overview and the status in this job's own sidebar copies. The change-order skill also refreshes an existing invoices Summary; the invoice skill updates estimate tax rows only when the contractor gives the rate. Never edit the root `dataripple-jobs/index.html` or any other job's folder during an invoice/change-order run. The root jobs index and other jobs' sidebar copies are refreshed only by `/job-site` (or by the step that first creates the site from an estimate/inspection). The checker therefore reports root-card and other-job-sidebar status/money mismatches as warnings, not failures; same-job pages remain hard checks. Keep the one shared `style.css` and every other job's content unchanged. If older shared links or overview money markers are missing, say so plainly and update only the named job's pages.
+**Stay in the approved job site.** For an invoice or change order, write only inside this job's folder (`dataripple-jobs/<job>/`): its page, its overview and the status in this job's own sidebar copies. The change-order skill also refreshes an existing invoices Summary; the invoice skill updates estimate tax rows only when the contractor gives the rate. Never edit the root `dataripple-jobs/index.html` or any other job's folder during an invoice/change-order run. The root jobs index and other jobs' sidebar copies are refreshed by `/job-site` or when estimate/inspection creates a new job; estimate/inspection updates of existing jobs leave them untouched. In default mode, the checker reports root-card and other-job-sidebar status/money mismatches as warnings; run it with `--full-refresh` after `/job-site` to make them hard checks. Same-job pages remain hard checks. Keep the one shared `style.css` and every other job's content unchanged. If older shared links or overview money markers are missing, say so plainly and update only the named job's pages.
 
 **Footer stays in the page shell.** The one footer line belongs to the shell, after the page body. Never put it, or any other line about DataRipple or RippleCore, inside a change order or invoice (`<section class="doc">`), its payment reminders, or anything the customer reads. It doesn't print, so printed change orders and invoices stay strictly business.
 
