@@ -43,11 +43,11 @@ Writing rules for every page:
 
 ## Job block (one per job in the sidebar)
 
-Add `open` to the `<details>` tag and `aria-current="page"` to the current link only on that job's own pages. Everywhere else the block is closed and has no `aria-current`. The status is a few words and reflects the latest documents, for example `Inspected`, `Estimated`, `Invoiced`, `Change order approved, invoiced`, or `Paid`. Update the status on every page whenever an invoice or change order is added or approved. Every job block has all eight links, including "Change orders" and "Invoices", even before there are any: those pages start as empty states, so the links never break.
+Add `open` to the `<details>` tag and `aria-current="page"` to the current link only on that job's own pages. Everywhere else the block is closed and has no `aria-current`. The status must use the fixed vocabulary below and be refreshed on every page whenever a job document changes. Every job block has all eight links, including "Change orders" and "Invoices", even before there are any: those pages start as empty states, so the links never break.
 
 ````html
 <details class="job" data-job="{{job folder name}}">
-<summary><span class="job-title">{{job title}}</span><span class="job-meta">{{Mon D, YYYY}} · {{status}}</span></summary>
+<summary><span class="job-title">{{job title}}</span><span class="job-meta" data-job-status="{{fixed status}}">{{Mon D, YYYY}} · {{fixed status}}</span></summary>
 <ul>
 <li><a href="{{root}}{{job folder name}}/index.html">Overview</a></li>
 <li><a href="{{root}}{{job folder name}}/inputs.html">What we're building from</a></li>
@@ -61,13 +61,33 @@ Add `open` to the `<details>` tag and `aria-current="page"` to the current link 
 </details>
 ````
 
+## Fixed job status vocabulary
+
+Derive one status from the current estimate, change-order and invoice documents, then use its **exact text** in the overview status pill, each page's sidebar `.job-meta`, and the matching jobs-index card. Never leave an older status behind. Apply the first matching rule, top to bottom:
+
+1. `Overpaid, credit due` — revised contract is known and total paid is greater than it.
+2. `Paid in full` — revised contract is known and total paid equals it.
+3. `Final invoice sent` — a `full` or `final` invoice has `data-status="sent"` and a positive balance.
+4. `Final invoice drafted` — a `full` or `final` invoice has `data-status="draft"`.
+5. `In progress` — a progress invoice exists.
+6. `Deposit paid` — a deposit invoice exists and its recorded payment covers its amount.
+7. `Deposit invoiced` — a deposit invoice is sent and is not paid in full.
+8. `Deposit invoice drafted` — a deposit invoice is still a draft.
+9. `Change order pending` — at least one change order is Draft.
+10. `Change order approved` — at least one change order is Approved and no higher rule matched.
+11. `Estimated` — the estimate page has a real `data-total`.
+12. `Inspected` — the inspection page has a report or findings.
+13. `Job file started` — none of the above documents exists yet.
+
+Put this exact text in `data-job-status` on the overview/page status pill, sidebar job meta, and jobs-index status pill. Do not invent a separate status for a page.
+
 ## Page header (top of every job page body)
 
 ````html
 <header class="page-head">
 <p class="kicker">{{job title}}</p>
 <h1>{{page name}}</h1>
-<p class="meta"><span>{{property address or "Address not given"}}</span><span>{{Mon D, YYYY}}</span><span class="pill">{{status}}</span></p>
+<p class="meta"><span>{{property address or "Address not given"}}</span><span>{{Mon D, YYYY}}</span><span class="pill status-pill" data-job-status="{{fixed status}}">{{fixed status}}</span></p>
 </header>
 ````
 
@@ -83,71 +103,112 @@ Uses the shell with `{{root}}` empty and `aria-current="page"` on "All jobs". On
 </header>
 <p class="note">Each job has an overview, the photos and answers it was built from, the scope, the inspection report, an internal estimate, its change orders and invoices, and an illustration. Print any page on Letter paper; the sidebar doesn't print.</p>
 <!-- cards:start -->
-<ul class="cards">
-<li><a href="{{job folder name}}/index.html"><b>{{job title}}</b><span>{{property address or "Address not given"}}</span><span>{{Mon D, YYYY}} · {{status}} · {{estimate total, or "Not estimated yet"}}</span></a></li>
+<ul class="cards job-index-cards">
+<li><a class="job-index-card" href="{{job folder name}}/index.html" data-job="{{job folder name}}"><b>{{job title}}</b><span>{{property address or "Address not given"}}</span><span class="status-pill" data-job-status="{{fixed status}}">{{fixed status}}</span><span class="job-index-money"><span data-balance-due="{{balance plain number, when known}}">Balance due {{formatted balance or "Not given"}}</span><span data-revised-contract="{{revised plain number, when known}}">Revised contract {{formatted revised amount or "Not given"}}</span></span></a></li>
 </ul>
 <!-- cards:end -->
 ````
 
+Refresh this page whenever any job is created, renamed, re-estimated, inspected, or gets a change order, invoice, or payment. Keep every existing job card, update only the changed job's card, and sort newest job date first. The root `index.html` stays the jobs-folder index; each job's own `index.html` stays its overview.
+
 ## Overview (`index.html` in the job folder)
 
 ````html
-{{page header with page name "Overview"}}
-<section>
-<h2>Customer and property</h2>
-<dl class="facts">
-<div><dt>Customer</dt><dd>{{name or "Not given"}}</dd></div>
-<div><dt>Property</dt><dd>{{address or "Not given"}}</dd></div>
-<div><dt>Job type</dt><dd>{{roof repair, bathroom remodel, ...}}</dd></div>
-<div><dt>Visit date</dt><dd>{{date or "Not given"}}</dd></div>
-<div><dt>Status</dt><dd>{{status}}</dd></div>
-<div><dt>Prepared by</dt><dd>[contractor fills in]</dd></div>
-</dl>
+<header class="overview-head">
+<p class="kicker">{{job type, e.g. Roof replacement}}</p>
+<div class="title-row"><h1>{{homeowner or customer/title}}</h1><span class="status-pill" data-job-status="{{fixed status}}">{{fixed status}}</span></div>
+<ul class="overview-meta"><li>{{property address or "Address not given"}}</li><li>{{job date or "Date not given"}}</li><li>{{contractor-given start/completion dates, when present}}</li></ul>
+</header>
+
+<div class="overview-top">
+<section id="balance-due" class="balance-card" aria-labelledby="balance-title">
+<p class="eyebrow" id="balance-title">{{"Balance due" or "Credit due" when overpaid}}</p>
+<p class="balance-amount"><strong data-balance-due="{{balance, signed plain number}}">{{formatted balance or credit amount}}</strong><span>of <b data-revised-contract="{{revised contract plain number, when known}}">{{formatted revised contract or "contract amount not given"}}</b> revised contract</span></p>
+<div class="paid-bar" role="img" aria-label="Paid {{formatted paid}} of {{formatted revised contract}}, {{actual percent}} percent" data-paid-percent="{{actual paid/revised percentage, 2 decimals}}" data-visual-percent="{{clamped visual percentage, 2 decimals}}">
+<span class="bar-paid" style="width:{{clamped visual percentage}}%"></span><span class="bar-owed" style="width:{{remaining visual percentage}}%"></span>
+</div>
+<p class="balance-legend"><span><i class="key-paid"></i>Paid <b data-paid="{{paid plain number}}">{{formatted paid}}</b> · {{actual percent}}%</span><span class="legend-due"><i class="key-owed"></i>{{"Credit" if overpaid, otherwise "Still owed"}} <b>{{formatted absolute balance}}</b>{{" · on INV-x" when an unpaid real invoice exists}}</span></p>
+{{Show a visible credit flag for negative balances and a separate invoice-over-contract flag when invoiced exceeds revised contract; keep the numeric attributes true.}}
 </section>
-<section>
-<h2>Key numbers</h2>
-<div class="stats">
-<div class="stat"><b>{{$ total or "Not estimated"}}</b><span>Internal estimate total</span></div>
-<div class="stat"><b>{{n}}</b><span>Line items ({{n}} still to price)</span></div>
-<div class="stat"><b>{{n}}</b><span>Findings ({{n}} urgent)</span></div>
-<div class="stat"><b>{{n}}</b><span>Files from the contractor</span></div>
+
+<section id="whats-next" class="next-card" aria-labelledby="next-title" data-next-actions>
+<h2 id="next-title">What's next</h2>
+<ol>
+{{1 to 3 actions derived only from current job documents; link real invoice/CO ids to their document anchors. If paid exactly in full, use one item: "Nothing owed."}}
+</ol>
+</section>
+</div>
+
+<section id="job-lifecycle" class="overview-section" aria-labelledby="lifecycle-title">
+<div class="section-head"><h2 id="lifecycle-title">Where the job stands</h2><p>{{current step number}} of 7</p></div>
+<ol class="lifecycle" aria-label="Job lifecycle">
+<li data-step="inspection" data-state="{{done|current|next|skipped}}"><span class="step-dot" aria-hidden="true"></span><b>Inspection</b><span class="step-status">{{Done|Current|Next|Skipped}}</span><span class="step-detail">{{real report/date/findings, or "None" when skipped}}</span></li>
+<li data-step="estimate" data-state="{{done|current|next|skipped}}"><span class="step-dot" aria-hidden="true"></span><b>Estimate</b><span class="step-status">{{Done|Current|Next|Skipped}}</span><span class="step-detail">{{real estimate reference/total, or "None" when skipped}}</span></li>
+<li data-step="change-orders" data-state="{{done|current|next|skipped}}"><span class="step-dot" aria-hidden="true"></span><b>Change orders</b><span class="step-status">{{Done|Current|Next|Skipped}}</span><span class="step-detail">{{real approved/draft CO references, or "None" when skipped}}</span></li>
+<li data-step="deposit" data-state="{{done|current|next|skipped}}"><span class="step-dot" aria-hidden="true"></span><b>Deposit</b><span class="step-status">{{Done|Current|Next|Skipped}}</span><span class="step-detail">{{paid invoice reference or unpaid invoice reference, or "None" when skipped}}</span></li>
+<li data-step="progress" data-state="{{done|current|next|skipped}}"><span class="step-dot" aria-hidden="true"></span><b>Progress</b><span class="step-status">{{Done|Current|Next|Skipped}}</span><span class="step-detail">{{real progress invoice reference, or "None" when skipped}}</span></li>
+<li data-step="final-invoice" data-state="{{done|current|next|skipped}}"><span class="step-dot" aria-hidden="true"></span><b>Final invoice</b><span class="step-status">{{Done|Current|Next|Skipped}}</span><span class="step-detail">{{real final/full invoice reference, or contract-grounded next step}}</span></li>
+<li data-step="paid-in-full" data-state="{{done|current|next|skipped}}"><span class="step-dot" aria-hidden="true"></span><b>Paid in full</b><span class="step-status">{{Done|Current|Next|Skipped}}</span><span class="step-detail">{{real balance or credit, or "None"}}</span></li>
+</ol>
+</section>
+
+{{Only when contractor photos exist:}}
+<section id="inspection-photos" class="overview-section" aria-labelledby="photos-title">
+<div class="section-head"><h2 id="photos-title">From the inspection</h2><a href="inspection.html">All findings</a></div>
+<div class="photo-grid">
+<figure class="inspection-photo" data-finding="{{finding id when known}}"><a href="inspection.html#{{finding anchor when present}}"><span class="photo-frame"><img src="media/{{copied photo filename}}" alt="{{literal, escaped photo caption}}"><span class="finding-flag {{urgent|soon|monitor}}">{{Urgent|Within a year|Monitor}}</span></span></a><figcaption><b>{{short finding caption, escaped}}</b><span>{{photo filename}}</span></figcaption></figure>
 </div>
 </section>
-<section>
-<h2>Contract and payments</h2>
+{{When there are no contractor photos, omit the complete section above, including its heading and any placeholder.}}
+
+<div class="overview-lower overview-section">
+<section id="contract-payments" aria-labelledby="ledger-title">
+<div class="section-head"><h2 id="ledger-title">Contract and payments</h2><a href="invoices.html">Invoices</a></div>
 <!-- money:start -->
-<div class="stats" data-tax-rounding="per-source-document-once"{{ data-original-source="signed" only when the contractor gave a signed contract amount}}>
-<div class="stat"><b data-original-contract="{{10000.00}}">{{$10,000.00}}</b><span>Original contract</span></div>
-<div class="stat"><b data-approved-change-orders="{{0.00}}">{{$0.00}}</b><span>Approved change orders</span></div>
-<div class="stat"><b data-revised-contract="{{10000.00}}">{{$10,000.00}}</b><span>Revised contract</span></div>
-<div class="stat"><b data-invoiced="{{0.00}}">{{$0.00}}</b><span>Invoiced</span> to date</div>
-<div class="stat"><b data-paid="{{0.00}}">{{$0.00}}</b><span>Paid</span></div>
-<div class="stat"><b data-balance-due="{{10000.00}}">{{$10,000.00}}</b><span>Balance due</span></div>
-</div>
-<p class="note">Contract totals include stated tax; approved change orders include each CO's stated tax only when the CO shows it. Balance due = revised contract total including stated tax − payments received; invoice tax billed is already included and is not added again. {{one line: where the original contract came from, for example "Original contract is the estimate's total including its stated tax; confirm it matches what the customer signed."}}</p>
-<!-- If the estimate's tax rate was not given (data-tax-rate="not-given"), use this note instead of the one above: -->
-<p class="note">{{Name each source whose tax is not included yet, for example "Estimate tax is not included yet (no rate given)." or "CO-1 tax is not included yet (no rate given)."}} Balance due = revised contract amount − payments received; invoice tax billed is already included and is not added again. {{one line: where the original contract came from, for example "Original contract is the estimate total before tax; add your rate before sending."}}</p>
+<table class="contract-ledger" data-tax-rounding="per-source-document-once"{{ data-original-source="signed" only when a signed amount was supplied}}>
+<tbody>
+{{Approved change-order rows carry data-co-ref, title and signed effect. Draft CO rows may appear separately as Proposed but never enter totals. If there are no COs, state "No change orders" and show the lifecycle step as skipped.}}
+<tr class="ledger-total"><th scope="row">Original contract</th><td data-original-contract="{{original plain amount, when known}}">{{formatted original amount or "Not given"}}</td></tr>
+<tr><th scope="row">Approved change orders</th><td data-approved-change-orders="{{approved sum with stated CO tax once}}">{{formatted approved sum}}</td></tr>
+<tr class="ledger-total"><th scope="row">Revised contract</th><td data-revised-contract="{{revised plain amount, when known}}">{{formatted revised amount or "Not given"}}</td></tr>
+<tr class="ledger-gap"><th scope="row">Invoiced to date</th><td data-invoiced="{{sum of invoice data-amount}}">{{formatted invoiced}}</td></tr>
+<tr><th scope="row">Paid</th><td data-paid="{{sum of invoice data-paid}}">{{formatted paid}}</td></tr>
+<tr class="ledger-balance"><th scope="row">{{"Credit due" for a negative balance, otherwise "Balance due"}}</th><td data-balance-due="{{revised contract minus paid, signed plain number}}">{{formatted balance; say credit due when negative}}</td></tr>
+</tbody>
+</table>
+{{Flag invoice totals above revised contract here, without changing the true totals.}}
 <!-- money:end -->
 </section>
-<section>
-<h2>Job pages</h2>
-<ul class="cards">
-<li><a href="inputs.html"><b>What we're building from</b><span>{{n}} files, {{n}} questions and answers</span></a></li>
-<li><a href="scope.html"><b>Scope of work</b><span>{{n}} work items, {{n}} not in scope</span></a></li>
-<li><a href="inspection.html"><b>Inspection report</b><span>{{n}} findings, {{n}} to check on site</span></a></li>
-<li><a href="estimate.html"><b>Estimate (internal)</b><span>{{$ total}}, {{n}} assumptions</span></a></li>
-<li><a href="change-orders.html"><b>Change orders</b><span>{{"1 change order" when n=1, otherwise "n change orders"}}, {{n}} approved, or "None yet"</span></a></li>
-<li><a href="invoices.html"><b>Invoices</b><span>{{n}} invoices, {{$ balance due}} due, or "None yet"</span></a></li>
-<li><a href="after.html"><b>After (illustration)</b><span>What the finished job could look like</span></a></li>
+
+<section id="job-pages" aria-labelledby="pages-title">
+<div class="section-head"><h2 id="pages-title">Job pages</h2></div>
+<ul class="job-pages">
+<li><a href="inspection.html"><b>Inspection report</b><span>{{findings and flags, or "No inspection yet"}}</span></a></li>
+<li><a href="scope.html"><b>Scope of work</b><span>{{scope summary}}</span></a></li>
+<li><a href="estimate.html"><b>Estimate (internal)</b><span>{{estimate id and amount, or "Not estimated yet"}}</span></a></li>
+<li><a href="change-orders.html"><b>Change orders</b><span>{{count/status/approved total or "None yet"}}</span></a></li>
+<li><a href="invoices.html"><b>Invoices</b><span>{{count/status/balance or "None yet"}}</span></a></li>
+<li><a href="inputs.html"><b>What we're building from</b><span>{{count of photos, notes and answered questions}}</span></a></li>
+<li><a href="after.html"><b>After (illustration)</b><span>Illustration, not to scale</span></a></li>
 </ul>
 </section>
-<section>
-<h2>Next steps</h2>
-<ul>
-<li>{{the 2 to 4 things to confirm or do before relying on this job file}}</li>
-</ul>
-</section>
+</div>
+
+<aside id="calculation-note" class="calculation-note" aria-labelledby="calc-title">
+<h2 id="calc-title">How these numbers are calculated</h2>
+<p>{{State the original-contract source; tax is rounded once per estimate/change-order source document. Revised contract = original + approved change orders. Balance due = revised contract − payments received. Invoice tax is already included in its source amounts and is not added again. If any source has no stated rate, name it and say its tax is not included yet.}}</p>
+</aside>
 ````
+
+### Overview state rules
+
+- Render the overview in this exact order: job-type kicker/title/status/address-date header; balance hero beside `What's next`; `Where the job stands`; optional inspection photos; two-column `Contract and payments` + `Job pages`; small `How these numbers are calculated` note; then the shared footer. Do not add the old customer/property or key-numbers blocks above the hero.
+- Lifecycle items always appear in this exact order and have exactly one of `data-state="done|current|next|skipped"`: `inspection`, `estimate`, `change-orders`, `deposit`, `progress`, `final-invoice`, `paid-in-full`. A skipped row visibly says `Skipped` and `None` (or `None — no ...`); never fabricate a milestone. Inspection is skipped only when no inspection report/findings exist. Estimate is skipped only when no estimate document exists. Change orders are skipped only when there are zero CO rows; any Draft CO makes that step current, and only approved COs make it done. Deposit and progress are skipped only when no invoice of that type exists; each is done only when all its invoices are paid, otherwise current. A final/full invoice is done only when fully paid, current while unpaid/drafted, and current when no final invoice exists but an estimate/contract exists. `Paid in full` is done only when the revised contract is known and paid covers it. Mark proven completed stages done, skipped stages skipped, then the first remaining applicable stage current and later applicable stages next. If overpaid, the paid-in-full step is done and the credit remains visible.
+- Show the current lifecycle position as `N of 7`; use the first current step's position, or `7 of 7` when every step is done. Machine labels remain the seven exact `data-step` values above even if human-facing descriptions vary.
+- `What's next` is one to three items derived only from existing job data: use `Nothing owed` when balance is exactly zero; prioritize an unpaid sent invoice (include its real invoice id and supplied due date, and calculate overdue days only from a supplied due date and current date); a drafted invoice (send that real id, amount and supplied due date); a draft CO (get that real CO id signed); then `Invoice the deposit` after an estimate with no deposit invoice; then `Turn findings into an estimate` when an inspection exists but there is no estimate. Do not invent events, dates, customer commitments, marketing or a placeholder action. For a real invoice or CO reference, link the item to its existing page anchor and make sure the matching document `id` and `data-invoice` / `data-co` exist. Never add a fake `INV-` or `CO-` identifier.
+- For the paid bar, use actual paid ÷ revised contract × 100 (two decimal places) for the legend and `data-paid-percent`; visually clamp to 0–100 in `data-visual-percent` and the fill widths. The second bar segment is the remaining visual percentage. A negative balance reads as a credit due and keeps the signed negative value in `data-balance-due`. If invoiced exceeds revised contract, add a visible flag; never cap a money value. For an unknown contract, say the amount is not given and use a 0% visual bar without inventing a denominator.
+- The hero and contract ledger each carry the same `data-balance-due`, `data-revised-contract`, and `data-paid` when known. Keep the existing `<!-- money:start -->` / `<!-- money:end -->` markers, `data-tax-rounding="per-source-document-once"`, original-source marker, and all existing overview money attributes. Never put calculation prose back above the hero.
+- Show one photo card per contractor image copied into `media/`, with a short escaped caption and one inspection-derived flag: `Urgent`, `Within a year`, or `Monitor`. Use existing finding references only. With no photos, omit the entire photos section (not just its contents).
 
 ## What we're building from (`inputs.html`)
 

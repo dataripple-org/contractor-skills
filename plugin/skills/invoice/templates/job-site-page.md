@@ -2,7 +2,7 @@
 
 **Save gate:** This page guide does not authorize a write by itself. Write only after the contractor named a folder in this conversation. A job-site path explicitly pointed to earlier in this conversation counts; a bare "save the invoice" / "save it" asks for the folder and writes nothing.
 
-The body of the job's Invoices page. Drop it into the page shell from `job-site-pages.md` in the `contractor-skills` skill's templates folder (`{{root}}` is `../`), and use only the classes in that folder's `job-site-style.md`. Follow its writing rules: escape contractor text, nothing remote, money as `$1,234.00` in cells and plain numbers (no `$`, no commas) in `data-` attributes. When an invoice is added, update the job status on every page to reflect the latest documents (for example, `Invoiced` or `Paid`).
+The body of the job's Invoices page. Drop it into the page shell from `job-site-pages.md` in the `contractor-skills` skill's templates folder (`{{root}}` is `../`), and use only the classes in that folder's `job-site-style.md`. Follow its writing rules: escape contractor text, nothing remote, money as `$1,234.00` in cells and plain numbers (no `$`, no commas) in `data-` attributes. An invoice row includes `data-status="draft|sent|paid"`; when its due date is a real calendar date, also include `data-due-date="YYYY-MM-DD"`. Refresh the one fixed job status from `job-site-pages.md` in the overview pill, each sidebar meta, and the jobs-folder index card whenever an invoice or payment changes.
 
 - One summary table row and one invoice section per invoice for this job, oldest first (deposit, progress, final). Keep invoices already on the page; replace only the one you are updating.
 - **One row per invoice** in the "All invoices" table, with `data-invoice`, `data-type` (`full`, `deposit`, `progress` or `final`), `data-amount`, `data-tax-billed` (source-document tax inside that invoice's amount), `data-paid` and `data-balance` (= `data-amount` minus `data-paid`). Record each payment once, under the invoice it paid: a final invoice's own `data-paid` is only what was paid against the final, not the earlier deposit or progress payments. The overview balance is the revised contract amount minus payments received; never add invoice tax billed a second time. Call the contract tax-inclusive only when every source's rate is stated or it explicitly says no tax; if an estimate or CO rate was not given, name that source and say its tax is not included yet.
@@ -31,12 +31,12 @@ The body of the job's Invoices page. Drop it into the page shell from `job-site-
 <div class="table-wrap"><table>
 <thead><tr><th>Invoice</th><th>Date</th><th>Type</th><th class="num">Amount billed</th><th class="num">Payments received</th><th class="num">Balance due</th><th>Status</th></tr></thead>
 <tbody>
-<tr data-invoice="{{invoice number, for example INV-1001}}" data-type="{{full|deposit|progress|final}}" data-amount="{{3000.00}}" data-tax-billed="{{0.00}}" data-paid="{{3000.00}}" data-balance="{{0.00}}"><td><a href="#{{invoice anchor, for example inv-1041}}">{{invoice number or "[Invoice #]"}}</a></td><td>{{date or "[Invoice date]"}}</td><td>{{Deposit (30%) / Progress (60% complete) / Final / Full}}</td><td class="num">{{$3,000.00}}</td><td class="num">{{$3,000.00}}</td><td class="num">{{$0.00}}</td><td><span class="tag {{draft|due|paid}}">{{Draft|Due|Paid}}</span></td></tr>
+<tr data-invoice="{{invoice number, for example INV-1001}}" data-type="{{full|deposit|progress|final}}" data-status="{{draft|sent|paid}}"{{ data-due-date="YYYY-MM-DD" only when an actual calendar due date is known}} data-amount="{{3000.00}}" data-tax-billed="{{0.00}}" data-paid="{{3000.00}}" data-balance="{{0.00}}"><td><a href="#{{invoice anchor, for example inv-1041}}">{{invoice number or "[Invoice #]"}}</a></td><td>{{date or "[Invoice date]"}}</td><td>{{Deposit (30%) / Progress (60% complete) / Final / Full}}</td><td class="num">{{$3,000.00}}</td><td class="num">{{$3,000.00}}</td><td class="num">{{$0.00}}</td><td><span class="tag {{draft|due|paid}}">{{Draft|Due|Paid}}</span></td></tr>
 </tbody>
 </table></div>
 <p class="note">Math checked: every invoice below was re-added from its lines, and invoiced to date, paid and unpaid amounts were re-added from this table. Tax billed is an allocation of source-document tax, not extra tax added to the contract.</p>
 </section>
-<section class="doc" id="{{invoice anchor}}">
+<section class="doc" id="{{invoice anchor}}" data-invoice-document="{{invoice number}}">
 <h2>Invoice {{invoice number}} · {{type}}</h2>
 <dl class="facts">
 <div><dt>Bill to</dt><dd>{{customer or "Not given"}}</dd></div>
