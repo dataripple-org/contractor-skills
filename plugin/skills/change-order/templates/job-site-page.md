@@ -72,6 +72,7 @@ The page lists **every** change order for this job, newest first, in the summary
 <div><dt>Original contract (including stated tax)</dt><dd>{{$ amount, or "Not given"}}</dd></div>
 <div><dt>{{Draft: "Revised contract if approved (proposed, including this CO's stated tax)" | Approved: "Revised contract including this CO's stated tax"}}</dt><dd>{{$ amount, or "Not shown: original contract not given"}}</dd></div>
 </dl>
+<!-- When this change order (or the estimate) has no tax rate and no explicit no-tax instruction, never write "including stated tax" or "including this CO's stated tax" anywhere on this document. Use these labels instead: "Original contract (estimate tax not included yet)" when the estimate rate is not given, and "Revised contract if approved (proposed; CO-n tax not included yet)" (draft) or "Revised contract (CO-n tax not included yet)" (approved), naming each source whose tax is not included yet. -->
 <h3>Approval</h3>
 <p><b>Work proceeds after both sign.</b></p>
 <div class="sign"><div>Contractor signature and date</div><div>Customer signature and date</div></div>
