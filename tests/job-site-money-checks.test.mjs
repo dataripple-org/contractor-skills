@@ -176,3 +176,35 @@ test('an overpaid, over-invoiced job needs two distinct money flags', () => {
     (s) => s.sub('index.html', /<p class="money-flag"><b>Flag:<\/b> Invoiced[\s\S]*?<\/p>\n/, ''),
     /FAIL .*invoiced amount above contract has a separate visible flag/);
 });
+
+// Story: the checker must not be fooled by wording that only looks like money: a $0.00 contract total on an all-To-price job, a negated flag, or a hero that says the wrong thing.
+// Asked: 2026-12-30 · Source: Jonathon's Epic R fix round 1 (via the Product Owner and the Coding Manager brief, same day).
+// Catches: the four false-accepts closed in PR #70: each page below used to pass and shows wrong money to the homeowner.
+test('fix round 1: false-accept pages fail for their own reason, honest credit and over-invoice flags still pass', () => {
+  const flag = /<p class="money-flag">[\s\S]*?<\/p>/;
+  // 1. All-To-price job that shows a Contract total row of $0.00 (data-total="0.00" and visible $0.00).
+  assertWrong(toPrice, 'all-To-price estimate with a $0.00 Contract total row',
+    (s) => s.sub('estimate.html', /<p class="note">Every line still needs a price[^<]*<\/p>/,
+      '<table class="totals"><tr><th>Contract total</th><td data-total="0.00">$0.00</td></tr></table>', 'palm-key'),
+    /FAIL .*all-To-price estimate has no numeric contract total/);
+  // 2. Credit whose only flag says "No credit due."
+  assertWrong(credit, 'credit with a negated credit flag',
+    (s) => s.sub('index.html', flag, '<p class="money-flag"><b>Flag:</b> No credit due.</p>'),
+    /FAIL .*overpayment has a visible credit flag/);
+  // 3. Invoiced above contract whose only flag says "No invoice exceeds the revised contract."
+  assertWrong(over, 'over-invoice with a negated flag',
+    (s) => s.sub('index.html', flag, '<p class="money-flag"><b>Flag:</b> No invoice exceeds the revised contract.</p>'),
+    /FAIL .*invoiced amount above contract has a separate visible flag/);
+  // 4. Credit whose hero title says Balance due (Credit due appears only inside the flag).
+  assertWrong(credit, 'credit with a hero titled Balance due',
+    (s) => s.swap('index.html', '<p class="eyebrow" id="balance-title">Credit due</p>', '<p class="eyebrow" id="balance-title">Balance due</p>'),
+    /FAIL .*hero's own balance title says Credit due/);
+  // Honest wording still passes (these are the recorded fixtures' own flags).
+  for (const [make, re] of [[credit, /Credit due \$660\.00\. Confirm how the credit should be applied\./], [over, /Invoiced \$22,220\.00 exceeds the revised contract of \$20,200\.00 by \$2,020\.00\./]]) {
+    const s = make();
+    try { assert.match(s.read('index.html'), re); } finally { s.dispose(); }
+  }
+  assertHonest(credit, 'honest credit flag');
+  assertHonest(over, 'honest over-invoice flag');
+  assertHonest(toPrice, 'honest all-To-price page');
+});
