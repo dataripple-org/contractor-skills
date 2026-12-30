@@ -1400,13 +1400,15 @@ export class JobsIndexCardMoneyCheck {
       ? actual === null && /\bnot given\b/i.test(visibleText)
       : actual !== null && visible !== null && ContractMoneyCheck.close(actual, expected)
         && ContractMoneyCheck.close(visible, actual) && ContractMoneyCheck.close(visible, expected);
-    if (!good) this.mismatch(`index.html: ${job} card ${label} does not match its job overview${expected === null ? ' (expected Not given)' : ` (${expected})`}; root-card totals are warnings because invoice/change-order runs update only the job folder`);
+    const staleCopyNote = this.fullRefresh ? '' : '; root-card totals are warnings because invoice/change-order runs update only the job folder';
+    if (!good) this.mismatch(`index.html: ${job} card ${label} does not match its job overview${expected === null ? ' (expected Not given)' : ` (${expected})`}${staleCopyNote}`);
   }
 
   run(job, totals) {
     const card = this.card(job);
     if (!card) {
-      if (this.folder.has('index.html')) this.mismatch(`index.html: ${job} card is missing; root-card checks are warnings because invoice/change-order runs update only the job folder`);
+      const staleCopyNote = this.fullRefresh ? '' : 'root-card checks are warnings because invoice/change-order runs update only the job folder';
+      if (this.folder.has('index.html')) this.mismatch(`index.html: ${job} card is missing${staleCopyNote ? `; ${staleCopyNote}` : ''}`);
       return;
     }
     this.value(card, job, 'data-balance-due', totals.balanceDue, 'balance due');
