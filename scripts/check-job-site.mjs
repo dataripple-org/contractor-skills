@@ -841,6 +841,8 @@ export class OverviewMoneyCheck {
           `${this.job}/index.html: ledger Proposed row ${coRef || '(no data-co-ref)'} refers to a change order that is still a draft`);
         const proposedVisible = Money.visibleAmount(new HtmlElements(row.html).elements('td').map((cell) => cell.innerHtml).join(' '));
         const proposedTotal = coRef ? coById.get(coRef) : undefined;
+        this.log.check(proposedVisible !== null,
+          `${this.job}/index.html: ledger Proposed ${coRef || '(no data-co-ref)'} row shows its signed amount`);
         if (proposedVisible !== null && Number.isFinite(proposedTotal)) {
           this.log.check(ContractMoneyCheck.close(proposedVisible, proposedTotal),
             `${this.job}/index.html: ledger Proposed ${coRef} amount matches its change order total`);
@@ -1079,6 +1081,8 @@ export class ContractMoneyCheck {
     // The totals tax row is the row carrying data-tax; its label cell may wrap the text in inline markup.
     return new HtmlElements(String(doc)).elements('tr')
       .filter((row) => /\bdata-tax(?:-rate)?="/.test(row.html))
+      // A row that also says the rate is not given contradicts "Tax: none", so it is not proof tax was waived.
+      .filter((row) => !/\bdata-tax-rate="\s*(?:not[- ]given|unknown)?\s*"/i.test(row.html))
       .some((row) => new HtmlElements(row.html).elements('th').concat(new HtmlElements(row.html).elements('td'))
         .some((cell) => /^Tax:\s*none\b/i.test(this.text(cell.innerHtml))));
   }
