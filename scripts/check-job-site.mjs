@@ -1073,6 +1073,8 @@ export class ContractMoneyCheck {
       const body = this.withoutFlags(doc);
       for (const source of sources) {
         if (source !== 'estimate' && !this.documentReferencesChangeOrder(body, source)) continue;
+        // The contractor explicitly said "no tax" for this invoice: that is an honest answer, not a missing rate.
+        if (source === 'estimate' && this.explicitlyStatesNoTax(this.text(body))) continue;
         const named = source === 'estimate' ? /\bestimate\b/i.test(flagText) : this.changeOrderIdPattern(source).test(flagText);
         this.log.check(taxNotIncluded && named, `${this.job}/invoices.html: Flags warn that ${source} tax is not included yet`);
       }
