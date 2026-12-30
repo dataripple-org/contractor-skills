@@ -1,0 +1,15 @@
+item,qty,unit,unit_cost,line_total,source,section
+Emergency tarp / dry-in over exposed areas,1,lot,650.00,650.00,Estimate,Labor
+Tear off existing 3-tab shingles,18,sq,75.00,1350.00,Estimate,Labor
+Re-secure loose gutters (hangers and fasteners),120,lf,4.50,540.00,Estimate,Labor
+Self-adhered underlayment (secondary water barrier),18,sq,95.00,1710.00,Estimate,Materials
+Install new architectural shingles,18,sq,450.00,8100.00,Estimate,Materials
+"Drip edge, starter, hip and ridge cap",1,lot,1200.00,1200.00,Estimate,Materials
+Deck repair allowance (sheathing),6,sheet,110.00,660.00,Estimate,Materials
+Flashing and vent penetrations,1,lot,750.00,750.00,Estimate,Materials
+Debris haul-off and disposal,1,lot,600.00,600.00,Estimate,Other
+Permit allowance,1,lot,450.00,450.00,Estimate,Other
+Material delivery and logistics (Keys),1,lot,600.00,600.00,Estimate,Other
+SUBTOTAL,,,,16610.00,,
+CONTINGENCY 10%,,,,1661.00,,
+TOTAL,,,,18271.00,,

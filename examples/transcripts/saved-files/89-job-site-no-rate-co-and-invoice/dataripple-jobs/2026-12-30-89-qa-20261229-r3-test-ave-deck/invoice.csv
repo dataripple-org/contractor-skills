@@ -1,0 +1,10 @@
+invoice_number,invoice_date,due_date,type,kind,item,qty,unit,unit_price,amount
+"INV-R3-89","2026-12-29","","final","line","Demo and haul-off",1,"job",650.00,650.00
+"INV-R3-89","2026-12-29","","final","line","Composite decking",168,"sq ft",14.00,2352.00
+"INV-R3-89","2026-12-29","","final","line","Framing lumber",1,"lot",1100.00,1100.00
+"INV-R3-89","2026-12-29","","final","line","Labor",32,"hr",75.00,2400.00
+"INV-R3-89","2026-12-29","","final","change_order","Change order CO-1: Add 3-step stair with handrail (approved Dec 30, 2026). Tax: not included (add your rate)",,,,780.00
+"INV-R3-89","2026-12-29","","final","subtotal","Subtotal",,,,7282.00
+"INV-R3-89","2026-12-29","","final","total","Contract total (estimate and CO-1 tax not included yet)",,,,7282.00
+"INV-R3-89","2026-12-29","","final","amount_due","Amount due this invoice",,,,7282.00
+"INV-R3-89","2026-12-29","","final","job_balance","Total still owed on the job",,,,7282.00

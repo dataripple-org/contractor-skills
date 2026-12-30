@@ -1,0 +1,13 @@
+item,qty,unit,unit_cost,line_total,source,section
+"Demo vanity, toilet and floor tile; haul-away",1,LS,450.00,450.00,Estimate,Labor
+Vanity install and supply/drain hookup,1,ea,350.00,350.00,Estimate,Labor
+"Toilet install (wax ring, supply line)",1,ea,150.00,150.00,Estimate,Labor
+LVP install with floor prep and underlayment,40,sf,5.00,200.00,Estimate,Labor
+"Replace exhaust fan (supply and install, existing duct)",1,ea,350.00,350.00,Estimate,Labor
+"Paint walls and ceiling (about 250 sf, 2 coats, paint included)",1,LS,600.00,600.00,Estimate,Labor
+"36"" vanity with top and faucet (supply)",1,ea,550.00,550.00,Estimate,Materials
+Standard toilet (supply),1,ea,220.00,220.00,Estimate,Materials
+LVP flooring (40 sf plus 10% waste),44,sf,3.50,154.00,Estimate,Materials
+"Trim, caulk and misc. supplies",1,LS,150.00,150.00,Estimate,Materials
+Contingency (10%),1,LS,317.40,317.40,Estimate,Contingency
+TOTAL,,,,3491.40,,
