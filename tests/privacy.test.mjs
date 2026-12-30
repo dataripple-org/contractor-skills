@@ -83,7 +83,7 @@ export class ExamplesPrivacy {
     const out = [];
     for (const f of this.repo.textFiles('examples/')) {
       const text = this.repo.read(f);
-      if (f.startsWith('examples/transcripts/') && f.endsWith('.jsonl')) {
+      if (f.endsWith('.jsonl')) { // raw stream-json: ids and timestamps can pass Luhn by chance, so scan only what the assistant wrote
         text.split('\n').forEach((line, i) => {
           const authored = ExamplesPrivacy.authored(line);
           if (authored) out.push(...PrivacyScan.scan(`${f}:${i + 1} (assistant)`, authored).map((h) => h.replace(/ \(assistant\):\d+/, ' (assistant)')));
