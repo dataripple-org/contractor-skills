@@ -1452,7 +1452,7 @@ export class JobSiteChecker {
 
   static usage() {
     return 'Usage: node scripts/check-job-site.mjs <jobs-folder> [--json] [--full-refresh] [--expect-order=<newest>,<older>,...]\n'
-      + '  --full-refresh  Make root-card status/money and non-own sidebar status mismatches hard failures (run after /job-site).';
+      + '  --full-refresh  Make root-card status/money and non-own sidebar status mismatches hard failures (run after /job-site); default mode warns.';
   }
 
   run() {
