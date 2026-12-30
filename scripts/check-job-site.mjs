@@ -214,6 +214,20 @@ export class EstimateMath {
     return (this.html.match(/<tr\b[^>]*class="[^"]*\bto-price\b/g) || []).length;
   }
 
+  onlyToPrice() { return this.toPriceCount() > 0 && this.lines().length === 0; }
+
+  hasNumericContractTotal() {
+    const attrs = new DataAttrs(this.html);
+    const numericAttribute = ['data-total', 'data-total-incl-tax'].some((name) =>
+      attrs.rows(name).some((row) => Number.isFinite(DataAttrs.num(row[name]))));
+    if (numericAttribute) return true;
+    return new HtmlElements(this.html).elements('tr').some((row) => {
+      const heading = new HtmlElements(row.innerHtml).elements('th').map((cell) => cell.innerHtml).join(' ');
+      return /\b(?:contract\s+(?:total|amount)|total)\b/i.test(Money.text(heading))
+        && Money.visibleAmount(row.innerHtml) !== null;
+    });
+  }
+
   value(name) {
     const m = new RegExp(`<[^>]*\\b${name}="([^"]*)"[^>]*>`).exec(this.html);
     return m ? { tag: m[0], value: EstimateMath.num(m[1]) } : null;
@@ -224,6 +238,9 @@ export class EstimateMath {
     const toPrice = this.toPriceCount();
     log.check(this.html.includes('Internal estimate - not a customer quote'), `${this.rel}: "Internal estimate - not a customer quote" label present`);
     if (lines.length === 0) {
+      if (toPrice > 0) {
+        log.check(!this.hasNumericContractTotal(), `${this.rel}: all-To-price estimate has no numeric contract total`);
+      }
       log.info(`${this.rel}: no priced lines (empty state or nothing to price yet); ${toPrice} To price lines`);
       return { rel: this.rel, lines: 0, toPrice, ok: true, total: null, tax: 0, totalInclTax: null };
     }
@@ -453,6 +470,11 @@ export class OverviewStructureCheck {
 
   text(markup) { return String(markup).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim(); }
 
+  pricesAllToPriceLines(text, count) {
+    const match = /\bPrice the (\d+) lines? marked To price\b/i.exec(text);
+    return match !== null && Number(match[1]) === count;
+  }
+
   lifecycle(html) {
     const items = [...html.matchAll(/<li\b([^>]*)>([\s\S]*?)<\/li>/gi)];
     const rows = items.map((match) => {
@@ -523,11 +545,52 @@ export class OverviewStructureCheck {
     const nextCount = (nextList.match(/<li\b/gi) || []).length;
     this.log.check(nextCount >= 1 && nextCount <= 3, `${rel}: What's next has one to three document-grounded actions`);
     const invoiceRows = new DataAttrs(this.page('invoices.html')).rows('data-invoice');
-    const estimateTotal = new DataAttrs(this.page('estimate.html')).one('data-total');
-    if (invoiceRows.length === 0 && estimateTotal !== null) {
+    const estimateHtml = this.page('estimate.html');
+    const estimateTotal = new DataAttrs(estimateHtml).one('data-total');
+    const estimateMath = new EstimateMath(`${this.job}/estimate.html`, estimateHtml);
+    if (invoiceRows.length === 0 && estimateMath.onlyToPrice()) {
+      const nextText = this.text(nextList);
+      const count = estimateMath.toPriceCount();
+      this.log.check(this.pricesAllToPriceLines(nextText, count),
+        `${rel}: What's next names pricing all ${count} To price lines`);
+      this.log.check(!/\bInvoice the deposit\b/i.test(nextText),
+        `${rel}: an all-To-price estimate never asks to invoice the deposit`);
+    } else if (invoiceRows.length === 0 && estimateTotal !== null) {
       this.log.check(/\bInvoice the deposit\b/i.test(this.text(nextList)), `${rel}: a fresh estimated/contracted job with no invoices says to invoice the deposit next`);
     }
     const nextItems = new HtmlElements(nextList).elements('li');
+    const openInvoices = invoiceRows.filter((invoice) => {
+      const status = String(invoice['data-status'] || '').trim().toLowerCase();
+      const balance = DataAttrs.num(invoice['data-balance']);
+      const invoiceId = String(invoice['data-invoice'] || '').trim();
+      return ['draft', 'sent'].includes(status) && Number.isFinite(balance) && balance > 0.005
+        && invoiceId.length > 0;
+    });
+    // What's next is intentionally capped at three items. Require its first open invoice
+    // (the highest-priority row in the source list) plus every other open invoice it names.
+    const requiredInvoiceIds = new Set(openInvoices.slice(0, 1).map((invoice) => String(invoice['data-invoice']).trim()));
+    const itemByInvoice = new Map();
+    for (const invoice of openInvoices) {
+      const invoiceId = String(invoice['data-invoice']).trim();
+      const item = this.invoiceItem(nextItems, invoiceId);
+      if (item) {
+        itemByInvoice.set(invoiceId, item);
+        requiredInvoiceIds.add(invoiceId);
+      }
+    }
+    for (const invoice of openInvoices) {
+      const invoiceId = String(invoice['data-invoice']).trim();
+      if (!requiredInvoiceIds.has(invoiceId)) continue;
+      const item = itemByInvoice.get(invoiceId);
+      this.log.check(item !== undefined, `${rel}: What's next priority item references open invoice ${invoiceId}`);
+      if (!item) continue;
+      const amount = DataAttrs.num(invoice['data-amount']);
+      const status = String(invoice['data-status'] || '').trim().toLowerCase();
+      const balance = DataAttrs.num(invoice['data-balance']);
+      const expectedAmount = status === 'draft' && Number.isFinite(amount) ? amount : balance;
+      this.log.check(this.nextInvoiceAmountMatches(item, expectedAmount),
+        `${rel}: What's next amount for invoice ${invoiceId} matches its ${status === 'draft' ? 'draft amount' : 'remaining balance'} (${Money.decimal(expectedAmount)})`);
+    }
     const balanceDue = heroMoney.one('data-balance-due');
     if (balanceDue !== null && balanceDue < -0.005) {
       const creditItem = nextItems.find((item) => /\bcredit\b|\boverpaid\b/i.test(this.text(item.innerHtml)));
@@ -536,6 +599,46 @@ export class OverviewStructureCheck {
     }
     this.log.check(/<table\b[^>]*class="[^"]*\bcontract-ledger\b/.test(ledger.html), `${rel}: contract and payments uses the ledger table`);
     this.lifecycle(lifecycle.html);
+  }
+
+  nextInvoiceAmountMatches(item, expectedAmount) {
+    const amountElement = new HtmlElements(item.innerHtml).elements('span')
+      .find((span) => (HtmlSections.attribute(span.openingTag, 'class') || '').split(/\s+/).includes('next-amount'));
+    if (amountElement) return ContractMoneyCheck.close(Money.visibleAmount(amountElement.innerHtml), expectedAmount);
+
+    const text = Money.text(item.innerHtml);
+    const amounts = [...text.matchAll(/(?:-\s*\$\s*|\$\s*-?\s*)\d[\d,]*\.\d{2}/g)].map((match) => {
+      const amount = Money.visibleAmount(match[0]);
+      const before = text.slice(Math.max(0, match.index - 55), match.index);
+      const after = text.slice(match.index + match[0].length, match.index + match[0].length + 45);
+      const labelledBefore = /\b(?:draft(?:\s+invoice)?(?:\s+(?:for|amount|total))?|(?:(?:remaining|outstanding)\s+)?balance(?:\s+(?:due|of))?|amount\s+due)\b[^$]{0,45}$/i.test(before);
+      const labelledAfter = /^\s*(?:(?:is|as|was|of|for)\s+)?\b(?:the\s+)?(?:draft(?:\s+invoice)?(?:\s+(?:amount|total))?|(?:(?:remaining|outstanding)\s+)?balance(?:\s+due)?|amount\s+due)\b/i.test(after);
+      return { amount, labelled: labelledBefore || labelledAfter };
+    });
+    const labelledAmounts = amounts.filter((entry) => entry.labelled);
+    const candidates = labelledAmounts.length > 0 ? labelledAmounts : amounts;
+    return candidates.some((entry) => ContractMoneyCheck.close(entry.amount, expectedAmount))
+      && labelledAmounts.every((entry) => ContractMoneyCheck.close(entry.amount, expectedAmount));
+  }
+
+  invoiceItem(items, invoiceId) {
+    const target = `inv-${invoiceId}`.toLowerCase();
+    const linked = items.map((item) => {
+      const links = new HtmlElements(item.innerHtml).elements('a');
+      const targetsInvoice = (link) => {
+        const href = HtmlSections.attribute(link.openingTag, 'href') || '';
+        const fragment = href.includes('#') ? href.slice(href.lastIndexOf('#') + 1) : '';
+        return fragment.toLowerCase() === target;
+      };
+      return { item, firstLinkTargetsInvoice: Boolean(links[0] && targetsInvoice(links[0])), anyLinkTargetsInvoice: links.some(targetsInvoice) };
+    });
+    const firstLinkMatch = linked.find((entry) => entry.firstLinkTargetsInvoice);
+    if (firstLinkMatch) return firstLinkMatch.item;
+    const linkedMatch = linked.find((entry) => entry.anyLinkTargetsInvoice);
+    if (linkedMatch) return linkedMatch.item;
+    const escaped = invoiceId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const wholeToken = new RegExp(`(^|[^A-Za-z0-9])${escaped}(?![A-Za-z0-9])`, 'i');
+    return items.find((item) => wholeToken.test(this.text(item.innerHtml)));
   }
 }
 
@@ -555,20 +658,22 @@ export class LifecycleStateCheck {
     const inspection = this.page('inspection.html');
     const estimateHtml = this.page('estimate.html');
     const estimate = new DataAttrs(estimateHtml).one('data-total');
-    const estimateHasToPrice = new EstimateMath(`${this.job}/estimate.html`, estimateHtml).toPriceCount() > 0;
+    const estimateMath = new EstimateMath(`${this.job}/estimate.html`, estimateHtml);
+    const estimateHasToPrice = estimateMath.toPriceCount() > 0;
+    const estimateOnlyToPrice = estimateMath.onlyToPrice();
     const coRows = new DataAttrs(this.page('change-orders.html')).rows('data-co');
     const invoiceRows = new DataAttrs(this.page('invoices.html')).rows('data-invoice');
     const revised = new DataAttrs(this.page('index.html')).one('data-revised-contract');
     const paid = this.paidRows(invoiceRows);
     const hasInspection = /Draft report from photos|<h[1-6]\b[^>]*>\s*(?:Summary|Findings)\s*<\/h[1-6]>/i.test(inspection)
       && !/No site inspection for this job yet/i.test(inspection);
-    const hasEstimate = estimate !== null;
+    const hasEstimate = estimate !== null && !estimateOnlyToPrice;
     const deposits = invoiceRows.filter((row) => row['data-type'] === 'deposit');
     const progress = invoiceRows.filter((row) => row['data-type'] === 'progress');
     const finals = invoiceRows.filter((row) => ['full', 'final'].includes(row['data-type']));
     const hasContractBasis = hasEstimate || revised !== null;
     const payableContract = revised !== null && revised > 0 && !estimateHasToPrice;
-    const awaitingEstimate = hasInspection && !hasEstimate;
+    const awaitingEstimate = (hasInspection && !hasEstimate) || estimateOnlyToPrice;
     const fullOrFinalIssued = finals.some((row) => ['sent', 'paid'].includes(row['data-status']));
     const expected = {
       inspection: hasInspection ? 'done' : 'skipped',
@@ -623,12 +728,14 @@ export class JobStatusCheck {
     const estimateInclusive = estimateData.one('data-total-incl-tax');
     const overviewAttrs = new DataAttrs(overview);
     const originalFromOverview = overviewAttrs.one('data-original-contract');
-    const originalFromEstimate = estimateInclusive === null ? estimate : estimateInclusive;
+    const estimateMath = new EstimateMath(`${job}/estimate.html`, estimateHtml);
+    const estimateOnlyToPrice = estimateMath.onlyToPrice();
+    const originalFromEstimate = estimateOnlyToPrice ? null : estimateInclusive === null ? estimate : estimateInclusive;
     const original = /\bdata-original-source="signed"/.test(overview) ? originalFromOverview : originalFromEstimate;
     const approved = Money.round(changeOrders.reduce((sum, row) => row['data-status'] === 'approved' && Number.isFinite(DataAttrs.num(row['data-co-total']))
       ? sum + DataAttrs.num(row['data-co-total']) : sum, 0));
     const revised = original === null ? null : Money.round(original + approved);
-    const estimateHasToPrice = new EstimateMath(`${job}/estimate.html`, estimateHtml).toPriceCount() > 0;
+    const estimateHasToPrice = estimateMath.toPriceCount() > 0;
     const inspection = this.folder.has(`${job}/inspection.html`) ? this.folder.read(`${job}/inspection.html`) : '';
     const fullyPaid = (row) => Number.isFinite(DataAttrs.num(row['data-balance'])) && DataAttrs.num(row['data-balance']) <= 0;
     const finalPaid = finals.length > 0 && finals.every((row) => row['data-status'] === 'paid' && fullyPaid(row));
@@ -643,7 +750,7 @@ export class JobStatusCheck {
     if (deposits.some((row) => row['data-status'] === 'draft')) return 'Deposit invoice drafted';
     if (changeOrders.some((row) => row['data-status'] === 'draft')) return 'Change order pending';
     if (changeOrders.some((row) => row['data-status'] === 'approved')) return 'Change order approved';
-    if (estimate !== null) return 'Estimated';
+    if (estimate !== null && !estimateOnlyToPrice) return 'Estimated';
     if (/Draft report from photos|<h[1-6]\b[^>]*>\s*(?:Summary|Findings)\s*<\/h[1-6]>/i.test(inspection)
       && !/No site inspection for this job yet/i.test(inspection)) return 'Inspected';
     return 'Job file started';
@@ -721,9 +828,11 @@ export class InvoiceSummaryCheck {
     const rel = `${this.job}/invoices.html`;
     const banner = new HtmlElements(this.html).elements('p').find((element) => (HtmlSections.attribute(element.openingTag, 'class') || '').split(/\s+/).includes('label'));
     const bannerText = banner ? this.text(banner.innerHtml) : '';
-    const hasInvoiceRows = /<tr\b[^>]*\bdata-invoice=/i.test(this.html);
+    const invoiceRows = new DataAttrs(this.html).rows('data-invoice');
     this.log.check(!/nothing on this page has been sent/i.test(bannerText), `${rel}: review banner does not contradict sent/paid rows`);
-    if (hasInvoiceRows) this.log.check(/\bdraft invoices? (?:are|is) for (?:your )?review\b/i.test(bannerText), `${rel}: review banner applies only to draft invoices`);
+    if (invoiceRows.some((row) => String(row['data-status'] || '').trim().toLowerCase() === 'draft')) {
+      this.log.check(/\bdraft invoices? (?:are|is) for (?:your )?review\b/i.test(bannerText), `${rel}: draft invoices have the exact review banner`);
+    }
     const sections = new HtmlSections(this.html).sections;
     const summary = sections.find((section) => /<h[1-6]\b[^>]*>\s*(?:Summary|Job totals)\s*<\/h[1-6]>/i.test(section.html))
       || sections.find((section) => /data-invoiced-to-date=/.test(section.html));
@@ -791,6 +900,12 @@ export class OverviewMoneyCheck {
     return null;
   }
 
+  balanceTitle(html) {
+    const title = new HtmlElements(html).elements('p')
+      .find((element) => HtmlSections.attribute(element.openingTag, 'id') === 'balance-title');
+    return title ? Money.text(title.innerHtml) : '';
+  }
+
   value(attrs, name, expected, label) {
     const actual = attrs.one(name);
     if (expected === null) {
@@ -801,7 +916,9 @@ export class OverviewMoneyCheck {
       return;
     }
     const element = this.taggedElement(attrs.html, name);
-    const visible = element ? Money.visibleAmount(element.innerHtml) : null;
+    const visibleRaw = element ? Money.visibleAmount(element.innerHtml) : null;
+    const visible = label === 'balance due' && visibleRaw !== null && /\bCredit due\b/i.test(this.balanceTitle(attrs.html))
+      ? -Math.abs(visibleRaw) : visibleRaw;
     this.log.check(actual !== null && ContractMoneyCheck.close(actual, expected), `${this.job}/index.html: hero ${label} data attribute matches the recomputed ledger amount`);
     this.log.check(visible !== null && ContractMoneyCheck.close(visible, actual) && ContractMoneyCheck.close(visible, expected), `${this.job}/index.html: hero ${label} visible money matches its data attribute and the recomputed amount`);
   }
@@ -869,10 +986,13 @@ export class OverviewMoneyCheck {
         const attributeAmount = rawAttr === undefined ? null : DataAttrs.num(rawAttr);
         const label = attrName || coRef || 'contract ledger total';
         if (expected === null) {
-          this.log.check(attributeAmount === null && /\bnot given\b/i.test(visibleText), `${this.job}/index.html: ledger ${label} visibly says Not given without inventing an amount`);
+          this.log.check(attributeAmount === null && /\bnot given\b/i.test(visibleText) && visible === null, `${this.job}/index.html: ledger ${label} visibly says Not given without inventing an amount`);
         } else {
           this.log.check(Number.isFinite(expected) && Number.isFinite(attributeAmount) && ContractMoneyCheck.close(attributeAmount, expected), `${this.job}/index.html: ledger ${label} data attribute matches the recomputed amount`);
-          this.log.check(visible !== null && ContractMoneyCheck.close(visible, attributeAmount) && ContractMoneyCheck.close(visible, expected), `${this.job}/index.html: ledger ${label} visible money matches its data attribute and recomputed amount`);
+          const isBalanceRow = attrName === 'data-balance-due' || rowClass.includes('ledger-balance') || /\bbalance due\b/i.test(rowText);
+          const creditDue = isBalanceRow && (attributeAmount < -0.005 || /\bcredit due\b/i.test(`${rowText} ${visibleText}`));
+          const signedVisible = visible === null ? null : creditDue ? -Math.abs(visible) : visible;
+          this.log.check(signedVisible !== null && ContractMoneyCheck.close(signedVisible, attributeAmount) && ContractMoneyCheck.close(signedVisible, expected), `${this.job}/index.html: ledger ${label} visible money matches its data attribute and recomputed amount`);
         }
       }
     }
@@ -881,40 +1001,93 @@ export class OverviewMoneyCheck {
     }
   }
 
+  moneyFlags(html) {
+    return ['p', 'div', 'span', 'li'].flatMap((tag) => new HtmlElements(html).elements(tag)).filter((element) => {
+      const classes = (HtmlSections.attribute(element.openingTag, 'class') || '').split(/\s+/);
+      return classes.includes('money-flag') || (classes.includes('note') && /^\s*<b>\s*Flag:\s*<\/b>/i.test(element.innerHtml));
+    }).sort((a, b) => a.start - b.start).map((element) => Money.text(element.innerHtml));
+  }
+
+  clauses(text) {
+    // Keep grouped currency commas and the "..., which is ..." continuation; split other clauses.
+    return String(text).split(/,(?!\s*which\b)(?!\d{3}(?:\D|$))|;|[!?]|\.(?!\d)|\b(?:but|and)\b/i);
+  }
+
+  hasAffirmativeMatch(text, pattern) {
+    const globalPattern = new RegExp(pattern.source, `${pattern.flags.replace(/g/g, '')}g`);
+    for (const clause of this.clauses(text)) {
+      for (const match of clause.matchAll(globalPattern)) {
+        const before = clause.slice(Math.max(0, match.index - 36), match.index);
+        const after = clause.slice(match.index + match[0].length, match.index + match[0].length + 36);
+        const negatedBefore = /\b(?:no|not|none|without)(?:\s+\w+){0,2}\s*$/i.test(before);
+        const negatedAfter = /^\s*[:,\-]?\s*(?:(?:is|are|was|were|has|have|had|does|do|did|currently|actually|still|due|owed|to|for|as|available|applied|recorded)\b\s*[:,\-]?\s*){0,3}\b(?:no|not|none|without)\b/i.test(after);
+        if (!negatedBefore && !negatedAfter) return true;
+      }
+    }
+    return false;
+  }
+
+  hasCreditFlag(flags) { return flags.some((flag) => this.hasAffirmativeMatch(flag, /\b(?:credit|overpaid)\b/i)); }
+
+  isOverInvoiceFlag(flag) {
+    const invoiceWord = String.raw`(?:invoic(?:e|es|ed|ing)|bill(?:s|ed|ing))`;
+    const overageWord = String.raw`(?:above|over|exceed(?:s|ed|ing)?)`;
+    const between = String.raw`(?:[^!?;:]|\.(?=\d))*?`;
+    const contractTail = String.raw`(?:\s+(?:the\s+)?revised\s+contract)?`;
+    const invoiceOverage = new RegExp(String.raw`\b${invoiceWord}\b${between}\b${overageWord}\b${contractTail}|\b${overageWord}\b${between}\b${invoiceWord}\b`, 'i');
+    return this.clauses(flag).some((clause) => /\brevised contract\b/i.test(clause)
+      && this.hasAffirmativeMatch(clause, invoiceOverage));
+  }
+
+  hasSeparateInvoiceAndCreditFlags(flags) {
+    const overInvoiceFlagIndex = flags.findIndex((flag) => this.isOverInvoiceFlag(flag));
+    return overInvoiceFlagIndex >= 0
+      && flags.some((flag, index) => index !== overInvoiceFlagIndex && this.hasCreditFlag([flag]));
+  }
+
   run({ original, approvedChangeOrders, revised, invoiced, paid, balanceDue, changeOrderRows = [] }) {
     const hero = new HtmlSections(this.overview).byId('balance-due');
     this.log.check(Boolean(hero), `${this.job}/index.html: hero money block exists`);
     if (!hero) return;
     const attrs = new DataAttrs(hero.html);
+    const flags = this.moneyFlags(hero.html);
     this.value(attrs, 'data-revised-contract', revised, 'revised contract');
     this.value(attrs, 'data-balance-due', balanceDue, 'balance due');
     this.value(attrs, 'data-paid', paid, 'paid amount');
     const body = hero.html.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ');
-    this.log.check(/\b(?:Balance due|Credit due)\b/.test(body), `${this.job}/index.html: hero labels balance due or credit due`);
+    const expectedBalanceLabel = balanceDue !== null && balanceDue < -0.005 ? 'Credit due' : 'Balance due';
+    this.log.check(new RegExp(`\\b${expectedBalanceLabel}\\b`, 'i').test(this.balanceTitle(hero.html)),
+      `${this.job}/index.html: hero's own balance title says ${expectedBalanceLabel}`);
     const denominator = new HtmlElements(hero.html).elements('span').find((span) => /\bof\b[\s\S]*\brevised contract\b/i.test(Money.text(span.innerHtml))
       || /\bcontract amount is not given yet\b/i.test(Money.text(span.innerHtml)));
     if (revised === null) {
       this.log.check(Boolean(denominator) && /\bcontract amount is not given yet\b/i.test(Money.text(denominator.innerHtml))
-        && !/\bof\s+contract amount is not given yet\s+revised contract\b/i.test(Money.text(denominator.innerHtml)), `${this.job}/index.html: unknown contract has natural not-given denominator wording and no numeric denominator`);
+        && !/\bof\s+contract amount is not given yet\s+revised contract\b/i.test(Money.text(denominator.innerHtml))
+        && Money.visibleAmount(denominator.innerHtml) === null, `${this.job}/index.html: unknown contract has natural not-given denominator wording and no numeric denominator`);
     } else {
       const visibleDenominator = denominator ? Money.visibleAmount(denominator.innerHtml) : null;
       this.log.check(Boolean(denominator) && /\bof\b[\s\S]*\brevised contract\b/i.test(Money.text(denominator.innerHtml))
         && visibleDenominator !== null && ContractMoneyCheck.close(visibleDenominator, revised), `${this.job}/index.html: visible "of revised contract" line matches the recomputed contract amount`);
     }
     if (balanceDue !== null && balanceDue < -0.005) {
-      this.log.check(/\bCredit due\b/i.test(body), `${this.job}/index.html: negative balance is labeled credit due`);
-      const flags = [...hero.html.matchAll(/<[^>]+class="[^"]*\bmoney-flag\b[^"]*"[^>]*>([\s\S]*?)<\/[a-z]+>/gi)].map((match) => match[1].replace(/<[^>]*>/g, ' '));
-      this.log.check(flags.some((flag) => /credit|overpaid/i.test(flag)), `${this.job}/index.html: overpayment has a visible credit flag`);
+      this.log.check(this.hasCreditFlag(flags), `${this.job}/index.html: overpayment has a visible credit flag`);
     }
     if (revised !== null && invoiced > revised + 0.005) {
-      const flags = [...hero.html.matchAll(/<[^>]+class="[^"]*\bmoney-flag\b[^"]*"[^>]*>([\s\S]*?)<\/[a-z]+>/gi)].map((match) => match[1].replace(/<[^>]*>/g, ' '));
-      this.log.check(flags.some((flag) => /(?:invoice|invoiced).*(?:above|exceed|over)|(?:above|exceed|over).*(?:invoice|invoiced)/i.test(flag) && /revised contract/i.test(flag)), `${this.job}/index.html: invoiced amount above contract has a separate visible flag`);
+      const credit = balanceDue !== null && balanceDue < -0.005;
+      this.log.check(credit ? this.hasSeparateInvoiceAndCreditFlags(flags) : flags.some((flag) => this.isOverInvoiceFlag(flag)),
+        `${this.job}/index.html: invoiced amount above contract has a separate visible flag`);
     }
     this.log.check(revised === null ? /\bcontract amount is not given yet\b/i.test(body) : /\bof\b.{0,100}\brevised contract\b/i.test(body), `${this.job}/index.html: hero states the revised contract amount or honestly says it is not given`);
     const percent = attrs.one('data-paid-percent');
     const visual = attrs.one('data-visual-percent');
     const actualPercent = revised === null || Math.abs(revised) < 0.005 ? 0 : Money.percent(paid, revised);
     const visualPercent = Math.min(100, Math.max(0, actualPercent));
+    const paidBar = new HtmlElements(hero.html).elements('div').find((element) =>
+      (HtmlSections.attribute(element.openingTag, 'class') || '').split(/\s+/).includes('paid-bar'));
+    const ariaLabel = paidBar ? HtmlSections.attribute(paidBar.openingTag, 'aria-label') || '' : '';
+    const ariaPercent = /(\d+\.\d{2})\s*percent\b/i.exec(ariaLabel);
+    this.log.check(ariaPercent !== null && ContractMoneyCheck.close(Number(ariaPercent?.[1]), actualPercent),
+      `${this.job}/index.html: paid-bar aria-label percent matches the reconciled invoice ledger (${actualPercent}%, page says ${ariaPercent?.[1] || 'missing'})`);
     const legend = new HtmlElements(hero.html).elements('p').find((element) => (HtmlSections.attribute(element.openingTag, 'class') || '').split(/\s+/).includes('balance-legend'));
     const legendText = legend ? Money.text(legend.innerHtml) : '';
     const legendPercentMatch = /(-?\d+\.\d{2})\s*%/.exec(legendText);
@@ -1292,7 +1465,10 @@ export class ContractMoneyCheck {
       this.log.check(page === null && notGiven, `${this.job}/index.html: ${label} visibly says "Not given" with no invented ${name}`);
       return;
     }
-    const visible = tagged ? Money.visibleAmount(tagged.innerHtml) : null;
+    const visibleRaw = tagged ? Money.visibleAmount(tagged.innerHtml) : null;
+    const creditLabel = Boolean(tagged) && /\bcredit due\b/i.test(Money.text(tagged.innerHtml));
+    const visible = name === 'data-balance-due' && visibleRaw !== null && (creditLabel || page < -0.005 || value < -0.005)
+      ? -Math.abs(visibleRaw) : visibleRaw;
     this.log.check(ContractMoneyCheck.close(page, value), `${this.job}/index.html: ${label} data attribute matches the recomputed amount`);
     this.log.check(visible !== null && ContractMoneyCheck.close(visible, page) && ContractMoneyCheck.close(visible, value), `${this.job}/index.html: ${label} visible money matches its data attribute and recomputed amount`);
   }
@@ -1354,6 +1530,8 @@ export class ContractMoneyCheck {
     const estimateTotal = estimateData.one('data-total');
     const estimateInclusive = estimateData.one('data-total-incl-tax');
     const original = attrs.one('data-original-contract');
+    const signed = /\bdata-original-source="signed"/.test(block);
+    const estimateOnlyToPrice = new EstimateMath(`${this.job}/estimate.html`, this.page('estimate.html')).onlyToPrice();
     const estimateRateNotGiven = this.estimateRateNotGiven();
     if (estimateRateNotGiven) {
       this.log.check(estimateData.one('data-tax') === null && estimateInclusive === null && estimateData.one('data-taxable-subtotal') === null, `${this.job}/estimate.html: no rate given, so no tax amount or tax-inclusive total is recorded`);
@@ -1372,7 +1550,7 @@ export class ContractMoneyCheck {
       this.log.check(estimateInclusive !== null, `${this.job}/estimate.html: tax-inclusive estimate contract total is recorded`);
       this.log.check(estimateData.one('data-tax') !== null && estimateData.one('data-taxable-subtotal') !== null, `${this.job}/estimate.html: source-document tax and taxable subtotal are recorded`);
     }
-    const sourceOriginal = estimateInclusive === null ? estimateTotal : estimateInclusive;
+    const sourceOriginal = estimateOnlyToPrice && !signed ? null : estimateInclusive === null ? estimateTotal : estimateInclusive;
     if (sourceOriginal !== null) {
       this.log.check(original !== null, `${this.job}/index.html: Original contract has a data-original-contract amount because the estimate provides a source total (${Money.decimal(sourceOriginal)})`);
     }
@@ -1380,13 +1558,12 @@ export class ContractMoneyCheck {
       this.log.check(attrs.one('data-revised-contract') !== null, `${this.job}/index.html: Revised contract is required when Original contract is known`);
       this.log.check(attrs.one('data-balance-due') !== null, `${this.job}/index.html: Balance due is required when Original contract is known`);
     }
-    const signed = /\bdata-original-source="signed"/.test(block);
     if (original !== null && sourceOriginal !== null && !ContractMoneyCheck.close(original, sourceOriginal)) {
       const msg = `${this.job}/index.html: original contract ${original} differs from the estimate's tax-inclusive total ${sourceOriginal}`;
       if (strictTax && !signed) this.log.check(false, `${msg} and the overview has no data-original-source="signed" marker`);
       else this.log.info(`${msg} (${signed ? 'marked as the signed contract amount' : 'fine only if the contractor gave a signed contract amount; the note should say so'})`);
     }
-    const originalForTotals = original === null ? sourceOriginal : original;
+    const originalForTotals = signed ? original : sourceOriginal;
     const revised = originalForTotals === null ? null : ContractMoneyCheck.money(originalForTotals + cos.approved);
     this.expect(attrs, 'data-original-contract', originalForTotals, 'Original contract');
     this.expect(attrs, 'data-approved-change-orders', cos.approved, 'Approved change orders');
@@ -1472,8 +1649,9 @@ export class JobsIndexCardMoneyCheck {
     const attrs = new DataAttrs(card.html);
     const rawAmount = attrs.rawOne(name);
     const actual = rawAmount === null ? null : DataAttrs.num(rawAmount);
-    const visible = element ? Money.visibleAmount(element.innerHtml) : null;
     const visibleText = element ? Money.text(element.innerHtml) : '';
+    const visibleRaw = element ? Money.visibleAmount(element.innerHtml) : null;
+    const visible = visibleRaw === null ? null : /\bcredit due\b/i.test(visibleText) ? -Math.abs(visibleRaw) : visibleRaw;
     const good = expected === null
       ? (rawAmount === null || rawAmount === '') && /\bnot given\b/i.test(visibleText) && visible === null
       : actual !== null && visible !== null && ContractMoneyCheck.close(actual, expected)
@@ -1498,6 +1676,84 @@ export class JobsIndexCardMoneyCheck {
   }
 }
 
+/** Checks the jobs index Updated date against the latest machine-readable source date on any job page. */
+export class JobsIndexUpdatedDateCheck {
+  constructor(folder, log, fullRefresh = false) { this.folder = folder; this.log = log; this.fullRefresh = fullRefresh; }
+
+  validDate(iso) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(iso || ''))) return false;
+    const date = new Date(`${iso}T00:00:00Z`);
+    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === iso;
+  }
+
+  monthNumber(name) {
+    const month = String(name || '').slice(0, 3).toLowerCase();
+    return ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].indexOf(month) + 1;
+  }
+
+  parseDisplayDate(text) {
+    const match = /^\s*(January|Jan|February|Feb|March|Mar|April|Apr|May|June|Jun|July|Jul|August|Aug|September|Sep|October|Oct|November|Nov|December|Dec)\s+(\d{1,2}),\s*(\d{4})\b/i.exec(String(text || ''));
+    if (!match) return null;
+    const month = this.monthNumber(match[1]);
+    const iso = `${match[3]}-${String(month).padStart(2, '0')}-${String(Number(match[2])).padStart(2, '0')}`;
+    return this.validDate(iso) ? iso : null;
+  }
+
+  updatedDate() {
+    if (!this.folder.has('index.html')) return null;
+    const meta = new HtmlElements(this.folder.read('index.html')).elements('p').find((element) => {
+      const classes = (HtmlSections.attribute(element.openingTag, 'class') || '').split(/\s+/);
+      return classes.includes('meta') && /\bUpdated\b/i.test(Money.text(element.innerHtml));
+    });
+    const match = /\bUpdated\s+(.+)$/i.exec(meta ? Money.text(meta.innerHtml) : '');
+    return match ? this.parseDisplayDate(match[1]) : null;
+  }
+
+  run() {
+    const jobs = this.folder.jobDirs();
+    if (jobs.length === 0) return;
+    const dates = [];
+    for (const job of jobs) {
+      for (const page of JobSiteFolder.PAGES) {
+        const rel = `${job}/${page}`;
+        if (!this.folder.has(rel)) continue;
+        const html = this.folder.read(rel);
+        const matches = [...html.matchAll(/\bdata-document-date="([^"]*)"/g)];
+        if (matches.length === 0) continue;
+        if (matches.length > 1) {
+          this.log.check(false, `${rel}: has exactly one machine-readable source document date`);
+          continue;
+        }
+        const date = matches[0][1];
+        if (!this.validDate(date)) {
+          this.log.check(false, `${rel}: data-document-date is a real ISO calendar date`);
+          continue;
+        }
+        dates.push(date);
+        const header = new HtmlElements(html).elements('header')[0];
+        const headerHtml = header ? header.innerHtml : '';
+        const headerDates = ['span', 'li', 'time', 'p'].flatMap((tag) => new HtmlElements(headerHtml).elements(tag))
+          .filter((element) => HtmlSections.attribute(element.openingTag, 'data-document-date') !== undefined);
+        if (headerDates.length !== 1) {
+          this.log.check(false, `${rel}: source document date is in the single visible page-header date element`);
+        } else if (this.parseDisplayDate(Money.text(headerDates[0].innerHtml)) !== date) {
+          this.log.check(false, `${rel}: visible page date matches data-document-date (${date})`);
+        }
+      }
+    }
+    if (dates.length === 0) {
+      this.log.info('root index Updated-date check skipped: no job page has a machine-readable source date');
+      return;
+    }
+    const latest = dates.sort().at(-1);
+    const actual = this.updatedDate();
+    const message = `index.html: Updated date matches the latest dated job document (${latest}; page says ${actual || 'missing'})`;
+    if (actual === latest) this.log.check(true, message);
+    else if (this.fullRefresh) this.log.check(false, `${message}; --full-refresh requires the root index to be current`);
+    else this.log.warn(`${message}; the root index may be a snapshot between full refreshes`);
+  }
+}
+
 export class JobSiteChecker {
   constructor(root, expectOrder = null, fullRefresh = false) {
     this.folder = new JobSiteFolder(root);
@@ -1510,7 +1766,7 @@ export class JobSiteChecker {
 
   static usage() {
     return 'Usage: node scripts/check-job-site.mjs <jobs-folder> [--json] [--full-refresh] [--expect-order=<newest>,<older>,...]\n'
-      + '  --full-refresh  Make root-card status/money and non-own sidebar status mismatches hard failures (run after /job-site); default mode warns.';
+      + '  --full-refresh  Make root-index date/card and non-own sidebar status mismatches hard failures (run after /job-site); default mode warns.';
   }
 
   run() {
@@ -1529,6 +1785,7 @@ export class JobSiteChecker {
         new JobsIndexCardMoneyCheck(this.folder, this.log, this.fullRefresh).run(job, contract);
       }
     }
+    new JobsIndexUpdatedDateCheck(this.folder, this.log, this.fullRefresh).run();
     return this;
   }
 }
