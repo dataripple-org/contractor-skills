@@ -43,7 +43,7 @@ Writing rules for every page:
 
 ## Job block (one per job in the sidebar)
 
-Add `open` to the `<details>` tag and `aria-current="page"` to the current link only on that job's own pages. Everywhere else the block is closed and has no `aria-current`. The status must use the fixed vocabulary below and be refreshed on every page whenever a job document changes. Every job block has all eight links, including "Change orders" and "Invoices", even before there are any: those pages start as empty states, so the links never break.
+Add `open` to the `<details>` tag and `aria-current="page"` to the current link only on that job's own pages. Everywhere else the block is closed and has no `aria-current`. A full `/job-site` refresh uses the fixed status vocabulary below everywhere; invoice/change-order runs update this job's own sidebar copies only. Every job block has all eight links, including "Change orders" and "Invoices", even before there are any: those pages start as empty states, so the links never break.
 
 ````html
 <details class="job" data-job="{{job folder name}}">
@@ -67,19 +67,20 @@ Derive one status from the current estimate, change-order and invoice documents,
 
 1. `Overpaid, credit due` — revised contract is known and total paid is greater than it.
 2. `Paid in full` — revised contract is known and total paid equals it.
-3. `Final invoice sent` — a `full` or `final` invoice has `data-status="sent"` and a positive balance.
-4. `Final invoice drafted` — a `full` or `final` invoice has `data-status="draft"`.
-5. `In progress` — a progress invoice exists.
-6. `Deposit paid` — a deposit invoice exists and its recorded payment covers its amount.
-7. `Deposit invoiced` — a deposit invoice is sent and is not paid in full.
-8. `Deposit invoice drafted` — a deposit invoice is still a draft.
-9. `Change order pending` — at least one change order is Draft.
-10. `Change order approved` — at least one change order is Approved and no higher rule matched.
-11. `Estimated` — the estimate page has a real `data-total`.
-12. `Inspected` — the inspection page has a report or findings.
-13. `Job file started` — none of the above documents exists yet.
+3. `Final invoice paid` — the contract total is not given and every `full` or `final` invoice is marked paid with no invoice balance. This says the invoice was paid without claiming the whole unknown contract was paid.
+4. `Final invoice sent` — a `full` or `final` invoice has `data-status="sent"` and a positive balance.
+5. `Final invoice drafted` — a `full` or `final` invoice has `data-status="draft"`.
+6. `In progress` — a progress invoice exists.
+7. `Deposit paid` — one or more deposit invoices exist and each is paid in full.
+8. `Deposit invoiced` — a deposit invoice is sent and is not paid in full.
+9. `Deposit invoice drafted` — a deposit invoice is still a draft.
+10. `Change order pending` — at least one change order is Draft.
+11. `Change order approved` — at least one change order is Approved and no higher rule matched.
+12. `Estimated` — the estimate page has a real `data-total`.
+13. `Inspected` — the inspection page has a report or findings.
+14. `Job file started` — none of the above documents exists yet.
 
-Put this exact text in `data-job-status` on the overview/page status pill, sidebar job meta, and jobs-index status pill. Do not invent a separate status for a page.
+Put this exact text in `data-job-status` on the overview/page status pill, sidebar job meta, and jobs-index status pill whenever those copies are refreshed. Invoice/change-order runs keep this job's overview and own-folder sidebars current; the root index card and other jobs' sidebars can remain stale until `/job-site` refreshes them. Do not invent a separate status for a page.
 
 ## Page header (top of every job page body)
 
@@ -109,7 +110,7 @@ Uses the shell with `{{root}}` empty and `aria-current="page"` on "All jobs". On
 <!-- cards:end -->
 ````
 
-Refresh this page whenever any job is created, renamed, re-estimated, inspected, or gets a change order, invoice, or payment. Keep every existing job card, update only the changed job's card, and sort newest job date first. The root `index.html` stays the jobs-folder index; each job's own `index.html` stays its overview.
+Refresh this page when `/job-site` runs or when estimate/inspection first creates the site. Keep every existing job card, update only the changed job's card, and sort newest job date first. Invoice/change-order runs leave this root card as a snapshot. The root `index.html` stays the jobs-folder index; each job's own `index.html` stays its overview.
 
 ## Overview (`index.html` in the job folder)
 
@@ -123,18 +124,18 @@ Refresh this page whenever any job is created, renamed, re-estimated, inspected,
 <div class="overview-top">
 <section id="balance-due" class="balance-card" aria-labelledby="balance-title">
 <p class="eyebrow" id="balance-title">{{"Balance due" or "Credit due" when overpaid}}</p>
-<p class="balance-amount"><strong data-balance-due="{{balance, signed plain number when known}}">{{formatted balance, credit, or "Not given"}}</strong><span>of <b data-revised-contract="{{revised contract plain number, when known}}">{{formatted revised contract or "contract amount not given"}}</b> revised contract</span></p>
+<p class="balance-amount"><strong data-balance-due="{{balance, signed plain number when known}}">{{formatted balance, credit, or "Not given"}}</strong><span>{{when contract is known: "of " plus <b data-revised-contract="{{revised contract plain number}}">{{formatted revised contract}}</b> plus " revised contract"; when unknown: "Contract amount not given"}}</span></p>
 <div class="paid-bar" role="img" aria-label="Paid {{formatted paid}} of {{formatted revised contract}}, {{actual percent}} percent" data-paid-percent="{{actual paid/revised percentage, 2 decimals}}" data-visual-percent="{{clamped visual percentage, 2 decimals}}">
 <span class="bar-paid" style="width:{{clamped visual percentage}}%"></span><span class="bar-owed" style="width:{{remaining visual percentage}}%"></span>
 </div>
-<p class="balance-legend"><span><i class="key-paid"></i>Paid <b data-paid="{{paid plain number}}">{{formatted paid}}</b> · {{actual percent}}%</span><span class="legend-due"><i class="key-owed"></i>{{"Credit" if overpaid, otherwise "Still owed"}} <b>{{formatted absolute balance}}</b>{{" · on INV-x" when an unpaid real invoice exists}}</span></p>
+<p class="balance-legend"><span><i class="key-paid"></i>Paid <b data-paid="{{paid plain number}}">{{formatted paid}}</b> · {{actual percent to 2 decimals}}%</span><span class="legend-due{{" not-given" if contract is unknown}}"><i class="key-owed"></i>{{"Credit" if overpaid, "Balance not given" if contract is unknown, otherwise "Still owed"}} <b>{{formatted absolute balance if known, otherwise "Not given"}}</b>{{" · on INV-x" when an unpaid real invoice exists}}</span></p>
 {{Show a visible credit flag for negative balances and a separate invoice-over-contract flag when invoiced exceeds revised contract; keep the numeric attributes true.}}
 </section>
 
 <section id="whats-next" class="next-card" aria-labelledby="next-title" data-next-actions>
 <h2 id="next-title">What's next</h2>
 <ol>
-{{1 to 3 actions derived only from current job documents; link real invoice/CO ids to their document anchors. If paid exactly in full, use one item: "Nothing owed."}}
+{{1 to 3 actions derived only from current job documents; link real invoice/CO ids to their document anchors. If overpaid, include the real credit amount and ask the contractor to confirm how to apply it. If paid exactly in full, use one item: "Nothing owed."}}
 </ol>
 </section>
 </div>
@@ -167,7 +168,7 @@ Refresh this page whenever any job is created, renamed, re-estimated, inspected,
 <!-- money:start -->
 <table class="contract-ledger" data-tax-rounding="per-source-document-once"{{ data-original-source="signed" only when a signed amount was supplied}}>
 <tbody>
-{{Approved change-order rows carry data-co-ref, title and signed effect. Draft CO rows may appear separately as Proposed but never enter totals. If there are no COs, state "No change orders" and show the lifecycle step as skipped.}}
+{{Approved change-order rows carry data-co-ref, title and signed effect in data-co-effect (plain signed amount), with the visible amount in the same row; the checker re-adds it from that change order's data-co-total. Draft CO rows may appear separately as Proposed but never enter totals. If there are no COs, state "No change orders" and show the lifecycle step as skipped.}}
 <tr class="ledger-total"><th scope="row"><span>Original contract</span></th><td data-original-contract="{{original plain amount, when known}}">{{formatted original amount or "Not given"}}</td></tr>
 <tr><th scope="row"><span>Approved change orders</span></th><td data-approved-change-orders="{{approved sum with stated CO tax once}}">{{formatted approved sum}}</td></tr>
 <tr class="ledger-total"><th scope="row"><span>Revised contract</span></th><td data-revised-contract="{{revised plain amount, when known}}">{{formatted revised amount or "Not given"}}</td></tr>
@@ -203,9 +204,9 @@ Refresh this page whenever any job is created, renamed, re-estimated, inspected,
 ### Overview state rules
 
 - Render the overview in this exact order: job-type kicker/title/status/address-date header; balance hero beside `What's next`; `Where the job stands`; optional inspection photos; two-column `Contract and payments` + `Job pages`; small `How these numbers are calculated` note; then the shared footer. Do not add the old customer/property or key-numbers blocks above the hero.
-- Lifecycle items always appear in this exact order and have exactly one of `data-state="done|current|next|skipped"`: `inspection`, `estimate`, `change-orders`, `deposit`, `progress`, `final-invoice`, `paid-in-full`. A skipped row visibly says `Skipped` and `None` (or `None — no ...`); never fabricate a milestone. Inspection is skipped only when no inspection report/findings exist. Estimate is skipped only when no estimate document exists. Change orders are skipped only when there are zero CO rows; any Draft CO makes that step current, and only approved COs make it done. Deposit and progress are skipped only when no invoice of that type exists; each is done only when all its invoices are paid, otherwise current. A final/full invoice is done only when fully paid, current while unpaid/drafted, and current when no final invoice exists but an estimate/contract exists. `Paid in full` is done only when the revised contract is known and paid covers it. Mark proven completed stages done, skipped stages skipped, then the first remaining applicable stage current and later applicable stages next. If overpaid, the paid-in-full step is done and the credit remains visible.
+- Lifecycle items always appear in this exact order and have exactly one of `data-state="done|current|next|skipped"`: `inspection`, `estimate`, `change-orders`, `deposit`, `progress`, `final-invoice`, `paid-in-full`. A skipped row visibly says `Skipped` and `None` (or `None — no ...`); never fabricate a milestone. Inspection is skipped only when no inspection report/findings exist. Estimate is skipped only when no estimate document exists. Change orders are skipped only when there are zero CO rows; any Draft CO makes that step current, and only approved COs make it done. Deposit and progress are done only when every invoice of that type is paid. With an estimate or known contract but no invoices, deposit is current and later applicable billing steps are next; do not skip work just because the contractor has not invoiced yet. A missing deposit or progress stage is skipped only when a full/final invoice has been sent or paid and the documents show that installment was not used. A final/full invoice is done only when fully paid; while unpaid/drafted it remains applicable (current if it is the first remaining step, otherwise next). With an estimate/contract but no final invoice, that stage is upcoming. `Paid in full` is done only when the revised contract is known and paid covers it. Mark proven completed stages done, skipped stages skipped, then the first remaining applicable stage current and later applicable stages next. If overpaid, the paid-in-full step is done and the credit remains visible.
 - Show the current lifecycle position as `N of 7`; use the first current step's position, or `7 of 7` when every step is done. Machine labels remain the seven exact `data-step` values above even if human-facing descriptions vary.
-- `What's next` is one to three items derived only from existing job data: use `Nothing owed` when balance is exactly zero; prioritize an unpaid sent invoice (include its real invoice id and supplied due date, and calculate overdue days only from a supplied due date and current date); a drafted invoice (send that real id, amount and supplied due date); a draft CO (get that real CO id signed); then `Invoice the deposit` after an estimate with no deposit invoice; then `Turn findings into an estimate` when an inspection exists but there is no estimate. Do not invent events, dates, customer commitments, marketing or a placeholder action. For a real invoice or CO reference, link the item to its existing page anchor and make sure the matching document `id` and `data-invoice` / `data-co` exist. Never add a fake `INV-` or `CO-` identifier.
+- `What's next` is one to three items derived only from existing job data: use `Nothing owed` when balance is exactly zero; for a real credit, show its amount and ask how to apply it; prioritize an unpaid sent invoice (include its real invoice id and supplied due date, and calculate overdue days only from a supplied due date and current date); a drafted invoice (send that real id, amount and supplied due date); a draft CO (get that real CO id signed); then `Invoice the deposit` after an estimate with no deposit invoice; then `Turn findings into an estimate` when an inspection exists but there is no estimate. Do not invent events, dates, customer commitments, marketing or a placeholder action. For a real invoice or CO reference, link the item to its existing page anchor and make sure the matching document `id` and `data-invoice` / `data-co` exist. Never add a fake `INV-` or `CO-` identifier.
 - For the paid bar, use actual paid ÷ revised contract × 100 (two decimal places) for the legend and `data-paid-percent`; visually clamp to 0–100 in `data-visual-percent` and the fill widths. The second bar segment is the remaining visual percentage. A negative balance reads as a credit due and keeps the signed negative value in `data-balance-due`. If invoiced exceeds revised contract, add a visible flag; never cap a money value. For an unknown contract, say the amount is not given and use a 0% visual bar without inventing a denominator.
 - The hero and contract ledger each carry the same `data-balance-due`, `data-revised-contract`, and `data-paid` when known. Keep the existing `<!-- money:start -->` / `<!-- money:end -->` markers, `data-tax-rounding="per-source-document-once"`, original-source marker, and all existing overview money attributes. Never put calculation prose back above the hero.
 - Show one photo card per contractor image copied into `media/`, with a short escaped caption and one inspection-derived flag: `Urgent`, `Within a year`, or `Monitor`. Use existing finding references only. With no photos, omit the entire photos section (not just its contents).

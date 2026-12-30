@@ -105,6 +105,7 @@ code { font-family: var(--mono); font-size: .9em; background: var(--panel-2); bo
 .balance-legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin: 10px 0 0; color: var(--muted); font-size: 14px; }
 .balance-legend b { color: var(--heading); font-variant-numeric: tabular-nums; }
 .balance-legend .legend-due b { color: var(--red-strong); }
+.balance-legend .legend-due.not-given b { color: var(--muted); }
 .key-paid, .key-owed { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 3px; vertical-align: -1px; }
 .key-paid { background: var(--ink); }
 .key-owed { background: repeating-linear-gradient(135deg, #dc8791 0 3px, #fff 3px 6px); box-shadow: inset 0 0 0 1px #e7b4ba; }

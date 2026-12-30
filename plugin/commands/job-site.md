@@ -5,7 +5,7 @@ argument-hint: "[which job, or the folder it is in]"
 disable-model-invocation: true
 ---
 
-Start the `contractor-skills` skill from this plugin and go straight to its "Job site" section (skip the menu). Follow that section and the job site guide it points to exactly, including refreshing the fixed job status in every sidebar and the current balance/revised contract in the jobs-folder index card whenever a job changes.
+Start the `contractor-skills` skill from this plugin and go straight to its "Job site" section (skip the menu). Follow that section and the job site guide it points to exactly. A `/job-site` run refreshes the root jobs index and status copies in every sidebar. Invoice and change-order runs are narrower: they update only their job folder, including that job's own sidebar copies, and never edit the root index or other jobs' folders.
 
 Never write probe, test or placeholder files. Write only the named files, inside the named job folder.
 
