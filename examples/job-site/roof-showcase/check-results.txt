@@ -1,0 +1,333 @@
+PASS  sidebar lists every job folder exactly once [2026-12-30-4182-n-larkspur-hollow-ln-roof]
+PASS  sidebar order is newest date first
+PASS  jobs folder index.html exists
+PASS  shared style.css exists
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html exists
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inputs.html exists
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/scope.html exists
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inspection.html exists
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html exists
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html exists
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html exists
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/after.html exists
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/after.html: sidebar lists 1 jobs, newest first [2026-12-30-4182-n-larkspur-hollow-ln-roof]
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/after.html: local links resolve
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/after.html: its own job is the open one in the sidebar
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: sidebar lists 1 jobs, newest first [2026-12-30-4182-n-larkspur-hollow-ln-roof]
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: local links resolve
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: its own job is the open one in the sidebar
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: sidebar lists 1 jobs, newest first [2026-12-30-4182-n-larkspur-hollow-ln-roof]
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: local links resolve
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: its own job is the open one in the sidebar
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: sidebar lists 1 jobs, newest first [2026-12-30-4182-n-larkspur-hollow-ln-roof]
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: local links resolve
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: its own job is the open one in the sidebar
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inputs.html: sidebar lists 1 jobs, newest first [2026-12-30-4182-n-larkspur-hollow-ln-roof]
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inputs.html: local links resolve
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inputs.html: its own job is the open one in the sidebar
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inspection.html: sidebar lists 1 jobs, newest first [2026-12-30-4182-n-larkspur-hollow-ln-roof]
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inspection.html: local links resolve
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inspection.html: its own job is the open one in the sidebar
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: sidebar lists 1 jobs, newest first [2026-12-30-4182-n-larkspur-hollow-ln-roof]
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: local links resolve
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: its own job is the open one in the sidebar
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/scope.html: sidebar lists 1 jobs, newest first [2026-12-30-4182-n-larkspur-hollow-ln-roof]
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/scope.html: local links resolve
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/scope.html: its own job is the open one in the sidebar
+PASS  index.html: sidebar lists 1 jobs, newest first [2026-12-30-4182-n-larkspur-hollow-ln-roof]
+PASS  index.html: local links resolve
+INFO  jobs found: 2026-12-30-4182-n-larkspur-hollow-ln-roof
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/after.html: no external URL except the footer
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/after.html: no remote src/href besides the footer link
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/after.html: no <script src>
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/after.html: no script elements or inline event handlers
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/after.html: no tracking, remote loading or forms
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/after.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/after.html: no unfilled {{placeholders}}
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/after.html: no "free" wording
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: no external URL except the footer
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: no remote src/href besides the footer link
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: no <script src>
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: no script elements or inline event handlers
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: no tracking, remote loading or forms
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: no unfilled {{placeholders}}
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: no "free" wording
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: no external URL except the footer
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: no remote src/href besides the footer link
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: no <script src>
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: no script elements or inline event handlers
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: no tracking, remote loading or forms
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: no unfilled {{placeholders}}
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: no "free" wording
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: no external URL except the footer
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: no remote src/href besides the footer link
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: no <script src>
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: no script elements or inline event handlers
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: no tracking, remote loading or forms
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: no unfilled {{placeholders}}
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: no "free" wording
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inputs.html: no external URL except the footer
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inputs.html: no remote src/href besides the footer link
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inputs.html: no <script src>
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inputs.html: no script elements or inline event handlers
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inputs.html: no tracking, remote loading or forms
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inputs.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inputs.html: no unfilled {{placeholders}}
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inputs.html: no "free" wording
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inspection.html: no external URL except the footer
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inspection.html: no remote src/href besides the footer link
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inspection.html: no <script src>
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inspection.html: no script elements or inline event handlers
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inspection.html: no tracking, remote loading or forms
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inspection.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inspection.html: no unfilled {{placeholders}}
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inspection.html: no "free" wording
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: no external URL except the footer
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: no remote src/href besides the footer link
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: no <script src>
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: no script elements or inline event handlers
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: no tracking, remote loading or forms
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: no unfilled {{placeholders}}
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: no "free" wording
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/scope.html: no external URL except the footer
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/scope.html: no remote src/href besides the footer link
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/scope.html: no <script src>
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/scope.html: no script elements or inline event handlers
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/scope.html: no tracking, remote loading or forms
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/scope.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/scope.html: no unfilled {{placeholders}}
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/scope.html: no "free" wording
+PASS  index.html: no external URL except the footer
+PASS  index.html: no remote src/href besides the footer link
+PASS  index.html: no <script src>
+PASS  index.html: no script elements or inline event handlers
+PASS  index.html: no tracking, remote loading or forms
+PASS  index.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  index.html: no unfilled {{placeholders}}
+PASS  index.html: no "free" wording
+PASS  style.css: no external URL except the footer
+PASS  style.css: no remote src/href besides the footer link
+PASS  style.css: no <script src>
+PASS  style.css: no script elements or inline event handlers
+PASS  style.css: no tracking, remote loading or forms
+INFO  10 files scanned, 9 URL occurrences in total (footer only)
+PASS  style.css: responsive tablet and phone breakpoints exist
+PASS  style.css: narrow navigation keeps the brand row and wraps the open job links into page chips without JavaScript
+PASS  style.css: print stylesheet declares Letter paper
+PASS  style.css: print hides navigation and the screen-only footer link
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/after.html: drawing labeled "Illustration, not to scale"
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/scope.html: has a "Not in scope" section
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inspection.html: draft label or empty state
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/after.html: page status pill derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/after.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/after.html: 2026-12-30-4182-n-larkspur-hollow-ln-roof sidebar status derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/after.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: page status pill derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: 2026-12-30-4182-n-larkspur-hollow-ln-roof sidebar status derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: page status pill derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: 2026-12-30-4182-n-larkspur-hollow-ln-roof sidebar status derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: page status pill derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: 2026-12-30-4182-n-larkspur-hollow-ln-roof sidebar status derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inputs.html: page status pill derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inputs.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inputs.html: 2026-12-30-4182-n-larkspur-hollow-ln-roof sidebar status derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inputs.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inspection.html: page status pill derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inspection.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inspection.html: 2026-12-30-4182-n-larkspur-hollow-ln-roof sidebar status derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/inspection.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: page status pill derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: 2026-12-30-4182-n-larkspur-hollow-ln-roof sidebar status derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/scope.html: page status pill derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/scope.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/scope.html: 2026-12-30-4182-n-larkspur-hollow-ln-roof sidebar status derives from the job documents as "Final invoice drafted" (data says Final invoice drafted, visible says Final invoice drafted)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/scope.html: every sidebar job has one fixed status entry
+WARN  index.html: 2026-12-30-4182-n-larkspur-hollow-ln-roof root-card status derives from the job documents as "Final invoice drafted" (data says Inspected, visible says Inspected)
+PASS  index.html: has one status pill for each job card (found 1)
+WARN  index.html: 2026-12-30-4182-n-larkspur-hollow-ln-roof sidebar status derives from the job documents as "Final invoice drafted" (data says Inspected, visible says Inspected)
+PASS  index.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: overview starts with its job header
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: balance hero section exists
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: What's next section exists
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: lifecycle strip section exists
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: contract and payments ledger section exists
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: paid-share bar is inside the balance hero
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: inspection photos appear on the overview when job photos exist
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: photo section has a real inspection photo card
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: photo card carries an inspection finding flag
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: photo card has a caption
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: overview has exactly one photo card per image in media/ (5 card(s) for 5 image file(s))
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: each image file in media/ is referenced by its matching overview photo card
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: overview order matches the approved layout: header → balance hero/paid bar and What's next → lifecycle → photos when present → ledger → calculation note → footer
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: balance hero includes the paid-share bar and remaining segment
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: hero shows paid totals and either a numeric known contract/balance or an honest not-given contract state
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: What's next has one to three document-grounded actions
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: contract and payments uses the ledger table
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: lifecycle has the seven steps in inspection → estimate → change orders → deposit → progress → final invoice → paid-in-full order
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: every lifecycle step has a real done|current|next|skipped state
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: lifecycle state text matches each machine state
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: lifecycle has one current step, or no applicable work remains
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: skipped lifecycle steps say None instead of inventing a milestone
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: lifecycle inspection state follows the job documents (done, page says done)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: lifecycle estimate state follows the job documents (done, page says done)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: lifecycle change-orders state follows the job documents (done, page says done)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: lifecycle deposit state follows the job documents (done, page says done)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: lifecycle progress state follows the job documents (done, page says done)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: lifecycle final-invoice state follows the job documents (current, page says current)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: lifecycle paid-in-full state follows the job documents (next, page says next)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: lifecycle position is 6 of 7 from the first remaining applicable step
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: "Internal estimate - not a customer quote" label present
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: line 1 24 x 110 = 2640.00 (page says 2640)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: line 2 6 x 145 = 870.00 (page says 870)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: line 3 24 x 42 = 1008.00 (page says 1008)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: line 4 24 x 420 = 10080.00 (page says 10080)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: line 5 1 x 640 = 640.00 (page says 640)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: line 6 210 x 4.5 = 945.00 (page says 945)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: line 7 4 x 65 = 260.00 (page says 260)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: line 8 1 x 680 = 680.00 (page says 680)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: line 9 32 x 12 = 384.00 (page says 384)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: line 10 6 x 68 = 408.00 (page says 408)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: line 11 1 x 185 = 185.00 (page says 185)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: line 12 1 x 350 = 350.00 (page says 350)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: subtotal re-added = 18450.00 (page says 18450)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: contingency 0% of 18450.00 = 0.00 (page says 0)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: total re-added = 18450.00 (page says 18450)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: tax is rounded once for this source document (none = 0.00, page says 0.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: tax-inclusive contract total = 18450.00 (page says 18450.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: pill says "2 change orders"
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: CO-2 has status draft|approved (approved) and a plain-number total (610.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: CO-2 states an explicit numeric data-co-tax-rate, "none", or "not-given"
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: CO-2 reports zero tax when its tax rate is none (page says 0.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: CO-2 states its pre-tax total, taxable subtotal, rate (or none) and tax
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: CO-2 has a full change-order document
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: CO-2 document states no tax applies
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: CO-2 rounds tax once per change order (none = 0.00, page says 0.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: CO-2 total effect includes its one rounded tax (610.00, page says 610.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: CO-2 pre-tax total re-added from its priced lines = 610.00 (summary says 610.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: CO-2 taxable line subtotal re-added = 0.00 (summary says 0.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: CO-1 has status draft|approved (approved) and a plain-number total (1140.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: CO-1 states an explicit numeric data-co-tax-rate, "none", or "not-given"
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: CO-1 reports zero tax when its tax rate is none (page says 0.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: CO-1 states its pre-tax total, taxable subtotal, rate (or none) and tax
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: CO-1 has a full change-order document
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: CO-1 document states no tax applies
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: CO-1 rounds tax once per change order (none = 0.00, page says 0.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: CO-1 total effect includes its one rounded tax (1140.00, page says 1140.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: CO-1 pre-tax total re-added from its priced lines = 1140.00 (summary says 1140.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: CO-1 taxable line subtotal re-added = 0.00 (summary says 0.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: 1187 type is full|deposit|progress|final (deposit)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: 1187 tax billed is a plain number (0.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: 1187 balance 5535 - 5535 = 0.00 (page says 0.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: 1191 type is full|deposit|progress|final (progress)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: 1191 tax billed is a plain number (0.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: 1191 balance 8325 - 8325 = 0.00 (page says 0.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: 1203 type is full|deposit|progress|final (final)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: 1203 tax billed is a plain number (0.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: 1203 balance 6340 - 0 = 6340.00 (page says 6340.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: overview has the contract and payment numbers (money:start / money:end)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: overview shows "Original contract"
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: overview shows "Approved change orders"
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: overview shows "Revised contract"
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: overview shows "Paid"
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: overview shows "Balance due"
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: overview shows "Invoiced to date"
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: overview identifies Invoiced to date
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: overview says contract totals include stated tax
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: tax-inclusive estimate contract total is recorded
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/estimate.html: source-document tax and taxable subtotal are recorded
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: Original contract has a data-original-contract amount because the estimate provides a source total (18450.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: Revised contract is required when Original contract is known
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: Balance due is required when Original contract is known
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: Original contract data attribute matches the recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: Original contract visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: Approved change orders data attribute matches the recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: Approved change orders visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: Revised contract data attribute matches the recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: Revised contract visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: Invoiced data attribute matches the recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: Invoiced visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: Paid data attribute matches the recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: Paid visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: note says Balance due is tax-inclusive revised contract less payments received
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: note prevents invoice tax from being counted twice
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: Balance due data attribute matches the recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: Balance due visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: hero money block exists
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: hero revised contract data attribute matches the recomputed ledger amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: hero revised contract visible money matches its data attribute and the recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: hero balance due data attribute matches the recomputed ledger amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: hero balance due visible money matches its data attribute and the recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: hero paid amount data attribute matches the recomputed ledger amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: hero paid amount visible money matches its data attribute and the recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: hero labels balance due or credit due
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: visible "of revised contract" line matches the recomputed contract amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: hero states the revised contract amount or honestly says it is not given
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: paid-share legend percent data attribute is the integer-rounded paid/revised fraction (68.61%, page says 68.61%)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: visible paid-bar legend percent matches the recomputed paid/revised fraction (68.61%)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: visible paid amount in the legend matches the recomputed payments
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: paid-bar visual fraction is clamped without changing its money values (68.61%, page says 68.61%)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: paid-bar fill width matches the clamped fraction
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: unpaid bar width is the remainder of the clamped fraction
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: balance legend uses Still owed for the signed balance
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: visible balance legend amount equals the absolute recomputed balance (6340.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: ledger data-original-contract data attribute matches the recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: ledger data-original-contract visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: ledger data-co-effect data attribute matches the recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: ledger data-co-effect visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: ledger data-co-effect data attribute matches the recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: ledger data-co-effect visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: ledger data-approved-change-orders data attribute matches the recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: ledger data-approved-change-orders visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: ledger data-revised-contract data attribute matches the recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: ledger data-revised-contract visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: ledger data-invoiced data attribute matches the recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: ledger data-invoiced visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: ledger data-paid data attribute matches the recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: ledger data-paid visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: ledger data-balance-due data attribute matches the recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: ledger data-balance-due visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: review banner does not contradict sent/paid rows
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: review banner applies only to draft invoices
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: Summary section exists even when there are no invoices
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: Summary Invoiced to date matches the job ledger (20200.00; page says 20200.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: Summary Paid matches the job ledger (13860.00; page says 13860.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: Summary Unpaid on these invoices matches the job ledger (6340.00; page says 6340.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: Summary Total balance due on the job matches the job ledger (6340.00; page says 6340.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: Summary labels Invoiced to date
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: Summary labels Paid
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: Summary labels unpaid invoice amounts
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: Summary labels total job balance
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: Summary tax-inclusive contract amount matches the job ledger (20200.00; page says 20200.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: known tax rates use a tax-inclusive contract attribute
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: Summary labels the contract total
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: Original contract 18450.00 also appears in a document as a labeled total (estimate.html data-total-incl-tax or change-orders.html data-co-original-contract)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: Approved change orders 1750.00 also appears in a document as a labeled total (change-orders.html data-co-approved-total)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: Revised contract 20200.00 also appears in a document as a labeled total (change-orders.html data-co-revised-contract or invoices.html data-contract-total-incl-tax)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: Invoiced to date 20200.00 also appears in a document as a labeled total (invoices.html data-invoiced-to-date)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: Paid 13860.00 also appears in a document as a labeled total (invoices.html data-paid-to-date)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/index.html: Balance due 6340.00 also appears in a document as a labeled total (invoices.html data-job-balance-due)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: Original contract (data-co-original-contract) matches the overview 18450.00 (page says 18450.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: Approved change orders (data-co-approved-total) matches the overview 1750.00 (page says 1750.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/change-orders.html: Revised contract total (data-co-revised-contract) matches the overview 20200.00 (page says 20200.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: Contract total including stated tax (data-contract-total-incl-tax) matches the overview 20200.00 (page says 20200.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: Invoiced to date (data-invoiced-to-date) matches the overview 20200.00 (page says 20200.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: Paid (data-paid-to-date) matches the overview 13860.00 (page says 13860.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: Total balance due on the job (data-job-balance-due) matches the overview 6340.00 (page says 6340.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: tax billed (0.00) does not exceed tax on the estimate and approved change orders (0.00)
+PASS  2026-12-30-4182-n-larkspur-hollow-ln-roof/invoices.html: fully billed job tax 0.00 equals source-document tax 0.00
+WARN  index.html: 2026-12-30-4182-n-larkspur-hollow-ln-roof card balance due does not match its job overview (6340); root-card totals are warnings because invoice/change-order runs update only the job folder
+WARN  index.html: 2026-12-30-4182-n-larkspur-hollow-ln-roof card revised contract does not match its job overview (20200); root-card totals are warnings because invoice/change-order runs update only the job folder
+
+OK: 0 failure(s).
