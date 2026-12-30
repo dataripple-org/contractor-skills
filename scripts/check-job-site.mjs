@@ -2,11 +2,12 @@
 // Checks a generated Contractor Skills job site folder (the ./dataripple-jobs folder a skill wrote).
 // Developer tool only; no skill runs it. Zero dependencies, zero network calls.
 //
-// Usage (from the repo root): node scripts/check-job-site.mjs <jobs-folder> [--json] [--expect-order=<newest>,<older>,...]
+// Usage (from the repo root): node scripts/check-job-site.mjs <jobs-folder> [--json] [--full-refresh] [--expect-order=<newest>,<older>,...]
 // It re-adds every estimate, the change orders and invoices pages and the overview's contract and
 // payment numbers from the data- attributes, greps every page for external references
 // and <script src>, checks the labels and footer, and checks that every page lists the same jobs,
-// newest first. Exit code 1 on any failure.
+// newest first. --full-refresh promotes cached root-card and other-job-sidebar warnings to failures
+// after a /job-site refresh. Exit code 1 on any failure.
 import { readFileSync, readdirSync, existsSync, lstatSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -209,6 +210,10 @@ export class EstimateMath {
     }));
   }
 
+  toPriceCount() {
+    return (this.html.match(/<tr\b[^>]*class="[^"]*\bto-price\b/g) || []).length;
+  }
+
   value(name) {
     const m = new RegExp(`<[^>]*\\b${name}="([^"]*)"[^>]*>`).exec(this.html);
     return m ? { tag: m[0], value: EstimateMath.num(m[1]) } : null;
@@ -216,7 +221,7 @@ export class EstimateMath {
 
   run(log) {
     const lines = this.lines();
-    const toPrice = (this.html.match(/<tr\b[^>]*class="[^"]*\bto-price\b/g) || []).length;
+    const toPrice = this.toPriceCount();
     log.check(this.html.includes('Internal estimate - not a customer quote'), `${this.rel}: "Internal estimate - not a customer quote" label present`);
     if (lines.length === 0) {
       log.info(`${this.rel}: no priced lines (empty state or nothing to price yet); ${toPrice} To price lines`);
@@ -345,10 +350,16 @@ export class DataAttrs {
     });
   }
 
-  /** The value of one attribute, or null when no tag carries it. */
-  one(name) {
+  /** The raw value of one attribute, or null when no tag carries it. */
+  rawOne(name) {
     const m = new RegExp(`\\b${name}="([^"]*)"`).exec(this.html);
-    return m ? DataAttrs.num(m[1]) : null;
+    return m ? m[1] : null;
+  }
+
+  /** The numeric value of one attribute, or null when no tag carries it. */
+  one(name) {
+    const raw = this.rawOne(name);
+    return raw === null ? null : DataAttrs.num(raw);
   }
 }
 
@@ -542,7 +553,9 @@ export class LifecycleStateCheck {
 
   run(actualRows, overview) {
     const inspection = this.page('inspection.html');
-    const estimate = new DataAttrs(this.page('estimate.html')).one('data-total');
+    const estimateHtml = this.page('estimate.html');
+    const estimate = new DataAttrs(estimateHtml).one('data-total');
+    const estimateHasToPrice = new EstimateMath(`${this.job}/estimate.html`, estimateHtml).toPriceCount() > 0;
     const coRows = new DataAttrs(this.page('change-orders.html')).rows('data-co');
     const invoiceRows = new DataAttrs(this.page('invoices.html')).rows('data-invoice');
     const revised = new DataAttrs(this.page('index.html')).one('data-revised-contract');
@@ -554,6 +567,7 @@ export class LifecycleStateCheck {
     const progress = invoiceRows.filter((row) => row['data-type'] === 'progress');
     const finals = invoiceRows.filter((row) => ['full', 'final'].includes(row['data-type']));
     const hasContractBasis = hasEstimate || revised !== null;
+    const payableContract = revised !== null && revised > 0 && !estimateHasToPrice;
     const awaitingEstimate = hasInspection && !hasEstimate;
     const fullOrFinalIssued = finals.some((row) => ['sent', 'paid'].includes(row['data-status']));
     const expected = {
@@ -563,7 +577,8 @@ export class LifecycleStateCheck {
       deposit: deposits.length > 0 ? this.fullyPaid(deposits) ? 'done' : 'pending' : fullOrFinalIssued ? 'skipped' : hasContractBasis || awaitingEstimate ? 'pending' : 'skipped',
       progress: progress.length > 0 ? this.fullyPaid(progress) ? 'done' : 'pending' : fullOrFinalIssued ? 'skipped' : hasContractBasis || awaitingEstimate ? 'pending' : 'skipped',
       'final-invoice': finals.length > 0 ? this.fullyPaid(finals) ? 'done' : 'pending' : (hasEstimate || revised !== null || awaitingEstimate) ? 'pending' : 'skipped',
-      'paid-in-full': revised === null ? awaitingEstimate ? 'pending' : 'skipped' : paid >= revised - 0.005 ? 'done' : 'pending',
+      'paid-in-full': payableContract ? paid >= revised - 0.005 ? 'done' : 'pending'
+        : hasEstimate || revised !== null || awaitingEstimate ? 'pending' : 'skipped',
     };
     const pending = OverviewStructureCheck.STEPS.filter((step) => expected[step] === 'pending');
     if (pending.length > 0) {
@@ -588,7 +603,7 @@ export class JobStatusCheck {
     'Change order approved', 'Estimated', 'Inspected', 'Job file started',
   ];
 
-  constructor(folder, log) { this.folder = folder; this.log = log; }
+  constructor(folder, log, fullRefresh = false) { this.folder = folder; this.log = log; this.fullRefresh = fullRefresh; }
 
   attribute(tag, name) { return HtmlSections.attribute(tag, name); }
 
@@ -602,7 +617,8 @@ export class JobStatusCheck {
     const deposits = invoiceRows.filter((row) => row['data-type'] === 'deposit');
     const progress = invoiceRows.filter((row) => row['data-type'] === 'progress');
     const changeOrders = new DataAttrs(this.folder.has(`${job}/change-orders.html`) ? this.folder.read(`${job}/change-orders.html`) : '').rows('data-co');
-    const estimateData = new DataAttrs(this.folder.has(`${job}/estimate.html`) ? this.folder.read(`${job}/estimate.html`) : '');
+    const estimateHtml = this.folder.has(`${job}/estimate.html`) ? this.folder.read(`${job}/estimate.html`) : '';
+    const estimateData = new DataAttrs(estimateHtml);
     const estimate = estimateData.one('data-total');
     const estimateInclusive = estimateData.one('data-total-incl-tax');
     const overviewAttrs = new DataAttrs(overview);
@@ -612,11 +628,12 @@ export class JobStatusCheck {
     const approved = Money.round(changeOrders.reduce((sum, row) => row['data-status'] === 'approved' && Number.isFinite(DataAttrs.num(row['data-co-total']))
       ? sum + DataAttrs.num(row['data-co-total']) : sum, 0));
     const revised = original === null ? null : Money.round(original + approved);
+    const estimateHasToPrice = new EstimateMath(`${job}/estimate.html`, estimateHtml).toPriceCount() > 0;
     const inspection = this.folder.has(`${job}/inspection.html`) ? this.folder.read(`${job}/inspection.html`) : '';
     const fullyPaid = (row) => Number.isFinite(DataAttrs.num(row['data-balance'])) && DataAttrs.num(row['data-balance']) <= 0;
     const finalPaid = finals.length > 0 && finals.every((row) => row['data-status'] === 'paid' && fullyPaid(row));
     if (revised !== null && paid > revised + 0.005) return 'Overpaid, credit due';
-    if (revised !== null && Money.close(paid, revised)) return 'Paid in full';
+    if (revised !== null && revised > 0 && !estimateHasToPrice && Money.close(paid, revised)) return 'Paid in full';
     if (revised === null && finalPaid) return 'Final invoice paid';
     if (finals.some((row) => row['data-status'] === 'sent' && DataAttrs.num(row['data-balance']) > 0)) return 'Final invoice sent';
     if (finals.some((row) => row['data-status'] === 'draft')) return 'Final invoice drafted';
@@ -660,7 +677,7 @@ export class JobStatusCheck {
         for (const job of jobs) {
           const card = new HtmlElements(html).elements('a').find((anchor) => this.attribute(anchor.openingTag, 'data-job') === job);
           const cardPill = card ? new HtmlElements(card.html).elements('span').find((span) => (this.attribute(span.openingTag, 'class') || '').split(/\s+/).includes('status-pill')) : null;
-          if (cardPill) this.matches(cardPill, expectedByJob.get(job), rel, `${job} root-card status`, false);
+          if (cardPill) this.matches(cardPill, expectedByJob.get(job), rel, `${job} root-card status`, this.fullRefresh);
         }
         this.log.check(pills.length === jobs.length, `${rel}: has one status pill for each job card (found ${pills.length})`);
       }
@@ -671,7 +688,7 @@ export class JobStatusCheck {
         if (!expectedByJob.has(job)) continue;
         const meta = new HtmlElements(detail.html).elements('span').find((span) => (this.attribute(span.openingTag, 'class') || '').split(/\s+/).includes('job-meta'));
         if (!meta) continue;
-        const hard = rel.startsWith(`${job}/`);
+        const hard = this.fullRefresh || rel.startsWith(`${job}/`);
         this.matches(meta, expectedByJob.get(job), rel, `${job} sidebar status`, hard);
       }
       if (rel === 'index.html' || pageJob) this.log.check(sidebar.length === jobs.length, `${rel}: every sidebar job has one fixed status entry`);
@@ -810,6 +827,10 @@ export class OverviewMoneyCheck {
     for (const row of new HtmlElements(table.html).elements('tr')) {
       const rowAttrs = {};
       for (const match of row.openingTag.matchAll(/\b(data-[a-z-]+)="([^"]*)"/g)) rowAttrs[match[1]] = match[2];
+      const rowClass = (HtmlSections.attribute(row.openingTag, 'class') || '').split(/\s+/);
+      const draftStatus = Object.entries(rowAttrs).some(([name, value]) => /(?:^|-)status$/i.test(name)
+        && /\b(?:draft|proposed)\b/i.test(value));
+      if (rowClass.includes('proposed') || draftStatus) continue;
       const coRef = rowAttrs['data-co-ref'];
       const coExpected = coRef ? coById.get(coRef) : undefined;
       const rowText = Money.text(new HtmlElements(row.html).elements('th').map((cell) => cell.innerHtml).join(' '));
@@ -892,6 +913,16 @@ export class OverviewMoneyCheck {
       const dueAmount = due ? new HtmlElements(due.html).elements('b')[0] : null;
       const dueText = dueAmount ? Money.text(dueAmount.innerHtml) : '';
       this.log.check(/\bBalance not given\b/i.test(dueLegend) && dueAmount !== undefined && dueAmount !== null && /\bnot given\b/i.test(dueText) && Money.visibleAmount(dueAmount.innerHtml) === null, `${this.job}/index.html: unknown contract legend does not invent a numeric balance`);
+    } else {
+      const due = legend ? new HtmlElements(legend.html).elements('span').find((element) => (HtmlSections.attribute(element.openingTag, 'class') || '').split(/\s+/).includes('legend-due')) : null;
+      const dueAmount = due ? new HtmlElements(due.html).elements('b')[0] : null;
+      const dueLabel = /\b(Credit|Still owed)\b/i.exec(due ? Money.text(due.innerHtml) : '')?.[1]?.toLowerCase();
+      const labelMatches = balanceDue < 0 ? dueLabel === 'credit' : balanceDue > 0 ? dueLabel === 'still owed'
+        : dueLabel === 'credit' || dueLabel === 'still owed';
+      const visibleDue = dueAmount ? Money.visibleAmount(dueAmount.innerHtml) : null;
+      const expectedDue = Math.abs(balanceDue);
+      this.log.check(labelMatches, `${this.job}/index.html: balance legend uses ${balanceDue < 0 ? 'Credit' : balanceDue > 0 ? 'Still owed' : 'a zero-balance label'} for the signed balance`);
+      this.log.check(visibleDue !== null && ContractMoneyCheck.close(visibleDue, expectedDue), `${this.job}/index.html: visible balance legend amount equals the absolute recomputed balance (${Money.decimal(expectedDue)})`);
     }
     this.ledger({ original, approvedChangeOrders, revised, invoiced, paid, balanceDue, changeOrderRows });
   }
@@ -1360,7 +1391,7 @@ export class ContractMoneyCheck {
 
 /** The root jobs index is a cached summary; invoice/CO runs may leave it stale by design. */
 export class JobsIndexCardMoneyCheck {
-  constructor(folder, log) { this.folder = folder; this.log = log; }
+  constructor(folder, log, fullRefresh = false) { this.folder = folder; this.log = log; this.fullRefresh = fullRefresh; }
 
   card(job) {
     if (!this.folder.has('index.html')) return null;
@@ -1374,21 +1405,34 @@ export class JobsIndexCardMoneyCheck {
       element = new HtmlElements(card.html).elements(tag).find((item) => HtmlSections.attribute(item.openingTag, name) !== undefined);
       if (element) break;
     }
+    if (!element && expected === null) {
+      element = new HtmlElements(card.html).elements('span').find((item) => {
+        const text = Money.text(item.innerHtml);
+        return text.toLowerCase().includes(label.toLowerCase()) && /\bnot given\b/i.test(text);
+      });
+    }
     const attrs = new DataAttrs(card.html);
-    const actual = attrs.one(name);
+    const rawAmount = attrs.rawOne(name);
+    const actual = rawAmount === null ? null : DataAttrs.num(rawAmount);
     const visible = element ? Money.visibleAmount(element.innerHtml) : null;
     const visibleText = element ? Money.text(element.innerHtml) : '';
     const good = expected === null
-      ? actual === null && /\bnot given\b/i.test(visibleText)
+      ? (rawAmount === null || rawAmount === '') && /\bnot given\b/i.test(visibleText) && visible === null
       : actual !== null && visible !== null && ContractMoneyCheck.close(actual, expected)
         && ContractMoneyCheck.close(visible, actual) && ContractMoneyCheck.close(visible, expected);
-    if (!good) this.log.warn(`index.html: ${job} card ${label} does not match its job overview${expected === null ? ' (expected Not given)' : ` (${expected})`}; root-card totals are warnings because invoice/change-order runs update only the job folder`);
+    const message = `index.html: ${job} card ${label} does not match its job overview${expected === null ? ' (expected Not given)' : ` (${expected})`}`;
+    if (this.fullRefresh) this.log.check(good, `${message}; --full-refresh requires the root card to be current`);
+    else if (!good) this.log.warn(`${message}; root-card totals are warnings because invoice/change-order runs update only the job folder`);
   }
 
   run(job, totals) {
     const card = this.card(job);
     if (!card) {
-      if (this.folder.has('index.html')) this.log.warn(`index.html: ${job} card is missing; root-card checks are warnings because invoice/change-order runs update only the job folder`);
+      if (this.folder.has('index.html')) {
+        const message = `index.html: ${job} card is missing`;
+        if (this.fullRefresh) this.log.check(false, `${message}; --full-refresh requires a card for every job`);
+        else this.log.warn(`${message}; root-card checks are warnings because invoice/change-order runs update only the job folder`);
+      }
       return;
     }
     this.value(card, job, 'data-balance-due', totals.balanceDue, 'balance due');
@@ -1397,12 +1441,18 @@ export class JobsIndexCardMoneyCheck {
 }
 
 export class JobSiteChecker {
-  constructor(root, expectOrder = null) {
+  constructor(root, expectOrder = null, fullRefresh = false) {
     this.folder = new JobSiteFolder(root);
     this.log = new CheckLog();
     this.estimates = [];
     this.contracts = [];
     this.expectOrder = expectOrder;
+    this.fullRefresh = fullRefresh;
+  }
+
+  static usage() {
+    return 'Usage: node scripts/check-job-site.mjs <jobs-folder> [--json] [--full-refresh] [--expect-order=<newest>,<older>,...]\n'
+      + '  --full-refresh  Make root-card status/money and non-own sidebar status mismatches hard failures (run after /job-site).';
   }
 
   run() {
@@ -1410,7 +1460,7 @@ export class JobSiteChecker {
     new OfflineCheck(this.folder, this.log).run();
     new ResponsivePrintCheck(this.folder, this.log).run();
     new LabelCheck(this.folder, this.log).run();
-    new JobStatusCheck(this.folder, this.log).run();
+    new JobStatusCheck(this.folder, this.log, this.fullRefresh).run();
     for (const job of this.folder.jobDirs()) {
       new OverviewStructureCheck(this.folder, this.log, job).run();
       const rel = `${job}/estimate.html`;
@@ -1418,7 +1468,7 @@ export class JobSiteChecker {
       const contract = new ContractMoneyCheck(this.folder, this.log, job).run();
       if (contract) {
         this.contracts.push(contract);
-        new JobsIndexCardMoneyCheck(this.folder, this.log).run(job, contract);
+        new JobsIndexCardMoneyCheck(this.folder, this.log, this.fullRefresh).run(job, contract);
       }
     }
     return this;
@@ -1426,14 +1476,18 @@ export class JobSiteChecker {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  if (process.argv.includes('--help')) {
+    console.log(JobSiteChecker.usage());
+    process.exit(0);
+  }
   const dir = process.argv[2];
   if (!dir || !existsSync(dir)) {
-    console.error('Usage: node scripts/check-job-site.mjs <jobs-folder> [--json] [--expect-order=<newest>,<older>,...]');
+    console.error(JobSiteChecker.usage());
     process.exit(2);
   }
   const orderArg = process.argv.find((a) => a.startsWith('--expect-order='));
   const expectOrder = orderArg ? orderArg.slice('--expect-order='.length).split(',').filter(Boolean) : null;
-  const checker = new JobSiteChecker(dir, expectOrder).run();
+  const checker = new JobSiteChecker(dir, expectOrder, process.argv.includes('--full-refresh')).run();
   if (process.argv.includes('--json')) console.log(JSON.stringify({ failures: checker.log.failures, estimates: checker.estimates, contracts: checker.contracts }, null, 2));
   else checker.log.print();
   process.exitCode = checker.log.failures === 0 ? 0 : 1; // not process.exit(): it can cut off piped stdout before it is flushed
