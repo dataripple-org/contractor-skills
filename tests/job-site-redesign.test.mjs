@@ -200,8 +200,24 @@ test('unknown contract shows Not given, never an invented $0.00', () => {
 // Asked: 2026-12-28 · Source: Epic Q acceptance Q14 and Epic R brief (--full-refresh); acceptance R9.
 // Catches: a stale root card failing a normal invoice run, or a full refresh that leaves a stale card and still passes.
 test('default mode warns on a stale root card; --full-refresh fails it; a refreshed card passes both', () => {
+  // The stale card is built by mutating the recorded (refreshed) root card, so re-recording the showcase can't change what this tests.
+  const FRESH = '<span class="status-pill" data-job-status="Final invoice drafted">Final invoice drafted</span><span class="job-index-money"><span data-balance-due="6340.00">Balance due $6,340.00</span><span data-revised-contract="20200.00">Revised contract $20,200.00</span></span>';
+  const STALE = '<span class="status-pill" data-job-status="Inspected">Inspected</span><span class="job-index-money"><span>Balance due Not given</span><span>Revised contract Not given</span></span>';
+
+  const fresh = new SiteCopy(ROOF);
+  try {
+    assert.ok(fresh.rootRead().includes(FRESH), 'fixture drift: recorded root card changed shape');
+    for (const opts of [{}, { fullRefresh: true }]) {
+      const r = fresh.check(opts);
+      assert.ok(r.ok, `${ROOF_JOB} with a refreshed root card must pass ${opts.fullRefresh ? '--full-refresh' : 'default mode'}:\n${r.failText()}`);
+    }
+  } finally { fresh.dispose(); }
+
   const stale = new SiteCopy(ROOF);
   try {
+    const root = stale.rootRead();
+    assert.ok(root.includes(FRESH), 'fixture drift: recorded root card changed shape');
+    stale.rootWrite(root.replace(FRESH, STALE));
     const normal = stale.check();
     assert.ok(normal.ok, normal.failText());
     assert.match(normal.warnText(), /root-card totals are warnings because invoice\/change-order runs update only the job folder/);
@@ -209,20 +225,6 @@ test('default mode warns on a stale root card; --full-refresh fails it; a refres
     assert.ok(!full.ok, '--full-refresh must fail while the root card is stale');
     assert.match(full.failText(), /FAIL .*card balance due does not match its job overview \(6340\); --full-refresh requires the root card to be current/);
   } finally { stale.dispose(); }
-
-  const fresh = new SiteCopy(ROOF);
-  try {
-    const job = fresh.job(ROOF_JOB);
-    const root = fresh.rootRead();
-    const card = /(<a class="job-index-card"[^>]*data-job="[^"]*"[\s\S]*?)<span class="status-pill" data-job-status="Inspected">Inspected<\/span><span class="job-index-money">[\s\S]*?<\/span><\/span>/;
-    assert.match(root, card, 'fixture drift: recorded root card changed shape');
-    fresh.rootWrite(root.replace(card, '$1<span class="status-pill" data-job-status="Final invoice drafted">Final invoice drafted</span><span class="job-index-money"><span data-balance-due="6340.00">Balance due $6,340.00</span><span data-revised-contract="20200.00">Revised contract $20,200.00</span></span>')
-      .replace(/(data-job="[^"]*"[^>]*>[\s\S]*?data-job-status=")Inspected(">[^<]*?)Inspected(<\/span>)/, '$1Final invoice drafted$2Final invoice drafted$3'));
-    for (const opts of [{}, { fullRefresh: true }]) {
-      const r = fresh.check(opts);
-      assert.ok(r.ok, `${job} with a refreshed root card must pass ${opts.fullRefresh ? '--full-refresh' : 'default mode'}:\n${r.failText()}`);
-    }
-  } finally { fresh.dispose(); }
 });
 
 // Story: the recorded Halvorsen Boise roof showcase shows exactly the numbers the contractor was promised.
