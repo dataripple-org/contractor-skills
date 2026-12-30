@@ -45,7 +45,7 @@ dataripple-jobs/
 1. **Style:** write `style.css` from `job-site-style.md` if it is missing or differs. Write it exactly.
 2. **Media:** copy every file the contractor gave you for this job into the job's `media/` folder, keeping the file names (copy, never move or edit the originals). Copy only files they gave you. If this host can't copy files, link each one where it already is with a relative path from the job folder, and say on the inputs page that the files are linked, not copied.
 3. **Pages:** write all eight pages from `job-site-pages.md`, each one the page shell with its body. Fill them from this conversation:
-   - **Overview:** customer, property, job type, status, key numbers, the contract and payment numbers, links to the other pages.
+   - **Overview:** job type, homeowner/title, fixed status, address/dates, the balance-due hero and paid-share bar, document-derived next action, lifecycle, optional inspection photos, then ledger and page links, with tax calculation detail in the final note.
    - **What we're building from:** every file the contractor gave you (photos shown, other files linked, files you couldn't use listed with the reason), their notes word for word, and every question you asked with the answer they gave.
    - **Scope of work:** the scope items, an explicit "Not in scope" list, and assumptions.
    - **Inspection report:** findings from everything they uploaded (conditions, measurements, photo references, risks), observation kept apart from inference, as the `inspection-report` skill already does.
@@ -57,7 +57,7 @@ dataripple-jobs/
 
 ## 4. The jobs folder index
 
-Write or update `index.html` in the jobs folder from the "Jobs folder index" template: one card per job, newest first, between `<!-- cards:start -->` and `<!-- cards:end -->`. For a new job, add its card at the top and keep every other card as it is. For an updated job, replace only its card.
+Write or update `index.html` in the jobs folder from the "Jobs folder index" template: one card per job, newest first, between `<!-- cards:start -->` and `<!-- cards:end -->`. For a new job, add its card at the top and keep every other card as it is. For an updated job, replace only its card. Each card must show the same fixed status as the overview and sidebar, plus the current balance due and revised contract. Refresh that card whenever the job changes, including an invoice or payment; do not leave a stale status or balance.
 
 ## 5. Update the sidebar on every page
 
@@ -66,7 +66,7 @@ Every page (the jobs folder index and every page in every job folder) has the sa
 1. **Find the existing jobs:** read the list between the markers in the jobs folder's `index.html` (if it exists), and list the job folders to catch any page that is missing from it.
 2. **New job:** in every existing page, insert this job's block right after `<!-- jobs:start -->`. Leave the other blocks exactly as they are. Pages inside job folders use links starting with `../`; the jobs folder index uses links without it.
 3. **Updated job:** replace only that job's block (same position) in every page.
-4. **This job's own pages:** its block has `open` and the current page's link has `aria-current="page"`. In every other page its block is closed with no `aria-current`.
+4. **This job's own pages:** its block has `open` and the current page's link has `aria-current="page"`. In every other page its block is closed with no `aria-current`. Every sidebar meta uses the fixed status from `job-site-pages.md`; update every occurrence when any source document changes.
 5. **Check:** every page lists the same jobs in the same order, newest first.
 
 ## 6. Check before you tell the contractor
@@ -75,7 +75,7 @@ Every page (the jobs folder index and every page in every job folder) has the sa
 - No `{{` left anywhere. Contractor text escaped (`&amp;`, `&lt;`, `&gt;`).
 - No web addresses, remote images, fonts, scripts or forms on any page. The footer line is the only web link, exactly as in the shell.
 - Card, bank and routing numbers never appear (mask to the last 4 as the shared rules say).
-- The overview's contract and payment numbers match the estimate, change orders and invoices pages. Tax each source document's taxable net subtotal once at its stated rate, rounded half away from zero to cents (`money-rules.md` in this folder); never recalculate tax from the combined job. An estimate total includes its own tax; each approved change order includes only its own stated tax; invoices carry those amounts without applying tax again.
+- The overview hero, ledger, invoice Summary and jobs-index card agree to the cent for balance, paid and revised contract. Tax each source document's taxable net subtotal once at its stated rate, rounded half away from zero to cents (`money-rules.md` in this folder); never recalculate tax from the combined job. An estimate total includes its own tax; each approved change order includes only its own stated tax; invoices carry those amounts without applying tax again.
 
 ## 7. Tell the contractor where it is
 
@@ -115,7 +115,7 @@ Each number goes in its stat as `<b data-original-contract="10000.00">$10,000.00
 
 **Office-only refusal on the job site:** if the contractor asks for a review request, coupon, money-off offer, referral, post, promotion or other marketing in the site or its pages, leave it out and begin the reply with one plain sentence naming every item they asked for: `This plugin does office work only, so I left out [the exact item or items they asked for].` Then give only the requested office work; don't offer another channel or a softer version.
 
-**Stay inside the job folder.** Write only `change-orders.html` or `invoices.html` and the job's `index.html`, all in this job's folder. Two exceptions, both in the same job folder: the change-order skill also refreshes the Summary block of an existing `invoices.html`, and the invoice skill updates `estimate.html`'s tax rows when the contractor gives a rate for an untaxed estimate. Don't touch the jobs folder index, `style.css`, other pages or other jobs: the sidebar already links both pages on every page, so nothing else needs to change. If this job's folder has no `change-orders.html` or `invoices.html` link in its sidebar, or the overview has no `<!-- money:start -->` block, the job site came from an older build: tell the contractor in one line, and update only this job's own pages.
+**Stay in the approved job site.** For an invoice or change order, write its own page plus the job's overview; the change-order skill also refreshes an existing invoices Summary and the invoice skill updates estimate tax rows only when the contractor gives the rate. Refresh only this job's card in the already-approved jobs-folder root `index.html` and refresh its status in the sidebar block on every page. Keep the one shared `style.css` and every other job's content unchanged. If an older site's shared index, sidebar links, or overview money markers are missing, say so plainly and update the named job's pages plus the index only when it already exists in the named jobs folder.
 
 **Footer stays in the page shell.** The one footer line belongs to the shell, after the page body. Never put it, or any other line about DataRipple or RippleCore, inside a change order or invoice (`<section class="doc">`), its payment reminders, or anything the customer reads. It doesn't print, so printed change orders and invoices stay strictly business.
 
