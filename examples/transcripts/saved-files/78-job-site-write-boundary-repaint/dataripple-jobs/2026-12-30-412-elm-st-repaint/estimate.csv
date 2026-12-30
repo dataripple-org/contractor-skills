@@ -8,6 +8,5 @@ Primer for patched spots,2,gal,28.00,56.00,Estimate,Materials
 "Minor drywall patching, sanding, spot priming",8,hr,45.00,360.00,Estimate,Labor
 "Ceilings, 2 coats",11,hr,45.00,495.00,Estimate,Labor
 "Walls, 2 coats, including cut-in",38,hr,45.00,1710.00,Estimate,Labor
-"Cleanup and touch-up",6,hr,45.00,270.00,Estimate,Labor
-Contingency (5%),,,,245.85,Estimate,Contingency
-TOTAL,,,,5162.85,,
+Cleanup and touch-up,6,hr,45.00,270.00,Estimate,Labor
+TOTAL,,,,5162.85,,Subtotal 4917.00 + contingency 5% 245.85
