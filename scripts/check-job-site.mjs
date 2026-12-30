@@ -949,8 +949,13 @@ export class OverviewMoneyCheck {
 
   hasCreditFlag(flags) { return flags.some((flag) => /credit|overpaid/i.test(flag)); }
 
+  isOverInvoiceFlag(flag) {
+    const invoiceOverage = /\b(?:invoice|invoiced|invoicing)\b.*\b(?:above|over|exceed(?:s|ed|ing)?)\b|\b(?:above|over|exceed(?:s|ed|ing)?)\b.*\b(?:invoice|invoiced|invoicing)\b/i;
+    return invoiceOverage.test(flag) && /\brevised contract\b/i.test(flag);
+  }
+
   hasSeparateInvoiceAndCreditFlags(flags) {
-    const overInvoiceFlagIndex = flags.findIndex((flag) => /(?:invoice|invoiced).*(?:above|exceed|over)|(?:above|exceed|over).*(?:invoice|invoiced)/i.test(flag) && /revised contract/i.test(flag));
+    const overInvoiceFlagIndex = flags.findIndex((flag) => this.isOverInvoiceFlag(flag));
     return overInvoiceFlagIndex >= 0
       && flags.some((flag, index) => index !== overInvoiceFlagIndex && /credit|overpaid/i.test(flag));
   }
