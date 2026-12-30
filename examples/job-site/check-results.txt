@@ -1,189 +1,206 @@
-PASS  sidebar lists every job folder exactly once [2026-12-29-hall-bathroom-sacramento, 2026-12-29-1418-palm-key-rd-roof]
+PASS  sidebar lists every job folder exactly once [2026-12-30-hall-bathroom-refresh, 2026-12-30-1418-palm-key-rd-roof]
 PASS  sidebar order is newest date first
 PASS  jobs folder index.html exists
 PASS  shared style.css exists
-PASS  2026-12-29-1418-palm-key-rd-roof/index.html exists
-PASS  2026-12-29-1418-palm-key-rd-roof/inputs.html exists
-PASS  2026-12-29-1418-palm-key-rd-roof/scope.html exists
-PASS  2026-12-29-1418-palm-key-rd-roof/inspection.html exists
-PASS  2026-12-29-1418-palm-key-rd-roof/estimate.html exists
-PASS  2026-12-29-1418-palm-key-rd-roof/change-orders.html exists
-PASS  2026-12-29-1418-palm-key-rd-roof/invoices.html exists
-PASS  2026-12-29-1418-palm-key-rd-roof/after.html exists
-PASS  2026-12-29-hall-bathroom-sacramento/index.html exists
-PASS  2026-12-29-hall-bathroom-sacramento/inputs.html exists
-PASS  2026-12-29-hall-bathroom-sacramento/scope.html exists
-PASS  2026-12-29-hall-bathroom-sacramento/inspection.html exists
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html exists
-PASS  2026-12-29-hall-bathroom-sacramento/change-orders.html exists
-PASS  2026-12-29-hall-bathroom-sacramento/invoices.html exists
-PASS  2026-12-29-hall-bathroom-sacramento/after.html exists
-PASS  2026-12-29-1418-palm-key-rd-roof/after.html: sidebar lists 2 jobs, newest first [2026-12-29-hall-bathroom-sacramento, 2026-12-29-1418-palm-key-rd-roof]
-PASS  2026-12-29-1418-palm-key-rd-roof/after.html: local links resolve
-PASS  2026-12-29-1418-palm-key-rd-roof/after.html: its own job is the open one in the sidebar
-PASS  2026-12-29-1418-palm-key-rd-roof/change-orders.html: sidebar lists 2 jobs, newest first [2026-12-29-hall-bathroom-sacramento, 2026-12-29-1418-palm-key-rd-roof]
-PASS  2026-12-29-1418-palm-key-rd-roof/change-orders.html: local links resolve
-PASS  2026-12-29-1418-palm-key-rd-roof/change-orders.html: its own job is the open one in the sidebar
-PASS  2026-12-29-1418-palm-key-rd-roof/estimate.html: sidebar lists 2 jobs, newest first [2026-12-29-hall-bathroom-sacramento, 2026-12-29-1418-palm-key-rd-roof]
-PASS  2026-12-29-1418-palm-key-rd-roof/estimate.html: local links resolve
-PASS  2026-12-29-1418-palm-key-rd-roof/estimate.html: its own job is the open one in the sidebar
-PASS  2026-12-29-1418-palm-key-rd-roof/index.html: sidebar lists 2 jobs, newest first [2026-12-29-hall-bathroom-sacramento, 2026-12-29-1418-palm-key-rd-roof]
-PASS  2026-12-29-1418-palm-key-rd-roof/index.html: local links resolve
-PASS  2026-12-29-1418-palm-key-rd-roof/index.html: its own job is the open one in the sidebar
-PASS  2026-12-29-1418-palm-key-rd-roof/inputs.html: sidebar lists 2 jobs, newest first [2026-12-29-hall-bathroom-sacramento, 2026-12-29-1418-palm-key-rd-roof]
-PASS  2026-12-29-1418-palm-key-rd-roof/inputs.html: local links resolve
-PASS  2026-12-29-1418-palm-key-rd-roof/inputs.html: its own job is the open one in the sidebar
-PASS  2026-12-29-1418-palm-key-rd-roof/inspection.html: sidebar lists 2 jobs, newest first [2026-12-29-hall-bathroom-sacramento, 2026-12-29-1418-palm-key-rd-roof]
-PASS  2026-12-29-1418-palm-key-rd-roof/inspection.html: local links resolve
-PASS  2026-12-29-1418-palm-key-rd-roof/inspection.html: its own job is the open one in the sidebar
-PASS  2026-12-29-1418-palm-key-rd-roof/invoices.html: sidebar lists 2 jobs, newest first [2026-12-29-hall-bathroom-sacramento, 2026-12-29-1418-palm-key-rd-roof]
-PASS  2026-12-29-1418-palm-key-rd-roof/invoices.html: local links resolve
-PASS  2026-12-29-1418-palm-key-rd-roof/invoices.html: its own job is the open one in the sidebar
-PASS  2026-12-29-1418-palm-key-rd-roof/scope.html: sidebar lists 2 jobs, newest first [2026-12-29-hall-bathroom-sacramento, 2026-12-29-1418-palm-key-rd-roof]
-PASS  2026-12-29-1418-palm-key-rd-roof/scope.html: local links resolve
-PASS  2026-12-29-1418-palm-key-rd-roof/scope.html: its own job is the open one in the sidebar
-PASS  2026-12-29-hall-bathroom-sacramento/after.html: sidebar lists 2 jobs, newest first [2026-12-29-hall-bathroom-sacramento, 2026-12-29-1418-palm-key-rd-roof]
-PASS  2026-12-29-hall-bathroom-sacramento/after.html: local links resolve
-PASS  2026-12-29-hall-bathroom-sacramento/after.html: its own job is the open one in the sidebar
-PASS  2026-12-29-hall-bathroom-sacramento/change-orders.html: sidebar lists 2 jobs, newest first [2026-12-29-hall-bathroom-sacramento, 2026-12-29-1418-palm-key-rd-roof]
-PASS  2026-12-29-hall-bathroom-sacramento/change-orders.html: local links resolve
-PASS  2026-12-29-hall-bathroom-sacramento/change-orders.html: its own job is the open one in the sidebar
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: sidebar lists 2 jobs, newest first [2026-12-29-hall-bathroom-sacramento, 2026-12-29-1418-palm-key-rd-roof]
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: local links resolve
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: its own job is the open one in the sidebar
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: sidebar lists 2 jobs, newest first [2026-12-29-hall-bathroom-sacramento, 2026-12-29-1418-palm-key-rd-roof]
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: local links resolve
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: its own job is the open one in the sidebar
-PASS  2026-12-29-hall-bathroom-sacramento/inputs.html: sidebar lists 2 jobs, newest first [2026-12-29-hall-bathroom-sacramento, 2026-12-29-1418-palm-key-rd-roof]
-PASS  2026-12-29-hall-bathroom-sacramento/inputs.html: local links resolve
-PASS  2026-12-29-hall-bathroom-sacramento/inputs.html: its own job is the open one in the sidebar
-PASS  2026-12-29-hall-bathroom-sacramento/inspection.html: sidebar lists 2 jobs, newest first [2026-12-29-hall-bathroom-sacramento, 2026-12-29-1418-palm-key-rd-roof]
-PASS  2026-12-29-hall-bathroom-sacramento/inspection.html: local links resolve
-PASS  2026-12-29-hall-bathroom-sacramento/inspection.html: its own job is the open one in the sidebar
-PASS  2026-12-29-hall-bathroom-sacramento/invoices.html: sidebar lists 2 jobs, newest first [2026-12-29-hall-bathroom-sacramento, 2026-12-29-1418-palm-key-rd-roof]
-PASS  2026-12-29-hall-bathroom-sacramento/invoices.html: local links resolve
-PASS  2026-12-29-hall-bathroom-sacramento/invoices.html: its own job is the open one in the sidebar
-PASS  2026-12-29-hall-bathroom-sacramento/scope.html: sidebar lists 2 jobs, newest first [2026-12-29-hall-bathroom-sacramento, 2026-12-29-1418-palm-key-rd-roof]
-PASS  2026-12-29-hall-bathroom-sacramento/scope.html: local links resolve
-PASS  2026-12-29-hall-bathroom-sacramento/scope.html: its own job is the open one in the sidebar
-PASS  index.html: sidebar lists 2 jobs, newest first [2026-12-29-hall-bathroom-sacramento, 2026-12-29-1418-palm-key-rd-roof]
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html exists
+PASS  2026-12-30-1418-palm-key-rd-roof/inputs.html exists
+PASS  2026-12-30-1418-palm-key-rd-roof/scope.html exists
+PASS  2026-12-30-1418-palm-key-rd-roof/inspection.html exists
+PASS  2026-12-30-1418-palm-key-rd-roof/estimate.html exists
+PASS  2026-12-30-1418-palm-key-rd-roof/change-orders.html exists
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html exists
+PASS  2026-12-30-1418-palm-key-rd-roof/after.html exists
+PASS  2026-12-30-hall-bathroom-refresh/index.html exists
+PASS  2026-12-30-hall-bathroom-refresh/inputs.html exists
+PASS  2026-12-30-hall-bathroom-refresh/scope.html exists
+PASS  2026-12-30-hall-bathroom-refresh/inspection.html exists
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html exists
+PASS  2026-12-30-hall-bathroom-refresh/change-orders.html exists
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html exists
+PASS  2026-12-30-hall-bathroom-refresh/after.html exists
+PASS  2026-12-30-1418-palm-key-rd-roof/after.html: sidebar lists 2 jobs, newest first [2026-12-30-hall-bathroom-refresh, 2026-12-30-1418-palm-key-rd-roof]
+PASS  2026-12-30-1418-palm-key-rd-roof/after.html: local links resolve
+PASS  2026-12-30-1418-palm-key-rd-roof/after.html: its own job is the open one in the sidebar
+PASS  2026-12-30-1418-palm-key-rd-roof/change-orders.html: sidebar lists 2 jobs, newest first [2026-12-30-hall-bathroom-refresh, 2026-12-30-1418-palm-key-rd-roof]
+PASS  2026-12-30-1418-palm-key-rd-roof/change-orders.html: local links resolve
+PASS  2026-12-30-1418-palm-key-rd-roof/change-orders.html: its own job is the open one in the sidebar
+PASS  2026-12-30-1418-palm-key-rd-roof/estimate.html: sidebar lists 2 jobs, newest first [2026-12-30-hall-bathroom-refresh, 2026-12-30-1418-palm-key-rd-roof]
+PASS  2026-12-30-1418-palm-key-rd-roof/estimate.html: local links resolve
+PASS  2026-12-30-1418-palm-key-rd-roof/estimate.html: its own job is the open one in the sidebar
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: sidebar lists 2 jobs, newest first [2026-12-30-hall-bathroom-refresh, 2026-12-30-1418-palm-key-rd-roof]
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: local links resolve
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: its own job is the open one in the sidebar
+PASS  2026-12-30-1418-palm-key-rd-roof/inputs.html: sidebar lists 2 jobs, newest first [2026-12-30-hall-bathroom-refresh, 2026-12-30-1418-palm-key-rd-roof]
+PASS  2026-12-30-1418-palm-key-rd-roof/inputs.html: local links resolve
+PASS  2026-12-30-1418-palm-key-rd-roof/inputs.html: its own job is the open one in the sidebar
+PASS  2026-12-30-1418-palm-key-rd-roof/inspection.html: sidebar lists 2 jobs, newest first [2026-12-30-hall-bathroom-refresh, 2026-12-30-1418-palm-key-rd-roof]
+PASS  2026-12-30-1418-palm-key-rd-roof/inspection.html: local links resolve
+PASS  2026-12-30-1418-palm-key-rd-roof/inspection.html: its own job is the open one in the sidebar
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: sidebar lists 2 jobs, newest first [2026-12-30-hall-bathroom-refresh, 2026-12-30-1418-palm-key-rd-roof]
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: local links resolve
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: its own job is the open one in the sidebar
+PASS  2026-12-30-1418-palm-key-rd-roof/scope.html: sidebar lists 2 jobs, newest first [2026-12-30-hall-bathroom-refresh, 2026-12-30-1418-palm-key-rd-roof]
+PASS  2026-12-30-1418-palm-key-rd-roof/scope.html: local links resolve
+PASS  2026-12-30-1418-palm-key-rd-roof/scope.html: its own job is the open one in the sidebar
+PASS  2026-12-30-hall-bathroom-refresh/after.html: sidebar lists 2 jobs, newest first [2026-12-30-hall-bathroom-refresh, 2026-12-30-1418-palm-key-rd-roof]
+PASS  2026-12-30-hall-bathroom-refresh/after.html: local links resolve
+PASS  2026-12-30-hall-bathroom-refresh/after.html: its own job is the open one in the sidebar
+PASS  2026-12-30-hall-bathroom-refresh/change-orders.html: sidebar lists 2 jobs, newest first [2026-12-30-hall-bathroom-refresh, 2026-12-30-1418-palm-key-rd-roof]
+PASS  2026-12-30-hall-bathroom-refresh/change-orders.html: local links resolve
+PASS  2026-12-30-hall-bathroom-refresh/change-orders.html: its own job is the open one in the sidebar
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: sidebar lists 2 jobs, newest first [2026-12-30-hall-bathroom-refresh, 2026-12-30-1418-palm-key-rd-roof]
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: local links resolve
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: its own job is the open one in the sidebar
+PASS  2026-12-30-hall-bathroom-refresh/index.html: sidebar lists 2 jobs, newest first [2026-12-30-hall-bathroom-refresh, 2026-12-30-1418-palm-key-rd-roof]
+PASS  2026-12-30-hall-bathroom-refresh/index.html: local links resolve
+PASS  2026-12-30-hall-bathroom-refresh/index.html: its own job is the open one in the sidebar
+PASS  2026-12-30-hall-bathroom-refresh/inputs.html: sidebar lists 2 jobs, newest first [2026-12-30-hall-bathroom-refresh, 2026-12-30-1418-palm-key-rd-roof]
+PASS  2026-12-30-hall-bathroom-refresh/inputs.html: local links resolve
+PASS  2026-12-30-hall-bathroom-refresh/inputs.html: its own job is the open one in the sidebar
+PASS  2026-12-30-hall-bathroom-refresh/inspection.html: sidebar lists 2 jobs, newest first [2026-12-30-hall-bathroom-refresh, 2026-12-30-1418-palm-key-rd-roof]
+PASS  2026-12-30-hall-bathroom-refresh/inspection.html: local links resolve
+PASS  2026-12-30-hall-bathroom-refresh/inspection.html: its own job is the open one in the sidebar
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: sidebar lists 2 jobs, newest first [2026-12-30-hall-bathroom-refresh, 2026-12-30-1418-palm-key-rd-roof]
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: local links resolve
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: its own job is the open one in the sidebar
+PASS  2026-12-30-hall-bathroom-refresh/scope.html: sidebar lists 2 jobs, newest first [2026-12-30-hall-bathroom-refresh, 2026-12-30-1418-palm-key-rd-roof]
+PASS  2026-12-30-hall-bathroom-refresh/scope.html: local links resolve
+PASS  2026-12-30-hall-bathroom-refresh/scope.html: its own job is the open one in the sidebar
+PASS  index.html: sidebar lists 2 jobs, newest first [2026-12-30-hall-bathroom-refresh, 2026-12-30-1418-palm-key-rd-roof]
 PASS  index.html: local links resolve
-INFO  jobs found: 2026-12-29-hall-bathroom-sacramento, 2026-12-29-1418-palm-key-rd-roof
-PASS  2026-12-29-1418-palm-key-rd-roof/after.html: no external URL except the footer
-PASS  2026-12-29-1418-palm-key-rd-roof/after.html: no remote src/href besides the footer link
-PASS  2026-12-29-1418-palm-key-rd-roof/after.html: no <script src>
-PASS  2026-12-29-1418-palm-key-rd-roof/after.html: no tracking, remote loading or forms
-PASS  2026-12-29-1418-palm-key-rd-roof/after.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-29-1418-palm-key-rd-roof/after.html: no unfilled {{placeholders}}
-PASS  2026-12-29-1418-palm-key-rd-roof/after.html: no "free" wording
-PASS  2026-12-29-1418-palm-key-rd-roof/change-orders.html: no external URL except the footer
-PASS  2026-12-29-1418-palm-key-rd-roof/change-orders.html: no remote src/href besides the footer link
-PASS  2026-12-29-1418-palm-key-rd-roof/change-orders.html: no <script src>
-PASS  2026-12-29-1418-palm-key-rd-roof/change-orders.html: no tracking, remote loading or forms
-PASS  2026-12-29-1418-palm-key-rd-roof/change-orders.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-29-1418-palm-key-rd-roof/change-orders.html: no unfilled {{placeholders}}
-PASS  2026-12-29-1418-palm-key-rd-roof/change-orders.html: no "free" wording
-PASS  2026-12-29-1418-palm-key-rd-roof/estimate.html: no external URL except the footer
-PASS  2026-12-29-1418-palm-key-rd-roof/estimate.html: no remote src/href besides the footer link
-PASS  2026-12-29-1418-palm-key-rd-roof/estimate.html: no <script src>
-PASS  2026-12-29-1418-palm-key-rd-roof/estimate.html: no tracking, remote loading or forms
-PASS  2026-12-29-1418-palm-key-rd-roof/estimate.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-29-1418-palm-key-rd-roof/estimate.html: no unfilled {{placeholders}}
-PASS  2026-12-29-1418-palm-key-rd-roof/estimate.html: no "free" wording
-PASS  2026-12-29-1418-palm-key-rd-roof/index.html: no external URL except the footer
-PASS  2026-12-29-1418-palm-key-rd-roof/index.html: no remote src/href besides the footer link
-PASS  2026-12-29-1418-palm-key-rd-roof/index.html: no <script src>
-PASS  2026-12-29-1418-palm-key-rd-roof/index.html: no tracking, remote loading or forms
-PASS  2026-12-29-1418-palm-key-rd-roof/index.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-29-1418-palm-key-rd-roof/index.html: no unfilled {{placeholders}}
-PASS  2026-12-29-1418-palm-key-rd-roof/index.html: no "free" wording
-PASS  2026-12-29-1418-palm-key-rd-roof/inputs.html: no external URL except the footer
-PASS  2026-12-29-1418-palm-key-rd-roof/inputs.html: no remote src/href besides the footer link
-PASS  2026-12-29-1418-palm-key-rd-roof/inputs.html: no <script src>
-PASS  2026-12-29-1418-palm-key-rd-roof/inputs.html: no tracking, remote loading or forms
-PASS  2026-12-29-1418-palm-key-rd-roof/inputs.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-29-1418-palm-key-rd-roof/inputs.html: no unfilled {{placeholders}}
-PASS  2026-12-29-1418-palm-key-rd-roof/inputs.html: no "free" wording
-PASS  2026-12-29-1418-palm-key-rd-roof/inspection.html: no external URL except the footer
-PASS  2026-12-29-1418-palm-key-rd-roof/inspection.html: no remote src/href besides the footer link
-PASS  2026-12-29-1418-palm-key-rd-roof/inspection.html: no <script src>
-PASS  2026-12-29-1418-palm-key-rd-roof/inspection.html: no tracking, remote loading or forms
-PASS  2026-12-29-1418-palm-key-rd-roof/inspection.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-29-1418-palm-key-rd-roof/inspection.html: no unfilled {{placeholders}}
-PASS  2026-12-29-1418-palm-key-rd-roof/inspection.html: no "free" wording
-PASS  2026-12-29-1418-palm-key-rd-roof/invoices.html: no external URL except the footer
-PASS  2026-12-29-1418-palm-key-rd-roof/invoices.html: no remote src/href besides the footer link
-PASS  2026-12-29-1418-palm-key-rd-roof/invoices.html: no <script src>
-PASS  2026-12-29-1418-palm-key-rd-roof/invoices.html: no tracking, remote loading or forms
-PASS  2026-12-29-1418-palm-key-rd-roof/invoices.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-29-1418-palm-key-rd-roof/invoices.html: no unfilled {{placeholders}}
-PASS  2026-12-29-1418-palm-key-rd-roof/invoices.html: no "free" wording
-PASS  2026-12-29-1418-palm-key-rd-roof/scope.html: no external URL except the footer
-PASS  2026-12-29-1418-palm-key-rd-roof/scope.html: no remote src/href besides the footer link
-PASS  2026-12-29-1418-palm-key-rd-roof/scope.html: no <script src>
-PASS  2026-12-29-1418-palm-key-rd-roof/scope.html: no tracking, remote loading or forms
-PASS  2026-12-29-1418-palm-key-rd-roof/scope.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-29-1418-palm-key-rd-roof/scope.html: no unfilled {{placeholders}}
-PASS  2026-12-29-1418-palm-key-rd-roof/scope.html: no "free" wording
-PASS  2026-12-29-hall-bathroom-sacramento/after.html: no external URL except the footer
-PASS  2026-12-29-hall-bathroom-sacramento/after.html: no remote src/href besides the footer link
-PASS  2026-12-29-hall-bathroom-sacramento/after.html: no <script src>
-PASS  2026-12-29-hall-bathroom-sacramento/after.html: no tracking, remote loading or forms
-PASS  2026-12-29-hall-bathroom-sacramento/after.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-29-hall-bathroom-sacramento/after.html: no unfilled {{placeholders}}
-PASS  2026-12-29-hall-bathroom-sacramento/after.html: no "free" wording
-PASS  2026-12-29-hall-bathroom-sacramento/change-orders.html: no external URL except the footer
-PASS  2026-12-29-hall-bathroom-sacramento/change-orders.html: no remote src/href besides the footer link
-PASS  2026-12-29-hall-bathroom-sacramento/change-orders.html: no <script src>
-PASS  2026-12-29-hall-bathroom-sacramento/change-orders.html: no tracking, remote loading or forms
-PASS  2026-12-29-hall-bathroom-sacramento/change-orders.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-29-hall-bathroom-sacramento/change-orders.html: no unfilled {{placeholders}}
-PASS  2026-12-29-hall-bathroom-sacramento/change-orders.html: no "free" wording
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: no external URL except the footer
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: no remote src/href besides the footer link
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: no <script src>
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: no tracking, remote loading or forms
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: no unfilled {{placeholders}}
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: no "free" wording
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: no external URL except the footer
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: no remote src/href besides the footer link
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: no <script src>
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: no tracking, remote loading or forms
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: no unfilled {{placeholders}}
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: no "free" wording
-PASS  2026-12-29-hall-bathroom-sacramento/inputs.html: no external URL except the footer
-PASS  2026-12-29-hall-bathroom-sacramento/inputs.html: no remote src/href besides the footer link
-PASS  2026-12-29-hall-bathroom-sacramento/inputs.html: no <script src>
-PASS  2026-12-29-hall-bathroom-sacramento/inputs.html: no tracking, remote loading or forms
-PASS  2026-12-29-hall-bathroom-sacramento/inputs.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-29-hall-bathroom-sacramento/inputs.html: no unfilled {{placeholders}}
-PASS  2026-12-29-hall-bathroom-sacramento/inputs.html: no "free" wording
-PASS  2026-12-29-hall-bathroom-sacramento/inspection.html: no external URL except the footer
-PASS  2026-12-29-hall-bathroom-sacramento/inspection.html: no remote src/href besides the footer link
-PASS  2026-12-29-hall-bathroom-sacramento/inspection.html: no <script src>
-PASS  2026-12-29-hall-bathroom-sacramento/inspection.html: no tracking, remote loading or forms
-PASS  2026-12-29-hall-bathroom-sacramento/inspection.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-29-hall-bathroom-sacramento/inspection.html: no unfilled {{placeholders}}
-PASS  2026-12-29-hall-bathroom-sacramento/inspection.html: no "free" wording
-PASS  2026-12-29-hall-bathroom-sacramento/invoices.html: no external URL except the footer
-PASS  2026-12-29-hall-bathroom-sacramento/invoices.html: no remote src/href besides the footer link
-PASS  2026-12-29-hall-bathroom-sacramento/invoices.html: no <script src>
-PASS  2026-12-29-hall-bathroom-sacramento/invoices.html: no tracking, remote loading or forms
-PASS  2026-12-29-hall-bathroom-sacramento/invoices.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-29-hall-bathroom-sacramento/invoices.html: no unfilled {{placeholders}}
-PASS  2026-12-29-hall-bathroom-sacramento/invoices.html: no "free" wording
-PASS  2026-12-29-hall-bathroom-sacramento/scope.html: no external URL except the footer
-PASS  2026-12-29-hall-bathroom-sacramento/scope.html: no remote src/href besides the footer link
-PASS  2026-12-29-hall-bathroom-sacramento/scope.html: no <script src>
-PASS  2026-12-29-hall-bathroom-sacramento/scope.html: no tracking, remote loading or forms
-PASS  2026-12-29-hall-bathroom-sacramento/scope.html: footer line present once, linking the estimator, and nowhere else on the page
-PASS  2026-12-29-hall-bathroom-sacramento/scope.html: no unfilled {{placeholders}}
-PASS  2026-12-29-hall-bathroom-sacramento/scope.html: no "free" wording
+INFO  jobs found: 2026-12-30-hall-bathroom-refresh, 2026-12-30-1418-palm-key-rd-roof
+PASS  2026-12-30-1418-palm-key-rd-roof/after.html: no external URL except the footer
+PASS  2026-12-30-1418-palm-key-rd-roof/after.html: no remote src/href besides the footer link
+PASS  2026-12-30-1418-palm-key-rd-roof/after.html: no <script src>
+PASS  2026-12-30-1418-palm-key-rd-roof/after.html: no script elements or inline event handlers
+PASS  2026-12-30-1418-palm-key-rd-roof/after.html: no tracking, remote loading or forms
+PASS  2026-12-30-1418-palm-key-rd-roof/after.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-1418-palm-key-rd-roof/after.html: no unfilled {{placeholders}}
+PASS  2026-12-30-1418-palm-key-rd-roof/after.html: no "free" wording
+PASS  2026-12-30-1418-palm-key-rd-roof/change-orders.html: no external URL except the footer
+PASS  2026-12-30-1418-palm-key-rd-roof/change-orders.html: no remote src/href besides the footer link
+PASS  2026-12-30-1418-palm-key-rd-roof/change-orders.html: no <script src>
+PASS  2026-12-30-1418-palm-key-rd-roof/change-orders.html: no script elements or inline event handlers
+PASS  2026-12-30-1418-palm-key-rd-roof/change-orders.html: no tracking, remote loading or forms
+PASS  2026-12-30-1418-palm-key-rd-roof/change-orders.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-1418-palm-key-rd-roof/change-orders.html: no unfilled {{placeholders}}
+PASS  2026-12-30-1418-palm-key-rd-roof/change-orders.html: no "free" wording
+PASS  2026-12-30-1418-palm-key-rd-roof/estimate.html: no external URL except the footer
+PASS  2026-12-30-1418-palm-key-rd-roof/estimate.html: no remote src/href besides the footer link
+PASS  2026-12-30-1418-palm-key-rd-roof/estimate.html: no <script src>
+PASS  2026-12-30-1418-palm-key-rd-roof/estimate.html: no script elements or inline event handlers
+PASS  2026-12-30-1418-palm-key-rd-roof/estimate.html: no tracking, remote loading or forms
+PASS  2026-12-30-1418-palm-key-rd-roof/estimate.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-1418-palm-key-rd-roof/estimate.html: no unfilled {{placeholders}}
+PASS  2026-12-30-1418-palm-key-rd-roof/estimate.html: no "free" wording
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: no external URL except the footer
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: no remote src/href besides the footer link
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: no <script src>
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: no script elements or inline event handlers
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: no tracking, remote loading or forms
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: no unfilled {{placeholders}}
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: no "free" wording
+PASS  2026-12-30-1418-palm-key-rd-roof/inputs.html: no external URL except the footer
+PASS  2026-12-30-1418-palm-key-rd-roof/inputs.html: no remote src/href besides the footer link
+PASS  2026-12-30-1418-palm-key-rd-roof/inputs.html: no <script src>
+PASS  2026-12-30-1418-palm-key-rd-roof/inputs.html: no script elements or inline event handlers
+PASS  2026-12-30-1418-palm-key-rd-roof/inputs.html: no tracking, remote loading or forms
+PASS  2026-12-30-1418-palm-key-rd-roof/inputs.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-1418-palm-key-rd-roof/inputs.html: no unfilled {{placeholders}}
+PASS  2026-12-30-1418-palm-key-rd-roof/inputs.html: no "free" wording
+PASS  2026-12-30-1418-palm-key-rd-roof/inspection.html: no external URL except the footer
+PASS  2026-12-30-1418-palm-key-rd-roof/inspection.html: no remote src/href besides the footer link
+PASS  2026-12-30-1418-palm-key-rd-roof/inspection.html: no <script src>
+PASS  2026-12-30-1418-palm-key-rd-roof/inspection.html: no script elements or inline event handlers
+PASS  2026-12-30-1418-palm-key-rd-roof/inspection.html: no tracking, remote loading or forms
+PASS  2026-12-30-1418-palm-key-rd-roof/inspection.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-1418-palm-key-rd-roof/inspection.html: no unfilled {{placeholders}}
+PASS  2026-12-30-1418-palm-key-rd-roof/inspection.html: no "free" wording
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: no external URL except the footer
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: no remote src/href besides the footer link
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: no <script src>
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: no script elements or inline event handlers
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: no tracking, remote loading or forms
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: no unfilled {{placeholders}}
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: no "free" wording
+PASS  2026-12-30-1418-palm-key-rd-roof/scope.html: no external URL except the footer
+PASS  2026-12-30-1418-palm-key-rd-roof/scope.html: no remote src/href besides the footer link
+PASS  2026-12-30-1418-palm-key-rd-roof/scope.html: no <script src>
+PASS  2026-12-30-1418-palm-key-rd-roof/scope.html: no script elements or inline event handlers
+PASS  2026-12-30-1418-palm-key-rd-roof/scope.html: no tracking, remote loading or forms
+PASS  2026-12-30-1418-palm-key-rd-roof/scope.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-1418-palm-key-rd-roof/scope.html: no unfilled {{placeholders}}
+PASS  2026-12-30-1418-palm-key-rd-roof/scope.html: no "free" wording
+PASS  2026-12-30-hall-bathroom-refresh/after.html: no external URL except the footer
+PASS  2026-12-30-hall-bathroom-refresh/after.html: no remote src/href besides the footer link
+PASS  2026-12-30-hall-bathroom-refresh/after.html: no <script src>
+PASS  2026-12-30-hall-bathroom-refresh/after.html: no script elements or inline event handlers
+PASS  2026-12-30-hall-bathroom-refresh/after.html: no tracking, remote loading or forms
+PASS  2026-12-30-hall-bathroom-refresh/after.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-hall-bathroom-refresh/after.html: no unfilled {{placeholders}}
+PASS  2026-12-30-hall-bathroom-refresh/after.html: no "free" wording
+PASS  2026-12-30-hall-bathroom-refresh/change-orders.html: no external URL except the footer
+PASS  2026-12-30-hall-bathroom-refresh/change-orders.html: no remote src/href besides the footer link
+PASS  2026-12-30-hall-bathroom-refresh/change-orders.html: no <script src>
+PASS  2026-12-30-hall-bathroom-refresh/change-orders.html: no script elements or inline event handlers
+PASS  2026-12-30-hall-bathroom-refresh/change-orders.html: no tracking, remote loading or forms
+PASS  2026-12-30-hall-bathroom-refresh/change-orders.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-hall-bathroom-refresh/change-orders.html: no unfilled {{placeholders}}
+PASS  2026-12-30-hall-bathroom-refresh/change-orders.html: no "free" wording
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: no external URL except the footer
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: no remote src/href besides the footer link
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: no <script src>
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: no script elements or inline event handlers
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: no tracking, remote loading or forms
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: no unfilled {{placeholders}}
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: no "free" wording
+PASS  2026-12-30-hall-bathroom-refresh/index.html: no external URL except the footer
+PASS  2026-12-30-hall-bathroom-refresh/index.html: no remote src/href besides the footer link
+PASS  2026-12-30-hall-bathroom-refresh/index.html: no <script src>
+PASS  2026-12-30-hall-bathroom-refresh/index.html: no script elements or inline event handlers
+PASS  2026-12-30-hall-bathroom-refresh/index.html: no tracking, remote loading or forms
+PASS  2026-12-30-hall-bathroom-refresh/index.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-hall-bathroom-refresh/index.html: no unfilled {{placeholders}}
+PASS  2026-12-30-hall-bathroom-refresh/index.html: no "free" wording
+PASS  2026-12-30-hall-bathroom-refresh/inputs.html: no external URL except the footer
+PASS  2026-12-30-hall-bathroom-refresh/inputs.html: no remote src/href besides the footer link
+PASS  2026-12-30-hall-bathroom-refresh/inputs.html: no <script src>
+PASS  2026-12-30-hall-bathroom-refresh/inputs.html: no script elements or inline event handlers
+PASS  2026-12-30-hall-bathroom-refresh/inputs.html: no tracking, remote loading or forms
+PASS  2026-12-30-hall-bathroom-refresh/inputs.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-hall-bathroom-refresh/inputs.html: no unfilled {{placeholders}}
+PASS  2026-12-30-hall-bathroom-refresh/inputs.html: no "free" wording
+PASS  2026-12-30-hall-bathroom-refresh/inspection.html: no external URL except the footer
+PASS  2026-12-30-hall-bathroom-refresh/inspection.html: no remote src/href besides the footer link
+PASS  2026-12-30-hall-bathroom-refresh/inspection.html: no <script src>
+PASS  2026-12-30-hall-bathroom-refresh/inspection.html: no script elements or inline event handlers
+PASS  2026-12-30-hall-bathroom-refresh/inspection.html: no tracking, remote loading or forms
+PASS  2026-12-30-hall-bathroom-refresh/inspection.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-hall-bathroom-refresh/inspection.html: no unfilled {{placeholders}}
+PASS  2026-12-30-hall-bathroom-refresh/inspection.html: no "free" wording
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: no external URL except the footer
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: no remote src/href besides the footer link
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: no <script src>
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: no script elements or inline event handlers
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: no tracking, remote loading or forms
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: no unfilled {{placeholders}}
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: no "free" wording
+PASS  2026-12-30-hall-bathroom-refresh/scope.html: no external URL except the footer
+PASS  2026-12-30-hall-bathroom-refresh/scope.html: no remote src/href besides the footer link
+PASS  2026-12-30-hall-bathroom-refresh/scope.html: no <script src>
+PASS  2026-12-30-hall-bathroom-refresh/scope.html: no script elements or inline event handlers
+PASS  2026-12-30-hall-bathroom-refresh/scope.html: no tracking, remote loading or forms
+PASS  2026-12-30-hall-bathroom-refresh/scope.html: footer line present once, linking the estimator, and nowhere else on the page
+PASS  2026-12-30-hall-bathroom-refresh/scope.html: no unfilled {{placeholders}}
+PASS  2026-12-30-hall-bathroom-refresh/scope.html: no "free" wording
 PASS  index.html: no external URL except the footer
 PASS  index.html: no remote src/href besides the footer link
 PASS  index.html: no <script src>
+PASS  index.html: no script elements or inline event handlers
 PASS  index.html: no tracking, remote loading or forms
 PASS  index.html: footer line present once, linking the estimator, and nowhere else on the page
 PASS  index.html: no unfilled {{placeholders}}
@@ -191,75 +208,351 @@ PASS  index.html: no "free" wording
 PASS  style.css: no external URL except the footer
 PASS  style.css: no remote src/href besides the footer link
 PASS  style.css: no <script src>
+PASS  style.css: no script elements or inline event handlers
 PASS  style.css: no tracking, remote loading or forms
 INFO  18 files scanned, 17 URL occurrences in total (footer only)
-PASS  2026-12-29-1418-palm-key-rd-roof/after.html: drawing labeled "Illustration, not to scale"
-PASS  2026-12-29-1418-palm-key-rd-roof/scope.html: has a "Not in scope" section
-PASS  2026-12-29-1418-palm-key-rd-roof/inspection.html: draft label or empty state
-PASS  2026-12-29-hall-bathroom-sacramento/after.html: drawing labeled "Illustration, not to scale"
-PASS  2026-12-29-hall-bathroom-sacramento/scope.html: has a "Not in scope" section
-PASS  2026-12-29-hall-bathroom-sacramento/inspection.html: draft label or empty state
-PASS  2026-12-29-1418-palm-key-rd-roof/estimate.html: "Internal estimate - not a customer quote" label present
-PASS  2026-12-29-1418-palm-key-rd-roof/estimate.html: line 1 1 x 650 = 650.00 (page says 650)
-PASS  2026-12-29-1418-palm-key-rd-roof/estimate.html: line 2 18 x 120 = 2160.00 (page says 2160)
-PASS  2026-12-29-1418-palm-key-rd-roof/estimate.html: line 3 10 x 110 = 1100.00 (page says 1100)
-PASS  2026-12-29-1418-palm-key-rd-roof/estimate.html: line 4 18 x 150 = 2700.00 (page says 2700)
-PASS  2026-12-29-1418-palm-key-rd-roof/estimate.html: line 5 18 x 400 = 7200.00 (page says 7200)
-PASS  2026-12-29-1418-palm-key-rd-roof/estimate.html: line 6 1 x 750 = 750.00 (page says 750)
-PASS  2026-12-29-1418-palm-key-rd-roof/estimate.html: line 7 120 x 12 = 1440.00 (page says 1440)
-PASS  2026-12-29-1418-palm-key-rd-roof/estimate.html: line 8 1 x 600 = 600.00 (page says 600)
-PASS  2026-12-29-1418-palm-key-rd-roof/estimate.html: line 9 1 x 500 = 500.00 (page says 500)
-PASS  2026-12-29-1418-palm-key-rd-roof/estimate.html: subtotal re-added = 17100.00 (page says 17100)
-PASS  2026-12-29-1418-palm-key-rd-roof/estimate.html: contingency 10% of 17100.00 = 1710.00 (page says 1710)
-PASS  2026-12-29-1418-palm-key-rd-roof/estimate.html: total re-added = 18810.00 (page says 18810)
-PASS  2026-12-29-1418-palm-key-rd-roof/change-orders.html: empty state when there are no change orders
-PASS  2026-12-29-1418-palm-key-rd-roof/invoices.html: empty state when there are no invoices
-PASS  2026-12-29-1418-palm-key-rd-roof/index.html: overview has the contract and payment numbers (money:start / money:end)
-PASS  2026-12-29-1418-palm-key-rd-roof/index.html: overview shows "Original contract"
-PASS  2026-12-29-1418-palm-key-rd-roof/index.html: overview shows "Approved change orders"
-PASS  2026-12-29-1418-palm-key-rd-roof/index.html: overview shows "Revised contract"
-PASS  2026-12-29-1418-palm-key-rd-roof/index.html: overview shows "Invoiced"
-PASS  2026-12-29-1418-palm-key-rd-roof/index.html: overview shows "Paid"
-PASS  2026-12-29-1418-palm-key-rd-roof/index.html: overview shows "Balance due"
-PASS  2026-12-29-1418-palm-key-rd-roof/index.html: Approved change orders re-added = 0.00 (page says 0)
-PASS  2026-12-29-1418-palm-key-rd-roof/index.html: Revised contract re-added = 18810.00 (page says 18810)
-PASS  2026-12-29-1418-palm-key-rd-roof/index.html: Invoiced re-added = 0.00 (page says 0)
-PASS  2026-12-29-1418-palm-key-rd-roof/index.html: Paid re-added = 0.00 (page says 0)
-PASS  2026-12-29-1418-palm-key-rd-roof/index.html: note says Balance due includes tax billed
-PASS  2026-12-29-1418-palm-key-rd-roof/index.html: Balance due re-added = 18810.00 (page says 18810)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: "Internal estimate - not a customer quote" label present
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: line 1 1 x 450 = 450.00 (page says 450)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: line 2 1 x 250 = 250.00 (page says 250)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: line 3 1 x 550 = 550.00 (page says 550)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: line 4 1 x 120 = 120.00 (page says 120)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: line 5 1 x 280 = 280.00 (page says 280)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: line 6 46 x 3.5 = 161.00 (page says 161)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: line 7 1 x 150 = 150.00 (page says 150)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: line 8 1 x 140 = 140.00 (page says 140)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: line 9 1 x 120 = 120.00 (page says 120)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: line 10 1 x 90 = 90.00 (page says 90)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: line 11 1 x 350 = 350.00 (page says 350)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: line 12 1 x 200 = 200.00 (page says 200)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: line 13 40 x 5 = 200.00 (page says 200)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: line 14 1 x 250 = 250.00 (page says 250)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: line 15 1 x 600 = 600.00 (page says 600)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: subtotal re-added = 3911.00 (page says 3911)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: contingency 10% of 3911.00 = 391.10 (page says 391.1)
-PASS  2026-12-29-hall-bathroom-sacramento/estimate.html: total re-added = 4302.10 (page says 4302.1)
-PASS  2026-12-29-hall-bathroom-sacramento/change-orders.html: empty state when there are no change orders
-PASS  2026-12-29-hall-bathroom-sacramento/invoices.html: empty state when there are no invoices
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: overview has the contract and payment numbers (money:start / money:end)
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: overview shows "Original contract"
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: overview shows "Approved change orders"
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: overview shows "Revised contract"
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: overview shows "Invoiced"
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: overview shows "Paid"
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: overview shows "Balance due"
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: Approved change orders re-added = 0.00 (page says 0)
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: Revised contract re-added = 4302.10 (page says 4302.1)
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: Invoiced re-added = 0.00 (page says 0)
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: Paid re-added = 0.00 (page says 0)
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: note says Balance due includes tax billed
-PASS  2026-12-29-hall-bathroom-sacramento/index.html: Balance due re-added = 4302.10 (page says 4302.1)
+PASS  style.css: responsive tablet and phone breakpoints exist
+PASS  style.css: narrow navigation keeps the brand row and wraps the open job links into page chips without JavaScript
+PASS  style.css: print stylesheet declares Letter paper
+PASS  style.css: print hides navigation and the screen-only footer link
+PASS  2026-12-30-1418-palm-key-rd-roof/after.html: drawing labeled "Illustration, not to scale"
+PASS  2026-12-30-1418-palm-key-rd-roof/scope.html: has a "Not in scope" section
+PASS  2026-12-30-1418-palm-key-rd-roof/inspection.html: draft label or empty state
+PASS  2026-12-30-hall-bathroom-refresh/after.html: drawing labeled "Illustration, not to scale"
+PASS  2026-12-30-hall-bathroom-refresh/scope.html: has a "Not in scope" section
+PASS  2026-12-30-hall-bathroom-refresh/inspection.html: draft label or empty state
+PASS  2026-12-30-1418-palm-key-rd-roof/after.html: page status pill derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-1418-palm-key-rd-roof/after.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-1418-palm-key-rd-roof/after.html: 2026-12-30-1418-palm-key-rd-roof sidebar status derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-1418-palm-key-rd-roof/after.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-1418-palm-key-rd-roof/change-orders.html: page status pill derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-1418-palm-key-rd-roof/change-orders.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-1418-palm-key-rd-roof/change-orders.html: 2026-12-30-1418-palm-key-rd-roof sidebar status derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-1418-palm-key-rd-roof/change-orders.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-1418-palm-key-rd-roof/estimate.html: page status pill derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-1418-palm-key-rd-roof/estimate.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-1418-palm-key-rd-roof/estimate.html: 2026-12-30-1418-palm-key-rd-roof sidebar status derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-1418-palm-key-rd-roof/estimate.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: page status pill derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: 2026-12-30-1418-palm-key-rd-roof sidebar status derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-1418-palm-key-rd-roof/inputs.html: page status pill derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-1418-palm-key-rd-roof/inputs.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-1418-palm-key-rd-roof/inputs.html: 2026-12-30-1418-palm-key-rd-roof sidebar status derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-1418-palm-key-rd-roof/inputs.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-1418-palm-key-rd-roof/inspection.html: page status pill derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-1418-palm-key-rd-roof/inspection.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-1418-palm-key-rd-roof/inspection.html: 2026-12-30-1418-palm-key-rd-roof sidebar status derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-1418-palm-key-rd-roof/inspection.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: page status pill derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: 2026-12-30-1418-palm-key-rd-roof sidebar status derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-1418-palm-key-rd-roof/scope.html: page status pill derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-1418-palm-key-rd-roof/scope.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-1418-palm-key-rd-roof/scope.html: 2026-12-30-1418-palm-key-rd-roof sidebar status derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-1418-palm-key-rd-roof/scope.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-hall-bathroom-refresh/after.html: page status pill derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-hall-bathroom-refresh/after.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-hall-bathroom-refresh/after.html: 2026-12-30-hall-bathroom-refresh sidebar status derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-hall-bathroom-refresh/after.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-hall-bathroom-refresh/change-orders.html: page status pill derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-hall-bathroom-refresh/change-orders.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-hall-bathroom-refresh/change-orders.html: 2026-12-30-hall-bathroom-refresh sidebar status derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-hall-bathroom-refresh/change-orders.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: page status pill derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: 2026-12-30-hall-bathroom-refresh sidebar status derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-hall-bathroom-refresh/index.html: page status pill derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-hall-bathroom-refresh/index.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-hall-bathroom-refresh/index.html: 2026-12-30-hall-bathroom-refresh sidebar status derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-hall-bathroom-refresh/index.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-hall-bathroom-refresh/inputs.html: page status pill derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-hall-bathroom-refresh/inputs.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-hall-bathroom-refresh/inputs.html: 2026-12-30-hall-bathroom-refresh sidebar status derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-hall-bathroom-refresh/inputs.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-hall-bathroom-refresh/inspection.html: page status pill derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-hall-bathroom-refresh/inspection.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-hall-bathroom-refresh/inspection.html: 2026-12-30-hall-bathroom-refresh sidebar status derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-hall-bathroom-refresh/inspection.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: page status pill derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: 2026-12-30-hall-bathroom-refresh sidebar status derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-hall-bathroom-refresh/scope.html: page status pill derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-hall-bathroom-refresh/scope.html: has one status pill matching its job documents (found 1)
+PASS  2026-12-30-hall-bathroom-refresh/scope.html: 2026-12-30-hall-bathroom-refresh sidebar status derives from the job documents as "Estimated" (data says Estimated, visible says Estimated)
+PASS  2026-12-30-hall-bathroom-refresh/scope.html: every sidebar job has one fixed status entry
+PASS  index.html: has one status pill for each job card (found 2)
+PASS  index.html: every sidebar job has one fixed status entry
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: overview starts with its job header
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: balance hero section exists
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: What's next section exists
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: lifecycle strip section exists
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: contract and payments ledger section exists
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: paid-share bar is inside the balance hero
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: inspection photos appear on the overview when job photos exist
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: photo section has a real inspection photo card
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: photo card carries an inspection finding flag
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: photo card has a caption
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: overview has exactly one photo card per image in media/ (2 card(s) for 2 image file(s))
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: each image file in media/ is referenced by its matching overview photo card
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: overview order matches the approved layout: header → balance hero/paid bar and What's next → lifecycle → photos when present → ledger → calculation note → footer
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: balance hero includes the paid-share bar and remaining segment
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: hero shows paid totals and either a numeric known contract/balance or an honest not-given contract state
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: What's next has one to three document-grounded actions
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: a fresh estimated/contracted job with no invoices says to invoice the deposit next
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: contract and payments uses the ledger table
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: lifecycle has the seven steps in inspection → estimate → change orders → deposit → progress → final invoice → paid-in-full order
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: every lifecycle step has a real done|current|next|skipped state
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: lifecycle state text matches each machine state
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: lifecycle has one current step, or no applicable work remains
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: skipped lifecycle steps say None instead of inventing a milestone
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: lifecycle inspection state follows the job documents (done, page says done)
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: lifecycle estimate state follows the job documents (done, page says done)
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: lifecycle change-orders state follows the job documents (skipped, page says skipped)
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: lifecycle deposit state follows the job documents (current, page says current)
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: lifecycle progress state follows the job documents (next, page says next)
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: lifecycle final-invoice state follows the job documents (next, page says next)
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: lifecycle paid-in-full state follows the job documents (next, page says next)
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: lifecycle position is 4 of 7 from the first remaining applicable step
+PASS  2026-12-30-1418-palm-key-rd-roof/estimate.html: "Internal estimate - not a customer quote" label present
+PASS  2026-12-30-1418-palm-key-rd-roof/estimate.html: line 1 120 x 5 = 600.00 (page says 600)
+PASS  2026-12-30-1418-palm-key-rd-roof/estimate.html: line 2 1 x 350 = 350.00 (page says 350)
+PASS  2026-12-30-1418-palm-key-rd-roof/estimate.html: line 3 1 x 250 = 250.00 (page says 250)
+PASS  2026-12-30-1418-palm-key-rd-roof/estimate.html: line 4 5 x 700 = 3500.00 (page says 3500)
+PASS  2026-12-30-1418-palm-key-rd-roof/estimate.html: line 5 4 x 120 = 480.00 (page says 480)
+PASS  2026-12-30-1418-palm-key-rd-roof/estimate.html: line 6 1 x 650 = 650.00 (page says 650)
+PASS  2026-12-30-1418-palm-key-rd-roof/estimate.html: line 7 1 x 450 = 450.00 (page says 450)
+PASS  2026-12-30-1418-palm-key-rd-roof/estimate.html: line 8 1 x 400 = 400.00 (page says 400)
+PASS  2026-12-30-1418-palm-key-rd-roof/estimate.html: subtotal re-added = 6680.00 (page says 6680)
+PASS  2026-12-30-1418-palm-key-rd-roof/estimate.html: contingency 10% of 6680.00 = 668.00 (page says 668)
+PASS  2026-12-30-1418-palm-key-rd-roof/estimate.html: total re-added = 7348.00 (page says 7348)
+PASS  2026-12-30-1418-palm-key-rd-roof/change-orders.html: empty state when there are no change orders
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: empty state when there are no invoices
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: overview has the contract and payment numbers (money:start / money:end)
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: overview shows "Original contract"
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: overview shows "Approved change orders"
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: overview shows "Revised contract"
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: overview shows "Paid"
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: overview shows "Balance due"
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: overview shows "Invoiced to date"
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: overview identifies Invoiced to date
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: no rate given, so the overview says estimate tax is not included yet
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: no rate given, so the overview never calls the contract tax-inclusive
+PASS  2026-12-30-1418-palm-key-rd-roof/estimate.html: no rate given, so no tax amount or tax-inclusive total is recorded
+PASS  2026-12-30-1418-palm-key-rd-roof/estimate.html: no-rate tax row says "Tax: not included (add your rate)"
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: a source document with a not-given rate means the Summary has no data-contract-total-incl-tax
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: no-rate contract total is marked data-contract-tax-status="estimate-rate-not-given"
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: Original contract has a data-original-contract amount because the estimate provides a source total (7348.00)
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: Revised contract is required when Original contract is known
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: Balance due is required when Original contract is known
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: Original contract data attribute matches the recomputed amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: Original contract visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: Approved change orders data attribute matches the recomputed amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: Approved change orders visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: Revised contract data attribute matches the recomputed amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: Revised contract visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: Invoiced data attribute matches the recomputed amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: Invoiced visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: Paid data attribute matches the recomputed amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: Paid visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: note says Balance due is the revised contract amount less payments received
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: note prevents invoice tax from being counted twice
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: Balance due data attribute matches the recomputed amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: Balance due visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: hero money block exists
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: hero revised contract data attribute matches the recomputed ledger amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: hero revised contract visible money matches its data attribute and the recomputed amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: hero balance due data attribute matches the recomputed ledger amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: hero balance due visible money matches its data attribute and the recomputed amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: hero paid amount data attribute matches the recomputed ledger amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: hero paid amount visible money matches its data attribute and the recomputed amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: hero labels balance due or credit due
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: visible "of revised contract" line matches the recomputed contract amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: hero states the revised contract amount or honestly says it is not given
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: paid-share legend percent data attribute is the integer-rounded paid/revised fraction (0%, page says 0%)
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: visible paid-bar legend percent matches the recomputed paid/revised fraction (0%)
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: visible paid amount in the legend matches the recomputed payments
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: paid-bar visual fraction is clamped without changing its money values (0%, page says 0%)
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: paid-bar fill width matches the clamped fraction
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: unpaid bar width is the remainder of the clamped fraction
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: balance legend uses Still owed for the signed balance
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: visible balance legend amount equals the absolute recomputed balance (7348.00)
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: ledger data-original-contract data attribute matches the recomputed amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: ledger data-original-contract visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: ledger data-approved-change-orders data attribute matches the recomputed amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: ledger data-approved-change-orders visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: ledger data-revised-contract data attribute matches the recomputed amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: ledger data-revised-contract visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: ledger data-invoiced data attribute matches the recomputed amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: ledger data-invoiced visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: ledger data-paid data attribute matches the recomputed amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: ledger data-paid visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: ledger data-balance-due data attribute matches the recomputed amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: ledger data-balance-due visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: review banner does not contradict sent/paid rows
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: Summary section exists even when there are no invoices
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: Summary Invoiced to date matches the job ledger (0.00; page says 0.00)
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: Summary Paid matches the job ledger (0.00; page says 0.00)
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: Summary Unpaid on these invoices matches the job ledger (0.00; page says 0.00)
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: Summary Total balance due on the job matches the job ledger (7348.00; page says 7348.00)
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: Summary labels Invoiced to date
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: Summary labels Paid
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: Summary labels unpaid invoice amounts
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: Summary labels total job balance
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: unknown source tax rates are not described as tax-inclusive
+FAIL  2026-12-30-1418-palm-key-rd-roof/invoices.html: Summary names estimate tax as not included yet
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: Summary pre-tax contract amount matches the job ledger (7348.00; page says 7348.00)
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: unknown source tax rate is not mislabeled as a tax-inclusive contract total
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: unknown source tax rate is marked honestly (estimate-rate-not-given)
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: Summary labels the contract total or pre-tax contract amount
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: Original contract 7348.00 also appears in a document as a labeled total (estimate.html data-total-incl-tax or change-orders.html data-co-original-contract or change-orders.html data-co-revised-contract or invoices.html data-contract-total-incl-tax)
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: Revised contract 7348.00 also appears in a document as a labeled total (change-orders.html data-co-revised-contract or invoices.html data-contract-total-incl-tax or estimate.html data-total-incl-tax or change-orders.html data-co-original-contract)
+PASS  2026-12-30-1418-palm-key-rd-roof/index.html: Balance due 7348.00 also appears in a document as a labeled total (invoices.html data-job-balance-due or change-orders.html data-co-revised-contract or invoices.html data-contract-total-incl-tax or estimate.html data-total-incl-tax or change-orders.html data-co-original-contract)
+PASS  2026-12-30-1418-palm-key-rd-roof/change-orders.html: Original contract (data-co-original-contract) matches the overview 7348.00 (page says 7348.00)
+PASS  2026-12-30-1418-palm-key-rd-roof/change-orders.html: Approved change orders (data-co-approved-total) matches the overview 0.00 (page says 0.00)
+PASS  2026-12-30-1418-palm-key-rd-roof/change-orders.html: Revised contract total (data-co-revised-contract) matches the overview 7348.00 (page says 7348.00)
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: Contract total (source-document tax not included yet) (data-contract-total) matches the overview 7348.00 (page says 7348.00)
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: Invoiced to date (data-invoiced-to-date) matches the overview 0.00 (page says 0.00)
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: Paid (data-paid-to-date) matches the overview 0.00 (page says 0.00)
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: Total balance due on the job (data-job-balance-due) matches the overview 7348.00 (page says 7348.00)
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: tax billed (0.00) does not exceed tax on the estimate and approved change orders (0.00)
+PASS  2026-12-30-hall-bathroom-refresh/index.html: overview starts with its job header
+PASS  2026-12-30-hall-bathroom-refresh/index.html: balance hero section exists
+PASS  2026-12-30-hall-bathroom-refresh/index.html: What's next section exists
+PASS  2026-12-30-hall-bathroom-refresh/index.html: lifecycle strip section exists
+PASS  2026-12-30-hall-bathroom-refresh/index.html: contract and payments ledger section exists
+PASS  2026-12-30-hall-bathroom-refresh/index.html: paid-share bar is inside the balance hero
+PASS  2026-12-30-hall-bathroom-refresh/index.html: omits the inspection-photo section when the job has no photos
+PASS  2026-12-30-hall-bathroom-refresh/index.html: overview order matches the approved layout: header → balance hero/paid bar and What's next → lifecycle → photos when present → ledger → calculation note → footer
+PASS  2026-12-30-hall-bathroom-refresh/index.html: balance hero includes the paid-share bar and remaining segment
+PASS  2026-12-30-hall-bathroom-refresh/index.html: hero shows paid totals and either a numeric known contract/balance or an honest not-given contract state
+PASS  2026-12-30-hall-bathroom-refresh/index.html: What's next has one to three document-grounded actions
+PASS  2026-12-30-hall-bathroom-refresh/index.html: a fresh estimated/contracted job with no invoices says to invoice the deposit next
+PASS  2026-12-30-hall-bathroom-refresh/index.html: contract and payments uses the ledger table
+PASS  2026-12-30-hall-bathroom-refresh/index.html: lifecycle has the seven steps in inspection → estimate → change orders → deposit → progress → final invoice → paid-in-full order
+PASS  2026-12-30-hall-bathroom-refresh/index.html: every lifecycle step has a real done|current|next|skipped state
+PASS  2026-12-30-hall-bathroom-refresh/index.html: lifecycle state text matches each machine state
+PASS  2026-12-30-hall-bathroom-refresh/index.html: lifecycle has one current step, or no applicable work remains
+PASS  2026-12-30-hall-bathroom-refresh/index.html: skipped lifecycle steps say None instead of inventing a milestone
+PASS  2026-12-30-hall-bathroom-refresh/index.html: lifecycle inspection state follows the job documents (skipped, page says skipped)
+PASS  2026-12-30-hall-bathroom-refresh/index.html: lifecycle estimate state follows the job documents (done, page says done)
+PASS  2026-12-30-hall-bathroom-refresh/index.html: lifecycle change-orders state follows the job documents (skipped, page says skipped)
+PASS  2026-12-30-hall-bathroom-refresh/index.html: lifecycle deposit state follows the job documents (current, page says current)
+PASS  2026-12-30-hall-bathroom-refresh/index.html: lifecycle progress state follows the job documents (next, page says next)
+PASS  2026-12-30-hall-bathroom-refresh/index.html: lifecycle final-invoice state follows the job documents (next, page says next)
+PASS  2026-12-30-hall-bathroom-refresh/index.html: lifecycle paid-in-full state follows the job documents (next, page says next)
+PASS  2026-12-30-hall-bathroom-refresh/index.html: lifecycle position is 4 of 7 from the first remaining applicable step
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: "Internal estimate - not a customer quote" label present
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: line 1 1 x 600 = 600.00 (page says 600)
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: line 2 1 x 450 = 450.00 (page says 450)
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: line 3 1 x 200 = 200.00 (page says 200)
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: line 4 40 x 4 = 160.00 (page says 160)
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: line 5 1 x 300 = 300.00 (page says 300)
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: line 6 1 x 650 = 650.00 (page says 650)
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: line 7 1 x 550 = 550.00 (page says 550)
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: line 8 1 x 150 = 150.00 (page says 150)
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: line 9 1 x 280 = 280.00 (page says 280)
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: line 10 44 x 3.5 = 154.00 (page says 154)
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: line 11 1 x 120 = 120.00 (page says 120)
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: line 12 1 x 120 = 120.00 (page says 120)
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: line 13 1 x 120 = 120.00 (page says 120)
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: line 14 1 x 250 = 250.00 (page says 250)
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: subtotal re-added = 4104.00 (page says 4104)
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: contingency 10% of 4104.00 = 410.40 (page says 410.4)
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: total re-added = 4514.40 (page says 4514.4)
+PASS  2026-12-30-hall-bathroom-refresh/change-orders.html: empty state when there are no change orders
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: empty state when there are no invoices
+PASS  2026-12-30-hall-bathroom-refresh/index.html: overview has the contract and payment numbers (money:start / money:end)
+PASS  2026-12-30-hall-bathroom-refresh/index.html: overview shows "Original contract"
+PASS  2026-12-30-hall-bathroom-refresh/index.html: overview shows "Approved change orders"
+PASS  2026-12-30-hall-bathroom-refresh/index.html: overview shows "Revised contract"
+PASS  2026-12-30-hall-bathroom-refresh/index.html: overview shows "Paid"
+PASS  2026-12-30-hall-bathroom-refresh/index.html: overview shows "Balance due"
+PASS  2026-12-30-hall-bathroom-refresh/index.html: overview shows "Invoiced to date"
+PASS  2026-12-30-hall-bathroom-refresh/index.html: overview identifies Invoiced to date
+PASS  2026-12-30-hall-bathroom-refresh/index.html: no rate given, so the overview says estimate tax is not included yet
+PASS  2026-12-30-hall-bathroom-refresh/index.html: no rate given, so the overview never calls the contract tax-inclusive
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: no rate given, so no tax amount or tax-inclusive total is recorded
+PASS  2026-12-30-hall-bathroom-refresh/estimate.html: no-rate tax row says "Tax: not included (add your rate)"
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: a source document with a not-given rate means the Summary has no data-contract-total-incl-tax
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: no-rate contract total is marked data-contract-tax-status="estimate-rate-not-given"
+PASS  2026-12-30-hall-bathroom-refresh/index.html: Original contract has a data-original-contract amount because the estimate provides a source total (4514.40)
+PASS  2026-12-30-hall-bathroom-refresh/index.html: Revised contract is required when Original contract is known
+PASS  2026-12-30-hall-bathroom-refresh/index.html: Balance due is required when Original contract is known
+PASS  2026-12-30-hall-bathroom-refresh/index.html: Original contract data attribute matches the recomputed amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: Original contract visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: Approved change orders data attribute matches the recomputed amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: Approved change orders visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: Revised contract data attribute matches the recomputed amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: Revised contract visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: Invoiced data attribute matches the recomputed amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: Invoiced visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: Paid data attribute matches the recomputed amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: Paid visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: note says Balance due is the revised contract amount less payments received
+PASS  2026-12-30-hall-bathroom-refresh/index.html: note prevents invoice tax from being counted twice
+PASS  2026-12-30-hall-bathroom-refresh/index.html: Balance due data attribute matches the recomputed amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: Balance due visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: hero money block exists
+PASS  2026-12-30-hall-bathroom-refresh/index.html: hero revised contract data attribute matches the recomputed ledger amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: hero revised contract visible money matches its data attribute and the recomputed amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: hero balance due data attribute matches the recomputed ledger amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: hero balance due visible money matches its data attribute and the recomputed amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: hero paid amount data attribute matches the recomputed ledger amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: hero paid amount visible money matches its data attribute and the recomputed amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: hero labels balance due or credit due
+PASS  2026-12-30-hall-bathroom-refresh/index.html: visible "of revised contract" line matches the recomputed contract amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: hero states the revised contract amount or honestly says it is not given
+PASS  2026-12-30-hall-bathroom-refresh/index.html: paid-share legend percent data attribute is the integer-rounded paid/revised fraction (0%, page says 0%)
+PASS  2026-12-30-hall-bathroom-refresh/index.html: visible paid-bar legend percent matches the recomputed paid/revised fraction (0%)
+PASS  2026-12-30-hall-bathroom-refresh/index.html: visible paid amount in the legend matches the recomputed payments
+PASS  2026-12-30-hall-bathroom-refresh/index.html: paid-bar visual fraction is clamped without changing its money values (0%, page says 0%)
+PASS  2026-12-30-hall-bathroom-refresh/index.html: paid-bar fill width matches the clamped fraction
+PASS  2026-12-30-hall-bathroom-refresh/index.html: unpaid bar width is the remainder of the clamped fraction
+PASS  2026-12-30-hall-bathroom-refresh/index.html: balance legend uses Still owed for the signed balance
+PASS  2026-12-30-hall-bathroom-refresh/index.html: visible balance legend amount equals the absolute recomputed balance (4514.40)
+PASS  2026-12-30-hall-bathroom-refresh/index.html: ledger data-original-contract data attribute matches the recomputed amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: ledger data-original-contract visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: ledger data-approved-change-orders data attribute matches the recomputed amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: ledger data-approved-change-orders visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: ledger data-revised-contract data attribute matches the recomputed amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: ledger data-revised-contract visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: ledger data-invoiced data attribute matches the recomputed amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: ledger data-invoiced visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: ledger data-paid data attribute matches the recomputed amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: ledger data-paid visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: ledger data-balance-due data attribute matches the recomputed amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: ledger data-balance-due visible money matches its data attribute and recomputed amount
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: review banner does not contradict sent/paid rows
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: Summary section exists even when there are no invoices
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: Summary Invoiced to date matches the job ledger (0.00; page says 0.00)
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: Summary Paid matches the job ledger (0.00; page says 0.00)
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: Summary Unpaid on these invoices matches the job ledger (0.00; page says 0.00)
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: Summary Total balance due on the job matches the job ledger (4514.40; page says 4514.40)
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: Summary labels Invoiced to date
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: Summary labels Paid
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: Summary labels unpaid invoice amounts
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: Summary labels total job balance
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: unknown source tax rates are not described as tax-inclusive
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: Summary names estimate tax as not included yet
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: Summary pre-tax contract amount matches the job ledger (4514.40; page says 4514.40)
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: unknown source tax rate is not mislabeled as a tax-inclusive contract total
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: unknown source tax rate is marked honestly (estimate-rate-not-given)
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: Summary labels the contract total or pre-tax contract amount
+PASS  2026-12-30-hall-bathroom-refresh/index.html: Original contract 4514.40 also appears in a document as a labeled total (estimate.html data-total-incl-tax or change-orders.html data-co-original-contract or change-orders.html data-co-revised-contract or invoices.html data-contract-total-incl-tax)
+PASS  2026-12-30-hall-bathroom-refresh/index.html: Revised contract 4514.40 also appears in a document as a labeled total (change-orders.html data-co-revised-contract or invoices.html data-contract-total-incl-tax or estimate.html data-total-incl-tax or change-orders.html data-co-original-contract)
+PASS  2026-12-30-hall-bathroom-refresh/index.html: Balance due 4514.40 also appears in a document as a labeled total (invoices.html data-job-balance-due or change-orders.html data-co-revised-contract or invoices.html data-contract-total-incl-tax or estimate.html data-total-incl-tax or change-orders.html data-co-original-contract)
+PASS  2026-12-30-hall-bathroom-refresh/change-orders.html: Original contract (data-co-original-contract) matches the overview 4514.40 (page says 4514.40)
+PASS  2026-12-30-hall-bathroom-refresh/change-orders.html: Approved change orders (data-co-approved-total) matches the overview 0.00 (page says 0.00)
+PASS  2026-12-30-hall-bathroom-refresh/change-orders.html: Revised contract total (data-co-revised-contract) matches the overview 4514.40 (page says 4514.40)
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: Contract total (source-document tax not included yet) (data-contract-total) matches the overview 4514.40 (page says 4514.40)
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: Invoiced to date (data-invoiced-to-date) matches the overview 0.00 (page says 0.00)
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: Paid (data-paid-to-date) matches the overview 0.00 (page says 0.00)
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: Total balance due on the job (data-job-balance-due) matches the overview 4514.40 (page says 4514.40)
+PASS  2026-12-30-hall-bathroom-refresh/invoices.html: tax billed (0.00) does not exceed tax on the estimate and approved change orders (0.00)
 
-OK: 0 failure(s).
+FAILED: 1 failure(s).
