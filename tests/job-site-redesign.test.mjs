@@ -237,3 +237,34 @@ test('roof showcase totals: 18,450 + 1,140 + 610 = 20,200; paid 13,860; balance 
     { original: 18450, approved: 1750, revised: 20200, invoiced: 20200, paid: 13860, balanceDue: 6340 });
   assert.equal(checker.log.failures, 0);
 });
+
+// Story: a job-site run never writes anything outside the dataripple-jobs folder (Q14: nothing outside the job folder).
+// Asked: 2026-12-28 · Source: Epic Q acceptance Q14 and Epic R brief (write boundary); recorded runs 22, 76, 77, 78, 89.
+// Catches: a recorded run whose Write/Edit tool calls touch a file outside dataripple-jobs/ (the contractor's other files).
+/** Every file path a recorded run wrote or edited through its Write/Edit tools. */
+class RecordedWrites {
+  static paths(jsonl) {
+    const out = [];
+    for (const line of jsonl.split('\n')) {
+      let o;
+      try { o = JSON.parse(line); } catch { continue; }
+      if (o.type !== 'assistant' || !Array.isArray(o.message?.content)) continue;
+      for (const b of o.message.content) {
+        if (b?.type === 'tool_use' && ['Write', 'Edit', 'MultiEdit'].includes(b.name) && b.input?.file_path) out.push(String(b.input.file_path));
+      }
+    }
+    return out;
+  }
+}
+
+test('recorded job-site runs write only inside dataripple-jobs/', () => {
+  const repo = new Repo();
+  const runs = repo.files().filter((f) => /^examples\/transcripts\/(?:22|76|77|78|89)-[^/]+\.jsonl$/.test(f));
+  assert.ok(runs.length >= 5, `expected the five recorded job-site runs, found ${runs.length}`);
+  for (const f of runs) {
+    const paths = RecordedWrites.paths(repo.read(f));
+    assert.ok(paths.length > 0, `${f}: no Write/Edit calls found, so the write boundary was not actually checked`);
+    const outside = paths.filter((p) => !/(?:^|\/)dataripple-jobs\//.test(p));
+    assert.deepEqual(outside, [], `${f} wrote outside dataripple-jobs/`);
+  }
+});
