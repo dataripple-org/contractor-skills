@@ -404,7 +404,7 @@ PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: Summary labels Paid
 PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: Summary labels unpaid invoice amounts
 PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: Summary labels total job balance
 PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: unknown source tax rates are not described as tax-inclusive
-FAIL  2026-12-30-1418-palm-key-rd-roof/invoices.html: Summary names estimate tax as not included yet
+PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: Summary names estimate tax as not included yet
 PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: Summary pre-tax contract amount matches the job ledger (7348.00; page says 7348.00)
 PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: unknown source tax rate is not mislabeled as a tax-inclusive contract total
 PASS  2026-12-30-1418-palm-key-rd-roof/invoices.html: unknown source tax rate is marked honestly (estimate-rate-not-given)
@@ -555,4 +555,4 @@ PASS  2026-12-30-hall-bathroom-refresh/invoices.html: Paid (data-paid-to-date) m
 PASS  2026-12-30-hall-bathroom-refresh/invoices.html: Total balance due on the job (data-job-balance-due) matches the overview 4514.40 (page says 4514.40)
 PASS  2026-12-30-hall-bathroom-refresh/invoices.html: tax billed (0.00) does not exceed tax on the estimate and approved change orders (0.00)
 
-FAILED: 1 failure(s).
+OK: 0 failure(s).
