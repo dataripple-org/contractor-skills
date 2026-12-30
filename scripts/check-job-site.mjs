@@ -216,6 +216,18 @@ export class EstimateMath {
 
   onlyToPrice() { return this.toPriceCount() > 0 && this.lines().length === 0; }
 
+  hasNumericContractTotal() {
+    const attrs = new DataAttrs(this.html);
+    const numericAttribute = ['data-total', 'data-total-incl-tax'].some((name) =>
+      attrs.rows(name).some((row) => Number.isFinite(DataAttrs.num(row[name]))));
+    if (numericAttribute) return true;
+    return new HtmlElements(this.html).elements('tr').some((row) => {
+      const heading = new HtmlElements(row.innerHtml).elements('th').map((cell) => cell.innerHtml).join(' ');
+      return /\b(?:contract\s+(?:total|amount)|total)\b/i.test(Money.text(heading))
+        && Money.visibleAmount(row.innerHtml) !== null;
+    });
+  }
+
   value(name) {
     const m = new RegExp(`<[^>]*\\b${name}="([^"]*)"[^>]*>`).exec(this.html);
     return m ? { tag: m[0], value: EstimateMath.num(m[1]) } : null;
@@ -226,6 +238,9 @@ export class EstimateMath {
     const toPrice = this.toPriceCount();
     log.check(this.html.includes('Internal estimate - not a customer quote'), `${this.rel}: "Internal estimate - not a customer quote" label present`);
     if (lines.length === 0) {
+      if (toPrice > 0) {
+        log.check(!this.hasNumericContractTotal(), `${this.rel}: all-To-price estimate has no numeric contract total`);
+      }
       log.info(`${this.rel}: no priced lines (empty state or nothing to price yet); ${toPrice} To price lines`);
       return { rel: this.rel, lines: 0, toPrice, ok: true, total: null, tax: 0, totalInclTax: null };
     }
@@ -850,6 +865,12 @@ export class OverviewMoneyCheck {
     return null;
   }
 
+  balanceTitle(html) {
+    const title = new HtmlElements(html).elements('p')
+      .find((element) => HtmlSections.attribute(element.openingTag, 'id') === 'balance-title');
+    return title ? Money.text(title.innerHtml) : '';
+  }
+
   value(attrs, name, expected, label) {
     const actual = attrs.one(name);
     if (expected === null) {
@@ -861,7 +882,7 @@ export class OverviewMoneyCheck {
     }
     const element = this.taggedElement(attrs.html, name);
     const visibleRaw = element ? Money.visibleAmount(element.innerHtml) : null;
-    const visible = label === 'balance due' && visibleRaw !== null && /\bCredit due\b/i.test(Money.text(attrs.html))
+    const visible = label === 'balance due' && visibleRaw !== null && /\bCredit due\b/i.test(this.balanceTitle(attrs.html))
       ? -Math.abs(visibleRaw) : visibleRaw;
     this.log.check(actual !== null && ContractMoneyCheck.close(actual, expected), `${this.job}/index.html: hero ${label} data attribute matches the recomputed ledger amount`);
     this.log.check(visible !== null && ContractMoneyCheck.close(visible, actual) && ContractMoneyCheck.close(visible, expected), `${this.job}/index.html: hero ${label} visible money matches its data attribute and the recomputed amount`);
@@ -949,17 +970,32 @@ export class OverviewMoneyCheck {
     }).map((element) => Money.text(element.innerHtml));
   }
 
-  hasCreditFlag(flags) { return flags.some((flag) => /credit|overpaid/i.test(flag)); }
+  hasAffirmativeMatch(text, pattern) {
+    const globalPattern = new RegExp(pattern.source, `${pattern.flags.replace(/g/g, '')}g`);
+    const value = String(text);
+    for (const match of value.matchAll(globalPattern)) {
+      const before = value.slice(0, match.index);
+      const clauseStart = Math.max(
+        before.lastIndexOf('.'), before.lastIndexOf('!'), before.lastIndexOf('?'),
+        before.lastIndexOf(';'), before.lastIndexOf(':'), before.lastIndexOf('—'), before.lastIndexOf('–'),
+      );
+      const phrase = value.slice(clauseStart + 1, match.index + match[0].length);
+      if (!/\b(?:no|not|none|without)\b/i.test(phrase)) return true;
+    }
+    return false;
+  }
+
+  hasCreditFlag(flags) { return flags.some((flag) => this.hasAffirmativeMatch(flag, /\b(?:credit|overpaid)\b/i)); }
 
   isOverInvoiceFlag(flag) {
-    const invoiceOverage = /\b(?:invoice|invoiced|invoicing)\b.*\b(?:above|over|exceed(?:s|ed|ing)?)\b|\b(?:above|over|exceed(?:s|ed|ing)?)\b.*\b(?:invoice|invoiced|invoicing)\b/i;
-    return invoiceOverage.test(flag) && /\brevised contract\b/i.test(flag);
+    const invoiceOverage = /\b(?:invoice|invoiced|invoicing)\b(?:[^.!?;:]|\.(?=\d))*\b(?:above|over|exceed(?:s|ed|ing)?)\b|\b(?:above|over|exceed(?:s|ed|ing)?)\b(?:[^.!?;:]|\.(?=\d))*\b(?:invoice|invoiced|invoicing)\b/i;
+    return invoiceOverage.test(flag) && /\brevised contract\b/i.test(flag) && this.hasAffirmativeMatch(flag, invoiceOverage);
   }
 
   hasSeparateInvoiceAndCreditFlags(flags) {
     const overInvoiceFlagIndex = flags.findIndex((flag) => this.isOverInvoiceFlag(flag));
     return overInvoiceFlagIndex >= 0
-      && flags.some((flag, index) => index !== overInvoiceFlagIndex && /credit|overpaid/i.test(flag));
+      && flags.some((flag, index) => index !== overInvoiceFlagIndex && this.hasCreditFlag([flag]));
   }
 
   run({ original, approvedChangeOrders, revised, invoiced, paid, balanceDue, changeOrderRows = [] }) {
@@ -972,7 +1008,9 @@ export class OverviewMoneyCheck {
     this.value(attrs, 'data-balance-due', balanceDue, 'balance due');
     this.value(attrs, 'data-paid', paid, 'paid amount');
     const body = hero.html.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ');
-    this.log.check(/\b(?:Balance due|Credit due)\b/.test(body), `${this.job}/index.html: hero labels balance due or credit due`);
+    const expectedBalanceLabel = balanceDue !== null && balanceDue < -0.005 ? 'Credit due' : 'Balance due';
+    this.log.check(new RegExp(`\\b${expectedBalanceLabel}\\b`, 'i').test(this.balanceTitle(hero.html)),
+      `${this.job}/index.html: hero's own balance title says ${expectedBalanceLabel}`);
     const denominator = new HtmlElements(hero.html).elements('span').find((span) => /\bof\b[\s\S]*\brevised contract\b/i.test(Money.text(span.innerHtml))
       || /\bcontract amount is not given yet\b/i.test(Money.text(span.innerHtml)));
     if (revised === null) {
@@ -985,7 +1023,6 @@ export class OverviewMoneyCheck {
         && visibleDenominator !== null && ContractMoneyCheck.close(visibleDenominator, revised), `${this.job}/index.html: visible "of revised contract" line matches the recomputed contract amount`);
     }
     if (balanceDue !== null && balanceDue < -0.005) {
-      this.log.check(/\bCredit due\b/i.test(body), `${this.job}/index.html: negative balance is labeled credit due`);
       this.log.check(this.hasCreditFlag(flags), `${this.job}/index.html: overpayment has a visible credit flag`);
     }
     if (revised !== null && invoiced > revised + 0.005) {
