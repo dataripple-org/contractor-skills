@@ -455,6 +455,11 @@ export class OverviewStructureCheck {
 
   text(markup) { return String(markup).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim(); }
 
+  pricesAllToPriceLines(text, count) {
+    const match = /\bPrice the (\d+) lines? marked To price\b/i.exec(text);
+    return match !== null && Number(match[1]) === count;
+  }
+
   lifecycle(html) {
     const items = [...html.matchAll(/<li\b([^>]*)>([\s\S]*?)<\/li>/gi)];
     const rows = items.map((match) => {
@@ -531,8 +536,7 @@ export class OverviewStructureCheck {
     if (invoiceRows.length === 0 && estimateMath.onlyToPrice()) {
       const nextText = this.text(nextList);
       const count = estimateMath.toPriceCount();
-      const pricingAction = /\bPrice the (\d+) lines? marked To price\b/i.exec(nextText);
-      this.log.check(pricingAction !== null && Number(pricingAction?.[1]) === count,
+      this.log.check(this.pricesAllToPriceLines(nextText, count),
         `${rel}: What's next names pricing all ${count} To price lines`);
     } else if (invoiceRows.length === 0 && estimateTotal !== null) {
       this.log.check(/\bInvoice the deposit\b/i.test(this.text(nextList)), `${rel}: a fresh estimated/contracted job with no invoices says to invoice the deposit next`);
@@ -943,6 +947,14 @@ export class OverviewMoneyCheck {
     }).map((element) => Money.text(element.innerHtml));
   }
 
+  hasCreditFlag(flags) { return flags.some((flag) => /credit|overpaid/i.test(flag)); }
+
+  hasSeparateInvoiceAndCreditFlags(flags) {
+    const overInvoiceFlagIndex = flags.findIndex((flag) => /(?:invoice|invoiced).*(?:above|exceed|over)|(?:above|exceed|over).*(?:invoice|invoiced)/i.test(flag) && /revised contract/i.test(flag));
+    return overInvoiceFlagIndex >= 0
+      && flags.some((flag, index) => index !== overInvoiceFlagIndex && /credit|overpaid/i.test(flag));
+  }
+
   run({ original, approvedChangeOrders, revised, invoiced, paid, balanceDue, changeOrderRows = [] }) {
     const hero = new HtmlSections(this.overview).byId('balance-due');
     this.log.check(Boolean(hero), `${this.job}/index.html: hero money block exists`);
@@ -967,13 +979,10 @@ export class OverviewMoneyCheck {
     }
     if (balanceDue !== null && balanceDue < -0.005) {
       this.log.check(/\bCredit due\b/i.test(body), `${this.job}/index.html: negative balance is labeled credit due`);
-      this.log.check(flags.some((flag) => /credit|overpaid/i.test(flag)), `${this.job}/index.html: overpayment has a visible credit flag`);
+      this.log.check(this.hasCreditFlag(flags), `${this.job}/index.html: overpayment has a visible credit flag`);
     }
     if (revised !== null && invoiced > revised + 0.005) {
-      const overInvoiceFlagIndex = flags.findIndex((flag) => /(?:invoice|invoiced).*(?:above|exceed|over)|(?:above|exceed|over).*(?:invoice|invoiced)/i.test(flag) && /revised contract/i.test(flag));
-      const hasSeparateCreditFlag = overInvoiceFlagIndex >= 0
-        && flags.some((flag, index) => index !== overInvoiceFlagIndex && /credit|overpaid/i.test(flag));
-      this.log.check(hasSeparateCreditFlag, `${this.job}/index.html: invoiced amount above contract has a separate visible flag`);
+      this.log.check(this.hasSeparateInvoiceAndCreditFlags(flags), `${this.job}/index.html: invoiced amount above contract has a separate visible flag`);
     }
     this.log.check(revised === null ? /\bcontract amount is not given yet\b/i.test(body) : /\bof\b.{0,100}\brevised contract\b/i.test(body), `${this.job}/index.html: hero states the revised contract amount or honestly says it is not given`);
     const percent = attrs.one('data-paid-percent');
