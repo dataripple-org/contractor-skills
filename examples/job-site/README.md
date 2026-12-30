@@ -1,6 +1,6 @@
 # Job site proof: real runs that build the local job site (0.3.0)
 
-These files come from **real headless Claude Code runs**. Nothing here was written by hand. The runs used Claude Code 2.1.329, `claude -p --output-format stream-json --verbose` with `--resume` between turns, and model `claude-sonnet-5-5`. The plugin was loaded with `--plugin-dir` from a local clone at `63212c4` (the Epic Q branch, with the change-order and invoice skills and the current footer), and each run used a brand-new temporary `CLAUDE_CONFIG_DIR`. Recorded on 2026-12-29 UTC.
+These files come from **real headless Claude Code runs**. Nothing here was written by hand. The runs used Claude Code 2.1.329, `claude -p --output-format stream-json --verbose` with `--resume` between turns, and model `claude-sonnet-5-5`. The plugin was loaded with `--plugin-dir` from a local clone of `epic/job-site-redesign` (the redesigned job-site templates; each transcript header names its clone sha), and each run used a brand-new temporary `CLAUDE_CONFIG_DIR`. Recorded on 2026-12-30 UTC.
 
 | File | What it is |
 |------|------------|
@@ -14,18 +14,18 @@ These files come from **real headless Claude Code runs**. Nothing here was writt
 
 Both jobs ran in **one working folder** but in **two separate conversations**, so the second job had to find and keep the first one.
 
-1. **Job 1, roof.** "Write up today's visit": two photos plus `visit-notes.txt` went to `inspection-report`. "Turn the scope into an estimate" went to `estimate`. "Save it as a job file in ./dataripple-jobs" made `dataripple-jobs/` with the root index, `style.css`, and `2026-12-29-1418-palm-key-rd-roof/`. That folder holds all eight pages (including the empty Change orders and Invoices pages), `estimate.csv`, and copies of the photos and notes in `media/`.
-2. **Job 2, bathroom.** `/contractor-skills:estimate` read `scope-bathroom.txt`. "Save it as a job file too" added `2026-12-29-hall-bathroom-sacramento/` with its own eight pages, and put it at the top of the sidebar on every page, old and new. It left job 1's content alone.
+1. **Job 1, roof.** "Write up today's visit": two photos plus `visit-notes.txt` went to `inspection-report`. "Turn the scope into an estimate" went to `estimate`. "Save it as a job file in ./dataripple-jobs" made `dataripple-jobs/` with the root index, `style.css`, and `2026-12-30-1418-palm-key-rd-roof/`. That folder holds all eight pages (including the empty Change orders and Invoices pages), `estimate.csv`, and copies of the photos and notes in `media/`.
+2. **Job 2, bathroom.** `/contractor-skills:estimate` read `scope-bathroom.txt`. "Save it as a job file too" added `2026-12-30-hall-bathroom-refresh/` with its own eight pages, and put it at the top of the sidebar on every page, old and new. It left job 1's content alone.
 
 Allowed tools: Read, Write, Edit, Glob, Grep, Skill, and Bash limited to `cp` and `mkdir`. WebFetch and WebSearch were disabled. The assistant tried a few other shell commands (`sed -i` edits and compound `cd ... && ...` lines). The allowlist denied every one, so nothing was written outside the jobs folder, and each page was written directly with Write or Edit.
 
-## Checks (all pass, 261 PASS / 0 FAIL)
+## Checks (all pass, 554 PASS / 0 FAIL)
 
 - **Estimates re-added independently.** The checker reads every line's qty and unit cost and re-adds each total.
-  - Roof: 9 priced lines add up to $17,100.00. Contingency at 10% is $1,710.00, for a total of $18,810.00. One line (back bedroom ceiling drywall and paint) stays `To price`.
-  - Bathroom: 15 lines add up to $3,911.00. Contingency at 10% is $391.10, for a total of $4,302.10.
+  - Roof: the estimate prices Option A, a repair: 8 priced lines add up to $6,680.00. Contingency at 10% is $668.00, for a total of $7,348.00, which is the contract amount. Option B, a full re-roof ($16,797.00 with contingency), is shown below it as an alternative and not counted. In both, the back bedroom ceiling and drywall repair stays `To price`.
+  - Bathroom: 14 lines add up to $4,104.00. Contingency at 10% is $410.40, for a total of $4,514.40.
   - Both match the page, the CSV (its lines re-added separately, plus its Subtotal, Contingency and TOTAL rows) and the chat.
-- **Overview money block.** Each job's overview shows Original contract, Approved change orders, Revised contract, Invoiced, Paid and Balance due. No change orders or invoices exist yet, so Revised contract = Balance due = the estimate total ($18,810.00 and $4,302.10), and the Change orders and Invoices pages are empty states.
+- **Overview money block.** Each job's overview shows Original contract, Approved change orders, Revised contract, Invoiced, Paid and Balance due. No change orders or invoices exist yet, so Revised contract = Balance due = the estimate total ($7,348.00 and $4,514.40), and the Change orders and Invoices pages are empty states.
 - **No external references.** Across all 17 pages, the only URL is the footer link `https://dataripple.com/contractor-skills` ("Made with Contractor Skills by DataRipple"), once per page, and the footer is hidden in print. There are 0 `<script src>`, 0 `<script>` and 0 remote images or fonts.
 - **Sidebar.** Every page lists both jobs, newest first. Each job's own pages have its block open, and every local link resolves.
 - **Labels.** "Internal estimate - not a customer quote" is on each estimate page. "Illustration, not to scale" is on the roof's After page.
@@ -38,12 +38,12 @@ Since Epic Q every job has eight pages: the six core pages (overview, inputs, in
 
 | Folder | What it is |
 |------|------------|
-| [shortcut/46-shortcut-job-site.md](shortcut/46-shortcut-job-site.md) | `/estimate` on `scope-bathroom.txt`, then `/job-site`, then "Yes, use ./dataripple-jobs". Real run, one turn per call, plugin loaded with `--plugin-dir` from a clone on `epic/invoices-change-orders` (plugin tree as at `c29669e`) in a brand-new `CLAUDE_CONFIG_DIR`; re-recorded on the info-link footer |
-| [shortcut/site/dataripple-jobs/](shortcut/site/dataripple-jobs/index.html) | The site it wrote: one job, all eight pages, empty Change orders and Invoices pages, and the overview numbers (Original contract = Revised contract = Balance due = $4,085.40, the estimate total: 14 lines re-added to $3,714.00 + 10% contingency $371.40; Invoiced and Paid $0.00) |
-| [shortcut/check-results.txt](shortcut/check-results.txt) | `node scripts/check-job-site.mjs examples/job-site/shortcut/site/dataripple-jobs`: 140 PASS, 0 FAIL |
-| [taxed-job-site/qa-fix1-taxed-job-site.md](taxed-job-site/qa-fix1-taxed-job-site.md) | Taxed job (8.25%), four separate conversations in one folder: `/estimate` with tax ($2,685.00 + $221.51 = $2,906.51), `/change-order` CO-1 approved and taxed ($285.00 + $23.51 = +$308.51), `/invoice` 30% deposit QA-INV-D1 $964.51 paid, `/invoice` final QA-INV-F1 $2,250.51. Real run, one turn per call, plugin loaded with `--plugin-dir` from a clone of `q/fix1-tax-save` at `9e41b5b` in a brand-new `CLAUDE_CONFIG_DIR`. Case: [qa-fix1-taxed-job-site.json](taxed-job-site/qa-fix1-taxed-job-site.json) |
+| [shortcut/46-shortcut-job-site.md](shortcut/46-shortcut-job-site.md) | `/estimate` on `scope-bathroom.txt`, then `/job-site`, then "Yes, use ./dataripple-jobs". Real run, one turn per call, plugin loaded with `--plugin-dir` from a clone of `epic/job-site-redesign` in a brand-new `CLAUDE_CONFIG_DIR`; re-recorded on the redesigned templates |
+| [shortcut/site/dataripple-jobs/](shortcut/site/dataripple-jobs/index.html) | The site it wrote: one job, all eight pages, empty Change orders and Invoices pages, and the overview numbers (Original contract = Revised contract = Balance due = $4,401.10, the estimate total: 15 lines re-added to $4,001.00 + 10% contingency $400.10; Invoiced and Paid $0.00) |
+| [shortcut/check-results.txt](shortcut/check-results.txt) | `node scripts/check-job-site.mjs examples/job-site/shortcut/site/dataripple-jobs`: 291 PASS, 0 FAIL |
+| [taxed-job-site/qa-fix1-taxed-job-site.md](taxed-job-site/qa-fix1-taxed-job-site.md) | Taxed job (8.25%), four separate conversations in one folder: `/estimate` with tax ($2,685.00 + $221.51 = $2,906.51), `/change-order` CO-1 approved and taxed ($285.00 + $23.51 = +$308.51), `/invoice` 30% deposit QA-INV-D1 $964.51 paid, `/invoice` final QA-INV-F1 $2,250.51. Real run, one turn per call, plugin loaded with `--plugin-dir` from a clone of `epic/job-site-redesign` in a brand-new `CLAUDE_CONFIG_DIR`; re-recorded on the redesigned templates. The final is still a draft, so the overview lifecycle keeps Progress current and Final invoice next. Case: [qa-fix1-taxed-job-site.json](taxed-job-site/qa-fix1-taxed-job-site.json) |
 | [taxed-job-site/site/dataripple-jobs/](taxed-job-site/site/dataripple-jobs/index.html) | The site exactly as the run wrote it. Overview: Original contract $2,906.51, Approved change orders +$308.51, Revised contract $3,215.02, Invoiced to date $3,215.02, Paid $964.51, Balance due $2,250.51 ($3,215.02 − $964.51). Each is also a labeled total in a document: estimate total incl. tax $2,906.51; change orders page $308.51 and $3,215.02; invoices Summary $3,215.02 invoiced and contract, $964.51 paid, $2,250.51 job balance. Tax billed $73.51 + $171.51 = $245.02 = $221.51 + $23.51 |
-| [taxed-job-site/check-results.txt](taxed-job-site/check-results.txt) | `node scripts/check-job-site.mjs examples/job-site/taxed-job-site/site/dataripple-jobs`: 164 PASS, 0 FAIL |
+| [taxed-job-site/check-results.txt](taxed-job-site/check-results.txt) | `node scripts/check-job-site.mjs examples/job-site/taxed-job-site/site/dataripple-jobs`: 295 PASS, 0 FAIL |
 
 ## What the first attempt taught us
 
