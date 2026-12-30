@@ -2,7 +2,7 @@
 
 This folder holds the case for the repo's showcase job site: a full roof replacement, from the first inspection to a drafted final invoice. **It has not been recorded yet.** The transcript (`.md`, `.jsonl`), `site/` and `check-results.txt` will be added here by a real headless recording on the new job-site templates. Nothing in this folder is a recording until those files exist.
 
-Everyone and everything in it is made up: the homeowners (Renée & Tomás Halvorsen), the address (4182 N Larkspur Hollow Ln, Boise, ID 83703), the company (Bitterbrush Roofing Co., Wes Andrade, job BR-26-117) and the invoice numbers. The five photos in [`../../inputs/roof-showcase/photos/`](../../inputs/roof-showcase/photos/) are computer-generated stand-ins rendered locally for this example (no stock photos, no camera, no location data), so the job looks like a real job without using anyone's house.
+Everyone and everything in it is made up: the homeowners (Renée & Tomás Halvorsen), the address (4182 N Larkspur Hollow Ln, Boise, ID 83703), the company (Bitterbrush Roofing Co., Wes Andrade, job BR-26-117) and the invoice numbers. The five photos in [`../../inputs/roof-showcase/photos/`](../../inputs/roof-showcase/photos/) are computer-generated stand-ins, rendered procedurally with Python (Pillow and NumPy) for this example: no stock photos, no camera, no EXIF or location data, each JPEG under 250 KB. They show what the visit notes describe (curling shingles on the south slope, soft decking at the north valley with a screwdriver pushed in, a cracked pipe boot, a rusted drip edge over stained fascia, and the attic stain under the valley), so the job looks real without using anyone's house.
 
 | File | What it is |
 |------|------------|
