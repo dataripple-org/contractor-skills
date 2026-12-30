@@ -455,6 +455,11 @@ export class OverviewStructureCheck {
 
   text(markup) { return String(markup).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim(); }
 
+  pricesAllToPriceLines(text, count) {
+    const match = /\bPrice the (\d+) lines? marked To price\b/i.exec(text);
+    return match !== null && Number(match[1]) === count;
+  }
+
   lifecycle(html) {
     const items = [...html.matchAll(/<li\b([^>]*)>([\s\S]*?)<\/li>/gi)];
     const rows = items.map((match) => {
@@ -531,8 +536,10 @@ export class OverviewStructureCheck {
     if (invoiceRows.length === 0 && estimateMath.onlyToPrice()) {
       const nextText = this.text(nextList);
       const count = estimateMath.toPriceCount();
-      this.log.check(/\bprice\b/i.test(nextText) && /\bto price\b/i.test(nextText)
-        && new RegExp(`\\b${count}\\b`).test(nextText), `${rel}: What's next names pricing all ${count} To price lines`);
+      this.log.check(this.pricesAllToPriceLines(nextText, count),
+        `${rel}: What's next names pricing all ${count} To price lines`);
+      this.log.check(!/\bInvoice the deposit\b/i.test(nextText),
+        `${rel}: an all-To-price estimate never asks to invoice the deposit`);
     } else if (invoiceRows.length === 0 && estimateTotal !== null) {
       this.log.check(/\bInvoice the deposit\b/i.test(this.text(nextList)), `${rel}: a fresh estimated/contracted job with no invoices says to invoice the deposit next`);
     }
@@ -544,7 +551,8 @@ export class OverviewStructureCheck {
       if (!['draft', 'sent'].includes(status) || !Number.isFinite(balance) || balance <= 0.005) continue;
       const invoiceId = String(invoice['data-invoice'] || '').trim();
       if (!invoiceId) continue;
-      const item = nextItems.find((candidate) => this.text(candidate.innerHtml).toLowerCase().includes(invoiceId.toLowerCase()));
+      const item = this.invoiceItem(nextItems, invoiceId);
+      this.log.check(item !== undefined, `${rel}: What's next priority item references open invoice ${invoiceId}`);
       if (!item) continue;
       const amountElement = new HtmlElements(item.innerHtml).elements('span')
         .find((span) => (HtmlSections.attribute(span.openingTag, 'class') || '').split(/\s+/).includes('next-amount'));
@@ -561,6 +569,26 @@ export class OverviewStructureCheck {
     }
     this.log.check(/<table\b[^>]*class="[^"]*\bcontract-ledger\b/.test(ledger.html), `${rel}: contract and payments uses the ledger table`);
     this.lifecycle(lifecycle.html);
+  }
+
+  invoiceItem(items, invoiceId) {
+    const target = `inv-${invoiceId}`.toLowerCase();
+    const linked = items.map((item) => {
+      const links = new HtmlElements(item.innerHtml).elements('a');
+      const targetsInvoice = (link) => {
+        const href = HtmlSections.attribute(link.openingTag, 'href') || '';
+        const fragment = href.includes('#') ? href.slice(href.lastIndexOf('#') + 1) : '';
+        return fragment.toLowerCase() === target;
+      };
+      return { item, firstLinkTargetsInvoice: Boolean(links[0] && targetsInvoice(links[0])), anyLinkTargetsInvoice: links.some(targetsInvoice) };
+    });
+    const firstLinkMatch = linked.find((entry) => entry.firstLinkTargetsInvoice);
+    if (firstLinkMatch) return firstLinkMatch.item;
+    const linkedMatch = linked.find((entry) => entry.anyLinkTargetsInvoice);
+    if (linkedMatch) return linkedMatch.item;
+    const escaped = invoiceId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const wholeToken = new RegExp(`(^|[^A-Za-z0-9])${escaped}(?![A-Za-z0-9])`, 'i');
+    return items.find((item) => wholeToken.test(this.text(item.innerHtml)));
   }
 }
 
@@ -832,7 +860,9 @@ export class OverviewMoneyCheck {
       return;
     }
     const element = this.taggedElement(attrs.html, name);
-    const visible = element ? Money.visibleAmount(element.innerHtml) : null;
+    const visibleRaw = element ? Money.visibleAmount(element.innerHtml) : null;
+    const visible = label === 'balance due' && visibleRaw !== null && /\bCredit due\b/i.test(Money.text(attrs.html))
+      ? -Math.abs(visibleRaw) : visibleRaw;
     this.log.check(actual !== null && ContractMoneyCheck.close(actual, expected), `${this.job}/index.html: hero ${label} data attribute matches the recomputed ledger amount`);
     this.log.check(visible !== null && ContractMoneyCheck.close(visible, actual) && ContractMoneyCheck.close(visible, expected), `${this.job}/index.html: hero ${label} visible money matches its data attribute and the recomputed amount`);
   }
@@ -919,6 +949,19 @@ export class OverviewMoneyCheck {
     }).map((element) => Money.text(element.innerHtml));
   }
 
+  hasCreditFlag(flags) { return flags.some((flag) => /credit|overpaid/i.test(flag)); }
+
+  isOverInvoiceFlag(flag) {
+    const invoiceOverage = /\b(?:invoice|invoiced|invoicing)\b.*\b(?:above|over|exceed(?:s|ed|ing)?)\b|\b(?:above|over|exceed(?:s|ed|ing)?)\b.*\b(?:invoice|invoiced|invoicing)\b/i;
+    return invoiceOverage.test(flag) && /\brevised contract\b/i.test(flag);
+  }
+
+  hasSeparateInvoiceAndCreditFlags(flags) {
+    const overInvoiceFlagIndex = flags.findIndex((flag) => this.isOverInvoiceFlag(flag));
+    return overInvoiceFlagIndex >= 0
+      && flags.some((flag, index) => index !== overInvoiceFlagIndex && /credit|overpaid/i.test(flag));
+  }
+
   run({ original, approvedChangeOrders, revised, invoiced, paid, balanceDue, changeOrderRows = [] }) {
     const hero = new HtmlSections(this.overview).byId('balance-due');
     this.log.check(Boolean(hero), `${this.job}/index.html: hero money block exists`);
@@ -943,12 +986,10 @@ export class OverviewMoneyCheck {
     }
     if (balanceDue !== null && balanceDue < -0.005) {
       this.log.check(/\bCredit due\b/i.test(body), `${this.job}/index.html: negative balance is labeled credit due`);
-      this.log.check(flags.some((flag) => /credit|overpaid/i.test(flag)), `${this.job}/index.html: overpayment has a visible credit flag`);
+      this.log.check(this.hasCreditFlag(flags), `${this.job}/index.html: overpayment has a visible credit flag`);
     }
     if (revised !== null && invoiced > revised + 0.005) {
-      const overInvoiceFlag = flags.find((flag) => /(?:invoice|invoiced).*(?:above|exceed|over)|(?:above|exceed|over).*(?:invoice|invoiced)/i.test(flag) && /revised contract/i.test(flag));
-      const creditFlag = flags.find((flag) => /credit|overpaid/i.test(flag));
-      this.log.check(overInvoiceFlag !== undefined && (creditFlag === undefined || overInvoiceFlag !== creditFlag), `${this.job}/index.html: invoiced amount above contract has a separate visible flag`);
+      this.log.check(this.hasSeparateInvoiceAndCreditFlags(flags), `${this.job}/index.html: invoiced amount above contract has a separate visible flag`);
     }
     this.log.check(revised === null ? /\bcontract amount is not given yet\b/i.test(body) : /\bof\b.{0,100}\brevised contract\b/i.test(body), `${this.job}/index.html: hero states the revised contract amount or honestly says it is not given`);
     const percent = attrs.one('data-paid-percent');
@@ -1548,7 +1589,7 @@ export class JobsIndexCardMoneyCheck {
 
 /** Checks the jobs index Updated date against the latest machine-readable source date on any job page. */
 export class JobsIndexUpdatedDateCheck {
-  constructor(folder, log) { this.folder = folder; this.log = log; }
+  constructor(folder, log, fullRefresh = false) { this.folder = folder; this.log = log; this.fullRefresh = fullRefresh; }
 
   validDate(iso) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(iso || ''))) return false;
@@ -1615,7 +1656,10 @@ export class JobsIndexUpdatedDateCheck {
     }
     const latest = dates.sort().at(-1);
     const actual = this.updatedDate();
-    this.log.check(actual === latest, `index.html: Updated date matches the latest dated job document (${latest}; page says ${actual || 'missing'})`);
+    const message = `index.html: Updated date matches the latest dated job document (${latest}; page says ${actual || 'missing'})`;
+    if (actual === latest) this.log.check(true, message);
+    else if (this.fullRefresh) this.log.check(false, `${message}; --full-refresh requires the root index to be current`);
+    else this.log.warn(`${message}; the root index may be a snapshot between full refreshes`);
   }
 }
 
@@ -1631,7 +1675,7 @@ export class JobSiteChecker {
 
   static usage() {
     return 'Usage: node scripts/check-job-site.mjs <jobs-folder> [--json] [--full-refresh] [--expect-order=<newest>,<older>,...]\n'
-      + '  --full-refresh  Make root-card status/money and non-own sidebar status mismatches hard failures (run after /job-site); default mode warns.';
+      + '  --full-refresh  Make root-index date/card and non-own sidebar status mismatches hard failures (run after /job-site); default mode warns.';
   }
 
   run() {
@@ -1650,7 +1694,7 @@ export class JobSiteChecker {
         new JobsIndexCardMoneyCheck(this.folder, this.log, this.fullRefresh).run(job, contract);
       }
     }
-    new JobsIndexUpdatedDateCheck(this.folder, this.log).run();
+    new JobsIndexUpdatedDateCheck(this.folder, this.log, this.fullRefresh).run();
     return this;
   }
 }
