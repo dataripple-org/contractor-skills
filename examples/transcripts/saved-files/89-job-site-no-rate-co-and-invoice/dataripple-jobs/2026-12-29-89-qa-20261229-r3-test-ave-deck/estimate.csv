@@ -1,6 +1,0 @@
-item,qty,unit,unit_cost,line_total,source,section
-Labor,32,hours,75.00,2400.00,Pricebook,Labor
-Composite decking,168,sq ft,14.00,2352.00,Pricebook,Materials
-Framing lumber,1,lot,1100.00,1100.00,Pricebook,Materials
-Demo and haul-off,1,job,650.00,650.00,Pricebook,Other
-TOTAL,,,,6502.00,,

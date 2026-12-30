@@ -1,0 +1,12 @@
+item,qty,unit,unit_cost,line_total,source,section
+"Interior wall paint, mid-grade, 2 coats (3,800 sq ft × 2 ÷ 350 sq ft/gal)",22,gal,40.00,880.00,Estimate,Materials
+"Ceiling flat paint, 2 coats (1,400 sq ft × 2 ÷ 350 sq ft/gal)",8,gal,32.00,256.00,Estimate,Materials
+Primer for patched spots,2,gal,28.00,56.00,Estimate,Materials
+"Drywall patch materials (compound, mesh/tape, sandpaper)",1,allowance,150.00,150.00,Estimate,Materials
+"Supplies (masking, plastic, drop cloths, rollers, caulk)",1,allowance,200.00,200.00,Estimate,Materials
+"Prep and masking, floor protection",12,hr,45.00,540.00,Estimate,Labor
+"Minor drywall patching, sanding, spot priming",8,hr,45.00,360.00,Estimate,Labor
+"Ceilings, 2 coats",11,hr,45.00,495.00,Estimate,Labor
+"Walls, 2 coats, including cut-in",38,hr,45.00,1710.00,Estimate,Labor
+Cleanup and touch-up,6,hr,45.00,270.00,Estimate,Labor
+TOTAL,,,,5162.85,,Subtotal 4917.00 + contingency 5% 245.85
