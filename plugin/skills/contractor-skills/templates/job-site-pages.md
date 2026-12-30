@@ -417,10 +417,17 @@ The `invoice` skill writes this page's body from its own job site template and k
 ````html
 {{page header with page name "Invoices"}}
 <section>
-<h2>Job totals</h2>
-<p>Invoiced to date: $0.00. Paid: $0.00. Contract total including stated tax: {{$0.00}}. Total balance due on the job: {{$0.00}}.</p>
-<!-- If any source tax was not given, use data-contract-total and name the source(s) in both labels, instead of a tax-inclusive contract total. -->
-<p>Invoiced to date: $0.00. Paid: $0.00. Contract total ({{CO-1 tax not included yet}}): {{$0.00}}. Total balance due on the job ({{CO-1 tax not included yet}}): {{$0.00}}.</p>
+<h2>Summary</h2>
+<div class="stats">
+<div class="stat"><b data-invoiced-to-date="0.00">$0.00</b><span>Invoiced to date</span></div>
+<div class="stat"><b data-paid-to-date="0.00">$0.00</b><span>Paid</span></div>
+<div class="stat"><b data-unpaid-on-invoices="0.00">$0.00</b><span>Unpaid on these invoices</span></div>
+{{When the contract is known and every source rate is stated or explicitly none: <div class="stat"><b data-contract-total-incl-tax="{{plain number}}">{{formatted amount}}</b><span>Contract total including stated tax</span></div>}}
+{{When a source rate is unknown: use data-contract-total="{{plain amount}}" with data-contract-tax-status="estimate-rate-not-given" or "source-rate-not-given", omit data-contract-total-incl-tax, and name the unknown source(s) in both labels and the note: estimate / CO-1 tax not included yet.}}
+{{When the contract is unknown: omit both contract-total attributes and show <div class="stat"><b>Not given</b><span>Contract total</span></div>.}}
+{{When the revised contract is known: <div class="stat"><b data-job-balance-due="{{plain amount}}">{{formatted amount}}</b><span>Total balance due on the job{{unknown source tax note}}</span></div>. Otherwise omit data-job-balance-due and show Not given.}}
+</div>
+<p class="note">{{State the source-document tax treatment honestly. The job balance is revised contract amount minus all payments received; invoice tax is already included in the source amounts and is not added again.}}</p>
 </section>
 <p class="empty">No invoices for this job yet. Ask for an invoice (full, deposit, progress or final) and it will be listed here.</p>
 ````

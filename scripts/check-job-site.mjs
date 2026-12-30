@@ -446,7 +446,7 @@ export class InvoiceSummaryCheck {
     this.log.check(actual !== null && ContractMoneyCheck.close(actual, expected), `${this.job}/invoices.html: Summary ${label} matches the job ledger (${expected.toFixed(2)}${actual === null ? ', missing' : `; page says ${actual.toFixed(2)}`})`);
   }
 
-  run({ invoiced, paid, revised, balanceDue, noRate, strictTax, estimateRateNotGiven, unknownCoIds }) {
+  run({ invoiced, paid, unpaid, revised, balanceDue, noRate, strictTax, estimateRateNotGiven, unknownCoIds }) {
     const rel = `${this.job}/invoices.html`;
     const sections = new HtmlSections(this.html).sections;
     const summary = sections.find((section) => /<h[1-6]\b[^>]*>\s*(?:Summary|Job totals)\s*<\/h[1-6]>/i.test(section.html))
@@ -457,22 +457,15 @@ export class InvoiceSummaryCheck {
     const body = this.text(summary.html);
     this.amount(attrs, 'data-invoiced-to-date', invoiced, 'Invoiced to date');
     this.amount(attrs, 'data-paid-to-date', paid, 'Paid');
+    this.amount(attrs, 'data-unpaid-on-invoices', unpaid, 'Unpaid on these invoices');
     this.amount(attrs, 'data-job-balance-due', balanceDue, 'Total balance due on the job');
     this.log.check(/\bInvoiced to date\b/i.test(body), `${rel}: Summary labels Invoiced to date`);
     this.log.check(/\bPaid\b/i.test(body), `${rel}: Summary labels Paid`);
 
     const contract = attrs.one('data-contract-total');
     const inclusive = attrs.one('data-contract-total-incl-tax');
-    if (revised === null) {
-      this.log.check(contract === null && inclusive === null, `${rel}: unknown contract total has no invented numeric contract attribute`);
-      this.log.check(/contract total\b[^.]{0,100}\bnot given\b/i.test(body), `${rel}: Summary says contract total is not given`);
-      this.log.check(/total balance due on the job\b[^.]{0,100}\bnot given\b/i.test(body), `${rel}: Summary says job balance is not given when the contract total is unknown`);
-    } else if (noRate) {
-      this.amount(attrs, 'data-contract-total', revised, 'pre-tax contract amount');
-      this.log.check(inclusive === null, `${rel}: unknown source tax rate is not mislabeled as a tax-inclusive contract total`);
-      const contractRows = attrs.rows('data-contract-total');
-      const status = contractRows[0]?.['data-contract-tax-status'];
-      this.log.check(['estimate-rate-not-given', 'source-rate-not-given'].includes(status), `${rel}: unknown source tax rate is marked honestly (${status || 'missing'})`);
+    if (noRate) {
+      this.log.check(!/contract total including stated tax|tax-inclusive contract/i.test(body), `${rel}: unknown source tax rates are not described as tax-inclusive`);
       const named = new Set();
       if (estimateRateNotGiven) named.add('estimate');
       for (const id of unknownCoIds) named.add(id.toLowerCase());
@@ -484,6 +477,17 @@ export class InvoiceSummaryCheck {
         for (const id of match[1].match(/estimate|CO-\d+/gi) || []) textNamed.add(id.toLowerCase());
       }
       for (const id of named) this.log.check(textNamed.has(id), `${rel}: Summary names ${id === 'estimate' ? 'estimate tax' : `${id.toUpperCase()} tax`} as not included yet`);
+    }
+    if (revised === null) {
+      this.log.check(contract === null && inclusive === null, `${rel}: unknown contract total has no invented numeric contract attribute`);
+      this.log.check(/contract total\b[^.]{0,100}\bnot given\b/i.test(body), `${rel}: Summary says contract total is not given`);
+      this.log.check(/total balance due on the job\b[^.]{0,100}\bnot given\b/i.test(body), `${rel}: Summary says job balance is not given when the contract total is unknown`);
+    } else if (noRate) {
+      this.amount(attrs, 'data-contract-total', revised, 'pre-tax contract amount');
+      this.log.check(inclusive === null, `${rel}: unknown source tax rate is not mislabeled as a tax-inclusive contract total`);
+      const contractRows = attrs.rows('data-contract-total');
+      const status = contractRows[0]?.['data-contract-tax-status'];
+      this.log.check(['estimate-rate-not-given', 'source-rate-not-given'].includes(status), `${rel}: unknown source tax rate is marked honestly (${status || 'missing'})`);
     } else if (strictTax) {
       this.amount(attrs, 'data-contract-total-incl-tax', revised, 'tax-inclusive contract amount');
       this.log.check(contract === null, `${rel}: known tax rates use a tax-inclusive contract attribute`);
@@ -742,11 +746,12 @@ export class ContractMoneyCheck {
     const rows = new DataAttrs(html).rows('data-invoice');
     if (rows.length === 0) {
       this.log.check(/class="empty"/.test(html), `${rel}: empty state when there are no invoices`);
-      return { count: 0, invoiced: 0, taxBilled: 0, paid: 0 };
+      return { count: 0, invoiced: 0, taxBilled: 0, paid: 0, unpaid: 0 };
     }
     let invoiced = 0;
     let taxBilled = 0;
     let paid = 0;
+    let unpaid = 0;
     rows.forEach((r) => {
       const amount = DataAttrs.num(r['data-amount']);
       const billedTax = DataAttrs.num(r['data-tax-billed']);
@@ -758,8 +763,9 @@ export class ContractMoneyCheck {
       invoiced += Number.isFinite(amount) ? amount : 0;
       taxBilled += Number.isFinite(billedTax) ? billedTax : 0;
       paid += Number.isFinite(got) ? got : 0;
+      unpaid += Number.isFinite(balance) ? balance : 0;
     });
-    return { count: rows.length, invoiced: ContractMoneyCheck.money(invoiced), taxBilled: ContractMoneyCheck.money(taxBilled), paid: ContractMoneyCheck.money(paid) };
+    return { count: rows.length, invoiced: ContractMoneyCheck.money(invoiced), taxBilled: ContractMoneyCheck.money(taxBilled), paid: ContractMoneyCheck.money(paid), unpaid: ContractMoneyCheck.money(unpaid) };
   }
 
   /** One overview number: absent (Not given) only when allowed, otherwise equal to the re-added value. */
@@ -876,6 +882,7 @@ export class ContractMoneyCheck {
     new InvoiceSummaryCheck(this.job, this.page('invoices.html'), this.log).run({
       invoiced: inv.invoiced,
       paid: inv.paid,
+      unpaid: inv.unpaid,
       revised,
       balanceDue,
       noRate,
