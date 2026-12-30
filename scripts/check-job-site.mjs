@@ -445,7 +445,13 @@ export class OverviewStructureCheck {
     const ordered = [head, balance.start, paidBar, next.start, lifecycle.start, ...(photos ? [photos.start] : []), ledger.start, note, footer];
     this.log.check(ordered.every((position) => position >= 0) && ordered.every((position, index) => index === 0 || ordered[index - 1] < position), `${rel}: overview order matches the approved layout: header → balance hero/paid bar and What's next → lifecycle → photos when present → ledger → calculation note → footer`);
     this.log.check(/<div\b[^>]*class="paid-bar\b/.test(balance.html) && /class="bar-paid"/.test(balance.html) && /class="bar-owed"/.test(balance.html), `${rel}: balance hero includes the paid-share bar and remaining segment`);
-    this.log.check(/data-balance-due="[^"]+"/.test(balance.html) && /data-revised-contract="[^"]+"/.test(balance.html) && /data-paid="[^"]+"/.test(balance.html), `${rel}: hero carries balance, revised contract, and paid totals`);
+    const heroMoney = new DataAttrs(balance.html);
+    const revisedAmount = heroMoney.one('data-revised-contract');
+    const balanceAmount = heroMoney.one('data-balance-due');
+    const paidAmount = heroMoney.one('data-paid');
+    const knownContract = revisedAmount !== null && balanceAmount !== null;
+    const unknownContract = revisedAmount === null && balanceAmount === null && /(?:contract amount|contract total)[^<]{0,60}\bnot given\b/i.test(balance.html);
+    this.log.check(paidAmount !== null && (knownContract || unknownContract), `${rel}: hero shows paid totals and either a numeric known contract/balance or an honest not-given contract state`);
     const nextList = /<ol\b[^>]*>([\s\S]*?)<\/ol>/i.exec(next.html)?.[1] || '';
     const nextCount = (nextList.match(/<li\b/gi) || []).length;
     this.log.check(nextCount >= 1 && nextCount <= 3, `${rel}: What's next has one to three document-grounded actions`);
@@ -786,6 +792,19 @@ export class ContractMoneyCheck {
 
   text(markup) { return String(markup).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim(); }
 
+  validateNotGivenTaxFlags(documents) {
+    const sources = this.estimateRateNotGiven() ? ['estimate', ...this.changeOrderIdsWithUnknownTax()] : this.changeOrderIdsWithUnknownTax();
+    for (const doc of documents) {
+      const flags = /<h3\b[^>]*>\s*Flags\s*<\/h3>\s*<ul\b[^>]*>([\s\S]*?)<\/ul>/i.exec(doc)?.[1] || '';
+      const flagText = this.text(flags);
+      const taxNotIncluded = /\btax\b[\s\S]{0,100}\bnot included\b|\bnot included\b[\s\S]{0,100}\btax\b/i.test(flagText);
+      for (const source of sources) {
+        const named = source === 'estimate' ? /\bestimate\b/i.test(flagText) : this.changeOrderIdPattern(source).test(flagText);
+        this.log.check(taxNotIncluded && named, `${this.job}/invoices.html: Flags warn that ${source} tax is not included yet`);
+      }
+    }
+  }
+
   validateNotGivenChangeOrderInvoiceCarry() {
     const html = this.page('invoices.html');
     const documents = new HtmlSections(html).withClass('doc').map((section) => section.html);
@@ -801,11 +820,9 @@ export class ContractMoneyCheck {
         this.log.check(!/\bTax applies at \d+(?:\.\d+)?%/i.test(doc), `${this.job}/invoices.html: invoice carrying ${id} does not claim tax applies at an unstated rate`);
         this.log.check(!this.documentHasTaxInclusiveTotal(doc), `${this.job}/invoices.html: invoice carrying ${id} does not label its total as including stated tax`);
         this.log.check(!this.explicitlyStatesNoTax(doc), `${this.job}/invoices.html: invoice does not falsely state that ${id} has no tax`);
-        const flags = /<h3\b[^>]*>\s*Flags\s*<\/h3>\s*<ul\b[^>]*>([\s\S]*?)<\/ul>/i.exec(doc)?.[1] || '';
-        const flagText = this.text(flags);
-        this.log.check(/\btax\b[\s\S]{0,100}\bnot included\b|\bnot included\b[\s\S]{0,100}\btax\b/i.test(flagText) && this.changeOrderIdPattern(id).test(flagText), `${this.job}/invoices.html: Flags warn that ${id} tax is not included yet`);
       }
     }
+    this.validateNotGivenTaxFlags(documents);
   }
 
   documentHasAmount(label, value) {
@@ -1047,7 +1064,8 @@ export class ContractMoneyCheck {
     this.expect(attrs, 'data-invoiced', inv.invoiced, 'Invoiced');
     this.expect(attrs, 'data-paid', inv.paid, 'Paid');
     if (strictTax) {
-      if (noRate) this.log.check(/Balance due\s*=\s*revised contract amount\s*[−-]\s*payments received/i.test(taxExplanation), `${this.job}/index.html: note says Balance due is the revised contract amount less payments received`);
+      if (revised === null) this.log.check(/(?:contract total|balance due)[^.]{0,100}\bnot given\b/i.test(taxExplanation), `${this.job}/index.html: note keeps the contract and balance not given when no source amount exists`);
+      else if (noRate) this.log.check(/Balance due\s*=\s*revised contract amount\s*[−-]\s*payments received/i.test(taxExplanation), `${this.job}/index.html: note says Balance due is the revised contract amount less payments received`);
       else this.log.check(/Balance due\s*=\s*revised contract total including stated tax\s*[−-]\s*payments received/i.test(taxExplanation), `${this.job}/index.html: note says Balance due is tax-inclusive revised contract less payments received`);
       this.log.check(/tax billed is already included|not added again/i.test(taxExplanation), `${this.job}/index.html: note prevents invoice tax from being counted twice`);
     } else {

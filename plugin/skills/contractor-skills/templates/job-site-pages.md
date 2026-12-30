@@ -123,7 +123,7 @@ Refresh this page whenever any job is created, renamed, re-estimated, inspected,
 <div class="overview-top">
 <section id="balance-due" class="balance-card" aria-labelledby="balance-title">
 <p class="eyebrow" id="balance-title">{{"Balance due" or "Credit due" when overpaid}}</p>
-<p class="balance-amount"><strong data-balance-due="{{balance, signed plain number}}">{{formatted balance or credit amount}}</strong><span>of <b data-revised-contract="{{revised contract plain number, when known}}">{{formatted revised contract or "contract amount not given"}}</b> revised contract</span></p>
+<p class="balance-amount"><strong data-balance-due="{{balance, signed plain number when known}}">{{formatted balance, credit, or "Not given"}}</strong><span>of <b data-revised-contract="{{revised contract plain number, when known}}">{{formatted revised contract or "contract amount not given"}}</b> revised contract</span></p>
 <div class="paid-bar" role="img" aria-label="Paid {{formatted paid}} of {{formatted revised contract}}, {{actual percent}} percent" data-paid-percent="{{actual paid/revised percentage, 2 decimals}}" data-visual-percent="{{clamped visual percentage, 2 decimals}}">
 <span class="bar-paid" style="width:{{clamped visual percentage}}%"></span><span class="bar-owed" style="width:{{remaining visual percentage}}%"></span>
 </div>
