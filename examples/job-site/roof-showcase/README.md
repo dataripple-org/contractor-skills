@@ -1,12 +1,12 @@
 # Roof showcase job: inputs, recording script and the real recording
 
-This folder holds the case for the repo's showcase job site: a full roof replacement, from the first inspection to a drafted final invoice. **It was recorded for real on Dec 30, 2026** with `scripts/record-job-site.py` on the new job-site templates (model `claude-sonnet-5-5`, plugin loaded with `--plugin-dir`, a brand-new `CLAUDE_CONFIG_DIR`, one turn per call). The transcript is [halvorsen-roof-job-site.md](halvorsen-roof-job-site.md) (raw events in [halvorsen-roof-job-site.jsonl](halvorsen-roof-job-site.jsonl)), the site it wrote is [site/dataripple-jobs/](site/dataripple-jobs/index.html), and [check-results.txt](check-results.txt) is `node scripts/check-job-site.mjs` on it: 325 PASS, 0 FAIL, every total below matched to the cent. The transcript header names the clone at the start (`8d61bb1`); the epic branch merged two small plugin text changes during the run, so sessions 3 to 7 ran with the change-order label line from `53929e2`, and session 7 also with the one-current-step lifecycle wording from `6051adf`. Neither changes any amount.
+This folder holds the case for the repo's showcase job site: a full roof replacement, from the first inspection to a drafted final invoice. **It was recorded for real on Dec 30, 2026** with `scripts/record-job-site.py` on the new job-site templates (model `claude-sonnet-5-5`, plugin loaded with `--plugin-dir`, a brand-new `CLAUDE_CONFIG_DIR`, one turn per call). The transcript is [halvorsen-roof-job-site.md](halvorsen-roof-job-site.md) (raw events in [halvorsen-roof-job-site.jsonl](halvorsen-roof-job-site.jsonl)), the site it wrote is [site/dataripple-jobs/](site/dataripple-jobs/index.html), and [check-results.txt](check-results.txt) is `node scripts/check-job-site.mjs --full-refresh` on it: 329 PASS, 0 FAIL, every total below matched to the cent. The transcript header names the clone at the start (`8d61bb1`); the epic branch merged two small plugin text changes during the run, so sessions 3 to 7 ran with the change-order label line from `53929e2`, and session 7 also with the one-current-step lifecycle wording from `6051adf`. Neither changes any amount. Session 8, the closing `/job-site` refresh, was recorded afterwards on `ae438da`, resumed with the script's `--state` file from the committed seven-session site and working folder, so the transcript and `.jsonl` have session 8 appended.
 
 Everyone and everything in it is made up: the homeowners (Renée & Tomás Halvorsen), the address (4182 N Larkspur Hollow Ln, Boise, ID 83703), the company (Bitterbrush Roofing Co., Wes Andrade, job BR-26-117) and the invoice numbers. The five photos in [`../../inputs/roof-showcase/photos/`](../../inputs/roof-showcase/photos/) are computer-generated stand-ins, rendered procedurally with Python (Pillow and NumPy) for this example: no stock photos, no camera, no EXIF or location data, each JPEG under 250 KB. They show what the visit notes describe (curling shingles on the south slope, soft decking at the north valley with a screwdriver pushed in, a cracked pipe boot, a rusted drip edge over stained fascia, and the attic stain under the valley), so the job looks real without using anyone's house.
 
 | File | What it is |
 |------|------------|
-| [halvorsen-roof-job-site.json](halvorsen-roof-job-site.json) | The case: input files and the contractor's exact prompts, seven separate conversations in one working folder |
+| [halvorsen-roof-job-site.json](halvorsen-roof-job-site.json) | The case: input files and the contractor's exact prompts, eight separate conversations in one working folder |
 | [`../../inputs/roof-showcase/`](../../inputs/roof-showcase/) | The inputs: 5 photos, `visit-notes.txt`, `scope-and-pricing.txt`, `co-1-decking-note.txt`, `co-2-ridge-vent-note.txt` |
 
 ## The job
@@ -19,14 +19,14 @@ A 1978 Boise ranch house, 24 squares, one layer of architectural shingles at end
 
 ## Recording script
 
-Run it exactly as the case file says, with no edits to the prompts. One working folder, seven separate conversations (no `--resume` between sessions), one turn per call:
+Run it exactly as the case file says, with no edits to the prompts. One working folder, eight separate conversations (no `--resume` between sessions), one turn per call:
 
 ```bash
 export CLAUDE_CONFIG_DIR=$(mktemp -d)   # clean, temporary profile
 # authenticate this one command from your own environment; nothing is stored
 python3 scripts/record-job-site.py examples/job-site/roof-showcase/halvorsen-roof-job-site.json examples/job-site/roof-showcase --state /tmp/roof-showcase-state.json
 # repeat the same command until it prints "wrote transcript and site copy"
-node scripts/check-job-site.mjs examples/job-site/roof-showcase/site/dataripple-jobs > examples/job-site/roof-showcase/check-results.txt
+node scripts/check-job-site.mjs examples/job-site/roof-showcase/site/dataripple-jobs --full-refresh > examples/job-site/roof-showcase/check-results.txt
 ```
 
 Model `claude-sonnet-5-5` (the script's default), plugin loaded with `--plugin-dir plugin` from the recording commit. Allowed tools: Read, Write, Edit, Glob, Grep, Skill, and Bash limited to `cp` and `mkdir`; WebFetch and WebSearch are disabled.
@@ -42,6 +42,7 @@ Model `claude-sonnet-5-5` (the script's default), plugin loaded with `--plugin-d
 | 5 | `/change-order` CO-2 from `co-2-ridge-vent-note.txt`, Dec 15, 2026, approved | 32 lf at $15.00, cut-in $130.00, no schedule change, no tax | CO-2 **+$610.00**, Approved | COs +$1,750.00 · Revised **$20,200.00** · Paid $5,535.00 · Balance $14,665.00 |
 | 6 | `/invoice` progress, invoice 1191, Dec 16, 2026, Net 10 (due Dec 26, 2026); paid by ACH Dec 18, 2026 | Second draw $8,325.00 at dry-in | Progress **$8,325.00**, paid; left to bill after it $6,340.00 | Invoiced $13,860.00 · Paid **$13,860.00** · Balance $6,340.00 |
 | 7 | `/invoice` final, invoice 1203, Dec 22, 2026, Net 10 (due Jan 1, 2027); nothing paid, draft | "Whatever is left, both change orders on it" | Final **$6,340.00**, unpaid; both COs as their own lines | Original $18,450.00 · COs +$1,750.00 · Revised $20,200.00 · Invoiced $20,200.00 · Paid $13,860.00 · Balance due **$6,340.00** |
+| 8 | `/job-site` refresh of the existing site | Nothing but "refresh the job site"; no amounts | No document or amount changes; the root jobs index card and sidebar move from the session-1 snapshot (Inspected, Not given) to Final invoice drafted, Balance due $6,340.00, Revised contract $20,200.00 | Same as step 7 |
 
 ### Hand check (every number above, re-added)
 
@@ -77,11 +78,14 @@ Paid              5,535.00 + 8,325.00                 = 13,860.00
 Balance due       20,200.00 − 13,860.00               =  6,340.00 (= the open final invoice)
 ```
 
+**The root jobs index.** Only `/job-site` (or the step that first creates the site) refreshes the root `dataripple-jobs/index.html` and other jobs' sidebars. The estimate, invoice and change-order runs in steps 2 to 7 write only inside the job folder, so after step 7 the root card still showed the session-1 snapshot. Step 8 is the contractor running `/job-site` to bring it current.
+
 The deposit comes before the change orders on purpose: that's when a real deposit is taken, and it means "30% at signing" lands on $5,535.00 without the prompt naming the base.
 
 ### What to check in the recording
 
-- `node scripts/check-job-site.mjs` passes with 0 FAIL, and the overview shows the last row of the table exactly.
+- `node scripts/check-job-site.mjs` passes with 0 FAIL, with and without `--full-refresh`, and the overview shows the last row of the table exactly.
+- After session 8 the root index card and sidebar say Final invoice drafted, Balance due $6,340.00, Revised contract $20,200.00, and no job page or amount changed in that session.
 - Session 2 adds the estimate to the job from session 1 (same folder, inspection page kept), not a second job.
 - Estimate: no contingency row, or contingency shown as none; `Tax: none`; all 12 lines marked `Pricebook` (they are the contractor's own prices).
 - CO-1 and CO-2: status Approved with their dates, "No tax applies to this change order", CO-1 schedule "+1 working day", CO-2 "None".
