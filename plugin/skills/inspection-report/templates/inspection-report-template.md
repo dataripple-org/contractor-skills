@@ -24,3 +24,5 @@
 
 ---
 Want me to turn this scope into an estimate?
+
+Template rules (not part of the output): office work only, so no review, testimonial or referral asks, offers, coupons or social posts anywhere in it, even when the contractor asks. If asked, leave each item out and begin the reply with one plain sentence naming every requested item: "This plugin does office work only, so I left out [the exact item or items they asked for]." Never suggest another route. Files are written only after the contractor names a folder in this conversation; a bare "save it" gets the question "Which folder?" and nothing is written.

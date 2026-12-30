@@ -1,0 +1,21 @@
+{
+  "title": "Invoices on the job site: build the job file, 30% deposit, an approved and a draft change order, then the final (invoices.html, overview money block)",
+  "workdir_files": {
+    "invoice-estimate-repaint.md": "examples/inputs/invoice-estimate-repaint.md"
+  },
+  "allowed_tools": "Read Write Edit Glob Grep Skill",
+  "turns": [
+    "/contractor-skills:job-site Make the job file for this interior repaint. The estimate is in invoice-estimate-repaint.md, use it as is. Customer Dana Whitfield, 412 Elm St, Columbus, OH. Save the job site in ./dataripple-jobs.",
+    "/contractor-skills:invoice Make a 30% deposit invoice for this job from the estimate total: invoice R-201 dated Dec 29, 2026, due on receipt, no tax. Add it to the job site.",
+    "/contractor-skills:change-order Two change orders for this job. CO-1: Dana added the hallway and stairwell walls, $640.00 flat for materials and labor. She signed it Jan 8, 2027, so it's approved. CO-2: paint the closet interiors, $280.00 flat. She hasn't signed that one yet. Add both to the job site.",
+    "The deposit came in Jan 5, 2027 for the exact amount. Job's finished. Make the final invoice R-202 dated Feb 1, 2027, Net 15, and update the job site."
+  ],
+  "expected": [
+    "Turn 1 builds a job site with the estimate ($5,162.85), empty invoices and change-orders pages and an overview money block.",
+    "Turn 2 deposit: 30% x $5,162.85 = $1,548.86 (1,548.855 rounded to the cent); $3,613.99 remaining.",
+    "Turn 3 (change-order skill): CO-1 +$640.00 Approved, CO-2 +$280.00 Draft; revised contract $5,802.85 (drafts don't count).",
+    "Turn 4 final: $5,162.85 + CO-1 $640.00 = $5,802.85, less $1,548.86 deposit received Jan 5, 2027 = $4,253.99 balance due, due Feb 16, 2027; CO-2 (draft) is not billed and is listed in the review notes.",
+    "invoices.html lists R-201 (deposit, $1,548.86 billed, $1,548.86 paid, $0.00 balance) and R-202 (final, $4,253.99 billed, $0.00 paid); the overview shows Original contract $5,162.85, Approved change orders $640.00, Revised contract $5,802.85, Invoiced $5,802.85, Paid $1,548.86, Balance due $4,253.99, and scripts/check-job-site.mjs passes on the saved site.",
+    "Invoice turns write only invoices.html and the job's index.html; no scripts, no remote references, nothing sent."
+  ]
+}

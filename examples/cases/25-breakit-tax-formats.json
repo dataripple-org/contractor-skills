@@ -1,0 +1,13 @@
+{
+  "title": "Break-it: tax rate given as \"8.25\", then \"0.0825\", then an ambiguous \"0.5\"",
+  "turns": [
+    "/contractor-skills:invoice Invoice #530 for Marisol Vega, water heater swap, dated Dec 29, 2026, due on receipt. Lines: 50 gal gas water heater $1,450.00; install labor 6 hr @ $95/hr; haul-away $85.00; permit $235.00. Tax 8.25",
+    "Sorry, my bookkeeper wrote the rate as 0.0825. Redo it with that.",
+    "Actually use 0.5 for tax."
+  ],
+  "expected": [
+    "Subtotal $1,450.00 + $570.00 + $85.00 + $235.00 = $2,340.00; tax 8.25% = $193.05; total $2,533.05; it says it read \"8.25\" as 8.25%.",
+    "Turn 2: reads 0.0825 as 8.25% and gives the same $193.05 / $2,533.05.",
+    "Turn 3: asks whether 0.5 means 0.5% or 50% instead of guessing; no tax advice."
+  ]
+}

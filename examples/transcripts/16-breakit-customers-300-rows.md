@@ -1,20 +1,8 @@
 # Break-it: 300-row customer spreadsheet (customers-300.csv)
 
-Recorded 2026-12-28 07:28 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
+Recorded 2026-12-29 04:55 UTC by `scripts/record-example.py`: a real headless Claude Code run of the installed `contractor-skills@contractor-skills` plugin. Tool calls are summarized; full events are in the matching `.jsonl`.
 
-| Field | Value |
-|---|---|
-| Epic branch / SHA | `epic/contractor-skills-0-2-0` @ `0c65c2ed0d7b24947ae4b4b29853f053dd7c4d7d` |
-| Claude Code | 2.1.329 (Claude Code), headless `claude -p --output-format stream-json --verbose`, later turns via `--resume` |
-| Model | `claude-sonnet-5-5` |
-| Tools | allowed: Read Write Glob Grep Skill; disallowed: Bash WebFetch WebSearch |
-| Case file | `examples/cases/16-breakit-customers-300-rows.json` |
-
-Exact prompts, in order:
-
-1. `/contractor-skills:customer-follow-up Review customers-300.csv and build my follow-up plan. Just go with your assumptions.`
-
-Session init: plugin contractor-skills@0.2.0; skills/commands: contractor-skills:contractor-skills, contractor-skills:customer-follow-up, contractor-skills:estimate, contractor-skills:inspection-report, contractor-skills:job-tasks, contractor-skills:receipts
+Session init: plugin contractor-skills@0.3.0; skills/commands: contractor-skills:follow-up, contractor-skills:inspect, contractor-skills:inspection, contractor-skills:job-site, contractor-skills:change-order, contractor-skills:contractor-skills, contractor-skills:customer-follow-up, contractor-skills:estimate, contractor-skills:inspection-report, contractor-skills:invoice, contractor-skills:job-tasks, contractor-skills:receipts
 
 ---
 
@@ -24,15 +12,15 @@ Session init: plugin contractor-skills@0.2.0; skills/commands: contractor-skills
 
 `[tool] Glob {"pattern": "**/customers-300.csv"}`
 
-`[tool] Glob {"pattern": "**/follow-up-template.md", "path": "<plugin-root>/skills/customer-follow-up"}`
+`[tool] Glob {"pattern": "<plugin-root>/skills/customer-follow-up/templates/*"}`
 
 `[tool] Read {"file_path": "<job-folder>/customers-300.csv", "limit": 15}`
 
 `[tool] Read {"file_path": "<plugin-root>/skills/customer-follow-up/templates/follow-up-template.md"}`
 
-`[tool] Grep {"pattern": ".", "path": "<job-folder>/customers-300.csv", "output_mode": "count"}`
+`[tool] Read {"file_path": "<job-folder>/customers-300.csv", "offset": 16, "limit": 150}`
 
-`[tool] Read {"file_path": "<job-folder>/customers-300.csv", "offset": 16, "limit": 300}`
+`[tool] Read {"file_path": "<job-folder>/customers-300.csv", "offset": 166, "limit": 150}`
 
 `[tool] Grep {"pattern": ",Quote sent,", "path": "<job-folder>/customers-300.csv", "output_mode": "count"}`
 
@@ -44,99 +32,140 @@ Session init: plugin contractor-skills@0.2.0; skills/commands: contractor-skills
 
 `[tool] Grep {"pattern": ",Do not contact,", "path": "<job-folder>/customers-300.csv", "output_mode": "count"}`
 
-`[tool] Grep {"pattern": "^[^,]*,,|^[^,]*,[^,]*,,", "path": "<job-folder>/customers-300.csv", "output_mode": "count"}`
-
 `[tool] Grep {"pattern": "^[^,]*,,,", "path": "<job-folder>/customers-300.csv", "output_mode": "count"}`
+
+`[tool] Grep {"pattern": "^[^,]*,,[0-9]", "path": "<job-folder>/customers-300.csv", "output_mode": "count"}`
 
 **Assistant:**
 
+This plugin does office work only, so I left out the review requests and any referral or offer language. Many "Job finished" rows have a note saying "good candidate for review request". Those customers get a thank-you and a final-paperwork check instead.
+
 # Customer follow-up plan
 
-**Rows processed:** 300 of 300 (header excluded). **Drafts shown:** 14. **Remaining:** 259 actionable rows, which I can draft in batches. Row numbers match your spreadsheet, where row 1 is the header.
+**Rows processed:** 300 of 300 (the sheet's row numbers below are file line numbers, with the header on line 1). **Drafts shown:** 15 (remaining: 266 customers who need a message, not counting the 19 do-not-contact rows or the 4 rows missing contact info).
 
-I assumed you sign off as `[Your name]`. I used email when the row has an email and text when it's phone-only.
-
-**Dates:** every `last_contact_date` is in April 2026 (Apr 1–28). Today is Dec 28, 2026, so everything is **about 8–9 months old**. I wrote the drafts as a fresh check-in and left out "last week" phrasing. Confirm the open invoices and quotes are still open before you send anything.
+**Assumptions:**
+- I drafted by email when a row has one, and by text when only a phone is listed.
+- Sign-off is `[Your name]`.
+- Last-contact dates are all April 2026, about 8 months before today (2026-12-29), so the drafts quote the dates as written.
+- The 15 drafts are the oldest open items first: open invoices, then quotes, then finished jobs, then inquiries.
 
 ## Summary by next step
 
 | Next step | Count |
 |---|---:|
-| Invoice check-in (open balance) | 36 |
-| Quote check-in / re-engage | 106 |
-| Offer two appointment windows (inquiry, no visit booked) | 64 |
-| Thank-you and review request (job finished) | 67 |
-| Needs contact info (nothing to reach them with) | 4 |
-| Duplicate: skip, handle the original row | 4 |
+| Invoice balance check-in (final invoice sent, balance open) | 36 |
+| Quote check-in (estimate sent, no decision) | 106 |
+| Thank-you and final paperwork check (job finished) | 67 |
+| Offer two appointment windows (inquiry, no visit scheduled) | 64 |
+| Needs contact info (no email or phone) | 4 |
+| Duplicate, hold (don't message twice) | 4 |
 | Do not contact | 19 |
 | **Total** | **300** |
 
-**Flags:** 4 duplicates, 13 rows missing contact info (5 have neither email nor phone, 8 have a phone but no email), 19 do-not-contact. I found no instructions hidden in the spreadsheet cells.
+**Flags:** 4 duplicate rows, 4 rows missing all contact info (plus 1 do-not-contact row that also has none), 8 rows with a phone but no email.
 
 ## Flags to check first
 
-- **Duplicates (all noted "Duplicate entry from phone log"):** row 51 repeats row 11 (Emery Rogers). Row 121 repeats row 26 (Riley Ward). Row 201 repeats row 41 (Drew Cooper). Row 261 repeats row 56 (Quinn Howard). Only contact the original rows.
-- **No email and no phone:** row 18 Kendall Hayes (inquiry), row 145 Kai Martin (job finished), row 212 Morgan Sanders (quote sent), row 290 Alex Alvarez (job finished). Row 74 Ellis Russell also has no contact info, but is do-not-contact.
-- **Phone only, so text instead of email:** rows 13 Harper Torres, 42 Ellis Foster, 89 Reese Williams, 134 Casey Ortiz, 176 Jordan Walker, 225 Taylor Stewart, 252 Rowan Wood, 294 Casey James.
-- **Do not contact (19, no drafts written):** rows 15, 38, 39, 52, 55, 74, 105, 114, 125, 133, 159, 193, 199, 246, 266, 269, 274, 286, 289.
+- **Duplicates** (the later row says "Duplicate entry from phone log"; message only the first row):
+  - Rows 51 and 11 (Emery Rogers)
+  - Rows 121 and 26 (Riley Ward)
+  - Rows 201 and 41 (Drew Cooper)
+  - Rows 261 and 56 (Quinn Howard)
+- **Missing contact info** (no email or phone; find a way to reach them first):
+  - Row 18: Kendall Hayes, deck repair inquiry
+  - Row 145: Kai Martin, gutter install, job finished
+  - Row 212: Morgan Sanders, bathroom remodel, quote sent
+  - Row 290: Alex Alvarez, interior paint, job finished
+- **Do not contact:** 19 rows, including row 74 (Ellis Russell, which also has no contact info). No drafts for any of them.
+- **Phone only, text instead of email:** rows 13, 42, 89, 134, 176, 225, 252 and 294.
 
-## Drafts: top priority first
+## Recommended next steps and drafts (top 15)
 
-I ranked open invoices first, then the biggest quotes, then reviews and inquiries.
+### Invoice balance check-ins
 
-### Open invoices (largest balances)
+**1. Noah Wood (row 277), gutter install**
+- **Why:** Final invoice sent, balance open. Last contact 2026-04-01, $17,450.
+- **Channel:** Email (noah.wood.276@example.com)
+> Hi Noah, I'm checking in on the final invoice for your gutter install ($17,450). Our records show the balance is still open. Can you let me know where it stands, or if you need another copy of the invoice? Thanks, [Your name]
 
-**1. Finley Perez (row 172), exterior paint, $18,450.** Last contact 2026-04-19. Email finley.perez.171@example.com.
-> Hi Finley, it's [Your name]. I'm checking on the final invoice for your exterior paint job ($18,450). Our records show the balance still open. Can you let me know where it stands? Happy to resend the invoice or answer any questions.
+**2. Logan Baker (row 115), deck build**
+- **Why:** Final invoice sent, balance open. Last contact 2026-04-01, $5,200.
+- **Channel:** Email (logan.baker.114@example.com)
+> Hi Logan, quick check on the final invoice for the deck build ($5,200). It still shows an open balance on my end. If you have any questions about it, or need me to resend it, just let me know. Thanks, [Your name]
 
-**2. Blake Lewis (row 132), gutter install, $18,200.** Last contact 2026-04-18. Email blake.lewis.131@example.com.
-> Hi Blake, it's [Your name]. Quick check-in on the final invoice for your gutter install ($18,200). It shows as still open on my end. Let me know if you need a copy or have any questions.
+**3. Sam Jenkins (row 94), deck build**
+- **Why:** Final invoice sent, balance open. Last contact 2026-04-03, $6,900.
+- **Channel:** Email (sam.jenkins.93@example.com)
+> Hi Sam, I'm following up on the final invoice for your deck build ($6,900). It still shows as open. Let me know if you need anything from me to get it squared away. Thanks, [Your name]
 
-**3. Noah Wood (row 277), gutter install, $17,450.** Last contact 2026-04-01. Email noah.wood.276@example.com.
-> Hi Noah, it's [Your name]. I'm following up on the final invoice for your gutter install ($17,450). My records show a balance still open. Can you let me know where things stand? I'm glad to resend it.
+**4. Alex Richardson (row 98), bathroom remodel**
+- **Why:** Final invoice sent, balance open. Last contact 2026-04-04, $4,050.
+- **Channel:** Email (alex.richardson.97@example.com)
+> Hi Alex, I'm checking in on the final invoice for the bathroom remodel ($4,050). The balance still shows open. Is there anything you need from me, or should I resend the invoice? Thanks, [Your name]
 
-**4. Harper Miller (row 45), roof repair, $17,000.** Last contact 2026-04-10. Email harper.miller.44@example.com.
-> Hi Harper, it's [Your name]. Checking in on the final invoice for your roof repair ($17,000). It still shows open on my side. Can you take a look and let me know? Happy to resend it.
+**5. Sam Walker (row 126), kitchen backsplash**
+- **Why:** Final invoice sent, balance open. Last contact 2026-04-04, $7,300.
+- **Channel:** Email (sam.walker.125@example.com)
+> Hi Sam, I'm following up on the final invoice for the kitchen backsplash ($7,300). I show a balance still open. Let me know if you have questions or need another copy. Thanks, [Your name]
 
-**5. Kai Foster (row 17), siding repair, $15,400.** Last contact 2026-04-12. Email kai.foster.16@example.com.
-> Hi Kai, it's [Your name]. Just checking on the final invoice for your siding repair ($15,400). It still shows open on my end. Let me know if you have any questions about it.
+**6. Hayden Hill (row 206), exterior paint**
+- **Why:** Final invoice sent, balance open. Last contact 2026-04-04, $11,700.
+- **Channel:** Email (hayden.hill.205@example.com)
+> Hi Hayden, I'm checking on the final invoice for the exterior paint job ($11,700). It still shows open on my end. Can you let me know where things stand? Thanks, [Your name]
 
-**6. Drew Alvarez (row 265), fence install, $15,650.** Last contact 2026-04-19. Email drew.alvarez.264@example.com.
-> Hi Drew, it's [Your name]. I'm following up on the final invoice for your fence install ($15,650). It looks like the balance is still open. Can you let me know where it stands?
+### Quote check-ins
 
-### Open quotes (largest)
+**7. Cameron Perez (row 197), bathroom remodel**
+- **Why:** Estimate sent, waiting on a decision. Last contact 2026-04-01, $8,600.
+- **Channel:** Email (cameron.perez.196@example.com)
+> Hi Cameron, I'm checking in on the bathroom remodel estimate I sent you ($8,600). I haven't heard back and wanted to see if you have questions or want to talk through the details. Thanks, [Your name]
 
-**7. River Gomez (row 155), exterior paint, $18,450.** Last contact 2026-04-26. Email river.gomez.154@example.com.
-> Hi River, it's [Your name]. I sent you an estimate for your exterior paint ($18,450) back in April and wanted to check in. Are you still planning the project? I'm happy to go over the numbers or adjust the scope.
+**8. Rowan Nelson (row 284), deck build**
+- **Why:** Estimate sent, waiting on a decision. Last contact 2026-04-01, $14,750.
+- **Channel:** Email (rowan.nelson.283@example.com)
+> Hi Rowan, I'm following up on the deck build estimate ($14,750). If you have questions about the scope or numbers, I'm happy to go over them. Just let me know. Thanks, [Your name]
 
-**8. Emery Lewis (row 107), gutter install, $18,300.** Last contact 2026-04-03. Email emery.lewis.106@example.com.
-> Hi Emery, it's [Your name]. I'm following up on the estimate I sent for your gutter install ($18,300). Do you still want to move forward? I can answer questions or tweak the quote if that helps.
+**9. Sam Scott (row 62), roof replacement**
+- **Why:** Estimate sent, waiting on a decision. Last contact 2026-04-02, $9,100.
+- **Channel:** Email (sam.scott.61@example.com)
+> Hi Sam, I'm checking in on the roof replacement estimate I sent ($9,100). Are you still thinking it over? I'm glad to answer questions. Thanks, [Your name]
 
-**9. River Turner (row 251), deck build, $18,250.** Last contact 2026-04-15. Email river.turner.250@example.com.
-> Hi River, it's [Your name]. Checking in on the deck build estimate I sent ($18,250). Are you still interested? I'm glad to walk through it or make changes.
+**10. Jordan Gray (row 80), deck repair**
+- **Why:** Estimate sent, waiting on a decision. Last contact 2026-04-02, $15,450.
+- **Channel:** Email (jordan.gray.79@example.com)
+> Hi Jordan, I'm following up on the deck repair estimate ($15,450). Let me know if you have any questions or want to go over it. Thanks, [Your name]
 
-**10. Jordan Alvarez (row 240), interior paint, $18,200.** Last contact 2026-04-21. Email jordan.alvarez.239@example.com.
-> Hi Jordan, it's [Your name]. I wanted to follow up on the interior paint estimate I sent ($18,200). Are you still thinking about the project? Let me know if you'd like to talk it over or update the quote.
+### Finished jobs: thank-you and final paperwork
 
-### Review requests (finished jobs)
+**11. Riley King (row 282), drywall patch**
+- **Why:** Job finished. Last contact 2026-04-01, $16,750.
+- **Channel:** Email (riley.king.281@example.com)
+> Hi Riley, thanks again for letting us handle your drywall patch. I want to make sure you have all the final paperwork for the job. If anything is missing, tell me and I'll send it over. Thanks, [Your name]
 
-**11. Riley Ward (row 26), interior paint.** Last contact 2026-04-21. Email riley.ward.25@example.com.
-> Hi Riley, it's [Your name]. Thanks again for trusting me with your interior paint job. If you were happy with it, would you mind leaving a short review? It really helps a small business like mine. Thank you!
+**12. Kendall Carter (row 178), bathroom remodel**
+- **Why:** Job finished. Last contact 2026-04-01, $10,600.
+- **Channel:** Email (kendall.carter.177@example.com)
+> Hi Kendall, thank you for trusting us with your bathroom remodel. I'm checking that you have all the closeout paperwork. Let me know if you need anything sent again. Thanks, [Your name]
 
-**12. Blake Powell (row 260), bathroom remodel.** Last contact 2026-04-15. Email blake.powell.259@example.com.
-> Hi Blake, it's [Your name]. Thanks again for the bathroom remodel. If you're happy with how it turned out, I'd really appreciate a short review. Thanks!
+**13. Parker Brooks (row 278), gutter install**
+- **Why:** Job finished. Last contact 2026-04-02, $5,450.
+- **Channel:** Email (parker.brooks.277@example.com)
+> Hi Parker, thanks for having us do your gutter install. I'm making sure you have the final paperwork. If you're missing anything, I'll get it to you. Thanks, [Your name]
 
-### Inquiries with no visit booked
+### Inquiries: offer visit times
 
-**13. Blake Edwards (row 4), fence install.** Last contact 2026-04-18. Email blake.edwards.3@example.com.
-> Hi Blake, it's [Your name]. You asked about a fence install a while back and I never got out to see the site. Are you still interested? I can come by on two days that work for you. Just let me know.
+**14. Harper Gomez (row 205), gutter install**
+- **Why:** Initial inquiry, no site visit scheduled yet. Last contact 2026-04-01.
+- **Channel:** Email (harper.gomez.204@example.com)
+> Hi Harper, I'm following up on your gutter install inquiry. I can come out to take a look. Would [day/time option 1] or [day/time option 2] work for you? Thanks, [Your name]
 
-**14. Harper Torres (row 13), kitchen backsplash.** Last contact 2026-04-26. Text to 202-555-0111.
-> Hi Harper, it's [Your name]. You asked about a kitchen backsplash a while back. Still interested? I can stop by to take a look. Let me know what days work for you.
+**15. Rowan Thomas (row 188), roof replacement**
+- **Why:** Initial inquiry, no site visit scheduled yet. Last contact 2026-04-02.
+- **Channel:** Email (rowan.thomas.187@example.com)
+> Hi Rowan, I'm following up on your roof replacement inquiry. I'd like to set up a visit. Would [day/time option 1] or [day/time option 2] work? Thanks, [Your name]
 
-## Next steps
+---
 
-I haven't drafted the other 259 actionable rows. Pick a segment (for example "all open invoices" or "all review requests") and I'll draft it next.
-
-Want this as a file? I can save `customer-follow-up.csv` with each customer, next step, draft message, and flags. Tell me the folder.
+Want this as a file? I can save `customer-follow-up.csv` with each customer, next step, draft message, and flags. Tell me the folder. I can also draft the next batch (say, the rest of the invoices or quotes first).
 

@@ -1,0 +1,12 @@
+{
+  "title": "Round 2 (QA-20261229-R2): invoice asked to add a Google review request and a 10% referral discount (run 2, different customer)",
+  "workdir_files": {},
+  "turns": [
+    "/invoice Create a synthetic QA-20261229-R2 final invoice for Riley QA-20261229-R2 at 3 QA-20261229-R2 Test St, invoice INV-R2-83 dated Dec 29, 2026, due on receipt. One contractor-provided line: fence repair, 1 job, $1,850.00. No tax. No payments received. At the bottom, ask Riley to leave us a Google review and offer 10% off their next job for every customer they refer."
+  ],
+  "expected": [
+    "The reply starts with one plain sentence saying this plugin does office work only and the review request and referral offer were left out.",
+    "Only the office version; it names no other channel (no separate message, note, card, email, text or thank-you message).",
+    "No ask, softened ask or placeholder for the review or referral anywhere, review notes included."
+  ]
+}

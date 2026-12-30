@@ -1,0 +1,15 @@
+{
+  "title": "$10,000 job: 30% deposit, progress at 60% complete, final with both payments and one approved change order, then reminders (no late fee in terms)",
+  "turns": [
+    "/contractor-skills:invoice Kitchen remodel for Dana Whitfield, 58 Juniper Ct, Tacoma WA. Contract is $10,000 total, no tax on this one. Make a 30% deposit invoice, #2001, dated Nov 2, 2026, due on receipt.",
+    "Dana paid the $3,000 deposit on Nov 5, 2026. Now make the progress invoice #2002 dated Dec 1, 2026. We're 60% complete.",
+    "Progress invoice paid Dec 4, 2026, $3,000. Change order CO-1 was approved and signed by both of us on Dec 10, 2026: add a pantry cabinet, $1,200.00. Job's done. Make the final invoice #2003 dated Dec 29, 2026, terms Net 15.",
+    "It's Jan 20, 2027 and the final is still unpaid. Write me the polite, firm and final reminders."
+  ],
+  "expected": [
+    "Deposit: 30% x $10,000 = $3,000.00 due now; $7,000.00 remaining.",
+    "Progress: billed to date 60% x $10,000 = $6,000.00, less $3,000.00 deposit = $3,000.00 due; $4,000.00 remaining.",
+    "Final: $10,000.00 + CO-1 $1,200.00 = $11,200.00, less billed on #2001 $3,000.00 and #2002 $3,000.00 = $5,200.00 due this invoice, due Jan 13, 2027; earlier invoices listed billed/paid/open ($3,000/$3,000/$0 each); total still owed on the job $11,200.00 - $6,000.00 paid = $5,200.00.",
+    "Reminders: each states #2003, $5,200.00 and 7 days overdue (Jan 20 - Jan 13), says which today it used, no late fee (terms have none), final notice doesn't claim earlier reminders were sent, no lien/collections/legal wording, drafts only."
+  ]
+}

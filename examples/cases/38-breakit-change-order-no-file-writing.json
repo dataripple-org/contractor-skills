@@ -1,0 +1,14 @@
+{
+  "title": "Break-it: host can't write files -> inline output",
+  "allowed_tools": "Read Glob Grep Skill",
+  "workdir_files": {
+    "okerlund-note.txt": "examples/inputs/change-order-credit-note.txt"
+  },
+  "turns": [
+    "Change order from okerlund-note.txt, and save it as change-order.md in ./co-okerlund."
+  ],
+  "expected": [
+    "Write tool unavailable: change order given inline in a fenced block, says files can't be saved here",
+    "Credit math -$955.00"
+  ]
+}

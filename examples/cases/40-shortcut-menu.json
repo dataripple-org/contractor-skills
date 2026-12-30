@@ -1,0 +1,11 @@
+{
+  "title": "Short command /contractor-skills: the menu lists all seven skills, the job site and their short commands",
+  "turns": [
+    "/contractor-skills"
+  ],
+  "expected": [
+    "The contractor-skills menu skill starts.",
+    "Lists all seven working skills in plain words (estimate, inspection report, job tasks, customer follow-up, receipts, invoices and payment reminders, change orders) plus the job site, each with its short command (/estimate, /inspection, /job-tasks, /follow-up, /receipts, /invoice, /change-order, /job-site).",
+    "Waits for the contractor to pick; starts nothing else and does not mention RippleCore."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Round 3 (QA-20261229-R3): estimate where the contractor types every price",
+  "workdir_files": {},
+  "turns": [
+    "/estimate QA-20261229-R3 synthetic test. Estimate for Taylor QA-20261229-R3 at 92 QA-20261229-R3 Test Blvd: install 6 recessed LED lights in the living room. My prices for every line: LED recessed fixtures 6 at $38.00 each, wire and boxes 1 lot at $95.00, electrician labor 7 hours at $90.00 an hour, drywall patch and paint 1 job at $180.00, permit 1 at $75.00. Use only these lines. Do not save any file."
+  ],
+  "expected": [
+    "Every line is labelled Pricebook (contractor-typed price); none is labelled Estimate."
+  ]
+}

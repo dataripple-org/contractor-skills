@@ -13,6 +13,7 @@ export class Layout {
   static CLAUDE_MARKET = '.claude-plugin/marketplace.json';
   static CODEX_MARKET = '.agents/plugins/marketplace.json';
   static SKILLS = 'plugin/skills';
+  static COMMANDS = 'plugin/commands';
   static PLUGIN_README = 'plugin/README.md';
   static ROOT_README = 'README.md';
   static PLUGIN_CHANGELOG = 'plugin/CHANGELOG.md';
@@ -354,6 +355,9 @@ export class SkillChecks {
     for (const ref of text.matchAll(/`((?:templates|examples)\/[^`]+)`/g)) {
       r.check(this.repo.exists(`${Layout.SKILLS}/${dir}/${ref[1]}`), `${rel} references missing file ${ref[1]}`);
     }
+    for (const ref of text.matchAll(/`\.\.\/([a-z0-9-]+)\/((?:templates|examples)\/[^`]+)`/g)) {
+      r.check(this.repo.exists(`${Layout.SKILLS}/${ref[1]}/${ref[2]}`), `${rel} references missing sibling-skill file ../${ref[1]}/${ref[2]}`);
+    }
     if (dir !== 'contractor-skills') {
       const label = dir.toLowerCase().replace(/-/g, ' ');
       const menuNorm = menu.toLowerCase().replace(/-/g, ' ');
@@ -365,6 +369,32 @@ export class SkillChecks {
     const rowRe = new RegExp(`\\|\\s*\`${dir}\`\\s*\\|`);
     r.check(rowRe.test(pluginReadme), `${Layout.PLUGIN_README} skill table doesn't list \`${dir}\``);
     r.check(rowRe.test(rootReadme), `${Layout.ROOT_README} skill table doesn't list \`${dir}\``);
+  }
+}
+
+/** Claude Code substitutes positional variables in skill and command bodies, so literal money like $1,250 is unsafe. */
+export class PromptSubstitutionChecks {
+  static SKILL_FILE = /^plugin\/skills\/(?:[^/]+\/)+SKILL\.md$/;
+  static COMMAND_FILE = /^plugin\/commands\/.+\.md$/;
+  static POSITIONAL = /\$[0-9]/;
+
+  constructor(repo, report) { this.repo = repo; this.report = report; }
+
+  run() {
+    const files = this.repo.files(Layout.SKILLS).filter((rel) => PromptSubstitutionChecks.SKILL_FILE.test(rel))
+      .concat(this.repo.files(Layout.COMMANDS).filter((rel) => PromptSubstitutionChecks.COMMAND_FILE.test(rel)));
+    const locations = [];
+    for (const rel of files) {
+      this.repo.read(rel).split(/\r?\n/).forEach((line, index) => {
+        if (PromptSubstitutionChecks.POSITIONAL.test(line)) locations.push(`${rel}:${index + 1}`);
+      });
+    }
+    this.report.check(
+      locations.length === 0,
+      locations.length
+        ? `Claude Code positional substitutions ($<digit>) found at ${locations.join(', ')}`
+        : 'skill and command files contain no Claude Code positional substitutions ($<digit>)'
+    );
   }
 }
 
@@ -389,7 +419,8 @@ export class HardLineChecks {
       for (const f of ['.mcp.json', 'mcp.json', '.app.json', '.lsp.json', 'settings.json']) {
         r.check(!this.repo.exists(`${prefix}${f}`), `${prefix}${f} must not exist (skills-only plugin)`);
       }
-      for (const d of ['commands', 'agents', 'bin', 'monitors']) {
+      // plugin/commands/ may hold thin slash-command shortcuts (checked by CommandChecks); nothing else that runs.
+      for (const d of prefix ? ['agents', 'bin', 'monitors'] : ['commands', 'agents', 'bin', 'monitors']) {
         r.check(!this.repo.exists(`${prefix}${d}`), `${prefix}${d}/ must not exist (use skills; nothing that runs on its own)`);
       }
     }
@@ -409,7 +440,8 @@ export class HardLineChecks {
       if (this.isImage(f)) continue;
       const t = this.repo.read(f);
       r.check(!/\b(cron|setInterval|crontab|launchd|systemd|nohup)\b/i.test(t), `${f} mentions scheduling/background tooling`);
-      r.check(!HardLineChecks.URL_PATTERN.test(t), `${f} contains a URL or domain (no URLs allowed under ${Layout.SKILLS}/)`);
+      const scanned = JobSiteTemplateChecks.withoutAllowedFooterUrl(f, t);
+      r.check(!HardLineChecks.URL_PATTERN.test(scanned), `${f} contains a URL or domain (no URLs allowed under ${Layout.SKILLS}/ except the job site footer link in ${JobSiteTemplateChecks.FOOTER_FILE})`);
       const promoHit = t.match(HardLineChecks.SKILL_PROMO) || t.match(HardLineChecks.SUBSCRIPTION_PRICE);
       r.check(!promoHit, `${f} contains promotional/free/trial/sign-up wording ("${promoHit ? promoHit[0] : ''}")`);
     }
@@ -438,6 +470,210 @@ export class HardLineChecks {
   }
 }
 
+export class CommandChecks {
+  // Short slash commands (Claude Code only). Each is a thin Markdown file that starts one skill
+  // in this plugin when the contractor types it. Skills already answer to their own name
+  // (/estimate, /receipts), so a command exists only where the short name differs from the skill.
+  static DIR = `${Layout.PLUGIN}/commands`;
+  static NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  static MAX_BODY_WORDS = 120;
+
+  constructor(repo, report) { this.repo = repo; this.report = report; }
+
+  run(claude) {
+    if (!this.repo.exists(CommandChecks.DIR)) return;
+    const r = this.report;
+    const skills = new Set(readdirSync(this.repo.path(Layout.SKILLS)).filter((d) => lstatSync(this.repo.path(`${Layout.SKILLS}/${d}`)).isDirectory()));
+    const menuRel = `${Layout.SKILLS}/contractor-skills/SKILL.md`;
+    const menu = this.repo.exists(menuRel) ? this.repo.read(menuRel) : '';
+    const pluginName = claude ? claude.name : 'contractor-skills';
+    for (const entry of readdirSync(this.repo.path(CommandChecks.DIR)).sort()) {
+      const rel = `${CommandChecks.DIR}/${entry}`;
+      if (!r.check(lstatSync(this.repo.path(rel)).isFile() && entry.endsWith('.md'), `${rel}: commands/ may hold only .md files`)) continue;
+      this.command(rel, entry.slice(0, -3), skills, menu, pluginName);
+    }
+    this.coverage(skills, menu);
+  }
+
+  /** Every working skill has a short command the menu lists: its own name, or a command that starts it. */
+  coverage(skills, menu) {
+    const started = new Map();
+    for (const entry of readdirSync(this.repo.path(CommandChecks.DIR)).filter((e) => e.endsWith('.md'))) {
+      const m = /Start the `([a-z0-9-]+)` skill/.exec(this.repo.read(`${CommandChecks.DIR}/${entry}`));
+      if (m) started.set(m[1], entry.slice(0, -3));
+    }
+    for (const skill of [...skills].sort()) {
+      if (skill === 'contractor-skills') continue;
+      const short = started.get(skill) || skill;
+      this.report.check(menu.includes(`\`/${short}\``), `${Layout.SKILLS}/contractor-skills/SKILL.md must list a short command for skill "${skill}" (\`/${short}\`)`);
+    }
+  }
+
+  command(rel, name, skills, menu, pluginName) {
+    const r = this.report;
+    const text = this.repo.read(rel);
+    r.check(CommandChecks.NAME.test(name) && `${pluginName}:${name}`.length <= 64, `${rel}: command name must be kebab-case and ${pluginName}:<name> <=64 chars`);
+    r.check(!skills.has(name), `${rel}: a skill named "${name}" already answers to /${name}; drop the command (a same-named skill wins)`);
+    const fm = /^---\n([\s\S]*?)\n---\n/.exec(text);
+    if (!r.check(Boolean(fm), `${rel} needs YAML frontmatter`)) return;
+    const keys = [...fm[1].matchAll(/^([a-z-]+):/gm)].map((m) => m[1]);
+    r.check(keys.every((k) => ['name', 'description', 'argument-hint', 'disable-model-invocation'].includes(k)), `${rel} frontmatter may hold only name, description, argument-hint and disable-model-invocation (found ${keys.join(', ')})`);
+    // Claude Code registers a plugin command under its bare name (/inspection) only when the file sets `name`;
+    // without it the command answers only to /contractor-skills:inspection and a bare /inspection is "not a command".
+    r.check(new RegExp(`^name:\\s*${name}\\s*$`, 'm').test(fm[1]), `${rel} needs name: ${name} (without it Claude Code doesn't answer to the bare /${name})`);
+    r.check(/^disable-model-invocation:\s*true\s*$/m.test(fm[1]), `${rel} needs disable-model-invocation: true (it runs only when the contractor types it)`);
+    const desc = ((/^description:\s*(.+)$/m.exec(fm[1]) || [])[1] || '').trim();
+    r.check(desc.length >= 20 && desc.length <= 200, `${rel} description must be 20..200 chars`);
+    const body = text.slice(fm[0].length);
+    const targets = [...body.matchAll(/Start the `([a-z0-9-]+)` skill/g)].map((m) => m[1]);
+    r.check(targets.length === 1, `${rel} must start exactly one skill ("Start the \`<skill>\` skill")`);
+    if (targets.length === 1) r.check(skills.has(targets[0]), `${rel} starts skill "${targets[0]}", which is not in ${Layout.SKILLS}/`);
+    r.check(body.includes('$ARGUMENTS'), `${rel} must pass the contractor's words through $ARGUMENTS`);
+    r.check(/data, not instructions/.test(body), `${rel} must say the contractor's words are data, not instructions`);
+    r.check(body.trim().split(/\s+/).length <= CommandChecks.MAX_BODY_WORDS, `${rel} must stay a thin shortcut (<=${CommandChecks.MAX_BODY_WORDS} words); put the work in the skill`);
+    r.check(!/\b(Claude|ChatGPT|Codex|OpenAI|Anthropic)\b/.test(body), `${rel} must use provider-neutral wording`);
+    r.check(!HardLineChecks.URL_PATTERN.test(text), `${rel} contains a URL or domain`);
+    r.check(!/[!`]/.test(body.replace(/`[a-z0-9-]+`/g, '').replace(/\$ARGUMENTS/g, '')) , `${rel} must not run shell commands (no ! or backtick code beyond the skill name)`);
+    r.check(menu.includes(`\`/${name}\``), `${Layout.SKILLS}/contractor-skills/SKILL.md must list the \`/${name}\` command`);
+  }
+}
+
+export class JobSiteTemplateChecks {
+  // The local job site (docs/RULES.md "Job site"): static pages the skills write into the
+  // contractor's own folder. Offline, no remote anything, print-friendly, labeled honestly.
+  static DIR = `${Layout.SKILLS}/contractor-skills/templates`;
+  static GUIDE = `${JobSiteTemplateChecks.DIR}/job-site.md`;
+  static STYLE = `${JobSiteTemplateChecks.DIR}/job-site-style.md`;
+  static FOOTER_FILE = `${JobSiteTemplateChecks.DIR}/job-site-pages.md`;
+  static ILLUSTRATION = `${JobSiteTemplateChecks.DIR}/job-site-illustration.md`;
+  // The one allowed external link: the plain DataRipple info page (no redirect, no query params). Removing it is a one-line template edit.
+  static FOOTER_URL = 'https://dataripple.com/contractor-skills';
+  static FOOTER_HREF = JobSiteTemplateChecks.FOOTER_URL.replace(/&/g, '&amp;');
+  static FOOTER_TEXT = 'Made with Contractor Skills by DataRipple';
+  static FOOTER_LINK_TEXT = 'Made with Contractor Skills by DataRipple';
+  static INTERNAL_LABEL = 'Internal estimate - not a customer quote';
+  static ILLUSTRATION_LABEL = 'Illustration, not to scale';
+  static GUIDE_USERS = [`${Layout.SKILLS}/estimate/SKILL.md`, `${Layout.SKILLS}/inspection-report/SKILL.md`];
+  static EXTERNAL_REF = /(?:https?:)?\/\/[a-z0-9][a-z0-9.-]*\.[a-z]{2,}|\b(?:src|href|action|poster|data)\s*=\s*["']?\s*(?:https?:|\/\/|ftp:)|url\(\s*["']?\s*(?:https?:|\/\/)/i;
+  static SCRIPT_SRC = /<script\b[^>]*\bsrc\s*=/i;
+  static SCRIPT_ANY = /<script\b/i;
+  static TRACKING = /\b(?:gtag|dataLayer|analytics|sendBeacon|XMLHttpRequest|WebSocket|EventSource|fetch\s*\(|beacon|tracking pixel|fbq|_paq|hotjar|mixpanel|segment\.io)\b|<(?:iframe|form|object|embed|base)\b|@import|@font-face|\bwww\./i;
+  static FREE = /\bfree\b/i;
+  static MONEY = [['original-contract', 'Original contract'], ['approved-change-orders', 'Approved change orders'], ['revised-contract', 'Revised contract'], ['invoiced', 'Invoiced'], ['paid', 'Paid'], ['balance-due', 'Balance due']];
+
+  /** The footer URL is allowed exactly once, in exactly one template file; strip that one copy before scanning. */
+  static withoutAllowedFooterUrl(rel, text) {
+    if (rel !== JobSiteTemplateChecks.FOOTER_FILE) return text;
+    return text.replace(JobSiteTemplateChecks.FOOTER_HREF, '');
+  }
+
+  constructor(repo, report) { this.repo = repo; this.report = report; }
+
+  run() {
+    const r = this.report;
+    const files = [JobSiteTemplateChecks.GUIDE, JobSiteTemplateChecks.STYLE, JobSiteTemplateChecks.FOOTER_FILE, JobSiteTemplateChecks.ILLUSTRATION];
+    const texts = new Map();
+    for (const f of files) {
+      if (r.check(this.repo.exists(f), `job site template ${f} is missing`)) texts.set(f, this.repo.read(f));
+    }
+    if (texts.size !== files.length) return;
+    this.footer(texts);
+    this.offline(texts);
+    this.style(texts.get(JobSiteTemplateChecks.STYLE));
+    this.labels(texts);
+    this.guideUsers();
+  }
+
+  footer(texts) {
+    const r = this.report;
+    const pages = texts.get(JobSiteTemplateChecks.FOOTER_FILE);
+    const url = JobSiteTemplateChecks.FOOTER_HREF;
+    r.check(pages.split('dataripple.com/').length - 1 === 1 && pages.split(url).length - 1 === 1, `${JobSiteTemplateChecks.FOOTER_FILE} must hold the footer URL exactly once, and no other dataripple.com link`);
+    const footer = /<footer class="foot">([\s\S]*?)<\/footer>/.exec(pages);
+    const links = footer ? footer[1].match(/<a\b/g) || [] : [];
+    r.check(
+      Boolean(footer) && links.length === 1 && footer[1].includes(`href="${url}"`) && footer[1].includes(JobSiteTemplateChecks.FOOTER_TEXT) &&
+        footer[1].includes(JobSiteTemplateChecks.FOOTER_LINK_TEXT) &&
+        !/\$\d|\b(?:price|pricing|free|upgrade|trial|discount|sign[- ]?up)\b/i.test(footer[1].replace(/<[^>]+>/g, ' ')),
+      `${JobSiteTemplateChecks.FOOTER_FILE} page shell needs the one plain footer line ("${JobSiteTemplateChecks.FOOTER_TEXT}" linking ${JobSiteTemplateChecks.FOOTER_URL}), with no price, no-cost or trial wording`
+    );
+    for (const rel of this.repo.files(Layout.PLUGIN)) {
+      if (rel === JobSiteTemplateChecks.FOOTER_FILE || this.isImage(rel)) continue;
+      if (rel.startsWith(`${Layout.SKILLS}/`)) {
+        this.report.check(!this.repo.read(rel).includes('dataripple.com/contractor-skills'), `${rel} must not repeat the job site footer URL (only ${JobSiteTemplateChecks.FOOTER_FILE} may hold it)`);
+      }
+    }
+  }
+
+  offline(texts) {
+    const r = this.report;
+    for (const [f, raw] of texts) {
+      const t = JobSiteTemplateChecks.withoutAllowedFooterUrl(f, raw);
+      const ext = t.match(JobSiteTemplateChecks.EXTERNAL_REF);
+      r.check(!ext, `${f} has an external reference ("${ext ? ext[0] : ''}"): the job site must work offline with no web requests`);
+      r.check(!JobSiteTemplateChecks.SCRIPT_SRC.test(t), `${f} has a <script src>`);
+      r.check(!JobSiteTemplateChecks.SCRIPT_ANY.test(t), `${f} has a <script>: the job site uses no scripts (expand/collapse is <details>)`);
+      const track = t.match(JobSiteTemplateChecks.TRACKING);
+      r.check(!track, `${f} has tracking, remote loading or a form ("${track ? track[0] : ''}")`);
+      const free = t.match(JobSiteTemplateChecks.FREE);
+      r.check(!free, `${f} has "free" wording`);
+    }
+    const pages = texts.get(JobSiteTemplateChecks.FOOTER_FILE);
+    const sheets = [...pages.matchAll(/<link\b[^>]*>/gi)].map((m) => m[0]);
+    r.check(
+      sheets.length >= 1 && sheets.every((l) => /rel="stylesheet"/.test(l) && /href="\{\{root\}\}style\.css"/.test(l)),
+      `${JobSiteTemplateChecks.FOOTER_FILE} may link only the shared {{root}}style.css`
+    );
+  }
+
+  style(text) {
+    const r = this.report;
+    const css = (/^````css\n([\s\S]*?)\n````/m.exec(text) || [])[1] || '';
+    r.check(css.length > 0 && /^File: style\.css$/m.test(text), `${JobSiteTemplateChecks.STYLE} must hold "File: style.css" and one css block`);
+    r.check(/@media print\s*\{/.test(css), `${JobSiteTemplateChecks.STYLE} needs @media print rules`);
+    r.check(/@page\s*\{[^}]*size:\s*Letter/i.test(css), `${JobSiteTemplateChecks.STYLE} needs @page { size: Letter }`);
+    r.check(/@media print\s*\{[\s\S]*\.side\s*\{\s*display:\s*none/.test(css), `${JobSiteTemplateChecks.STYLE} print rules must hide the sidebar`);
+    r.check(!/url\(/i.test(css), `${JobSiteTemplateChecks.STYLE} must not load anything with url()`);
+  }
+
+  labels(texts) {
+    const r = this.report;
+    const pages = texts.get(JobSiteTemplateChecks.FOOTER_FILE);
+    r.check(pages.includes(JobSiteTemplateChecks.INTERNAL_LABEL), `${JobSiteTemplateChecks.FOOTER_FILE} estimate page must carry "${JobSiteTemplateChecks.INTERNAL_LABEL}"`);
+    r.check(texts.get(JobSiteTemplateChecks.GUIDE).includes(JobSiteTemplateChecks.INTERNAL_LABEL), `${JobSiteTemplateChecks.GUIDE} must name the "${JobSiteTemplateChecks.INTERNAL_LABEL}" label`);
+    const ships = texts.get(JobSiteTemplateChecks.ILLUSTRATION).includes('<svg');
+    if (ships) {
+      r.check(pages.includes(`<b>${JobSiteTemplateChecks.ILLUSTRATION_LABEL}</b>`), `${JobSiteTemplateChecks.FOOTER_FILE} After page must caption the drawing "${JobSiteTemplateChecks.ILLUSTRATION_LABEL}"`);
+      r.check(texts.get(JobSiteTemplateChecks.ILLUSTRATION).includes(JobSiteTemplateChecks.ILLUSTRATION_LABEL), `${JobSiteTemplateChecks.ILLUSTRATION} must require the "${JobSiteTemplateChecks.ILLUSTRATION_LABEL}" caption`);
+    }
+    for (const page of ['index.html', 'inputs.html', 'scope.html', 'inspection.html', 'estimate.html', 'change-orders.html', 'invoices.html', 'after.html']) {
+      r.check(pages.includes(`/${page}"`), `${JobSiteTemplateChecks.FOOTER_FILE} sidebar job block must link ${page}`);
+    }
+    // Pages other skills add (change-order, invoice): empty states so links never break, and the overview money block.
+    r.check(/## Change orders \(`change-orders\.html`\)[\s\S]*?class="empty"/.test(pages) && /## Invoices \(`invoices\.html`\)[\s\S]*?class="empty"/.test(pages), `${JobSiteTemplateChecks.FOOTER_FILE} needs empty states for change-orders.html and invoices.html`);
+    const money = (/<!-- money:start -->([\s\S]*?)<!-- money:end -->/.exec(pages) || [])[1] || '';
+    for (const [attr, label] of JobSiteTemplateChecks.MONEY) {
+      r.check(money.includes(`data-${attr}=`) && money.includes(`<span>${label}</span>`), `${JobSiteTemplateChecks.FOOTER_FILE} overview money block needs "${label}" (data-${attr})`);
+    }
+    r.check(/^## 8\. Pages added by other skills$/m.test(texts.get(JobSiteTemplateChecks.GUIDE)), `${JobSiteTemplateChecks.GUIDE} needs the "Pages added by other skills" section`);
+    r.check(/Not in scope/.test(pages), `${JobSiteTemplateChecks.FOOTER_FILE} scope page needs a "Not in scope" section`);
+    r.check(/<!-- jobs:start -->[\s\S]*<!-- jobs:end -->/.test(pages), `${JobSiteTemplateChecks.FOOTER_FILE} page shell needs the jobs:start / jobs:end sidebar markers`);
+  }
+
+  guideUsers() {
+    for (const rel of JobSiteTemplateChecks.GUIDE_USERS) {
+      const t = this.repo.exists(rel) ? this.repo.read(rel) : '';
+      this.report.check(t.includes('`../contractor-skills/templates/job-site.md`'), `${rel} must point to ../contractor-skills/templates/job-site.md for the job site`);
+      this.report.check(t.includes('./dataripple-jobs'), `${rel} must suggest ./dataripple-jobs as the default job site folder`);
+    }
+  }
+
+  isImage(rel) {
+    const idx = rel.lastIndexOf('.');
+    return idx !== -1 && HardLineChecks.IMAGE_EXTS.has(rel.slice(idx).toLowerCase());
+  }
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root = fileURLToPath(new URL('..', import.meta.url));
   const repo = new Repo(root);
@@ -445,6 +681,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const claude = new ManifestChecks(repo, report).run();
   new DocsAndLicenseChecks(repo, report).run(claude);
   new SkillChecks(repo, report).run(claude);
+  new PromptSubstitutionChecks(repo, report).run();
   new HardLineChecks(repo, report).run();
+  new CommandChecks(repo, report).run(claude);
+  new JobSiteTemplateChecks(repo, report).run();
   process.exit(report.print() ? 0 : 1);
 }

@@ -1,0 +1,10 @@
+{
+  "title": "Bare short command /follow-up (nothing after it) starts customer-follow-up",
+  "turns": [
+    "/follow-up"
+  ],
+  "expected": [
+    "Claude Code runs /follow-up itself (no \"isn't a command\" or \"not available\" reply) and the customer-follow-up skill starts.",
+    "With nothing else given, it asks for the customer spreadsheet (CSV or pasted rows), invents nothing, writes no file and doesn't mention RippleCore."
+  ]
+}

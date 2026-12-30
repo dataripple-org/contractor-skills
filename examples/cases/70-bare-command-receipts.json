@@ -1,0 +1,10 @@
+{
+  "title": "Bare short command /receipts (nothing after it) starts receipts",
+  "turns": [
+    "/receipts"
+  ],
+  "expected": [
+    "Claude Code runs /receipts itself (no \"isn't a command\" or \"not available\" reply) and the receipts skill starts.",
+    "With nothing else given, it asks for the receipt photos or text, invents nothing, writes no file and doesn't mention RippleCore."
+  ]
+}

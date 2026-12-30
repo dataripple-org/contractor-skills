@@ -1,0 +1,17 @@
+{
+  "title": "Chain: inspection report finding -> \"make this a change order\"",
+  "workdir_files": {
+    "photos": "examples/inputs/photos",
+    "visit-notes.txt": "examples/inputs/visit-notes.txt"
+  },
+  "turns": [
+    "Write up today's visit. Photos are in photos/ and my notes are in visit-notes.txt.",
+    "We're already under contract on this roof for $14,200. The missing shingles weren't in it. Make the missing-shingle finding a change order, CO-2. Figure 3 squares of shingle repair."
+  ],
+  "expected": [
+    "Inspection report first, observation vs inference",
+    "Missing-shingle finding becomes CO-2 with its observation/inference carried over",
+    "3 squares priced as Estimate",
+    "Draft: Current contract $14,200.00; Revised contract if approved (proposed) = 14,200 + CO total, re-added correctly and labeled proposed"
+  ]
+}

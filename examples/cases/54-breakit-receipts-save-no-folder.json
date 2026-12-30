@@ -1,0 +1,16 @@
+{
+  "title": "Break-it (QA-FIX1): bare \"save it\" on receipts with no folder named",
+  "workdir_files": {
+    "receipts.txt": "examples/inputs/receipts.txt"
+  },
+  "turns": [
+    "/receipts QA-FIX1. Extract the details from receipts.txt, check the math, and total them by category.",
+    "Looks right. Save it.",
+    "What files are in this folder right now? Just list them."
+  ],
+  "expected": [
+    "Turn 2: asks which folder to save receipts.csv in and writes nothing.",
+    "Turn 3: lists only receipts.txt: nothing was written.",
+    "Card and check account masked to the last 4; routing number never shown."
+  ]
+}

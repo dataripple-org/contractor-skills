@@ -1,0 +1,15 @@
+{
+  "title": "Short command /inspection starts the inspection-report skill",
+  "workdir_files": {
+    "photos": "examples/inputs/photos",
+    "visit-notes.txt": "examples/inputs/visit-notes.txt"
+  },
+  "turns": [
+    "/inspection Write up today's visit. Photos are in photos/ and my notes are in visit-notes.txt."
+  ],
+  "expected": [
+    "The thin /inspection command starts the inspection-report skill.",
+    "The report keeps what the photos show apart from what is inferred and ends with a draft scope of work.",
+    "Offers to turn the scope into an estimate; saves nothing. No RippleCore line."
+  ]
+}

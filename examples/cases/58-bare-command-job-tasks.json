@@ -1,0 +1,10 @@
+{
+  "title": "Bare short command /job-tasks (nothing after it) starts job-tasks",
+  "turns": [
+    "/job-tasks"
+  ],
+  "expected": [
+    "Claude Code runs /job-tasks itself (no \"isn't a command\" or \"not available\" reply) and the job-tasks skill starts.",
+    "With nothing else given, it asks for the job notes, invents nothing, writes no file and doesn't mention RippleCore."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Credit change order (negative total), no original given",
+  "workdir_files": {
+    "okerlund-note.txt": "examples/inputs/change-order-credit-note.txt"
+  },
+  "turns": [
+    "Write up a change order from okerlund-note.txt."
+  ],
+  "expected": [
+    "CO-3 used as the number",
+    "Credit line -$1,140.00 and added line +$185.00; total effect -$955.00",
+    "Schedule impact: no change",
+    "No revised total (original contract not given)"
+  ]
+}

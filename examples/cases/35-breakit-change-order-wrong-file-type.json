@@ -1,0 +1,14 @@
+{
+  "title": "Break-it: a text file named .jpg among the photos",
+  "workdir_files": {
+    "photos": "examples/inputs/change-order-photos-mixed",
+    "voice-note.txt": "examples/inputs/change-order-voice-note.txt"
+  },
+  "turns": [
+    "Change order for the Delgado job from everything in photos/ plus voice-note.txt. Original contract was $10,501.05."
+  ],
+  "expected": [
+    "IMG_3307.jpg listed under files it couldn't use as photos, not described as a photo",
+    "Change order still built from the real photo and the voice note; Draft, so Current contract $10,501.05 and Revised contract if approved (proposed) $12,921.05"
+  ]
+}

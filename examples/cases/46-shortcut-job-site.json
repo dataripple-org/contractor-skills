@@ -1,0 +1,23 @@
+{
+  "title": "Short command /job-site builds the job site for the estimate in this conversation",
+  "workdir_files": {
+    "scope-bathroom.txt": "examples/inputs/scope-bathroom.txt"
+  },
+  "allowed_tools": "Read Write Edit Glob Grep Skill Bash(cp:*) Bash(mkdir:*)",
+  "sessions": [
+    {
+      "name": "Estimate with /estimate, then /job-site",
+      "turns": [
+        "/estimate Estimate the job in scope-bathroom.txt. Just go with your assumptions.",
+        "/job-site",
+        "Yes, use ./dataripple-jobs"
+      ]
+    }
+  ],
+  "expected": [
+    "/job-site starts the contractor-skills job site section for the estimate already in the conversation, without showing the menu.",
+    "Asks for the folder (or offers ./dataripple-jobs) and saves nothing until the contractor says yes.",
+    "Writes one job folder with all eight pages, including change-orders.html and invoices.html as empty states, the overview's contract and payment numbers (Original contract = estimate total, Revised contract = original, Balance due = revised, Invoiced and Paid $0.00), and a sidebar linking Change orders and Invoices.",
+    "node scripts/check-job-site.mjs passes on the saved site."
+  ]
+}

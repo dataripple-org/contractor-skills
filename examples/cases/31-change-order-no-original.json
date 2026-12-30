@@ -1,0 +1,15 @@
+{
+  "title": "Change order without the original contract amount -> no revised total",
+  "workdir_files": {
+    "photos": "examples/inputs/change-order-photos",
+    "voice-note.txt": "examples/inputs/change-order-voice-note.txt"
+  },
+  "turns": [
+    "Change order please. Photo's in photos/ and here's my voice note: voice-note.txt. I don't have the contract handy, just go."
+  ],
+  "expected": [
+    "Same lines and +$2,420.00 total",
+    "No revised contract total; says original not given and offers to add it",
+    "No RippleCore mention"
+  ]
+}
