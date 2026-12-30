@@ -80,7 +80,7 @@ Derive one status from the current estimate, change-order and invoice documents,
 13. `Inspected` — the inspection page has a report or findings.
 14. `Job file started` — none of the above documents exists yet.
 
-Put this exact text in `data-job-status` on the overview/page status pill, sidebar job meta, and jobs-index status pill whenever those copies are refreshed. Invoice/change-order runs keep this job's overview and own-folder sidebars current; the root index card and other jobs' sidebars can remain stale until `/job-site` refreshes them. Do not invent a separate status for a page.
+Put this exact text in `data-job-status` on the overview/page status pill, sidebar job meta, and jobs-index status pill whenever those copies are refreshed. Invoice/change-order runs keep this job's overview and own-folder sidebars current; the root index card and other jobs' sidebars can remain stale until `/job-site` refreshes them. When creating a new job, add its root card and sidebar entry to every existing job page. Do not invent a separate status for a page.
 
 ## Page header (top of every job page body)
 
@@ -110,7 +110,7 @@ Uses the shell with `{{root}}` empty and `aria-current="page"` on "All jobs". On
 <!-- cards:end -->
 ````
 
-Refresh this page when `/job-site` runs or when estimate/inspection first creates the site. Keep every existing job card, update only the changed job's card, and sort newest job date first. Invoice/change-order runs leave this root card as a snapshot. The root `index.html` stays the jobs-folder index; each job's own `index.html` stays its overview.
+Refresh this page when `/job-site` runs or when estimate/inspection creates a new job, whether the site is new or already exists. Keep every existing job card, add a new job's card at the top or update only the changed card during `/job-site`, and sort newest job date first. An estimate/inspection update to an existing job and invoice/change-order runs leave the root card as a snapshot. The root `index.html` stays the jobs-folder index; each job's own `index.html` stays its overview.
 
 ## Overview (`index.html` in the job folder)
 
