@@ -352,6 +352,36 @@ export class HtmlSections {
   }
 }
 
+/** Reads balanced instances of one HTML element, including nested instances of that element. */
+export class HtmlElements {
+  constructor(html) { this.html = html || ''; }
+
+  elements(name) {
+    const escaped = String(name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const tokens = new RegExp(`<!--[\\s\\S]*?-->|<${escaped}\\b[^>]*>|<\\/${escaped}\\s*>`, 'gi');
+    const stack = [];
+    const elements = [];
+    for (const match of this.html.matchAll(tokens)) {
+      const token = match[0];
+      if (token.startsWith('<!--')) continue;
+      if (/^<\//.test(token)) {
+        const opening = stack.pop();
+        if (opening === undefined) continue;
+        elements.push({
+          start: opening.index,
+          end: match.index + token.length,
+          openingTag: opening.tag,
+          innerHtml: this.html.slice(opening.innerStart, match.index),
+          html: this.html.slice(opening.index, match.index + token.length),
+        });
+      } else if (!/\/\s*>$/.test(token)) {
+        stack.push({ index: match.index, innerStart: match.index + token.length, tag: token });
+      }
+    }
+    return elements.sort((a, b) => a.start - b.start);
+  }
+}
+
 /** Checks the approved overview hierarchy, its paid bar, and the seven real lifecycle steps. */
 export class OverviewStructureCheck {
   static STEPS = ['inspection', 'estimate', 'change-orders', 'deposit', 'progress', 'final-invoice', 'paid-in-full'];
@@ -395,21 +425,25 @@ export class OverviewStructureCheck {
     const ledger = sections.byId('contract-payments');
     const note = html.indexOf('<aside id="calculation-note"');
     const footer = html.indexOf('<footer class="foot"');
+    const paidBarOffset = balance ? balance.html.indexOf('class="paid-bar"') : -1;
+    const paidBar = paidBarOffset >= 0 ? balance.start + paidBarOffset : -1;
     this.log.check(head >= 0, `${rel}: overview starts with its job header`);
     for (const [name, section] of [['balance hero', balance], ["What's next", next], ['lifecycle strip', lifecycle], ['contract and payments ledger', ledger]]) {
       this.log.check(Boolean(section), `${rel}: ${name} section exists`);
     }
+    this.log.check(paidBar >= 0, `${rel}: paid-share bar is inside the balance hero`);
     if (!balance || !next || !lifecycle || !ledger || head < 0) return;
 
     const inspectionHasPhotos = /<img\b[^>]*\bsrc=["']media\//i.test(this.page('inspection.html'));
     if (inspectionHasPhotos) this.log.check(Boolean(photos), `${rel}: inspection photos appear on the overview when job photos exist`);
+    else this.log.check(!photos, `${rel}: omits the inspection-photo section when the job has no photos`);
     if (photos) {
       this.log.check(/<figure\b[^>]*class="[^"]*\binspection-photo\b/.test(photos.html), `${rel}: photo section has a real inspection photo card`);
       this.log.check(/class="finding-flag\s+(?:urgent|soon|monitor)"/.test(photos.html), `${rel}: photo card carries an inspection finding flag`);
       this.log.check(/<figcaption\b/i.test(photos.html), `${rel}: photo card has a caption`);
     }
-    const ordered = [head, balance.start, next.start, lifecycle.start, ...(photos ? [photos.start] : []), ledger.start, note, footer];
-    this.log.check(ordered.every((position) => position >= 0) && ordered.every((position, index) => index === 0 || ordered[index - 1] < position), `${rel}: overview order is header → balance hero/paid bar → What's next → lifecycle → photos when present → ledger → calculation note → footer`);
+    const ordered = [head, balance.start, paidBar, next.start, lifecycle.start, ...(photos ? [photos.start] : []), ledger.start, note, footer];
+    this.log.check(ordered.every((position) => position >= 0) && ordered.every((position, index) => index === 0 || ordered[index - 1] < position), `${rel}: overview order matches the approved layout: header → balance hero/paid bar and What's next → lifecycle → photos when present → ledger → calculation note → footer`);
     this.log.check(/<div\b[^>]*class="paid-bar\b/.test(balance.html) && /class="bar-paid"/.test(balance.html) && /class="bar-owed"/.test(balance.html), `${rel}: balance hero includes the paid-share bar and remaining segment`);
     this.log.check(/data-balance-due="[^"]+"/.test(balance.html) && /data-revised-contract="[^"]+"/.test(balance.html) && /data-paid="[^"]+"/.test(balance.html), `${rel}: hero carries balance, revised contract, and paid totals`);
     const nextList = /<ol\b[^>]*>([\s\S]*?)<\/ol>/i.exec(next.html)?.[1] || '';
@@ -486,13 +520,13 @@ export class JobStatusCheck {
   run() {
     for (const rel of this.folder.htmlFiles()) {
       const html = this.folder.read(rel);
-      const spans = [...html.matchAll(/<span\b[^>]*>([\s\S]*?)<\/span>/gi)];
-      const pills = spans.filter((span) => (this.attribute(span[0], 'class') || '').split(/\s+/).includes('status-pill'));
-      const sidebar = spans.filter((span) => (this.attribute(span[0], 'class') || '').split(/\s+/).includes('job-meta'));
+      const spans = new HtmlElements(html).elements('span');
+      const pills = spans.filter((span) => (this.attribute(span.openingTag, 'class') || '').split(/\s+/).includes('status-pill'));
+      const sidebar = spans.filter((span) => (this.attribute(span.openingTag, 'class') || '').split(/\s+/).includes('job-meta'));
       for (const span of [...pills, ...sidebar]) {
-        const tag = span[0].slice(0, span[0].indexOf('>') + 1);
+        const tag = span.openingTag;
         const dataStatus = this.attribute(tag, 'data-job-status');
-        const visible = this.text(span[1]);
+        const visible = this.text(span.innerHtml);
         const status = (this.attribute(tag, 'class') || '').split(/\s+/).includes('job-meta')
           ? visible.split('·').at(-1).trim() : visible;
         this.log.check(JobStatusCheck.VALUES.includes(dataStatus), `${rel}: job status metadata is a real generator value (${dataStatus || 'missing'})`);
@@ -750,6 +784,8 @@ export class ContractMoneyCheck {
     return /\bno tax applies\b|\bno tax (?:is )?(?:charged|applied)\b|\bTax:\s*none\b/i.test(text);
   }
 
+  text(markup) { return String(markup).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim(); }
+
   validateNotGivenChangeOrderInvoiceCarry() {
     const html = this.page('invoices.html');
     const documents = new HtmlSections(html).withClass('doc').map((section) => section.html);
@@ -765,6 +801,9 @@ export class ContractMoneyCheck {
         this.log.check(!/\bTax applies at \d+(?:\.\d+)?%/i.test(doc), `${this.job}/invoices.html: invoice carrying ${id} does not claim tax applies at an unstated rate`);
         this.log.check(!this.documentHasTaxInclusiveTotal(doc), `${this.job}/invoices.html: invoice carrying ${id} does not label its total as including stated tax`);
         this.log.check(!this.explicitlyStatesNoTax(doc), `${this.job}/invoices.html: invoice does not falsely state that ${id} has no tax`);
+        const flags = /<h3\b[^>]*>\s*Flags\s*<\/h3>\s*<ul\b[^>]*>([\s\S]*?)<\/ul>/i.exec(doc)?.[1] || '';
+        const flagText = this.text(flags);
+        this.log.check(/\btax\b[\s\S]{0,100}\bnot included\b|\bnot included\b[\s\S]{0,100}\btax\b/i.test(flagText) && this.changeOrderIdPattern(id).test(flagText), `${this.job}/invoices.html: Flags warn that ${id} tax is not included yet`);
       }
     }
   }

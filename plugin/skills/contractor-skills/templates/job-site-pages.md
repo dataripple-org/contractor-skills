@@ -412,7 +412,7 @@ The `change-order` skill writes this page's body from its own job site template 
 
 ## Invoices (`invoices.html`)
 
-The `invoice` skill writes this page's body from its own job site template and keeps every invoice for the job on it, with payment reminder drafts under the invoice they belong to. Until there is one, write the empty state:
+The `invoice` skill writes this page's body from its own job site template and keeps every invoice for the job on it, with payment reminder drafts under the invoice they belong to. Keep the Summary even when there are no invoices so its zero totals and known/unknown contract state stay verifiable; in that case, put the empty state below the Summary:
 
 ````html
 {{page header with page name "Invoices"}}
