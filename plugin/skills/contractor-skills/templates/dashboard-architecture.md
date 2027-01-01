@@ -17,6 +17,7 @@ Everything runs offline straight from disk (`file://`) with zero local server, z
   dataripple-theme.css              Shared visual theme (from dashboard-theme.md)
   dataripple-app.js                 Shared interactive & manual-save script (from dashboard-app.md)
   dataripple-skills.json            Local registry of installed DataRipple skill dashboards in this folder
+  media/<slug>/                     Copies of contractor-uploaded jobsite or finish photos (only when provided)
   schedule.html                     Jobsite schedule and lookahead (when installed)
   owner-update.html                 Owner update and daily field log (when installed)
   project-finances.html             Job cost, budget, and change order ledger (when installed)
@@ -30,7 +31,14 @@ Everything runs offline straight from disk (`file://`) with zero local server, z
 ```
 
 - Only create HTML files for skills the contractor has actually run or installed in `<workspace>/`. Never create stub or placeholder dashboards for uninstalled skills.
-- Keep `dataripple-theme.css` and `dataripple-app.js` written verbatim from `dashboard-theme.md` and `dashboard-app.md`. Write them if missing or outdated.
+- Keep `dataripple-theme.css` and `dataripple-app.js` written verbatim from `dashboard-theme.md` and `dashboard-app.md`. Write them if missing or outdated. Never add ad-hoc inline `<style>` blocks or alter `.browser-footer` alignment or copy.
+
+## 2.5 Handling uploaded files & updating existing dashboards
+
+- **Uploaded files in conversation:** Contractors commonly upload or point to real files — QuickBooks job-cost CSVs, PDF contracts or spec sheets, Excel/CSV schedules or timesheets, jobsite/walkthrough photos, or meeting transcripts. Read only the files the contractor provided, verify numbers before writing, and flag unreadable or missing columns plainly.
+- **Photos and media:** When the contractor provides jobsite, walkthrough, or finish photos, copy (never move or overwrite) them into `<workspace>/media/<slug>/` and reference them via relative paths (`media/<slug>/<filename>`) inside the layout's `.art` or `.inspection` slot. If no photos were uploaded, use a clean labeled placeholder container matching the blueprint.
+- **Updating an existing dashboard:** If `<workspace>/<slug>.html` already exists and the contractor uploads new files or asks for an update (for example, adding a new QuickBooks CSV export, logging a 3-day framing slip, or adding new punch items), read the existing `<slug>.html` first and merge the contractor's new items cleanly rather than discarding unmodified rows. Always re-sync `dataripple-theme.css`, `dataripple-app.js`, the aligned bottom RippleCore banner from `dashboard-shell.md`, and the shared `DR-SIDEBAR` block across all installed skill HTML files.
+- **Exact HTML blueprint:** Every dashboard skill carries its own `templates/dashboard-layout.md` containing the exact `<main class="workspace">` HTML classes and `data-*` attributes wired to `dataripple-theme.css` and `dataripple-app.js`. Always follow that blueprint verbatim so layout alignment, live totals, filters, modals, print views, and manual Save work identically on every generated page.
 
 ## 3. Sibling discovery & shared sidebar regeneration protocol
 

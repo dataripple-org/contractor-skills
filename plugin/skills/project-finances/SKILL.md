@@ -43,7 +43,7 @@ Offer once (or build immediately if the contractor asked for the dashboard):
 "Want this as a local job-cost dashboard where you can review cost codes, add change orders, print sign-off sheets, export CSV, and manually save changes? I'll save `project-finances.html` in `./dataripple-skills` (or tell me another folder) and link it with your other installed DataRipple skills."
 
 When building the dashboard in the approved folder:
-1. Follow `../contractor-skills/templates/dashboard-architecture.md` and `../contractor-skills/templates/dashboard-shell.md` exactly.
+1. Follow `../contractor-skills/templates/dashboard-architecture.md`, `../contractor-skills/templates/dashboard-shell.md`, and this skill's exact workspace HTML blueprint in `templates/dashboard-layout.md` verbatim. Write `dataripple-theme.css` (from `../contractor-skills/templates/dashboard-theme.md`) and `dataripple-app.js` (from `../contractor-skills/templates/dashboard-app.md`) if missing or outdated, and never invent ad-hoc inline CSS or alter the aligned bottom RippleCore footer structure. If the target HTML file already exists in the folder, read it first and merge the contractor's newly uploaded files or edits cleanly without dropping unrelated existing rows.
 2. Render `project-finances.html` with `data-dr-skill="project-finances"`:
    - Workspace header with project title, overrun alert badge (when any cost code exceeds budget), `Export CSV`, and `Add Change Order` actions.
    - Five-metric financial KPI strip (`Original Contract`, `Approved COs`, `Revised Contract`, `Actual + Committed`, `Projected Margin`).

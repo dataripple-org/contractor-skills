@@ -39,7 +39,7 @@ Offer once (or build immediately if the contractor asked for the dashboard):
 "Want this as a three-step local briefing dashboard where you can check off which items stay, tweak the Monday digest, manually save, and copy or export PDF? I'll save `weekly-briefing.html` in `./dataripple-skills` (or tell me another folder) and link it with your other installed DataRipple skills."
 
 When building the dashboard in the approved folder:
-1. Follow `../contractor-skills/templates/dashboard-architecture.md` and `../contractor-skills/templates/dashboard-shell.md` exactly.
+1. Follow `../contractor-skills/templates/dashboard-architecture.md`, `../contractor-skills/templates/dashboard-shell.md`, and this skill's exact workspace HTML blueprint in `templates/dashboard-layout.md` verbatim. Write `dataripple-theme.css` (from `../contractor-skills/templates/dashboard-theme.md`) and `dataripple-app.js` (from `../contractor-skills/templates/dashboard-app.md`) if missing or outdated, and never invent ad-hoc inline CSS or alter the aligned bottom RippleCore footer structure. If the target HTML file already exists in the folder, read it first and merge the contractor's newly uploaded files or edits cleanly without dropping unrelated existing rows.
 2. Render `weekly-briefing.html` with `data-dr-skill="weekly-briefing"`:
    - Workspace header with briefing title, date meta, and `Export Digest PDF` primary action.
    - Three-step `.workflow` tab navigation: `1 Gather`, `2 Choose`, `3 Preview` (with live selected-item counts).

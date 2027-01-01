@@ -42,7 +42,7 @@ Offer once (or build immediately if the contractor asked for the dashboard):
 "Want this as a local Time & Billing dashboard where you can review crew rows, edit missing hours, manually save, and generate a printable T and M invoice draft? I'll save `time-billing.html` in `./dataripple-skills` (or tell me another folder) and link it with your other installed DataRipple skills."
 
 When building the dashboard in the approved folder:
-1. Follow `../contractor-skills/templates/dashboard-architecture.md` and `../contractor-skills/templates/dashboard-shell.md` exactly.
+1. Follow `../contractor-skills/templates/dashboard-architecture.md`, `../contractor-skills/templates/dashboard-shell.md`, and this skill's exact workspace HTML blueprint in `templates/dashboard-layout.md` verbatim. Write `dataripple-theme.css` (from `../contractor-skills/templates/dashboard-theme.md`) and `dataripple-app.js` (from `../contractor-skills/templates/dashboard-app.md`) if missing or outdated, and never invent ad-hoc inline CSS or alter the aligned bottom RippleCore footer structure. If the target HTML file already exists in the folder, read it first and merge the contractor's newly uploaded files or edits cleanly without dropping unrelated existing rows.
 2. Render `time-billing.html` with `data-dr-skill="time-billing"`:
    - Workspace header with week/job title, week meta, and `Generate T and M Draft` primary button.
    - Four-metric KPI strip (`Billable Hours`, `Overtime`, `Unbilled Receipts`, `T and M Draft Total`).

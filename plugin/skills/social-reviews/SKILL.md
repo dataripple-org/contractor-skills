@@ -41,7 +41,7 @@ Offer once (or build immediately if the contractor asked for the dashboard):
 "Want this as a local Social Calendar & Review Kit dashboard where you can edit post dates or captions, copy the SMS draft, manually save, and export the full 30-day text pack? I'll save `social-reviews.html` in `./dataripple-skills` (or tell me another folder) and link it with your other installed DataRipple skills."
 
 When building the dashboard in the approved folder:
-1. Follow `../contractor-skills/templates/dashboard-architecture.md` and `../contractor-skills/templates/dashboard-shell.md` exactly.
+1. Follow `../contractor-skills/templates/dashboard-architecture.md`, `../contractor-skills/templates/dashboard-shell.md`, and this skill's exact workspace HTML blueprint in `templates/dashboard-layout.md` verbatim. Write `dataripple-theme.css` (from `../contractor-skills/templates/dashboard-theme.md`) and `dataripple-app.js` (from `../contractor-skills/templates/dashboard-app.md`) if missing or outdated, and never invent ad-hoc inline CSS or alter the aligned bottom RippleCore footer structure. If the target HTML file already exists in the folder, read it first and merge the contractor's newly uploaded files or edits cleanly without dropping unrelated existing rows.
 2. Render `social-reviews.html` with `data-dr-skill="social-reviews"`:
    - Workspace header with month/kit title, post and review card counts, and `Export 30-Day Pack` primary action.
    - Five-column weekday calendar grid with color-coded channel badges (`GBP`, `IG`, `FB`, `LI`) and editable post titles/topics.

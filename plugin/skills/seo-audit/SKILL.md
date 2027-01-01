@@ -44,7 +44,7 @@ Offer once (or build immediately if the contractor asked for the dashboard):
 "Want this as a local SEO & Competitor dashboard where you can review the competitor matrix, expand and edit page briefs, export the briefs text file, and manually save your notes? I'll save `seo-audit.html` in `./dataripple-skills` (or tell me another folder) and link it with your other installed DataRipple skills."
 
 When building the dashboard in the approved folder:
-1. Follow `../contractor-skills/templates/dashboard-architecture.md` and `../contractor-skills/templates/dashboard-shell.md` exactly.
+1. Follow `../contractor-skills/templates/dashboard-architecture.md`, `../contractor-skills/templates/dashboard-shell.md`, and this skill's exact workspace HTML blueprint in `templates/dashboard-layout.md` verbatim. Write `dataripple-theme.css` (from `../contractor-skills/templates/dashboard-theme.md`) and `dataripple-app.js` (from `../contractor-skills/templates/dashboard-app.md`) if missing or outdated, and never invent ad-hoc inline CSS or alter the aligned bottom RippleCore footer structure. If the target HTML file already exists in the folder, read it first and merge the contractor's newly uploaded files or edits cleanly without dropping unrelated existing rows.
 2. Render `seo-audit.html` with `data-dr-skill="seo-audit"`:
    - Workspace header with audit title, trade and target zip count meta, and `Export Page Briefs` primary action.
    - Side-by-side `.seo` competitor comparison table with the contractor's own company highlighted in the top row and score meters per column.

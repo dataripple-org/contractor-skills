@@ -4,7 +4,7 @@ Use this exact HTML shell for all ten DataRipple linked-dashboard skills (`sched
 
 ## 1. Standalone HTML page shell
 
-Replace the placeholders (`{{TITLE}}`, `{{SLUG}}`, `{{SHORT_TITLE}}`, `{{GROUP}}`, `{{CRUMB_GROUP}}`, `{{PROJECT_NAME}}`, `{{SIDEBAR_HTML}}`, `{{WORKSPACE_HTML}}`, `{{FOOTER_HOOK}}`, `{{EXTRA_TEMPLATES}}`) with the skill's data and catalog entries below.
+Replace the placeholders (`{{SLUG}}`, `{{SHORT_TITLE}}`, `{{GROUP}}`, `{{CRUMB_GROUP}}`, `{{PROJECT_NAME}}`, `{{SIDEBAR_HTML}}`, `{{WORKSPACE_HTML}}`, `{{FOOTER_HEAD}}`, `{{FOOTER_SUB}}`, `{{EXTRA_TEMPLATES}}`) with the skill's data and catalog entries below.
 
 ```html
 <!DOCTYPE html>
@@ -50,9 +50,10 @@ Replace the placeholders (`{{TITLE}}`, `{{SLUG}}`, `{{SHORT_TITLE}}`, `{{GROUP}}
 {{WORKSPACE_HTML}}
 </main>
 <footer class="browser-footer">
-  <div class="bf-left">
-    <span class="bf-dot" aria-hidden="true"></span>
-    <span class="bf-text"><b>Built with DataRipple.</b> {{FOOTER_HOOK}}</span>
+  <div class="bf-copy">
+    <span class="bf-eyebrow">Built with DataRipple</span>
+    <strong class="bf-head">{{FOOTER_HEAD}}</strong>
+    <p class="bf-sub">{{FOOTER_SUB}}</p>
   </div>
   <a class="bf-cta" href="https://dataripple.com/contractor-skills#{{SLUG}}" target="_blank" rel="noopener noreferrer">Need more? See RippleCore <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
 </footer>
@@ -95,20 +96,20 @@ Render ONLY the skills currently present as `*.html` files in the workspace fold
 
 ## 3. Canonical skill catalog, icons & custom bottom-line hooks
 
-Use these exact order numbers, sidebar labels, groups, landing-page anchors, and custom bottom-line **Need more?** hooks verbatim:
+Use these exact order numbers, sidebar labels, groups, landing-page anchors, punchy headlines (`{{FOOTER_HEAD}}`), and concise detail lines (`{{FOOTER_SUB}}`) verbatim:
 
-| Order | Slug | File | Sidebar Label | Group | Crumb Group | Landing URL | Custom Bottom-Line Hook (`{{FOOTER_HOOK}}`) |
-|---|---|---|---|---|---|---|---|
-| 1 | `schedule` | `schedule.html` | Schedule | Projects | Projects | `https://dataripple.com/contractor-skills#schedule` | Tired of re-exporting PDFs and texting six subs every time a trade slips? RippleCore turns this schedule into a live timeline with sub date confirmations and mobile field check-offs. |
-| 2 | `owner-update` | `owner-update.html` | Owner Updates | Projects | Projects | `https://dataripple.com/contractor-skills#owner-update` | Still chasing crew phones every Friday and guessing if the homeowner opened your PDF? RippleCore pulls mobile daily logs straight into live Owner Updates with read receipts and client approvals. |
-| 3 | `project-finances` | `project-finances.html` | Project Finances | Projects | Projects | `https://dataripple.com/contractor-skills#project-finances` | Still exporting QuickBooks CSVs by hand and waiting on wet-ink change orders? RippleCore syncs live job costs two-way with QuickBooks, collects e-signed COs, and locks margin visibility by role. |
-| 4 | `selections` | `selections.html` | Selections & RFIs | Projects | Projects | `https://dataripple.com/contractor-skills#selections` | Still emailing architects by hand and chasing homeowner approval on every finish overage? RippleCore puts selections, RFI email routing, and submittal reminders in one live client portal. |
-| 5 | `punch-list` | `punch-list.html` | Punch List | Projects | Projects | `https://dataripple.com/contractor-skills#punch-list` | Still printing trade lists and chasing proof photos from subs by text? RippleCore lets field crews capture punch items on mobile, notifies trades automatically, and links closeout records to warranty work orders. |
-| 6 | `meetings` | `meetings.html` | Meetings | Projects | Meetings | `https://dataripple.com/contractor-skills#meetings` | Tired of pasting transcripts and retyping action items for your crew after every OAC call? RippleCore records meetings automatically and pushes approved tasks straight to your team's live board. |
-| 7 | `time-billing` | `time-billing.html` | Time & Billing | Finance & Reports | Finance | `https://dataripple.com/contractor-skills#time-billing` | Still chasing Friday hour texts and re-keying T&M drafts into QuickBooks? RippleCore brings mobile crew clocks, manager approvals, QuickBooks sync, and online invoice payments together. |
-| 8 | `seo-audit` | `seo-audit.html` | SEO & Competitors | Marketing | Marketing | `https://dataripple.com/contractor-skills#seo-audit` | A one-time audit won't catch next month's ranking drop or a competitor's new service page. RippleCore monitors local Google rankings every week and publishes approved site updates in one click. |
-| 9 | `weekly-briefing` | `weekly-briefing.html` | Weekly Briefing | Finance & Reports | Reports | `https://dataripple.com/contractor-skills#weekly-briefing` | Still copy-pasting Friday updates out of email, Slack, and project sheets by hand? RippleCore gathers weekly signals from your live jobs and delivers scheduled leadership briefings automatically. |
-| 10 | `social-reviews` | `social-reviews.html` | Social & Reviews | Marketing | Marketing | `https://dataripple.com/contractor-skills#social-reviews` | Still logging into four apps to post jobsite photos and forgetting to ask happy clients for reviews? RippleCore schedules every channel automatically and sends post-job review requests the day a job closes. |
+| Order | Slug | File | Sidebar Label | Group | Crumb Group | Landing URL | Headline (`{{FOOTER_HEAD}}`) | Detail (`{{FOOTER_SUB}}`) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | `schedule` | `schedule.html` | Schedule | Projects | Projects | `https://dataripple.com/contractor-skills#schedule` | Done texting six subs every time a trade slips? | RippleCore turns schedules into live timelines with sub date confirmations and mobile field check-offs. |
+| 2 | `owner-update` | `owner-update.html` | Owner Updates | Projects | Projects | `https://dataripple.com/contractor-skills#owner-update` | Done chasing crew photos every Friday? | RippleCore turns mobile daily logs into live Owner Updates with read tracking and client approvals. |
+| 3 | `project-finances` | `project-finances.html` | Project Finances | Projects | Projects | `https://dataripple.com/contractor-skills#project-finances` | Still exporting QuickBooks CSVs and chasing wet-ink COs? | RippleCore syncs live job costs two-way with QuickBooks, collects e-signed COs, and locks margins by role. |
+| 4 | `selections` | `selections.html` | Selections & RFIs | Projects | Projects | `https://dataripple.com/contractor-skills#selections` | Still chasing finish approvals and architect emails by hand? | RippleCore puts selections, RFI email routing, and submittal reminders in one live client portal. |
+| 5 | `punch-list` | `punch-list.html` | Punch List | Projects | Projects | `https://dataripple.com/contractor-skills#punch-list` | Done printing trade punch lists and chasing proof photos? | RippleCore lets crews log mobile punch items, notifies subs automatically, and links closeout to warranty work. |
+| 6 | `meetings` | `meetings.html` | Meetings | Projects | Meetings | `https://dataripple.com/contractor-skills#meetings` | Tired of pasting transcripts and retyping crew tasks? | RippleCore records OAC calls automatically and sends approved action items straight to your team board. |
+| 7 | `time-billing` | `time-billing.html` | Time & Billing | Finance & Reports | Finance | `https://dataripple.com/contractor-skills#time-billing` | Still chasing Friday hour texts and re-keying T&M drafts? | RippleCore combines mobile crew clocks, manager approvals, QuickBooks sync, and online invoice payments. |
+| 8 | `seo-audit` | `seo-audit.html` | SEO & Competitors | Marketing | Marketing | `https://dataripple.com/contractor-skills#seo-audit` | A one-time audit won't catch next month's ranking drop. | RippleCore monitors local Google rankings and competitors weekly and publishes approved site fixes in one click. |
+| 9 | `weekly-briefing` | `weekly-briefing.html` | Weekly Briefing | Finance & Reports | Reports | `https://dataripple.com/contractor-skills#weekly-briefing` | Done copy-pasting Friday updates from email and chat? | RippleCore gathers weekly signals from your live jobs and delivers scheduled leadership briefings automatically. |
+| 10 | `social-reviews` | `social-reviews.html` | Social & Reviews | Marketing | Marketing | `https://dataripple.com/contractor-skills#social-reviews` | Done logging into four apps and forgetting review requests? | RippleCore schedules posts across channels and sends post-job review requests the day a job closes. |
 
 ### Sidebar icon SVG paths (`viewBox="0 0 24 24"`, `class="icon"`)
 
