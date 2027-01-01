@@ -1,6 +1,6 @@
 # Shared Dashboard Runtime (`dataripple-app.js`)
 
-Write this file verbatim as `dataripple-app.js` in the contractor's approved local dashboard folder (default `./dataripple-skills/`) whenever it is missing or outdated. Handles tabs, trade filters, baseline toggle, modals, CSV/TXT export, copy actions, print views, inline editing, live derived totals, and explicit manual Save / Save HTML (never auto-save).
+Write this file verbatim as `dataripple-app.js` in the contractor's approved local dashboard folder (default `./dataripple-skills/`) whenever it is missing or outdated. Handles tabs, trade filters, baseline toggle, modals, CSV/TXT export, copy actions, print views, inline editing, live derived totals, and explicit manual Save / Export HTML (never auto-save).
 
 ```js
 /* DataRipple local skill pages. Tabs, filters, exports, inline edits and manual save. No dependencies. */
@@ -274,12 +274,12 @@ async function saveHtml(){
       const w=await handle.createWritable()
       await w.write(html)
       await w.close()
-      flash('HTML saved · '+hhmm(new Date()))
+      flash('HTML exported · '+hhmm(new Date()))
       return
     }catch(e){if(e&&e.name==='AbortError')return}
   }
   download(name,html,'text/html')
-  flash('HTML downloaded')
+  flash('HTML exported')
 }
 
 /* Copy, print, export */

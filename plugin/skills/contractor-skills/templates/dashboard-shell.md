@@ -36,10 +36,10 @@ Replace the placeholders (`{{TITLE}}`, `{{SLUG}}`, `{{SHORT_TITLE}}`, `{{GROUP}}
       <span data-dr-editable="project" contenteditable="true">{{PROJECT_NAME}}</span>
     </span>
     <div class="dr-save" role="group" aria-label="Save edits">
-      <span class="dr-status" data-dr-status data-state="saved" aria-live="polite">Saved</span>
-      <button class="dr-save-html" data-action="save-html" title="Save a copy of this page with your edits baked in">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save HTML
+      <button class="dr-export" data-action="save-html" title="Download or overwrite this .html file with your saved edits baked in">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export HTML
       </button>
+      <span class="dr-status" data-dr-status data-state="saved" aria-live="polite">Saved</span>
       <button class="dr-save-btn" data-action="save" aria-keyshortcuts="Control+S Meta+S" title="Save edits in this browser (Ctrl+S)">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5zM8 3v5h7V3M8 14h8v7H8z"/></svg>Save
       </button>

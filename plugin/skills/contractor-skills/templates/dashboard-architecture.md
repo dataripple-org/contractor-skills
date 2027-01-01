@@ -60,7 +60,7 @@ Every time ANY of the ten dashboard skills creates or updates its `<slug>.html` 
 - Editable elements carry `data-dr-editable="<key>"` (`contenteditable="true"` on text fields/cells, plus checkboxes, status-cycle tags, and modal forms like Add Change Order).
 - **Zero auto-save:** Editing text, toggling checkboxes, cycling statuses, or adding rows sets `isDirty = true` and highlights the **Unsaved changes** indicator in the topbar, without writing to storage.
 - **Explicit Save:** Clicking **Save** (or pressing `Ctrl+S` / `Cmd+S`) commits the current edits to local browser storage (`dr-skill-state:<slug>`), clears `isDirty`, and updates the status pill to `Saved · HH:MM`.
-- **Portable HTML Save:** Clicking **Save HTML** saves or downloads a standalone copy of `<slug>.html` with all current edits baked directly into the file so the contractor can keep their edited HTML on disk.
+- **Portable HTML Export:** Clicking **Export HTML** runs a Save first and then writes or downloads a standalone copy of `<slug>.html` with all current edits baked directly into the file so the contractor can keep or overwrite their edited `.html` file on disk.
 - **Navigation guard:** If `isDirty` is true and the contractor clicks a sibling skill link in the sidebar or closes the tab, warn before discarding unsaved edits.
 
 ## 5. Strict product guardrails (apply to every dashboard)
