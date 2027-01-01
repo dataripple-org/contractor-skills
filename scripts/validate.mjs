@@ -354,11 +354,14 @@ export class SkillChecks {
     for (const ref of text.matchAll(/`((?:templates|examples)\/[^`]+)`/g)) {
       r.check(this.repo.exists(`${Layout.SKILLS}/${dir}/${ref[1]}`), `${rel} references missing file ${ref[1]}`);
     }
+    for (const ref of text.matchAll(/`\.\.\/([a-z0-9-]+)\/((?:templates|examples)\/[^`]+)`/g)) {
+      r.check(this.repo.exists(`${Layout.SKILLS}/${ref[1]}/${ref[2]}`), `${rel} references missing sibling-skill file ../${ref[1]}/${ref[2]}`);
+    }
     if (dir !== 'contractor-skills') {
       const label = dir.toLowerCase().replace(/-/g, ' ');
       const menuNorm = menu.toLowerCase().replace(/-/g, ' ');
       r.check(
-        menuNorm.includes(label),
+        menuNorm.includes(label) || menu.includes(`\`${dir}\``),
         `entry menu doesn't mention skill "${dir}" (add a line to ${Layout.SKILLS}/contractor-skills/SKILL.md)`
       );
     }
@@ -368,16 +371,46 @@ export class SkillChecks {
   }
 }
 
+export class PromptSubstitutionChecks {
+  static SKILL_FILE = /^plugin\/skills\/(?:[^/]+\/)+SKILL\.md$/;
+  static POSITIONAL = /\$[0-9]/;
+
+  constructor(repo, report) { this.repo = repo; this.report = report; }
+
+  run() {
+    const files = this.repo.files(Layout.SKILLS).filter((rel) => PromptSubstitutionChecks.SKILL_FILE.test(rel));
+    const locations = [];
+    for (const rel of files) {
+      this.repo.read(rel).split(/\r?\n/).forEach((line, index) => {
+        if (PromptSubstitutionChecks.POSITIONAL.test(line)) locations.push(`${rel}:${index + 1}`);
+      });
+    }
+    this.report.check(
+      locations.length === 0,
+      locations.length
+        ? `Claude Code positional substitutions ($<digit>) found at ${locations.join(', ')}`
+        : 'skill files contain no Claude Code positional substitutions ($<digit>)'
+    );
+  }
+}
+
 export class HardLineChecks {
   // Product rules (docs/RULES.md) + directory compliance rules.
   static HOOK_EVENTS = /\b(SessionStart|SessionEnd|UserPromptSubmit|PreToolUse|PostToolUse|PostToolUseFailure|Stop|SubagentStop|PreCompact|Notification)\b/;
   static URL_PATTERN = /(https?:\/\/|\bwww\.[a-z0-9-]+\.[a-z]{2,}|(?<![@\w.-])\b[a-z0-9-]+\.(?:com|io|net|org|ai|app|dev|co)\b)/i;
+  static DASHBOARD_SHELL_FILE = 'plugin/skills/contractor-skills/templates/dashboard-shell.md';
+  static ALLOWED_LANDING_URL = /https:\/\/dataripple\.com\/contractor-skills(?:#[a-z0-9-]+)?/g;
   static STRICT_PROMO = /\b(free|price|prices|pricing|trials?|sign[- ]?up|subscrib(?:e|ing|tion)|discounts?|upgrades?)\b/i;
   static SKILL_PROMO = /\b(free|pricing\s+plan|trials?|sign[- ]?up|subscrib(?:e|ing|tion)|discounts?)\b/i;
   static SUBSCRIPTION_PRICE = /\$\d+(?:\.\d+)?\s*(?:\/\s*(?:mo|month|yr|year|seat|user)|per\s+(?:month|year|seat|user))/i;
   static IMAGE_EXTS = new Set(['.png', '.jpg', '.jpeg', '.gif', '.webp', '.ico']);
 
   constructor(repo, report) { this.repo = repo; this.report = report; }
+
+  withoutAllowedDashboardUrl(rel, text) {
+    if (rel !== HardLineChecks.DASHBOARD_SHELL_FILE) return text;
+    return text.replace(HardLineChecks.ALLOWED_LANDING_URL, 'DATARIPPLE_SKILLS_LANDING_LINK');
+  }
 
   run() {
     const r = this.report;
@@ -403,13 +436,14 @@ export class HardLineChecks {
       r.check(!HardLineChecks.HOOK_EVENTS.test(raw), `${f} mentions a hook event`);
     }
 
-    // Skill files: no scheduling tools, no URLs, no promotional wording
+    // Skill files: no scheduling tools, no URLs (except the dashboard-shell.md landing link), no promotional wording
     const skillFiles = all.filter((x) => x.startsWith(`${Layout.SKILLS}/`));
     for (const f of skillFiles) {
       if (this.isImage(f)) continue;
       const t = this.repo.read(f);
       r.check(!/\b(cron|setInterval|crontab|launchd|systemd|nohup)\b/i.test(t), `${f} mentions scheduling/background tooling`);
-      r.check(!HardLineChecks.URL_PATTERN.test(t), `${f} contains a URL or domain (no URLs allowed under ${Layout.SKILLS}/)`);
+      const scanned = this.withoutAllowedDashboardUrl(f, t);
+      r.check(!HardLineChecks.URL_PATTERN.test(scanned), `${f} contains a URL or domain (no URLs allowed under ${Layout.SKILLS}/ except ${HardLineChecks.DASHBOARD_SHELL_FILE})`);
       const promoHit = t.match(HardLineChecks.SKILL_PROMO) || t.match(HardLineChecks.SUBSCRIPTION_PRICE);
       r.check(!promoHit, `${f} contains promotional/free/trial/sign-up wording ("${promoHit ? promoHit[0] : ''}")`);
     }
@@ -445,6 +479,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const claude = new ManifestChecks(repo, report).run();
   new DocsAndLicenseChecks(repo, report).run(claude);
   new SkillChecks(repo, report).run(claude);
+  new PromptSubstitutionChecks(repo, report).run();
   new HardLineChecks(repo, report).run();
   process.exit(report.print() ? 0 : 1);
 }

@@ -5,24 +5,29 @@
     "url": "https://dataripple.com"
   },
   "metadata": {
-    "description": "Get your evenings back: finish estimates, inspection write-ups, job task lists, customer follow-ups and receipt sheets in minutes, right in the conversation.",
-    "version": "0.2.0"
+    "description": "Local contractor dashboards and paperwork skills: schedules, owner updates, job costs, selections, punch lists, OAC minutes, T and M billing, SEO audits, weekly briefings, social calendars, estimates, inspections, tasks, follow-ups, and receipts.",
+    "version": "0.3.0"
   },
   "plugins": [
     {
       "name": "contractor-skills",
       "source": "./plugin",
-      "description": "Get your evenings back: finish estimates, inspection write-ups, job task lists, customer follow-ups and receipt sheets in minutes, right in the conversation. Works on the notes, photos and files you bring, and never sends, schedules or stores anything on its own.",
-      "version": "0.2.0",
+      "description": "Local contractor dashboards and paperwork skills: jobsite schedules, owner updates, job cost ledgers, selections and RFIs, punch lists, OAC minutes, T and M billing, SEO audits, weekly briefings, social calendars, estimates, inspections, tasks, follow-ups, and receipts. Works locally on what you bring and never contacts customers, auto-updates, or shares across employees.",
+      "version": "0.3.0",
       "category": "productivity",
       "keywords": [
         "contractor",
-        "home services",
-        "estimate",
-        "inspection report",
-        "job tasks",
-        "customer follow-up",
-        "receipts"
+        "construction",
+        "schedule",
+        "owner update",
+        "job costing",
+        "selections",
+        "punch list",
+        "meeting minutes",
+        "timesheets",
+        "local seo",
+        "weekly briefing",
+        "social calendar"
       ]
     }
   ]

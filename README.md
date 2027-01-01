@@ -2,11 +2,28 @@
 
 by DataRipple · installs as `contractor-skills@contractor-skills`
 
-**Get your evenings back: finish estimates, inspection write-ups, job task lists, customer follow-ups and receipt sheets in minutes, right in the conversation.**
+**Local contractor dashboards and paperwork skills for remodelers, general contractors, and trades owners — built in minutes right in the conversation, linked together in one local browser workspace.**
 
 This repository holds the Contractor Skills plugin for **Claude Code** and **OpenAI Codex / ChatGPT**. The installable plugin lives in the [`plugin/`](plugin/) subfolder; its full directory README is [`plugin/README.md`](plugin/README.md). Every provider reads the same `plugin/skills/` folder.
 
-## Skills
+## Linked local dashboard skills
+
+Each of the ten dashboard skills builds a branded offline HTML page in your chosen local folder (default `./dataripple-skills/`), supports inline editing with manual **Save** (no auto-save), scans for sibling installed DataRipple skills in that folder, and updates the shared left sidebar across every installed HTML file so clicking any sibling replaces your current browser tab seamlessly.
+
+| Skill | Group | What it does |
+|---|---|---|
+| `schedule` | Projects | Turns a rough scope, start date, holidays, or schedule CSV into a working-day Gantt chart and two-week trade lookahead with trade filters, baseline ghosts, and print view. |
+| `owner-update` | Projects | Organizes jobsite photos and field notes into an internal daily log and a client-ready Friday Owner Update with selectable photo cards and PDF export. |
+| `project-finances` | Projects | Tracks contract value, approved change orders, cost-code budgets, committed subcontracts, actuals, projected margin, CSV export, and printable change-order sign-off sheets. |
+| `selections` | Projects | Tracks open RFIs by ball-in-court, submittals with lead-time submit-by dates, and a visual room-by-room finish selections board with allowance math. |
+| `punch-list` | Projects | Catalogs walkthrough photos and room notes into trade-sorted punch lists, readiness progress, and a printable closeout sign-off packet. |
+| `meetings` | Projects | Turns meeting transcripts or site-walk notes into OAC minutes, decisions, owners, due dates, a copy-ready client recap, and next week's agenda queue. |
+| `time-billing` | Finance & Reports | Turns crew hour texts, timesheets, supply receipts, and labor rates into reconciled regular/overtime labor totals, missing-entry flags, and printable T and M invoice drafts. |
+| `seo-audit` | Marketing | Compares your contracting website against nearby competitors in a side-by-side matrix with a ranked fix list and copy-ready page briefs. |
+| `weekly-briefing` | Finance & Reports | Runs a three-step local workflow (`Gather` → `Choose` → `Preview`) to curate weekly job notes into a Monday leadership digest. |
+| `social-reviews` | Marketing | Turns finished jobsite photos, short job notes, and five-star reviews into a 30-day contractor social calendar, quote card, and copy-ready SMS review request draft. |
+
+## Entry menu & quick conversation paperwork skills
 
 | Skill | What it does |
 |---|---|
@@ -43,27 +60,27 @@ codex plugin add contractor-skills@contractor-skills
 ## Example prompts
 
 1. *"Show me the Contractor Skills and help me pick one."*
-2. *"Write a draft estimate for a hall bathroom remodel using my pricebook."*
-3. *"Turn these roof visit photos and notes into an inspection report and draft scope."*
-4. *"Turn these messy notes from three active jobs into a task list with owners, due dates, and blockers."*
-5. *"Review this customer spreadsheet and draft a next-step follow-up text or email for each row."*
-6. *"Sort these receipt photos into a categorized expense CSV with card numbers masked to the last 4 digits."*
+2. *"Build a jobsite Gantt schedule and two-week lookahead dashboard for this kitchen remodel scope starting May 11."*
+3. *"Turn these Friday jobsite photos and field notes into an internal daily log and client-ready Owner Update dashboard."*
+4. *"Build a post-award job cost ledger and change order register from this budget CSV and sub quotes."*
+5. *"Turn these walkthrough photos and room notes into a trade-sorted punch list and closeout sign-off dashboard."*
+6. *"Turn this OAC call transcript into meeting minutes, action items, a client recap, and next week's agenda."*
 
-## RippleCore: the hands-off version
+## Strict local guardrails & RippleCore
 
-Contractor Skills drafts paperwork when you ask, in the conversation. It doesn't send, schedule or remember anything. If you want that done for you (follow-ups that go out on time, jobs and customers remembered, the front desk handled), that's **RippleCore** by DataRipple.
+Contractor Skills runs locally when you ask: it never auto-updates customer areas, never contacts any client or customer, never runs auto-updates or schedules, and never generates employee share links. Each dashboard naturally surfaces the handoffs where a single local page runs out of road — and links to **RippleCore** by DataRipple when you want live sub confirmations, mobile field logs, e-signed change orders, QuickBooks sync, automated review requests, and team workflows.
 
-**[Request a RippleCore demo at dataripple.com/contractor-skills](https://dataripple.com/contractor-skills#ripplecore)**
+**[See Contractor Skills & RippleCore at dataripple.com/contractor-skills](https://dataripple.com/contractor-skills)**
 
 ## Data handling
 
-Contractor Skills runs strictly inside your AI app with no account, no login, and no backend server. When you run skills such as `customer-follow-up` and `receipts`, your AI app's provider processes whatever customer details (names, emails, phone numbers) or payment details you provide inside that conversation. **Nothing kept by the plugin:** the plugin sends nothing to DataRipple, makes no network calls, stores nothing between conversations, and saves files only where you ask. Your AI app's provider handles the conversation under its own privacy terms. See [dataripple.com/privacy-policy](https://dataripple.com/privacy-policy).
+Contractor Skills runs strictly inside your AI app with no account, no login, and no backend server. Your AI app's provider processes only the notes, photos, transcripts, spreadsheets, customer details, or receipts you explicitly bring into the conversation. **Nothing kept by the plugin:** the plugin sends nothing to DataRipple, makes no network calls (except when you explicitly ask `seo-audit` to inspect public websites you name), runs no background processes, and saves local dashboard files only in the folder you approve. See [dataripple.com/privacy-policy](https://dataripple.com/privacy-policy).
 
 ## Repository layout
 
 | Path | What it is |
 |---|---|
-| `plugin/` | The installable plugin: six skills, Claude & Codex manifests, 512/1024 listing icons, `README.md`, `CHANGELOG.md`, `LICENSE`, and `TRADEMARK.md`. Holds only Markdown, text, JSON, YAML, and PNG/image files. |
+| `plugin/` | The installable plugin: 16 skill folders (`contractor-skills`, 10 linked-dashboard skills, 5 paperwork skills), shared dashboard templates, Claude & Codex manifests, 512/1024 listing icons, `README.md`, `CHANGELOG.md`, `LICENSE`, and `TRADEMARK.md`. Holds only Markdown, text, JSON, YAML, and PNG/image files. |
 | `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json` | Marketplace catalogs for Claude Code and Codex pointing at `./plugin`. |
 | `brand/` | Editable vector source (`brand/icon.svg`) for the DataRipple mark (outside `plugin/`). |
 | `docs/` | Product rules ([`docs/RULES.md`](docs/RULES.md)), adding a skill ([`docs/ADDING-A-SKILL.md`](docs/ADDING-A-SKILL.md)), listing status ([`docs/LISTING-PLACEHOLDERS.md`](docs/LISTING-PLACEHOLDERS.md)), and OpenAI format notes ([`docs/OPENAI-FORMAT.md`](docs/OPENAI-FORMAT.md)). |

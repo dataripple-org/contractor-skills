@@ -1,20 +1,29 @@
 {
   "name": "contractor-skills",
-  "version": "0.2.0",
-  "description": "Get your evenings back: finish estimates, inspection write-ups, job task lists, customer follow-ups and receipt sheets in minutes, right in the conversation. Works on the notes, photos and files you bring, and never sends, schedules or stores anything on its own.",
+  "version": "0.3.0",
+  "description": "Local contractor dashboards and paperwork skills: jobsite schedules, owner updates, job cost ledgers, selections and RFIs, punch lists, OAC minutes, T and M billing, SEO audits, weekly briefings, social calendars, estimates, inspections, tasks, follow-ups, and receipts. Works locally on what you bring and never contacts customers, auto-updates, or shares across employees.",
   "license": "SEE LICENSE IN LICENSE",
   "repository": "https://github.com/dataripple-org/contractor-skills",
   "keywords": [
     "contractor",
+    "construction",
     "home services",
+    "schedule",
+    "owner update",
+    "job costing",
+    "change orders",
+    "selections",
+    "rfis",
+    "punch list",
+    "meeting minutes",
+    "timesheets",
+    "local seo",
+    "weekly briefing",
+    "social calendar",
     "estimate",
     "inspection report",
-    "scope of work",
     "job tasks",
-    "customer follow-up",
-    "receipts",
-    "bookkeeping",
-    "construction"
+    "receipts"
   ],
   "author": {
     "name": "DataRipple",
@@ -24,16 +33,22 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Contractor Skills",
-    "shortDescription": "Get your evenings back",
-    "longDescription": "Get your evenings back: finish estimates, inspection write-ups, job task lists, customer follow-ups and receipt sheets in minutes, right in the conversation. Contractor Skills gives home-service and trades owners five focused paperwork skills in one place. Estimate turns a typed, pasted or file scope into line items with best-guess costs clearly labeled as estimates, or uses your own pricebook rates when you bring one. Inspection Report turns job-visit photos and notes into an observation-first report and draft scope of work that hands straight to Estimate. Job Tasks turns messy notes across active jobs into a clean task list with owners, due dates, blockers and per-job status summaries, with optional CSV or calendar files only when asked. Customer Follow-Up reviews a customer list you paste or share and drafts a recommended next step and short follow-up message for each row, flagging duplicates and missing contact details without sending anything. Receipts reads receipt photos or text to extract vendor, date, total, tax and payment details (masking card numbers to the last 4 digits) with suggested categories to review, clearly noted as not tax advice. Start with Contractor Skills to see every skill in plain words. Data handling and limits: everything runs inside your AI app on the notes, files, customer sheets and receipts you provide. No account, no server, nothing sent to DataRipple, nothing kept between conversations, and files are saved only where you choose. It never sends messages, schedules reminders or acts on its own.",
+    "shortDescription": "Local contractor dashboards",
+    "longDescription": "Local contractor dashboards and paperwork skills for remodelers, general contractors, and home-service owners. Build ten branded local HTML dashboards that automatically link together in a shared same-tab sidebar as you add skills to your folder, with inline editing and manual Save (never auto-save): Jobsite schedule and two-week lookahead, Owner update and daily field log, Job cost budget and change order ledger, RFI submittal and finish selections board, Punch list and closeout packet, Site-walk and OAC meeting minutes, Crew timesheet labor and T and M invoice prep, Local contractor SEO and competitor audit, Weekly operations briefing builder, and Contractor social calendar and review kit. Also includes five quick conversation paperwork skills: Estimate, Inspection report, Job tasks, Customer follow-up, and Receipts. Data handling and limits: everything runs locally on the notes, photos, transcripts, spreadsheets, and receipts you bring. No account, no login, no server, nothing sent to DataRipple, no auto-updating customer areas, no contacting clients, no auto-updates, and no internal employee link sharing.",
     "developerName": "DataRipple",
     "category": "Productivity",
     "capabilities": [
-      "Draft line-item estimates from a scope or your pricebook",
-      "Turn job photos and notes into an inspection report and scope",
-      "Turn messy job notes into a task list with owners and due dates",
-      "Draft customer follow-up messages from a spreadsheet or list",
-      "Extract and categorize receipts into a reviewable CSV"
+      "Build Gantt jobsite schedules and two-week trade lookaheads",
+      "Turn jobsite photos and notes into daily logs and client Owner Updates",
+      "Track job cost budgets, actuals, margin, and change order sign-offs",
+      "Organize finish selections, allowance math, RFIs, and submittals",
+      "Create trade-sorted punch lists and printable closeout sign-off packets",
+      "Turn OAC call transcripts into minutes, owners, recaps, and next agendas",
+      "Reconcile crew hours, receipts, and printable T and M invoice drafts",
+      "Run local contractor SEO and competitor audits with ready-to-paste briefs",
+      "Build Monday leadership briefings with Gather, Choose, and Preview steps",
+      "Generate 30-day contractor social calendars, quote cards, and review SMS drafts",
+      "Draft estimates, inspection reports, job tasks, follow-ups, and receipt sheets"
     ],
     "websiteURL": "https://dataripple.com/contractor-skills",
     "supportURL": "https://dataripple.com/contractor-skills#support",
@@ -41,8 +56,8 @@
     "termsOfServiceURL": "https://dataripple.com/terms",
     "defaultPrompt": [
       "Show me the Contractor Skills and help me pick one.",
-      "Write an estimate from this scope or turn these photos into an inspection report.",
-      "Turn my job notes into tasks, draft customer follow-ups, or sort my receipts."
+      "Build a two-week jobsite schedule and local dashboard from this remodel scope.",
+      "Turn these walkthrough photos into a trade-sorted punch list and closeout dashboard."
     ],
     "brandColor": "#0B111D",
     "composerIcon": "./assets/icon.png",
